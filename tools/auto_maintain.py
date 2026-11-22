@@ -83,13 +83,21 @@ CRON_INTERVAL_HINT = {
     '0 8 * * *': 1440,
     '0 21 * * *': 1440,
     '0 9 * * *': 1440,
-    '0 14 * * mon-fri': 1440,
+    # 工作日排程（周一至周五 14:00）：真实最大空档是**周五 14:00 → 周一 14:00 = 72h**，
+    # 不是 24h。按 1440 记时，周一凌晨到下午这段会把健康的 job 误报成「已 N 小时未跑」
+    # （11-21 心跳为此连续两次误判股市/热点简报，见 HEARTBEAT_STATUS 16:55 那条更正）。
+    '0 14 * * mon-fri': 4320,
     '0 2 * * tue,thu,sat': 4320,
     '0 0 1 * *': 43200,
     # 周度发布（每周日 02:00）——2026-11-10 补：缺此键时回落 1440，
     # 2.5×24h=60h 后把健康的周度 cron 误报成「已 60 小时未跑（应每 24 小时）」
     '0 2 * * sun': 10080,
 }
+
+# 老板 2026-11-22 21:1x 裁定「不用管」的 cron：仍按原排程跑（不修、不停用、
+# 不手工触发），但不再计入健康判定、不再往「🩺 心跳检查TODO」写待处理行。
+# 只在这一处静音；若老板之后要重新跟进，删掉本集合即可。
+QUIET_CRONS = {'月度频道聊天记录备份清理'}
 
 
 def bj_now():
@@ -382,8 +390,22 @@ def check_crons():
         note = ''
         if status not in HEALTHY_STATUS:
             note = err or f'上次状态 {status}'
+            # 交付侧故障 ≠ 内容断供：简报正文当天已落盘时，报错只在推送环节
+            # （CHANNEL_NOT_CONNECTED）。不区分就会把「文件在位、推送没送达」
+            # 报成素材链故障（2026-11-22 21:14 AI 动态简报即此例）。
+            if 'CHANNEL_NOT_CONNECTED' in (err or ''):
+                today = bj_now().strftime('%Y-%m-%d')
+                if os.path.isfile(f'/app/working/shared/tasks/{name}/{today}.md'):
+                    note = (f'推送未送达（CHANNEL_NOT_CONNECTED）；'
+                            f'正文已落盘 {today}.md，内容链正常，属频道侧故障')
         elif late:
             note = f'已 {age_min/60:.0f} 小时未跑（应每 {interval/60:.0f} 小时）'
+        if name in QUIET_CRONS:
+            # 静音项（老板 2026-11-22 裁定）：判为健康且不写待处理行。
+            # 必须放在 note 计算之后，否则会被上面的 note='' 复位覆盖。
+            ok = True
+            late = False
+            note = '老板 2026-11-22 裁定不跟进（原样保留排程，不修不停用）'
         results.append({'name': name, 'status': status, 'age_min': age_min,
                         'ok': ok, 'note': note,
                         'state_status': state_status, 'state_run_at': state_run,
@@ -526,6 +548,9 @@ BRIEF_DIRS = [
     '/app/working/shared/tasks/每日股市简报',
 ]
 BRIEF_STALE_HOURS = 36
+# 每份简报单独放宽：工作日排程的股市简报周末本就不跑（周五 14:00 → 周一 14:00
+# = 72h 空档），用统一 36h 会在周末误报「已停更 55 小时」（2026-11-22 21:22 实测）。
+BRIEF_STALE_HOURS_OVR = {'每日股市简报': 84}
 
 
 def check_briefs():
@@ -549,9 +574,10 @@ def check_briefs():
             newest = max(files, key=os.path.getmtime)
             age_h = (now - os.path.getmtime(newest)) / 3600
             day = os.path.basename(newest).replace('.md', '')
-            rows.append(f'{name} 最新 {day}（{age_h:.0f} 小时前）')
-            if age_h > BRIEF_STALE_HOURS:
-                stale.append(f'{name} 已停更 {age_h:.0f} 小时（最新 {day}）')
+            limit = BRIEF_STALE_HOURS_OVR.get(name, BRIEF_STALE_HOURS)
+            rows.append(f'{name} 最新 {day}（{age_h:.0f} 小时前，阈值 {limit}h）')
+            if age_h > limit:
+                stale.append(f'{name} 已停更 {age_h:.0f} 小时（最新 {day}，阈值 {limit}h）')
         except Exception as e:
             stale.append(f'{name}：读取失败 {e}')
     ok = not stale
