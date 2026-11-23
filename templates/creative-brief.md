@@ -33,7 +33,7 @@
 |---|------|--------|
 | 1 | **单文件 HTML**，CSS/JS 内联，产出即交付物 | 展厅按单页分发；`file://` 双击可开 |
 | 2 | **零远程依赖**：不许 `<script src="https://...">` / 外链字体 / 外链图片 | 国内不可达 = 页面空白。历史事故：15 件作品因 CDN 不可达，图表渲染成空框 |
-| 3 | 需要图表用**本地** Chart.js / d3：`../../assets/vendor/npm_chart.js_4.4.1_dist/chart.umd.min.js` | 同上 |
+| 3 | 需要图表用**本地** Chart.js / d3：`../../../assets/vendor/npm_chart.js_4.4.1_dist/chart.umd.min.js`；需要交互式三维用**本地** three：`../../../assets/vendor/three/three-iife.min.js` | 同上 |
 | 4 | 有 `<title>`，且与 manifest 标题一致 | 首页卡片 ↔ 打开页面的标题不能割裂 |
 | 5 | 落 `shared/showcase/works/YYYY-MM-DD/creative/YYYY-MM-DD-<slug>.html` | 目录即类型；`autopublish` 阶段 2 会搬移，但一次放对最好 |
 | 6 | 过程材料（截图/佐证 md/构建分片）落该日 `works/YYYY-MM-DD/notes/` | 不与作品混放 |
@@ -41,6 +41,37 @@
 | 8 | **响应式**：375px 起可用，无横向滚动 | 手机也要能看 |
 | 9 | 尊重 `prefers-reduced-motion` | 前庭敏感 |
 | 10 | 交付前跑 impeccable 的 audit + polish | AGENTS.md 规则 14；无执行记录 = 验收不通过 |
+
+### ⑪ 三维 / 动画 / 场景表达（可选，老板 2026-11-23 授权）
+
+创意类（及需要空间关系的研究类）**可以**用三维模型做更生动的表达。
+
+- **工具**：sand3d 技能（造型层全部用 sand3d 动词，渲染层才用 bpy）；解释器 `/app/working/skill_pool/_venvs/sand3d/bin/python`
+- **落地形态**：三维渲染片段必须 **base64 内联**进本文件（`<video>` 或序列帧）；**不得**外链 `.glb`/`.mp4`/CDN（否则违反约束 1 与 2）
+- **降级与无障碍**：`prefers-reduced-motion` 下不自动播放并显示静态帧；`<video>` 带 `muted playsinline` 与 poster 兜底；375px 起可用
+- **过程材料**：建模脚本 `.py`、模型 `.glb`、渲染序列落该日 `works/YYYY-MM-DD/notes/`，不与作品混放
+- **体量参考**：24 帧 480×360 的 WebM 约 9KB，base64 后约 12KB
+
+> 说明：本条是**许可 + 条件**，不是新增必做项；不用三维的作品不受影响。
+
+
+### ⑫ 交互式三维（可选，老板 2026-11-23 授权；three 自托管）
+
+除预渲染片段外，也可以做**真交互**的三维场景（拖拽旋转、缩放、点击响应、程序化动画）。
+
+- **本地 three**：`../../../assets/vendor/three/three-iife.min.js`（three r187，MIT，已自托管，约 796KB）。
+  用相对路径 `<script src="../../../assets/vendor/three/three-iife.min.js"></script>` 引入——
+  **不要**用 ESM `import`（`file://` 下会被 CORS 拦），也不要用 CDN。
+- **模型**：sand3d 导出 `.glb` → **base64 内联**为 `data:model/gltf-binary;base64,...`，
+  用 `GLTFLoader` 加载；同样禁止外链 `.glb` 文件。
+- **参考**：<https://threejs.cc/>（1,017 个 Three.js 案例库，含作者/技术栈/合集）——
+  看别人怎么做交互与视觉，别抄代码；该站只是**灵感库**，不是依赖。
+- **降级**：无 WebGL 时给出静态兜底图；`prefers-reduced-motion` 下停掉自动旋转。
+- **过程材料**：打包脚本、`.glb`、截图落该日 `notes/`。
+
+
+
+
 
 「返回展厅」链接由 `autopublish` 阶段 5.5 自动注入，**不要手写**。
 
@@ -133,3 +164,4 @@ cd /app/working/shared/showcase && ./tools/autopublish.sh
 
 十项硬校验（计数/文件/缩略图/标签/快照/元数据/返回链/断言引用…）全过
 才算上展。断言引用失效会被直接判 FAIL —— 那是**真实缺陷**，不是误报。
+

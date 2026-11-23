@@ -84,6 +84,7 @@ cd /app/working/shared/showcase && ./tools/autopublish.sh
 |---|---|---|
 | 高清源图 | `_private/thumbs-src/*.png` | 不对外，作为再生成的母本 |
 | 对外引用 | `thumbs/*.webp` | 720px 宽，约 PNG 的 1/16 |
+| 交互式三维 | `assets/vendor/three/three-iife.min.js` | three r187 IIFE bundle 796KB；作品页用**相对路径** `<script src="../../../assets/vendor/three/three-iife.min.js">` 引入（禁 ESM import：file:// 被 CORS 拦；禁 CDN）；模型 `.glb` 必须 base64 内联 |
 
 命名：`{date}-{type}-{文件名去掉.html}-thumb.{ext}`，生成器**优先 webp、回退 png**。
 
