@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.7 万亿美元之后：中国 AI 股权重估与芯片缺口，落在同一天</title>
+<meta name="showcase-beat" content="估值与资本">
+<meta name="description" content="中国 AI 相关股票总市值自 6 月下旬以来累计蒸发 1.7 万亿美元；同一份报道里腾讯称芯片短缺或延迟其下一代 HY4 模型、阿里预计云业务增速明年放缓至 30%—45%。本篇把股权被重估与拿不到货放进同一张台账，并对到 11-23 午盘与盘中读数上。">
+
+<style>
+/*CSS*/
+</style>
+</head>
+
+<body>
+/*BODY*/
+
+<script type="application/json" id="claims">
+/*CLAIMS*/
+</script>
+
+<script>
+(function(){
+  var t=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){
+    document.body.classList.add('drawn');
+    for(var i=0;i<t.length;i++){t[i].classList.add('drawn');}
+    return;
+  }
+  document.body.classList.add('drawn');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  t.forEach(function(s){io.observe(s);});
+})();
+</script>
+</body>
+</html>

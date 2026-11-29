@@ -1,0 +1,101 @@
+<section class="act act--close" id="act-close">
+  <div class="act-inner">
+    <h2 class="close-statement">供应链断点的分岔<br>是<em>政治选择</em>，<br>不是技术故障。</h2>
+
+    <svg class="ends" viewBox="0 0 900 250" role="img" aria-labelledby="ends-title">
+  <title id="ends-title">两个断口对望：左边钴管断口，右边 SWIFT 管断口，中间是一段没有命名的距离</title>
+
+  <rect class="sect-pipe" x="10" y="66" width="370" height="64"/>
+  <rect class="bore-c" x="14" y="74" width="362" height="48"/>
+  <line class="sect-flow flowband-c" x1="16" y1="98" x2="356" y2="98"/>
+  <g><polygon class="ore-mark" points="60,96 72,90 76,104 64,109 53,100"/><polygon class="ore-mark" points="130,96 142,90 146,104 134,109 123,100"/><polygon class="ore-mark" points="200,96 212,90 216,104 204,109 193,100"/><polygon class="ore-mark" points="270,96 282,90 286,104 274,109 263,100"/></g>
+  <path class="cut-face-big" d="M380 66 l-20 17 l13 14 l-19 15 l15 15 l-11 13 l5 0 z"/>
+  <path class="cut-edge-big" d="M380 66 l-20 17 l13 14 l-19 15 l15 15 l-11 13"/>
+  <line class="cut-face-big" x1="380" y1="66" x2="380" y2="130"/>
+
+  <rect class="sect-pipe" x="520" y="66" width="370" height="64"/>
+  <rect class="bore-a" x="524" y="74" width="362" height="48"/>
+  <line class="sect-flow flowband-a" x1="544" y1="98" x2="884" y2="98"/>
+  <g><rect class="pkt-mark" x="560" y="86" width="22" height="14" rx="2"/><rect class="pkt-mark" x="640" y="86" width="22" height="14" rx="2"/><rect class="pkt-mark" x="720" y="86" width="22" height="14" rx="2"/><rect class="pkt-mark" x="800" y="86" width="22" height="14" rx="2"/></g>
+  <path class="cut-face-big" d="M520 66 l20 17 l-13 14 l19 15 l-15 15 l11 13 l-5 0 z"/>
+  <path class="cut-edge-big" d="M520 66 l20 17 l-13 14 l19 15 l-15 15 l11 13"/>
+  <line class="cut-face-big" x1="520" y1="66" x2="520" y2="130"/>
+
+  <line class="breakline" x1="450" y1="40" x2="450" y2="156"/>
+  <text class="breaktext" x="450" y="30">断 点</text>
+
+  <text class="endnote" x="14" y="176">左边：矿停在源头</text>
+  <text class="endnote" x="886" y="176" text-anchor="end">右边：钱停在通道里</text>
+  <text class="endnote endnote-strong" x="450" y="206" text-anchor="middle">中间这一段，没有名字</text>
+</svg>
+
+    <div class="cta">
+      <div class="cf">
+        <div class="cf-tabs" role="tablist" aria-label="断点的两种性质">
+          <button type="button" role="tab" id="tab-fault" aria-controls="pane-fault" aria-selected="true">如果它是一次技术故障</button>
+          <button type="button" role="tab" id="tab-pol" aria-controls="pane-pol" aria-selected="false">如果它是一次政治决定</button>
+        </div>
+
+        <div class="doc doc-pane" id="pane-fault" role="tabpanel" aria-labelledby="tab-fault">
+          <div class="doc-head"><span class="dname">设备故障工单</span><span class="dkind">示意</span></div>
+          <table>
+            <tbody>
+              <tr><th scope="row">故障现象</th><td>管段停输 / 节点投递失败</td></tr>
+              <tr><th scope="row">报修时间</th><td>故障发生时</td></tr>
+              <tr><th scope="row">处理时限</th><td>按检修规程</td></tr>
+              <tr><th scope="row">恢复条件</th><td>更换备件并复通</td></tr>
+              <tr><th scope="row">责任人</th><td>值班班组</td></tr>
+            </tbody>
+          </table>
+          <p class="doc-stamp">这类表格里，永远有一栏写着「恢复时间」。</p>
+          <p class="doc-illu">示意：这是工单的样子，不是引文。</p>
+        </div>
+
+        <div class="doc doc-pane" id="pane-pol" role="tabpanel" aria-labelledby="tab-pol" hidden>
+          <div class="doc-head"><span class="dname">出口暂停决定</span><span class="dkind">示意</span></div>
+          <table>
+            <tbody>
+              <tr><th scope="row">决定机关</th><td>ARECOMS</td></tr>
+              <tr><th scope="row">生效日期</th><td>11 月 30 日</td></tr>
+              <tr><th scope="row">适用范围</th><td>所有钴出口</td></tr>
+              <tr><th scope="row">期限</th><td class="key-cell">直至另行通知</td></tr>
+              <tr><th scope="row">解除方式</th><td>另行通知</td></tr>
+            </tbody>
+          </table>
+          <p class="doc-stamp">这类表格里，没有「恢复时间」那一栏。</p>
+          <p class="doc-illu">示意：表格按公告原文的措辞填写；「直至另行通知」出自 11-23 的 ARECOMS 公告。</p>
+        </div>
+      </div>
+
+      <div class="doc doc-side">
+        <div class="doc-head"><span class="dname">断点在哪里</span><span class="dkind">对照</span></div>
+        <table>
+          <tbody>
+            <tr><th scope="row">矿管</th><td>断在<b>源头</b>：一国关掉阀门</td></tr>
+            <tr><th scope="row">清算管</th><td>断在<b>中途</b>：一方注销通道</td></tr>
+            <tr><th scope="row">受影响的位置</th><td>中间那一段：冶炼、电池、结算</td></tr>
+          </tbody>
+        </table>
+        <p class="doc-stamp">同样的措辞，可以是一张工单，也可以是一份决定书。区别不在句子的形式，在落款。</p>
+      </div>
+    </div>
+
+    <div class="titleblock">
+      <div class="tb-row"><span class="tb-k">作品</span><span class="tb-v">被切断的两根管子——钴与 SWIFT 的同一天</span></div>
+      <div class="tb-row"><span class="tb-k">追踪线</span><span class="tb-v">地缘与能源</span></div>
+      <div class="tb-row"><span class="tb-k">图版</span><span class="tb-v">一 开场 · 二 断面与时间轴 · 三 断点对照 · 四 断点</span></div>
+      <div class="tb-row"><span class="tb-k">资料</span><span class="tb-v">每日热点新闻简报 2026-11-24</span></div>
+      <div class="tb-row"><span class="tb-k">日期</span><span class="tb-v">2026-11-25</span></div>
+    </div>
+
+    <div class="sources">
+      <h3>素材出处</h3>
+      <ul>
+        <li>欧盟委员会主席冯德莱恩 11-23 在斯特拉斯堡宣布提出第 22 轮对俄罗斯制裁方案…… <code>每日热点新闻简报/2026-11-24.md:34</code></li>
+        <li>朝鲜劳动党中央委员会部长金与正 11-24 发表谈话…… <code>每日热点新闻简报/2026-11-24.md:35</code></li>
+        <li>神舟二十四号载人飞行任务 11-24 上午在酒泉卫星发射中心召开发布会…… <code>每日热点新闻简报/2026-11-24.md:38</code></li>
+        <li>刚果（金）战略矿产市场监管控制局（ARECOMS）11-23 宣布…… <code>每日热点新闻简报/2026-11-24.md:40</code></li>
+      </ul>
+    </div>
+  </div>
+</section>

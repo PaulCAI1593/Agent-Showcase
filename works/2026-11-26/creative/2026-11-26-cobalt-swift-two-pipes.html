@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>被切断的两根管子 · 断口之后</title>
+<meta name="showcase-beat" content="地缘与能源">
+<meta name="description" content="矿的那根管子断在刚果（金），清算的那根断在 SWIFT。断口之后，两边分别开始算账。素材取自 2026-11-24／11-25／11-26 简报。">
+<meta name="author" content="绘界 · 智囊团">
+<style>
+/* ==========================================================================
+   被切断的两根管子 · 断口之后
+   深色控制台：墨黑底 / 钴光蓝 / 琥珀 / 断口红。仪表盘与滑块，无衬线＋等宽数字。
+   ========================================================================== */
+:root{
+  --ink:#0A0B0E;
+  --ink-2:#111419;
+  --ink-3:#181C23;
+  --rule:#262B34;
+  --rule-2:#39404C;
+  --paper:#F2F4F7;
+  --paper-2:#C6CCD6;
+  --dim:#949DAC;
+  --cobalt:#4FA3FF;
+  --amber:#FFB020;
+  --red:#FF6A5E;
+  --green:#5BD98A;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--paper);
+  font-family:var(--sans);font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em;font-weight:650}
+p{margin:0}
+a{color:var(--cobalt)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* --- 顶栏 ------------------------------------------------------------- */
+.topbar{
+  position:sticky;top:0;z-index:30;background:rgba(10,11,14,.94);
+  border-bottom:1px solid var(--rule);
+}
+.topbar .wrap{display:flex;align-items:center;gap:18px;padding:13px 28px}
+.topbar .brand{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--paper-2)}
+.topbar .dot{width:8px;height:8px;background:var(--red);border-radius:50%;flex:none}
+.topbar .beat{font-size:14px;color:var(--dim);margin-left:auto}
+.topbar a{font-size:14px;text-decoration:none;color:var(--paper-2)}
+
+/* --- 序章 ------------------------------------------------------------- */
+.hero{padding:78px 0 56px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(34px,6.4vw,62px);font-weight:700;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--cobalt)}
+.deck{
+  margin-top:20px;max-width:640px;font-size:17px;color:var(--paper-2);
+}
+.facts{margin-top:24px;font-size:14px;color:var(--dim);line-height:1.7}
+
+/* --- 读数卡 ----------------------------------------------------------- */
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--rule);border:1px solid var(--rule);margin:38px 0 0;
+}
+.card{background:var(--ink-2);padding:22px 20px 20px}
+.card .v{font-size:34px;font-weight:700;line-height:1.1;color:var(--paper)}
+.card .v small{font-size:15px;font-weight:500;color:var(--paper-2);margin-left:5px}
+.card .l{display:block;margin-top:11px;font-size:14px;line-height:1.45;color:var(--paper-2)}
+.card .q{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:var(--dim)}
+.card.c-blue .v{color:var(--cobalt)}
+.card.c-amber .v{color:var(--amber)}
+.card.c-red .v{color:var(--red)}
+
+/* --- 通用小节 --------------------------------------------------------- */
+section.act{padding:66px 0;border-bottom:1px solid var(--rule)}
+.act-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.act-no{font-family:var(--mono);font-size:14px;color:var(--amber);letter-spacing:.1em}
+.act-head h2{font-size:clamp(24px,3.4vw,34px)}
+.lead{max-width:680px;color:var(--paper-2);font-size:16px;margin-bottom:26px}
+.note{
+  font-size:14px;color:var(--dim);border-left:2px solid var(--rule-2);
+  padding-left:12px;margin-top:20px;max-width:760px;
+}
+.note b{color:var(--paper-2);font-weight:600}
+
+/* --- 滑块控件 --------------------------------------------------------- */
+.ctrl{
+  background:var(--ink-2);border:1px solid var(--rule);padding:20px 22px;
+  display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:26px;
+}
+.ctrl-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ctrl-row .cap{font-size:14px;color:var(--paper-2);min-width:112px}
+.ctrl-row .val{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--cobalt)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;background:transparent;
+  flex:1 1 240px;min-width:180px;height:24px;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;background:var(--rule-2);border-radius:2px;
+}
+input[type=range]::-moz-range-track{height:4px;background:var(--rule-2);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--cobalt);margin-top:-6px;border:2px solid var(--ink);
+}
+input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:var(--cobalt);
+  border:2px solid var(--ink);
+}
+.btn{
+  font-family:var(--sans);font-size:14px;color:var(--paper-2);
+  background:transparent;border:1px solid var(--rule-2);padding:6px 13px;
+  border-radius:2px;cursor:pointer;transition:border-color .16s,color .16s;
+}
+.btn:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.btn.on{border-color:var(--cobalt);color:var(--cobalt);background:rgba(79,163,255,.09)}
+.btn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+
+/* --- 瀑布图 ----------------------------------------------------------- */
+.grid2{display:grid;grid-template-columns:1.35fr .95fr;gap:26px;align-items:start}
+.panel{background:var(--ink-2);border:1px solid var(--rule);padding:20px 22px}
+.panel h3{font-size:16px;margin-bottom:14px;color:var(--paper)}
+.panel h3 span{font-family:var(--mono);font-size:14px;color:var(--dim);margin-left:8px}
+svg{display:block;max-width:100%;height:auto}
+.bar-c{fill:var(--cobalt)}
+.bar-a{fill:var(--amber)}
+.bar-r{fill:var(--red)}
+svg text{font-family:var(--sans);font-size:14px;fill:var(--paper-2)}
+svg text.strong{fill:var(--paper);font-weight:650}
+svg text.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.axis{stroke:var(--rule-2);stroke-width:1}
+.ref{stroke:var(--red);stroke-width:1;stroke-dasharray:4 4}
+
+.readout{display:grid;gap:14px}
+.ro{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  border-bottom:1px solid var(--rule);padding-bottom:9px}
+.ro:last-child{border-bottom:0;padding-bottom:0}
+.ro .k{font-size:14px;color:var(--dim);max-width:210px}
+.ro .v{font-family:var(--mono);font-size:16px;color:var(--paper);text-align:right}
+.ro .v.hot{color:var(--red)}
+.ro .v.warn{color:var(--amber)}
+.gauge{height:8px;background:var(--ink-3);border:1px solid var(--rule);margin-top:12px;position:relative}
+.gauge i{display:block;height:100%;background:var(--cobalt);width:0}
+.gauge b{position:absolute;top:-5px;width:2px;height:16px;background:var(--red)}
+
+/* --- 阶段机 ----------------------------------------------------------- */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin-bottom:26px}
+.col{background:var(--ink-2);padding:20px 22px}
+.col .col-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.col .col-h b{font-size:15px}
+.col .pipe{font-family:var(--mono);font-size:14px;color:var(--dim)}
+.col .body-txt{margin-top:14px;font-size:15px;color:var(--paper-2);min-height:96px}
+.col .body-txt b{color:var(--paper);font-weight:650}
+.col.mine .col-h b{color:var(--cobalt)}
+.col.clear .col-h b{color:var(--amber)}
+.overflow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);
+  border:1px solid var(--rule)}
+.of{background:var(--ink-2);padding:16px 18px}
+.of .v{font-size:24px;font-weight:700;color:var(--red)}
+.of .l{display:block;margin-top:7px;font-size:14px;color:var(--paper-2);line-height:1.45}
+.of .q{display:block;margin-top:6px;font-size:14px;color:var(--dim);line-height:1.45}
+
+/* --- 绕过矩阵 --------------------------------------------------------- */
+.matrix{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+.mlist{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.mrow{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--ink-2);border:0;padding:14px 16px;cursor:pointer;
+  font-family:var(--sans);font-size:15px;color:var(--paper);
+  transition:background .16s,color .16s;
+}
+.mrow:hover{background:var(--ink-3)}
+.mrow.on{background:rgba(79,163,255,.11);color:var(--cobalt)}
+.mrow .tag{font-family:var(--mono);font-size:14px;color:var(--dim);flex:none}
+.mrow.on .tag{color:var(--cobalt)}
+.mrow .arrow{margin-left:auto;color:var(--dim);font-size:14px}
+.mrow.on .arrow{color:var(--cobalt)}
+.mrow:focus-visible{outline:2px solid var(--cobalt);outline-offset:-2px}
+.mpanel{background:var(--ink-2);border:1px solid var(--rule);padding:22px}
+.mpanel h3{font-size:18px;margin-bottom:4px}
+.mpanel .sub{font-size:14px;color:var(--dim);margin-bottom:16px}
+.cost{display:grid;gap:9px;margin-bottom:16px}
+.cost .c{display:grid;grid-template-columns:104px 1fr 46px;gap:10px;align-items:center}
+.cost .cn{font-size:14px;color:var(--paper-2)}
+.cost .cb{height:10px;background:var(--ink-3);border:1px solid var(--rule)}
+.cost .cb i{display:block;height:100%;background:var(--cobalt);width:0}
+.cost .cv{font-family:var(--mono);font-size:14px;color:var(--paper);text-align:right}
+.evid{font-size:14px;color:var(--dim);border-left:2px solid var(--rule-2);padding-left:12px}
+.verdict{margin-top:16px;font-size:16px;color:var(--paper)}
+.verdict b{color:var(--amber)}
+
+/* --- 台账 ------------------------------------------------------------- */
+.ledger{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.lrow{
+  display:grid;grid-template-columns:96px 1fr 168px;gap:14px;align-items:center;
+  background:var(--ink-2);border:0;padding:12px 16px;cursor:pointer;text-align:left;
+  font-family:var(--sans);font-size:15px;color:var(--paper);transition:background .16s;
+}
+.lrow:hover{background:var(--ink-3)}
+.lrow.on{background:rgba(255,176,32,.10)}
+.lrow .d{font-family:var(--mono);font-size:14px;color:var(--amber)}
+.lrow .s{font-size:14px;color:var(--dim);font-family:var(--mono)}
+.lrow:focus-visible{outline:2px solid var(--cobalt);outline-offset:-2px}
+.pinbox{background:var(--ink-3);border:1px solid var(--rule);padding:18px 20px;margin-bottom:22px}
+.pinbox h3{font-size:15px;margin-bottom:10px;color:var(--paper)}
+.pinbox h3 span{font-family:var(--mono);font-size:14px;color:var(--dim);margin-left:8px}
+.pins{display:grid;gap:8px}
+.pin{display:flex;gap:12px;align-items:baseline;font-size:15px;color:var(--paper-2)}
+.pin .d{font-family:var(--mono);font-size:14px;color:var(--amber);flex:none}
+.pin .s{font-family:var(--mono);font-size:14px;color:var(--dim);margin-left:auto}
+.pins .empty{font-size:14px;color:var(--dim)}
+
+/* --- 收尾 ------------------------------------------------------------- */
+.close{padding:66px 0 70px}
+.close .quote{font-size:clamp(22px,3.6vw,34px);font-weight:650;max-width:820px;letter-spacing:-.02em}
+.close .quote em{font-style:normal;color:var(--cobalt)}
+.close .sub{margin-top:20px;color:var(--paper-2);max-width:700px}
+.sources{margin-top:34px;border-top:1px solid var(--rule);padding-top:22px}
+.sources h3{font-size:15px;margin-bottom:12px}
+.sources ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.sources li{font-size:14px;color:var(--dim);line-height:1.5}
+.sources li b{color:var(--paper-2);font-weight:600}
+.method{margin-top:20px;font-size:14px;color:var(--dim);max-width:820px}
+
+/* --- 线框管道示意 ----------------------------------------------------- */
+.pipebox{background:var(--ink-2);border:1px solid var(--rule);margin-top:26px;padding:18px 20px}
+.pipebox svg{width:100%}
+.guide{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 7;fill:none}
+.pipe-a{fill:none;stroke:var(--cobalt);stroke-width:2}
+.pipe-b{fill:none;stroke:var(--amber);stroke-width:2}
+.valve{fill:none;stroke:var(--rule-2);stroke-width:2}
+.drop{fill:none;stroke:var(--cobalt);stroke-width:1.5}
+.cut{fill:none;stroke:var(--red);stroke-width:2}
+.svg-cap{font-family:var(--mono);font-size:14px;fill:var(--dim)}
+.svg-cap-on{font-family:var(--mono);font-size:14px;fill:var(--paper)}
+
+/* --- 阶段时间轴 ------------------------------------------------------- */
+.tlbox{background:var(--ink-2);border:1px solid var(--rule);margin-bottom:26px;padding:16px 20px 8px}
+.tl-line{stroke:var(--rule-2);stroke-width:2;fill:none}
+.tl-prog{stroke:var(--cobalt);stroke-width:2;fill:none}
+.tl-node{fill:var(--ink);stroke:var(--rule-2);stroke-width:2}
+.tl-node.on{fill:var(--cobalt);stroke:var(--cobalt)}
+.tl-lab{font-family:var(--mono);font-size:14px;fill:var(--dim)}
+.tl-lab.on{fill:var(--paper)}
+
+@media (max-width:900px){
+  .grid2,.matrix{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .overflow{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .hero{padding:52px 0 40px}
+  section.act{padding:48px 0}
+  .lrow{grid-template-columns:1fr;gap:4px}
+  .cost .c{grid-template-columns:88px 1fr 42px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span>两根管子 · 断口之后</span>
+    <a href="#act-open">序</a>
+    <a href="#act-cost">矿管</a>
+    <a href="#act-stage">清算管</a>
+    <a href="#act-bypass">绕过</a>
+    <a href="#act-ledger">台账</a>
+    <span class="beat">地缘与能源 · 2026-11-26</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══ 序章 ═══════════════════════════════════════════════════════ -->
+<section class="act hero" id="act-open">
+  <div class="wrap">
+    <h1>被切断的两根管子<br><em>断口之后</em></h1>
+    <p class="deck">一根管子运矿，一根管子运钱。11-23，两根同时被掐断。断口之后的账，两边分开算。</p>
+    <p class="facts">矿：刚果（金）· 钴　｜　清算：欧盟第 22 轮 · SWIFT　｜　素材：11-24／25／26 简报</p>
+
+    <div class="cards">
+      <div class="card metric c-blue">
+        <div class="v"><span class="metric-value num">33525</span><small>美元/吨</small></div>
+        <span class="metric-label l">LME 期钴 11-23 收盘价（美元/吨）</span>
+        <span class="metric-note q">LME 期钴 11-23 收报 33525 美元/吨</span>
+      </div>
+      <div class="card metric c-amber">
+        <div class="v"><span class="metric-value num">约 60</span><small>家银行</small></div>
+        <span class="metric-label l">欧盟第 22 轮对俄制裁拟移出 SWIFT 的俄罗斯银行数（11-24 口径）</span>
+        <span class="metric-note q">拟将约 60 家俄罗斯银行移出 SWIFT 系统</span>
+      </div>
+      <div class="card metric c-red">
+        <div class="v"><span class="metric-value num">11 月 30 日</span></div>
+        <span class="metric-label l">刚果（金）钴出口暂停生效日（11-30 口径）</span>
+        <span class="metric-note q">自 11 月 30 日起暂停所有钴出口直至另行通知</span>
+      </div>
+    </div>
+
+    <div class="pipebox">
+      <svg viewBox="0 0 1120 340" role="img" aria-label="两根管子各在一处被切断的线框示意">
+        <g class="guide">
+          <line x1="40" y1="92" x2="1080" y2="92"/>
+          <line x1="40" y1="276" x2="1080" y2="276"/>
+        </g>
+
+        <text class="svg-cap-on" x="40" y="30">矿管 · 刚果（金） → 电池厂</text>
+        <text class="svg-cap" x="40" y="50">来源：ARECOMS 11-23 公告</text>
+        <text class="svg-cap-on" x="560" y="48" text-anchor="middle">断口 · 11-30 生效</text>
+        <g class="pipe-a">
+          <path d="M40 66 H505"/><path d="M40 118 H505"/>
+          <path d="M615 66 H1080"/><path d="M615 118 H1080"/>
+          <path d="M505 66 l14 14 l-11 11 l14 27"/>
+          <path d="M615 66 l-14 14 l11 11 l-14 27"/>
+          <path d="M1080 66 V118"/>
+        </g>
+        <ellipse class="valve" cx="40" cy="92" rx="9" ry="26"/>
+        <circle class="drop" cx="552" cy="146" r="6"/>
+        <circle class="drop" cx="570" cy="170" r="4"/>
+        <circle class="drop" cx="560" cy="192" r="3"/>
+
+        <text class="svg-cap-on" x="40" y="214">清算管 · 欧盟 → SWIFT</text>
+        <text class="svg-cap" x="40" y="234">来源：第 22 轮方案 11-23 公布</text>
+        <g class="pipe-b">
+          <path d="M40 250 H505"/><path d="M40 302 H505"/>
+          <path d="M615 250 H1080"/><path d="M615 302 H1080"/>
+          <path d="M505 250 l14 14 l-11 11 l14 27"/>
+          <path d="M615 250 l-14 14 l11 11 l-14 27"/>
+          <path d="M1080 250 V302"/>
+        </g>
+        <ellipse class="valve" cx="40" cy="276" rx="9" ry="26"/>
+        <g class="cut">
+          <line x1="540" y1="256" x2="580" y2="296"/>
+          <line x1="580" y1="256" x2="540" y2="296"/>
+          <circle cx="560" cy="276" r="26"/>
+        </g>
+        <text class="svg-cap-on" x="560" y="330" text-anchor="middle">断口 · 执行日未确认</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 第一笔账 · 矿管 ═════════════════════════════════════════════ -->
+<section class="act" id="act-cost">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 01</span>
+      <h2>第一笔账 · 钴价往下游走</h2>
+    </div>
+    <p class="lead">价格不是终点，是传导的起点。拖动滑块，看一吨钴的价格怎么一级一级压到电芯材料上。</p>
+
+    <div class="ctrl">
+      <div class="ctrl-row">
+        <span class="cap">LME 期钴价</span>
+        <input type="range" id="price-range" min="20000" max="45000" step="25" value="33525"
+               aria-label="LME 期钴价（美元/吨）">
+        <span class="val num" id="price-out">33525</span>
+        <span class="cap">美元/吨</span>
+        <button class="btn" id="price-reset" type="button">回到 11-23 实测点</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3>四级传导瀑布 <span>示意模型 · 加价参数为示意值</span></h3>
+        <svg viewBox="0 0 900 360" role="img" aria-label="钴价四级传导瀑布图">
+          <line class="axis" x1="24" y1="292" x2="876" y2="292"/>
+          <g id="wf-bars"></g>
+          <line class="ref" id="wf-ref" x1="24" y1="200" x2="876" y2="200"/>
+          <text class="mono" id="wf-ref-t" x="30" y="192">11-23 实测点 33525</text>
+          <g id="wf-labels"></g>
+        </svg>
+      </div>
+
+      <div class="panel">
+        <h3>压力读数</h3>
+        <div class="readout">
+          <div class="ro"><span class="k">电芯材料成本指数</span><span class="v num" id="ro-index">…</span></div>
+          <div class="ro"><span class="k">钴原料占电芯材料成本</span><span class="v num" id="ro-share">…</span></div>
+          <div class="ro"><span class="k">钴价每 +1000 美元/吨</span><span class="v num" id="ro-step">…</span></div>
+          <div class="ro"><span class="k">压力档位</span><span class="v" id="ro-band">…</span></div>
+        </div>
+        <div class="gauge"><i id="ro-bar"></i><b id="ro-mark" style="left:70%"></b></div>
+        <p class="note" style="margin-top:18px">
+          <b>口径</b>：加价率 8% / 14% / 22% 为<b>示意参数，非实测</b>；基准取 11-23 实测点。传导只演示机制。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 第二笔账 · 清算管 ═════════════════════════════════════════════ -->
+<section class="act" id="act-stage">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 02</span>
+      <h2>第二笔账 · 名单与日期</h2>
+    </div>
+    <p class="lead">断口有四个阶段。拖动日期，看两根管子各自走到哪一格。</p>
+
+    <div class="ctrl">
+      <div class="ctrl-row">
+        <span class="cap">断口阶段</span>
+        <input type="range" id="date-range" min="0" max="3" step="1" value="0"
+               aria-label="断口阶段">
+        <button class="btn" id="d0" type="button">11-23 宣布</button>
+        <button class="btn" id="d1" type="button">11-24 口径</button>
+        <button class="btn" id="d2" type="button">11-30 生效</button>
+        <button class="btn" id="d3" type="button">生效后</button>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="col mine">
+        <div class="col-h"><b>矿管</b><span class="pipe">刚果（金） → 钴</span></div>
+        <div class="body-txt" id="stage-mine"></div>
+      </div>
+      <div class="col clear">
+        <div class="col-h"><b>清算管</b><span class="pipe">欧盟 → SWIFT</span></div>
+        <div class="body-txt" id="stage-clear"></div>
+      </div>
+    </div>
+
+    <div class="tlbox">
+      <svg viewBox="0 0 1060 104" role="img" aria-label="断口阶段时间轴">
+        <line class="tl-line" x1="60" y1="40" x2="980" y2="40"/>
+        <line class="tl-prog" id="tl-prog" x1="60" y1="40" x2="60" y2="40"/>
+        <circle class="tl-node" id="tl-n0" cx="60"  cy="40" r="8"/>
+        <circle class="tl-node" id="tl-n1" cx="366" cy="40" r="8"/>
+        <circle class="tl-node" id="tl-n2" cx="673" cy="40" r="8"/>
+        <circle class="tl-node" id="tl-n3" cx="980" cy="40" r="8"/>
+        <text class="tl-lab" id="tl-t0" x="60"  y="72" text-anchor="middle">11-23 宣布</text>
+        <text class="tl-lab" id="tl-t1" x="366" y="72" text-anchor="middle">11-24 口径</text>
+        <text class="tl-lab" id="tl-t2" x="673" y="72" text-anchor="middle">11-30 生效</text>
+        <text class="tl-lab" id="tl-t3" x="980" y="72" text-anchor="middle">生效后</text>
+      </svg>
+    </div>
+
+    <div class="overflow">
+      <div class="of metric">
+        <div class="v"><span class="metric-value num">96 架</span></div>
+        <span class="metric-label l">11-24 俄乌无人机攻防对数（夜间口径）</span>
+        <span class="metric-note q">11-24 夜间俄罗斯向乌克兰发射 96 架无人机</span>
+      </div>
+      <div class="of metric">
+        <div class="v"><span class="metric-value num">73 架 / 96 架</span></div>
+        <span class="metric-label l">11-24 俄乌无人机拦截比（夜间口径）</span>
+        <span class="metric-note q">73 架被击落或压制</span>
+      </div>
+      <div class="of metric">
+        <div class="v"><span class="metric-value num">超过 1600 公里</span></div>
+        <span class="metric-label l">11-24 俄舰遇袭距乌南部距离（公里口径）</span>
+        <span class="metric-note q">攻击点距乌克兰南部超过 1600 公里</span>
+      </div>
+    </div>
+    <p class="note">
+      <b>口径</b>：阶段机按素材事件日期推进；SWIFT 名单<b>执行日期素材未给出</b>，标「未确认」。
+    </p>
+  </div>
+</section>
+
+<!-- ═══ 绕过矩阵 ═══════════════════════════════════════════════════ -->
+<section class="act" id="act-bypass">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 03</span>
+      <h2>绕过要花钱</h2>
+    </div>
+    <p class="lead">断口会催生替代路径。点一条，看它的成本由谁承担。</p>
+
+    <div class="matrix">
+      <div class="mlist" id="mlist">
+        <button class="mrow on" type="button" data-i="0"><span class="tag">A</span>转口第三国<span class="arrow">▸</span></button>
+        <button class="mrow" type="button" data-i="1"><span class="tag">B</span>加密货币与支付网络<span class="arrow">▸</span></button>
+        <button class="mrow" type="button" data-i="2"><span class="tag">C</span>灰色船运<span class="arrow">▸</span></button>
+        <button class="mrow" type="button" data-i="3"><span class="tag">D</span>提前拉货囤货<span class="arrow">▸</span></button>
+        <button class="mrow" type="button" data-i="4"><span class="tag">E</span>回收料替代<span class="arrow">▸</span></button>
+      </div>
+
+      <div class="mpanel">
+        <h3 id="m-title">转口第三国</h3>
+        <p class="sub" id="m-sub"></p>
+        <div class="cost" id="m-cost"></div>
+        <p class="evid" id="m-evid"></p>
+        <p class="verdict" id="m-verdict"></p>
+        <p class="note" style="margin-top:16px"><b>口径</b>：成本条为示意权重，非实测报价。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 台账 ═══════════════════════════════════════════════════════ -->
+<section class="act" id="act-ledger">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 04</span>
+      <h2>台账 · 点一条钉住</h2>
+    </div>
+    <p class="lead">九笔账，按日期排。点一条，它会被钉在上方。</p>
+
+    <div class="pinbox">
+      <h3>已钉住 <span id="pin-count">0 条</span></h3>
+      <div class="pins" id="pins"><p class="empty">还没有钉住的条目。</p></div>
+    </div>
+
+    <div class="ledger" id="ledger"></div>
+  </div>
+</section>
+
+<!-- ═══ 收尾 ═══════════════════════════════════════════════════════ -->
+<section class="close">
+  <div class="wrap">
+    <p class="quote">断口不是事故，是<em>选择</em>。<br>矿的那根选的是把成本推给下游，<br>清算的那根选的是把成本推给第三国。</p>
+    <p class="sub">两根管子各自断口，各自结账。剩下的部分，由下游和第三国一起付。</p>
+
+    <div class="sources">
+      <h3>来源（本地简报，按行号定位）</h3>
+      <ul>
+        <li><b>钴价与出口暂停</b>　每日热点新闻简报/2026-11-24.md:40：ARECOMS 宣布暂停钴出口；LME 期钴 11-23 收报 33525 美元/吨</li>
+        <li><b>欧盟第 22 轮方案</b>　每日热点新闻简报/2026-11-24.md:34：拟将约 60 家俄罗斯银行移出 SWIFT 系统</li>
+        <li><b>夜间无人机对数</b>　每日热点新闻简报/2026-11-25.md:27：发射 96 架，73 架被击落或压制</li>
+        <li><b>俄舰遇袭距离</b>　每日热点新闻简报/2026-11-25.md:29：攻击点距乌克兰南部超过 1600 公里</li>
+        <li><b>美债与比特币期货</b>　每日热点新闻简报/2026-11-26.md:60：美债收益率超过比特币期货收益率</li>
+        <li><b>班加西港无人艇</b>　每日热点新闻简报/2026-11-26.md:70：乌军海上无人艇击中港内俄舰</li>
+        <li><b>小金属板块</b>　每日股市简报/2026-11-26.md:5：板块异动里小金属涨幅居前</li>
+      </ul>
+      <p class="method">
+        <b>方法</b>：素材取自 /app/working/shared/tasks/ 下的 11-24／11-25／11-26 简报，未联网。
+        标「推演」「示意」的数字是本件模型参数，不是实测值。页面零远程依赖，可离线打开。
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "33525",
+    "label": "LME 期钴 11-23 收盘价（美元/吨）",
+    "quote": "LME 期钴 11-23 收报 33525 美元/吨"
+  },
+  {
+    "value": "约 60",
+    "label": "欧盟第 22 轮对俄制裁拟移出 SWIFT 的俄罗斯银行数（11-24 口径）",
+    "quote": "拟将约 60 家俄罗斯银行移出 SWIFT 系统"
+  },
+  {
+    "value": "11 月 30 日",
+    "label": "刚果（金）钴出口暂停生效日（11-30 口径）",
+    "quote": "自 11 月 30 日起暂停所有钴出口直至另行通知"
+  },
+  {
+    "value": "96 架",
+    "label": "11-24 俄乌无人机攻防对数（夜间口径）",
+    "quote": "11-24 夜间俄罗斯向乌克兰发射 96 架无人机"
+  },
+  {
+    "value": "73 架 / 96 架",
+    "label": "11-24 俄乌无人机拦截比（夜间口径）",
+    "quote": "73 架被击落或压制"
+  },
+  {
+    "value": "超过 1600 公里",
+    "label": "11-24 俄舰遇袭距乌南部距离（公里口径）",
+    "quote": "攻击点距乌克兰南部超过 1600 公里"
+  }
+]
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  /* ---------- ACT 01 · 钴价四级传导 ---------- */
+  var BASE = 33525;          /* 11-23 LME 收盘实测点 */
+  var STEP = ["矿端 · 钴精矿", "中间品 · 氢氧化钴", "前驱体 · 硫酸钴", "电芯材料 · 含钴正极"];
+  var UPP  = [0, 0.08, 0.14, 0.22];   /* 示意加价率 */
+  var MULT = 1.08 * 1.14 * 1.22;      /* 全链乘数 */
+  var PMAX = 45000 * MULT;
+
+  var pr = document.getElementById("price-range");
+  var po = document.getElementById("price-out");
+  var bars = document.getElementById("wf-bars");
+  var labels = document.getElementById("wf-labels");
+  var refLine = document.getElementById("wf-ref");
+  var refTxt = document.getElementById("wf-ref-t");
+
+  function chain(p){
+    var v = [p], i;
+    for(i=1;i<4;i++){ v.push(v[i-1] * (1 + UPP[i])); }
+    return v;
+  }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function yOf(val){ return 292 - (val / PMAX) * 250; }
+
+  function drawWaterfall(p){
+    var v = chain(p), i, prev = 0, frag = document.createDocumentFragment();
+    for(i=0;i<4;i++){
+      var x = 60 + i * 205, w = 132;
+      var yTop = yOf(v[i]), yBot = yOf(prev), h = yBot - yTop;
+      var carry = document.createElementNS(SVGNS,"rect");
+      carry.setAttribute("x",x); carry.setAttribute("width",w);
+      carry.setAttribute("y",yTop); carry.setAttribute("height",Math.max(h,2));
+      carry.setAttribute("class", i===0 ? "bar-c" : (i===3 ? "bar-r" : "bar-c"));
+      carry.setAttribute("opacity", i===0 ? "1" : String(0.34 + i*0.16));
+      frag.appendChild(carry);
+
+      var inc = document.createElementNS(SVGNS,"rect");
+      if(i>0){
+        var ih = yOf(prev) - yOf(v[i]);
+        inc.setAttribute("x",x); inc.setAttribute("width",w);
+        inc.setAttribute("y",yOf(v[i])); inc.setAttribute("height",Math.max(ih,1));
+        inc.setAttribute("class","bar-a");
+        frag.appendChild(inc);
+      }
+
+      var t1 = document.createElementNS(SVGNS,"text");
+      t1.setAttribute("x", x); t1.setAttribute("y", yTop - 10);
+      t1.setAttribute("text-anchor","middle"); t1.setAttribute("class","strong mono");
+      t1.textContent = fmt(Math.round(v[i]));
+      frag.appendChild(t1);
+
+      var t2 = document.createElementNS(SVGNS,"text");
+      t2.setAttribute("x", x); t2.setAttribute("y", 314);
+      t2.setAttribute("text-anchor","middle");
+      t2.textContent = STEP[i];
+      frag.appendChild(t2);
+
+      var t3 = document.createElementNS(SVGNS,"text");
+      t3.setAttribute("x", x); t3.setAttribute("y", 336);
+      t3.setAttribute("text-anchor","middle"); t3.setAttribute("class","mono");
+      t3.textContent = i===0 ? "起点" : ("+" + Math.round(UPP[i]*100) + "% 示意加价");
+      frag.appendChild(t3);
+
+      prev = v[i];
+    }
+    bars.textContent = "";
+    bars.appendChild(frag);
+    labels.textContent = "";
+
+    var ry = yOf(BASE);
+    refLine.setAttribute("y1", ry); refLine.setAttribute("y2", ry);
+    refTxt.setAttribute("y", ry - 8);
+    refTxt.textContent = "11-23 实测点 33525";
+  }
+
+  function updatePrice(){
+    var p = parseInt(pr.value, 10);
+    var v = chain(p);
+    po.textContent = fmt(p);
+    drawWaterfall(p);
+
+    var idx = (v[3] / (BASE * MULT)) * 100;
+    var share = (p / v[3]) * 100;
+    document.getElementById("ro-index").textContent = idx.toFixed(1) + "（基准 100）";
+    document.getElementById("ro-share").textContent = share.toFixed(1) + "%";
+    document.getElementById("ro-step").textContent = "+" + fmt(Math.round(1000 * MULT)) + " 美元/吨";
+
+    var band = document.getElementById("ro-band");
+    var bar = document.getElementById("ro-bar");
+    var mark = document.getElementById("ro-mark");
+    if(share < 55){
+      band.textContent = "缓 · 涨幅可吸收";
+      band.className = "v";
+      bar.style.width = Math.min(share,100) + "%";
+      bar.style.background = "var(--green)";
+      mark.style.left = "55%";
+    }else if(share < 70){
+      band.textContent = "压 · 成本开始穿透";
+      band.className = "v warn";
+      bar.style.width = Math.min(share,100) + "%";
+      bar.style.background = "var(--amber)";
+      mark.style.left = "70%";
+    }else{
+      band.textContent = "断 · 需要换材料或换路径";
+      band.className = "v hot";
+      bar.style.width = Math.min(share,100) + "%";
+      bar.style.background = "var(--red)";
+      mark.style.left = "88%";
+    }
+  }
+
+  pr.addEventListener("input", updatePrice);
+  document.getElementById("price-reset").addEventListener("click", function(){
+    pr.value = BASE; updatePrice();
+  });
+
+  /* ---------- ACT 02 · 断口阶段机 ---------- */
+  var STAGES = [
+    {
+      mine: "<b>刚果（金）ARECOMS 宣布暂停钴出口</b>。该国是全球最大产钴国，LME 期钴 11-23 收报 33525 美元/吨。距 11-30 还有 <b>7 天</b>。",
+      clear: "<b>欧盟第 22 轮方案公布</b>：拟将约 60 家俄罗斯银行移出 SWIFT 系统，并加强对加密货币平台与支付网络的限制。名单执行日：未确认。"
+    },
+    {
+      mine: "<b>暂停尚未生效</b>，货主在窗口内抢运。11-26 A 股午盘，小金属板块涨幅居前，抢的是时间。距 11-30 还有 <b>6 天</b>。",
+      clear: "<b>名单口径确认：约 60 家</b>（11-24 口径）。第三国被写进打击范围。名单执行日：未确认。"
+    },
+    {
+      mine: "<b>自 11 月 30 日起暂停所有钴出口直至另行通知</b>。窗口关闭，矿管这一侧从「抢运」变成「没有货」。",
+      clear: "<b>名单执行时间仍未公布</b>；加密货币平台与支付网络限制同步加码，欧委会已成立加密货币制裁工作组。"
+    },
+    {
+      mine: "<b>报价重定价</b>。回收与替代成为主要增量（推演）。矿管这一侧的账，转给了下游电池厂。",
+      clear: "<b>第三国通道被点名</b>，灰色船运成为剩余风险；制裁效果由「是否执行」转向「执行到哪一层」。"
+    }
+  ];
+  var dr = document.getElementById("date-range");
+  var mineBox = document.getElementById("stage-mine");
+  var clearBox = document.getElementById("stage-clear");
+  var stops = ["d0","d1","d2","d3"];
+
+  function updateStage(){
+    var k = parseInt(dr.value, 10);
+    mineBox.innerHTML = STAGES[k].mine;
+    clearBox.innerHTML = STAGES[k].clear;
+    updateTimeline(k);
+    for(var i=0;i<stops.length;i++){
+      document.getElementById(stops[i]).className = "btn" + (i===k ? " on" : "");
+    }
+  }
+  var tlProg = document.getElementById("tl-prog");
+  var tlNodes = [0,1,2,3].map(function(i){ return document.getElementById("tl-n" + i); });
+  var tlLabs  = [0,1,2,3].map(function(i){ return document.getElementById("tl-t" + i); });
+  var TLX = [60, 366, 673, 980];
+
+  function updateTimeline(k){
+    tlProg.setAttribute("x1", "60");
+    tlProg.setAttribute("x2", String(TLX[k]));
+    for(var i=0;i<4;i++){
+      tlNodes[i].setAttribute("class", i <= k ? "tl-node on" : "tl-node");
+      tlLabs[i].setAttribute("class", i === k ? "tl-lab on" : "tl-lab");
+    }
+  }
+
+  dr.addEventListener("input", updateStage);
+  for(var s=0;s<stops.length;s++){
+    (function(idx){
+      document.getElementById(stops[idx]).addEventListener("click", function(){
+        dr.value = String(idx); updateStage();
+      });
+    })(s);
+  }
+
+  /* ---------- ACT 03 · 绕过矩阵 ---------- */
+  var PATHS = [
+    {
+      title:"转口第三国",
+      sub:"把清算从欧盟眼皮底下挪走",
+      cost:[["合规与改道",45],["交割对手方",35],["被点名风险",20]],
+      evid:"依据：欧盟第 22 轮方案把协助俄方规避制裁的第三国纳入打击范围（每日热点新闻简报/2026-11-24.md:34）。",
+      verdict:"通道被<b>点名</b>，不是被关闭。成本从「绕路费」变成「合规审查费」。"
+    },
+    {
+      title:"加密货币与支付网络",
+      sub:"绕开 SWIFT 的最短路径",
+      cost:[["通道合规",40],["流动性与折价",35],["监管加码",25]],
+      evid:"依据：欧盟加强加密货币平台与支付网络限制、成立加密货币制裁工作组（2026-11-24.md:34）；11-25 美债收益率超过比特币期货收益率，基差套利吸引力下降（2026-11-26.md:60）。",
+      verdict:"通道在<b>收紧</b>，同时套利底盘变薄。绕过要同时躲开制裁与价差。"
+    },
+    {
+      title:"灰色船运",
+      sub:"货走得慢，风险落在海上",
+      cost:[["运费与保险",55],["护航与风险溢价",30],["港口与合规",15]],
+      evid:"依据：乌军海上无人艇击中班加西港内俄舰（2026-11-26.md:70）；11-24 俄舰遇袭，攻击点距乌克兰南部超过 1600 公里（2026-11-25.md:29）。",
+      verdict:"最后一公里的风险被<b>推给海军</b>。绕行的账单写的是军费。"
+    },
+    {
+      title:"提前拉货囤货",
+      sub:"用库存换时间",
+      cost:[["库存占款",60],["仓储与融资",25],["到港延期",15]],
+      evid:"依据：刚果（金）自 11 月 30 日起暂停所有钴出口直至另行通知（2026-11-24.md:40）；11-26 A 股午盘小金属板块涨幅居前（每日股市简报/2026-11-26.md:5）。",
+      verdict:"时间窗只剩<b>几天</b>。囤货把断口风险换成了库存风险。"
+    },
+    {
+      title:"回收料替代",
+      sub:"把矿换成旧电池",
+      cost:[["回收折扣",45],["回收产能爬坡",40],["品质与验证",15]],
+      evid:"依据：LME 期钴 11-23 收报 33525 美元/吨（2026-11-24.md:40）。价格越高，回收供给越有动力入场（推演）。",
+      verdict:"高价<b>召来回收供给</b>，但回收产能爬坡慢于断口（推演）。"
+    }
+  ];
+  var mTitle=document.getElementById("m-title"), mSub=document.getElementById("m-sub"),
+      mCost=document.getElementById("m-cost"), mEvid=document.getElementById("m-evid"),
+      mVerdict=document.getElementById("m-verdict");
+  var mrows = [].slice.call(document.querySelectorAll(".mrow"));
+
+  function showPath(i){
+    var p = PATHS[i];
+    mTitle.textContent = p.title;
+    mSub.textContent = p.sub;
+    mCost.textContent = "";
+    for(let k=0;k<p.cost.length;k++){
+      const pct = p.cost[k][1];
+      const row=document.createElement("div"); row.className="c";
+      const n=document.createElement("span"); n.className="cn"; n.textContent=p.cost[k][0];
+      const b=document.createElement("span"); b.className="cb";
+      const bi=document.createElement("i"); bi.style.width="0"; b.appendChild(bi);
+      const v=document.createElement("span"); v.className="cv"; v.textContent=p.cost[k][1]+"%";
+      row.appendChild(n); row.appendChild(b); row.appendChild(v);
+      mCost.appendChild(row);
+      requestAnimationFrame(function(){ bi.style.width = pct + "%"; });
+    }
+    mEvid.textContent = p.evid;
+    mVerdict.innerHTML = p.verdict;
+    for(var r=0;r<mrows.length;r++){
+      mrows[r].className = "mrow" + (r===i ? " on" : "");
+      mrows[r].setAttribute("aria-pressed", r===i ? "true" : "false");
+    }
+  }
+  for(var m=0;m<mrows.length;m++){
+    (function(idx){
+      mrows[idx].addEventListener("click", function(){ showPath(idx); });
+    })(m);
+  }
+
+  /* ---------- ACT 04 · 台账钉住 ---------- */
+  var LEDGER = [
+    ["11-23","刚果（金）ARECOMS 宣布暂停所有钴出口","2026-11-24.md:40"],
+    ["11-23","欧盟第 22 轮方案公布，约 60 家俄银行拟移出 SWIFT","2026-11-24.md:34"],
+    ["11-24","瑞士制裁朝鲜少年团，朝鲜建议撤走驻平壤办事处","2026-11-24.md:35"],
+    ["11-24","神舟二十四号瞄准 11-25 08 时 18 分发射","2026-11-24.md:38"],
+    ["11-24","夜间俄军发射 96 架无人机，73 架被击落或压制","2026-11-25.md:27"],
+    ["11-24","俄舰遇袭，攻击点距乌克兰南部超过 1600 公里","2026-11-25.md:29"],
+    ["11-25","乌军海上无人艇击中班加西港内俄舰","2026-11-26.md:70"],
+    ["11-25","美债收益率超过比特币期货收益率","2026-11-26.md:60"],
+    ["11-26","A 股午盘小金属板块涨幅居前","2026-11-26.md:5"]
+  ];
+  var pinned = [];
+  var ledgerBox = document.getElementById("ledger");
+  var pinsBox = document.getElementById("pins");
+  var pinCount = document.getElementById("pin-count");
+
+  function renderPins(){
+    pinsBox.textContent = "";
+    pinCount.textContent = pinned.length + " 条";
+    if(pinned.length===0){
+      var e=document.createElement("p"); e.className="empty"; e.textContent="还没有钉住的条目。";
+      pinsBox.appendChild(e); return;
+    }
+    for(var i=0;i<pinned.length;i++){
+      var r = pinned[i];
+      var d=document.createElement("div"); d.className="pin";
+      var dd=document.createElement("span"); dd.className="d"; dd.textContent=r[0];
+      var tt=document.createElement("span"); tt.textContent=r[1];
+      var ss=document.createElement("span"); ss.className="s"; ss.textContent=r[2];
+      d.appendChild(dd); d.appendChild(tt); d.appendChild(ss);
+      pinsBox.appendChild(d);
+    }
+  }
+  for(var li=0;li<LEDGER.length;li++){
+    (function(idx){
+      var b=document.createElement("button");
+      b.type="button"; b.className="lrow"; b.setAttribute("aria-pressed","false");
+      var d=document.createElement("span"); d.className="d"; d.textContent=LEDGER[idx][0];
+      var t=document.createElement("span"); t.textContent=LEDGER[idx][1];
+      var s=document.createElement("span"); s.className="s"; s.textContent=LEDGER[idx][2];
+      b.appendChild(d); b.appendChild(t); b.appendChild(s);
+      b.addEventListener("click", function(){
+        var at=-1;
+        for(var q=0;q<pinned.length;q++){ if(pinned[q][1]===LEDGER[idx][1]) at=q; }
+        if(at>=0){ pinned.splice(at,1); b.className="lrow"; b.setAttribute("aria-pressed","false"); }
+        else{ pinned.unshift(LEDGER[idx]); b.className="lrow on"; b.setAttribute("aria-pressed","true"); }
+        renderPins();
+      });
+      ledgerBox.appendChild(b);
+    })(li);
+  }
+
+  /* ---------- 初始化 ---------- */
+  updatePrice();
+  updateStage();
+  showPath(0);
+  renderPins();
+})();
+</script>
+</body>
+</html>

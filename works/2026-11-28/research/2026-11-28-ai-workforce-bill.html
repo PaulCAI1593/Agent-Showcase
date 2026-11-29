@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>就业的 AI 化账单：SAP 万人裁员、Oracle 1390 人与 4746 款 AI 工具竞争的 16 类职能</title>
+
+<meta name="showcase-beat" content="就业与劳动">
+<meta name="description" content="SAP 拟裁至少1万职位、欧洲最高1390人，与 4746 款 AI 工具竞争 16 类职能、对应 3.0 万亿美元美国年薪并成一张账单。">
+
+<style>
+/* ── 自托管衬线（本地相对路径，零远程依赖）────────────── */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:"Newsreader";
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,
+    U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;
+  --paper-raised:#f4f6f4;
+  --paper-inset:#e3e7e1;
+  --ink:#171a18;
+  --ink-2:#4f5551;
+  --ink-3:#646b67;
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;
+  --brass-wash:#efe4cc;
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1080px;
+  --serif-cn:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;
+  --serif-num:"Newsreader","Newsreader Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",
+         "Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--brass-wash);color:var(--ink)}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头：标题 + 边注元信息 ───────────────────────────── */
+.masthead{padding:96px 0 60px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(34px,4.4vw,52px);line-height:1.22;
+  letter-spacing:-0.012em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:19px;line-height:1.6;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:46ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5;letter-spacing:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ───────────────────────────────────────────── */
+section{padding:76px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:30px;line-height:1.28;letter-spacing:-0.01em;
+  font-weight:600;margin-bottom:16px;text-wrap:balance;
+}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:60ch;margin-bottom:34px}
+p{max-width:68ch}
+p + p{margin-top:16px}
+.note{font-size:15px;line-height:1.68;color:var(--ink-2);max-width:66ch;
+  border-top:1px solid var(--rule);padding-top:16px;margin-top:26px}
+.note b{color:var(--ink);font-weight:600}
+
+/* ── 核心判断：深色带 ───────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:24px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.45;
+  letter-spacing:-0.008em;font-weight:600;max-width:34ch;
+}
+.verdict-note{
+  margin-top:24px;font-size:16px;line-height:1.7;color:var(--deep-2);max-width:62ch;
+}
+
+/* ── 关键数据：账册 ─────────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:26px 22px 22px}
+.metric-value{
+  font-family:var(--serif-num);font-size:clamp(26px,2.4vw,33px);line-height:1.14;
+  letter-spacing:-0.016em;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-label{margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--ink-2);font-weight:500}
+.metric-source{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 断言台账 ───────────────────────────────────────────── */
+.readings{list-style:none;counter-reset:item;margin-top:34px;border-top:1px solid var(--ink)}
+.readings li{
+  counter-increment:item;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;
+  padding:13px 0;border-bottom:1px solid var(--rule-soft);
+  font-size:15.5px;line-height:1.6;
+}
+.readings li::before{
+  content:counter(item,decimal-leading-zero);font-family:var(--serif-num);
+  color:var(--brass);font-size:14px;padding-top:2px;font-variant-numeric:tabular-nums;
+}
+.readings-cap{font-size:13px;color:var(--ink-3);margin-top:14px;letter-spacing:.02em}
+
+/* ── 表格：账册式发丝线 ─────────────────────────────────── */
+.tbl{overflow-x:auto;margin-top:6px;container-type:inline-size}
+/* 小屏堆叠：表头隐藏，每格用 data-label 注入列名（modern-web-guidance: responsive-table） */
+@container (max-width:640px){
+  .ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap}
+  .ledger tbody tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .ledger td,.ledger tr:last-child td{border-bottom:none}
+  .ledger td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:5px 0}
+  .ledger td::before{
+    content:attr(data-label);font-size:11.5px;letter-spacing:.08em;color:var(--ink-3);
+    font-weight:600;padding-top:3px;
+  }
+  .ledger td:first-child{display:block;font-size:16.5px;padding-bottom:4px}
+  .ledger td:first-child::before{content:none}
+}
+.ledger{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.58}
+.ledger caption{caption-side:top;text-align:left;font-size:13px;color:var(--ink-3);
+  padding-bottom:14px;letter-spacing:.02em}
+.ledger th{
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;text-align:left;padding:0 16px 10px 0;border-bottom:1px solid var(--ink);
+}
+.ledger td{padding:15px 16px 15px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-weight:600}
+.ledger .n{font-family:var(--serif-num);font-variant-numeric:tabular-nums;font-weight:500}
+.ledger .st{color:var(--ink-3)}
+.ledger tr:last-child td{border-bottom:1px solid var(--ink)}
+
+/* ── 图 ─────────────────────────────────────────────────── */
+figure{margin-top:46px;border-top:1px solid var(--ink);padding-top:20px}
+figure svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+figcaption{margin-top:14px;font-size:13.5px;line-height:1.7;color:var(--ink-3);max-width:74ch}
+figcaption b{color:var(--ink-2);font-weight:600}
+
+/* ── 进程 ───────────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17.5px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据 ───────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.68;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:"\201C";position:absolute;left:0;top:14px;
+  font-family:var(--serif-num);font-size:44px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  display:block;margin-top:12px;padding-left:34px;font-size:12.5px;line-height:1.6;
+  color:var(--ink-3);font-style:normal;max-width:58ch;
+}
+
+/* ── 页脚 ───────────────────────────────────────────────── */
+.colophon{padding:56px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon h3{
+  font-family:var(--serif-cn);font-size:16px;font-weight:600;margin-bottom:10px;
+  letter-spacing:.01em;
+}
+.colophon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px}
+.colophon p,.colophon li{font-size:13.5px;line-height:1.75;color:var(--ink-3);max-width:56ch}
+.colophon ul{list-style:none}
+.colophon li{padding:4px 0 4px 16px;position:relative}
+.colophon li::before{content:"—";position:absolute;left:0;color:var(--brass)}
+
+/* ── 动效：发丝线自左绘出（唯一一次性动作）────────────── */
+.rule-draw{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.drawn .rule-draw{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rule-draw{transform:none!important;transition:none!important}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:38px}
+  .mast-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mast-meta dl > div{display:contents}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 44px}
+  section{padding:52px 0}
+  h2{font-size:25px}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+  .ledger{font-size:14.5px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<!-- ── 抬头 ────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>就业的 AI 化账单</h1>
+        <p class="standfirst">SAP 万人裁员、Oracle 1390 人与 4746 款 AI 工具竞争的 16 类职能。本篇把企业裁员数与 AI 工具供给数并成同一张账单：供给侧是减员动作，需求侧是工具供给的刻度。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-28</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>就业与劳动</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">4</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ── 核心判断 ────────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>核心判断</h2>
+    <p class="verdict">账单已开出，对账未开始：供给侧与需求侧的四笔读数全部落在 2026-11-27 同一天，两侧都只有单点，序列未确认。</p>
+    <p class="verdict-note">SAP 拟裁至少 1 万职位、Oracle 规划第三轮欧洲裁员最高 1390 人，是企业供给侧的减员动作；AgentLocker 统计 4746 款 AI 工具正竞争 16 类职能、对应 3.0 万亿美元美国年薪，是需求侧的工具供给刻度，其中 3.0 万亿美元属统计方估算口径。两侧口径方向相反（「至少」对「最高」），素材未给合计口径，本篇不相加、不相减。研究问题一的答案见时间关系一节：素材窗口只有 11-26 至 11-27 两天，裁员公告与工具激增的先后关系未确认；研究问题二的答案见对账一节：两条曲线要对上，需要五组序列读数，本篇一组都没有。</p>
+  </div>
+</section>
+<!-- ── 关键数据 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">四条读数全部出自 2026-11-27 同一天的两份本地简报。本节只记账，不推论。</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">至少 1 万（约占 11 万人团队 9%）</div>
+        <div class="metric-label">SAP拟裁员职位数（11-27报道口径）</div>
+        <div class="metric-source">shared/tasks/每日AI技术动态简报/2026-11-27.md「行业影响·就业」 · 2026-11-27</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">最高 1390 人</div>
+        <div class="metric-label">Oracle第三轮欧洲裁员上限（11-27报道口径）</div>
+        <div class="metric-source">shared/tasks/每日AI技术动态简报/2026-11-27.md「行业影响·就业」 · 2026-11-27</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">4746 款／16 类</div>
+        <div class="metric-label">AgentLocker统计AI工具竞争职能类数与工具数（16类、4746款，11-27口径）</div>
+        <div class="metric-source">同上，AgentLocker 统计 · 2026-11-27</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3.0 万亿美元</div>
+        <div class="metric-label">对应美国年薪规模（AgentLocker 11-27口径）</div>
+        <div class="metric-source">同上，统计方估算口径 · 2026-11-27</div>
+      </div>
+    </div>
+    <ol class="readings">
+      <li>SAP拟裁员职位数（11-27报道口径）＝至少 1 万（约占 11 万人团队 9%）</li>
+      <li>Oracle第三轮欧洲裁员上限（11-27报道口径）＝最高 1390 人</li>
+      <li>AgentLocker统计AI工具竞争职能类数与工具数（16类、4746款，11-27口径）＝4746 款／16 类</li>
+      <li>对应美国年薪规模（AgentLocker 11-27口径）＝3.0 万亿美元</li>
+    </ol>
+    <p class="readings-cap">断言台账：四条标签为本篇新建的标签族（闸门2 例外额度 1/1），后续作品必须原样复用这四条原文。</p>
+  </div>
+</section>
+<!-- ── 一张账单，两侧读数 ──────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>一张账单，两侧读数</h2>
+    <p class="lede">左账记企业减员，右账记工具供给。先看表，再看图；两侧口径不同，只能并列。</p>
+
+    <div class="tbl" tabindex="0" role="region" aria-labelledby="bill-caption">
+      <table class="ledger">
+        <caption id="bill-caption">表 1 · 同日入账的四笔读数（全部为 2026-11-27 口径）</caption>
+        <thead>
+          <tr><th>账目</th><th>读数</th><th>口径属性</th><th>来源</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>供给侧 · SAP</td>
+            <td class="n" data-label="读数">至少 1 万职位（约 9%）</td>
+            <td data-label="口径属性">拟裁、占 11 万人团队</td>
+            <td class="st" data-label="来源">每日AI技术动态简报「行业影响·就业」（转引 cnBeta）</td>
+          </tr>
+          <tr>
+            <td>供给侧 · Oracle</td>
+            <td class="n" data-label="读数">最高 1390 人</td>
+            <td data-label="口径属性">第三轮欧洲裁员、规划中</td>
+            <td class="st" data-label="来源">同上</td>
+          </tr>
+          <tr>
+            <td>需求侧 · 工具供给</td>
+            <td class="n" data-label="读数">4746 款／16 类</td>
+            <td data-label="口径属性">AgentLocker 单日统计</td>
+            <td class="st" data-label="来源">同上</td>
+          </tr>
+          <tr>
+            <td>需求侧 · 薪酬刻度</td>
+            <td class="n" data-label="读数">3.0 万亿美元</td>
+            <td data-label="口径属性">对应美国年薪、统计方估算</td>
+            <td class="st" data-label="来源">同上</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 920 200" role="img" aria-label="SAP 与 Oracle 两笔减员按同一尺度的条形对比">
+        <text x="140" y="52" text-anchor="end" font-size="14" fill="#171a18" font-weight="600">SAP 拟裁（至少）</text>
+        <rect x="150" y="30" width="620" height="36" fill="#7d5a1c"></rect>
+        <text x="782" y="53" font-size="14" fill="#171a18" font-weight="600">10,000 人起</text>
+        <text x="140" y="122" text-anchor="end" font-size="14" fill="#171a18" font-weight="600">Oracle 规划（最高）</text>
+        <rect x="150" y="100" width="86" height="36" fill="#4f5551"></rect>
+        <text x="248" y="123" font-size="14" fill="#171a18" font-weight="600">≤ 1,390 人</text>
+        <line x1="150" y1="165" x2="770" y2="165" stroke="#646b67" stroke-width="1"></line>
+        <line x1="150" y1="165" x2="150" y2="172" stroke="#646b67" stroke-width="1"></line>
+        <line x1="460" y1="165" x2="460" y2="172" stroke="#646b67" stroke-width="1"></line>
+        <line x1="770" y1="165" x2="770" y2="172" stroke="#646b67" stroke-width="1"></line>
+        <text x="150" y="188" text-anchor="middle" font-size="11" fill="#646b67">0</text>
+        <text x="460" y="188" text-anchor="middle" font-size="11" fill="#646b67">5,000</text>
+        <text x="770" y="188" text-anchor="middle" font-size="11" fill="#646b67">10,000 人</text>
+      </svg>
+      <figcaption><b>图 1 · 供给侧两笔减员，同一尺度。</b> SAP 至少 1 万职位对 Oracle 最高 1390 人，量级差约 7 倍。两个读数方向相反（「至少」对「最高」），素材未给合计口径，合计未确认，本篇不给出合计裁员数。</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 920 150" role="img" aria-label="SAP 11 万人团队中 9% 拟裁的堆叠条">
+        <text x="20" y="22" font-size="13.5" fill="#7d5a1c" font-weight="600">拟裁 至少 1 万 ≈ 9%</text>
+        <line x1="59" y1="26" x2="59" y2="34" stroke="#7d5a1c" stroke-width="1"></line>
+        <rect x="20" y="34" width="79" height="46" fill="#7d5a1c"></rect>
+        <rect x="99" y="34" width="801" height="46" fill="#d2d8d4"></rect>
+        <text x="500" y="63" text-anchor="middle" font-size="14" fill="#4f5551">其余 91%（算术推算）</text>
+        <text x="20" y="106" font-size="12.5" fill="#646b67">SAP 团队 110,000 人（11-27 报道口径）</text>
+        <text x="900" y="106" text-anchor="end" font-size="12.5" fill="#646b67">9% × 110,000 ≈ 9,900 ≈ 至少 1 万</text>
+        <text x="20" y="132" font-size="11" fill="#646b67">0</text>
+        <text x="99" y="132" text-anchor="middle" font-size="11" fill="#646b67">9%</text>
+        <text x="900" y="132" text-anchor="end" font-size="11" fill="#646b67">100%</text>
+      </svg>
+      <figcaption><b>图 2 · 11 万人团队里的 9%。</b> 9% 为报道口径；其余 91% 与 9,900 人为算术推算。留任安排、裁减节奏素材未给，未确认。</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 920 280" role="img" aria-label="4746 款工具与 3.0 万亿美元按 16 类职能等分的示意条">
+        <text x="60" y="26" font-size="14" fill="#171a18" font-weight="600">4746 款工具 ÷ 16 类 ≈ 296.6 款/类（算术推算）</text>
+        <rect x="60" y="38" width="800" height="44" fill="#4f5551"></rect>
+        <g stroke="#eaedea" stroke-width="1">
+          <line x1="110" y1="38" x2="110" y2="82"></line><line x1="160" y1="38" x2="160" y2="82"></line>
+          <line x1="210" y1="38" x2="210" y2="82"></line><line x1="260" y1="38" x2="260" y2="82"></line>
+          <line x1="310" y1="38" x2="310" y2="82"></line><line x1="360" y1="38" x2="360" y2="82"></line>
+          <line x1="410" y1="38" x2="410" y2="82"></line><line x1="460" y1="38" x2="460" y2="82"></line>
+          <line x1="510" y1="38" x2="510" y2="82"></line><line x1="560" y1="38" x2="560" y2="82"></line>
+          <line x1="610" y1="38" x2="610" y2="82"></line><line x1="660" y1="38" x2="660" y2="82"></line>
+          <line x1="710" y1="38" x2="710" y2="82"></line><line x1="760" y1="38" x2="760" y2="82"></line>
+          <line x1="810" y1="38" x2="810" y2="82"></line>
+        </g>
+        <g font-size="10" fill="#646b67" text-anchor="middle">
+          <text x="85" y="100">1</text><text x="135" y="100">2</text><text x="185" y="100">3</text>
+          <text x="235" y="100">4</text><text x="285" y="100">5</text><text x="335" y="100">6</text>
+          <text x="385" y="100">7</text><text x="435" y="100">8</text><text x="485" y="100">9</text>
+          <text x="535" y="100">10</text><text x="585" y="100">11</text><text x="635" y="100">12</text>
+          <text x="685" y="100">13</text><text x="735" y="100">14</text><text x="785" y="100">15</text>
+          <text x="835" y="100">16</text>
+        </g>
+        <text x="60" y="150" font-size="14" fill="#7d5a1c" font-weight="600">3.0 万亿美元 ÷ 16 ≈ 1875 亿美元/类（算术推算）</text>
+        <rect x="60" y="162" width="800" height="44" fill="#7d5a1c"></rect>
+        <g stroke="#eaedea" stroke-width="1">
+          <line x1="110" y1="162" x2="110" y2="206"></line><line x1="160" y1="162" x2="160" y2="206"></line>
+          <line x1="210" y1="162" x2="210" y2="206"></line><line x1="260" y1="162" x2="260" y2="206"></line>
+          <line x1="310" y1="162" x2="310" y2="206"></line><line x1="360" y1="162" x2="360" y2="206"></line>
+          <line x1="410" y1="162" x2="410" y2="206"></line><line x1="460" y1="162" x2="460" y2="206"></line>
+          <line x1="510" y1="162" x2="510" y2="206"></line><line x1="560" y1="162" x2="560" y2="206"></line>
+          <line x1="610" y1="162" x2="610" y2="206"></line><line x1="660" y1="162" x2="660" y2="206"></line>
+          <line x1="710" y1="162" x2="710" y2="206"></line><line x1="760" y1="162" x2="760" y2="206"></line>
+          <line x1="810" y1="162" x2="810" y2="206"></line>
+        </g>
+        <g font-size="10" fill="#646b67" text-anchor="middle">
+          <text x="85" y="224">1</text><text x="135" y="224">2</text><text x="185" y="224">3</text>
+          <text x="235" y="224">4</text><text x="285" y="224">5</text><text x="335" y="224">6</text>
+          <text x="385" y="224">7</text><text x="435" y="224">8</text><text x="485" y="224">9</text>
+          <text x="535" y="224">10</text><text x="585" y="224">11</text><text x="635" y="224">12</text>
+          <text x="685" y="224">13</text><text x="735" y="224">14</text><text x="785" y="224">15</text>
+          <text x="835" y="224">16</text>
+        </g>
+        <text x="60" y="262" font-size="12.5" fill="#646b67">等分仅为算术示意；16 类职能清单与各类实际分布：未确认</text>
+      </svg>
+      <figcaption><b>图 3 · 需求侧两根刻度尺，按 16 类职能等分。</b> 上尺为工具供给密度（4746÷16≈296.6 款/类），下尺为年薪池密度（3.0 万亿÷16≈1875 亿美元/类），均为算术推算。AgentLocker 未公布 16 类清单与各类分布，等分不是实际分布，未确认；确认方法：取 AgentLocker 类目明细核对。</figcaption>
+    </figure>
+
+    <p class="note"><b>合计口径未确认。</b>素材没有给出两侧相加或相减的口径：SAP 是「至少」、Oracle 是「最高」，方向相反；3.0 万亿美元是统计方对应美国年薪的估算，不是裁员成本，也不是替代金额。本篇不给出合计数。</p>
+  </div>
+</section>
+<!-- ── 时间关系 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>时间关系：两笔记账落在同一天</h2>
+    <p class="lede">研究问题一：这轮「AI 优先」裁员发生在哪个业务周期。素材窗口只有 11-26 至 11-27 两天；四条就业读数同落 11-27，先后关系未确认。</p>
+
+    <figure>
+      <svg viewBox="0 0 920 230" role="img" aria-label="2026-11-20 至 11-27 的业务周期轴，四条就业读数落在 11-27">
+        <rect x="711" y="28" width="109" height="132" fill="#efe4cc"></rect>
+        <line x1="40" y1="160" x2="880" y2="160" stroke="#646b67" stroke-width="1"></line>
+        <g stroke="#646b67" stroke-width="1">
+          <line x1="60" y1="160" x2="60" y2="167"></line>
+          <line x1="494" y1="160" x2="494" y2="167"></line>
+          <line x1="711" y1="160" x2="711" y2="167"></line>
+          <line x1="820" y1="160" x2="820" y2="167"></line>
+        </g>
+        <g font-size="11" fill="#646b67" text-anchor="middle">
+          <text x="60" y="182">11-20</text>
+          <text x="494" y="182">11-24</text>
+          <text x="711" y="182">11-26</text>
+          <text x="820" y="182">11-27</text>
+        </g>
+        <line x1="820" y1="150" x2="820" y2="40" stroke="#7d5a1c" stroke-width="1.5"></line>
+        <g fill="#7d5a1c">
+          <circle cx="820" cy="48" r="5"></circle>
+          <circle cx="820" cy="72" r="5"></circle>
+          <circle cx="820" cy="96" r="5"></circle>
+          <circle cx="820" cy="120" r="5"></circle>
+        </g>
+        <g font-size="13" fill="#171a18" text-anchor="end" font-weight="600">
+          <text x="806" y="52">SAP 拟裁 至少 1 万</text>
+          <text x="806" y="76">Oracle ≤ 1390 人</text>
+          <text x="806" y="100">AgentLocker 4746 款／16 类</text>
+          <text x="806" y="124">3.0 万亿美元年薪池</text>
+        </g>
+        <circle cx="711" cy="160" r="4" fill="#7d5a1c"></circle>
+        <text x="699" y="146" text-anchor="end" font-size="12" fill="#4f5551">11-26 简报数据窗口开启</text>
+        <circle cx="60" cy="160" r="4" fill="#646b67"></circle>
+        <text x="60" y="206" font-size="12" fill="#4f5551">11-20 Anthropic IPO 交割（83 美元/股）</text>
+        <circle cx="494" cy="160" r="4" fill="#646b67"></circle>
+        <text x="494" y="206" text-anchor="middle" font-size="12" fill="#4f5551">11-24 盘中 ≈75 美元，跌破发行价</text>
+        <text x="880" y="206" text-anchor="end" font-size="12" fill="#646b67">此后序列：未确认</text>
+      </svg>
+      <figcaption><b>图 4 · 业务周期轴（2026-11-20 至 11-27）。</b> 黄色带为素材窗口（11-26 至 11-27）；四条就业读数（黄点）全部落在 11-27 一天。轴两端的更早与更晚序列素材未给，未确认。</figcaption>
+    </figure>
+
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-20</span>
+        <div>
+          <div class="timeline-title">Anthropic 完成 IPO 交割</div>
+          <div class="timeline-detail">以 11.27 亿股、83 美元/股交割。来源：每日AI技术动态简报「行业影响·资本市场」（Reuters/NYT）。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-24</span>
+        <div>
+          <div class="timeline-title">Anthropic 盘中跌破发行价</div>
+          <div class="timeline-detail">盘中跌至约 75 美元，较 11-19 的 111 美元开盘大幅回落。同上：AI 资本进入重定价窗口。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-26</span>
+        <div>
+          <div class="timeline-title">两份简报的数据窗口开启</div>
+          <div class="timeline-detail">本篇素材窗口为「11月26—27日公开报道」。来源：每日AI技术动态简报头部说明。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-27</span>
+        <div>
+          <div class="timeline-title">SAP 曝光拟裁至少 1 万职位，押注「AI 优先」</div>
+          <div class="timeline-detail">产品、工程、销售为重灾区，约占 11 万人团队的 9%。来源：热点新闻简报科技动态第 6 条（cnBeta）＋ AI 简报「行业影响·就业」。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-27</span>
+        <div>
+          <div class="timeline-title">Oracle 规划第三轮欧洲裁员</div>
+          <div class="timeline-detail">最高 1390 人，与 SAP 同日进入同一段就业简报。来源：AI 简报「行业影响·就业」。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-27</span>
+        <div>
+          <div class="timeline-title">AgentLocker 记入需求侧刻度</div>
+          <div class="timeline-detail">4746 款 AI 工具竞争 16 类职能、对应 3.0 万亿美元美国年薪。来源：同上。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-27</span>
+        <div>
+          <div class="timeline-title">同日的周期锚点：资本反弹与立法停滞</div>
+          <div class="timeline-detail">纳斯达克期货涨逾 2%、AI 股集体反弹；美国国会 AI 立法因委员会管辖权之争停滞。来源：AI 简报「资本市场」「监管与安全」（NYT）。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2027-02-01</span>
+        <div>
+          <div class="timeline-title">Google MCP 强制访问令生效（未来节点）</div>
+          <div class="timeline-detail">AI 工具必须经 Workspace 官方 MCP 服务器访问 Gmail、Drive、Calendar，否则面临配额限制与账号暂停。来源：AI 简报「监管与安全」。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">未确认</span>
+        <div>
+          <div class="timeline-title">两侧的更早与更晚序列</div>
+          <div class="timeline-detail">SAP/Oracle 历次裁员公告日期、AgentLocker 历期工具数素材未给。确认方法：取公司公告与 AgentLocker 历期统计，按本篇四条标签复读成序列。</div>
+        </div>
+      </li>
+    </ol>
+
+    <p class="note"><b>研究问题一的结论。</b>在素材可及范围内，裁员公告与工具存量同日入账，先后关系未确认：图 4 中四条读数叠在 11-27 一个点上。业务周期只能用同周锚点标定：AI 资本重定价（11-24 破发）、推理成本战（11-25 至 26 的 Rust 重写与蒸馏降价）、合规收紧（国会立法停滞、2027-02-01 生效的 MCP 令）与这轮裁员落在同一个窗口。确认方法：补齐两侧的时间序列后重判。</p>
+  </div>
+</section>
+<!-- ── 两条曲线如何对账 ────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>两条曲线如何对账</h2>
+    <p class="lede">研究问题二：供给侧减员曲线与需求侧工具曲线的对账，需要五组序列读数。本篇一组都没有序列，全部只有 11-27 单点。</p>
+
+    <div class="tbl" tabindex="0" role="region" aria-labelledby="reconcile-caption">
+      <table class="ledger">
+        <caption id="reconcile-caption">表 2 · 对账清单：需要什么、现在有什么、怎么补齐</caption>
+        <thead>
+          <tr><th>对账项</th><th>所需读数</th><th>当前状态</th><th>确认方法</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>裁员公告序列</td>
+            <td data-label="所需读数">SAP/Oracle 各轮公告的日期与人数</td>
+            <td class="st" data-label="当前状态">未确认（单点）</td>
+            <td class="st" data-label="确认方法">取公司公告与历期简报复读</td>
+          </tr>
+          <tr>
+            <td>工具供给序列</td>
+            <td data-label="所需读数">AgentLocker 各期工具数与职能类数</td>
+            <td class="st" data-label="当前状态">未确认（单点）</td>
+            <td class="st" data-label="确认方法">按同一标签定期复读</td>
+          </tr>
+          <tr>
+            <td>职能重叠矩阵</td>
+            <td data-label="所需读数">16 类职能清单与裁员岗位的对应</td>
+            <td class="st" data-label="当前状态">未确认</td>
+            <td class="st" data-label="确认方法">取 AgentLocker 类目明细（素材未列）</td>
+          </tr>
+          <tr>
+            <td>薪酬刻度口径</td>
+            <td data-label="所需读数">3.0 万亿美元的样本与估算方法</td>
+            <td class="st" data-label="当前状态">未确认</td>
+            <td class="st" data-label="确认方法">取统计方方法说明（素材未给）</td>
+          </tr>
+          <tr>
+            <td>合计口径</td>
+            <td data-label="所需读数">两侧能否相加或相减</td>
+            <td class="st" data-label="当前状态">未确认（口径相反）</td>
+            <td class="st" data-label="确认方法">「至少」与「最高」不可直接合计</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note"><b>对账的两个前提。</b>其一，四条标签是本篇新建的标签族，后续读数必须原样复用这四条原文，序列才可能长出来；跨作品的标签不一致正是断言序列断裂的主因。其二，3.0 万亿美元是 AgentLocker 对美国年薪存量的估算口径，不是裁员支出；对账时它只能当需求侧的刻度，不能与供给侧人数直接换算，换算方法未确认。</p>
+  </div>
+</section>
+<!-- ── 证据 ────────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">判断所依据的原文，均来自只读本地素材，逐字引用。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">SAP拟裁至少1万职位（约占11万人团队的9%），产品、工程、销售为重灾区；Oracle同期规划第三轮欧洲裁员，最高1390人。AgentLocker统计（11月27日）称4746款AI工具正竞争16类职能、对应3.0万亿美元美国年薪。</p>
+        <cite class="evidence-source">shared/tasks/每日AI技术动态简报/2026-11-27.md ·「行业影响·就业」 · 2026-11-27（A 级：简报汇总，转引媒体）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">欧洲软件巨头 SAP 被曝拟削减至少 1 万个岗位，全力押注"AI 优先"战略。</p>
+        <cite class="evidence-source">shared/tasks/每日热点新闻简报/2026-11-27.md · 科技动态第 6 条 · cnBeta · 2026-11-27（C 级：媒体转引）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">Anthropic 11月20日以11.27亿股、83美元/股完成IPO交割，11月24日盘中跌至约75美元、跌破发行价，较11月19日111美元开盘大幅回落；11月27日纳斯达克期货涨逾2%，AI股集体反弹。</p>
+        <cite class="evidence-source">shared/tasks/每日AI技术动态简报/2026-11-27.md ·「行业影响·资本市场」 · Reuters/NYT，11月24—27日（C 级：媒体转引，用于标定业务周期）</cite>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <div class="colophon-grid">
+      <div>
+        <h3>方法</h3>
+        <ul>
+          <li>只读本地素材两份：shared/tasks/每日AI技术动态简报/2026-11-27.md、shared/tasks/每日热点新闻简报/2026-11-27.md，未联网补充。</li>
+          <li>图表按素材数值绘制；凡素材未给的数值，标注「未确认」并写出确认方法，不编造。</li>
+          <li>算术推算（91%、9,900、296.6 款/类、1875 亿美元/类）已在图注标明。</li>
+          <li>断言 4 条，quote 逐字回查正文；解释性判断只留在正文，不进断言层。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>局限与未确认</h3>
+        <ul>
+          <li>素材窗口仅 2026-11-26 至 11-27 两天，两侧序列均为单点，先后关系未确认。</li>
+          <li>16 类职能清单素材未列，未确认。</li>
+          <li>AgentLocker 的统计样本与 3.0 万亿美元估算方法素材未给，未确认；该数值为统计方估算口径。</li>
+          <li>SAP 留任安排、Oracle 欧洲以外范围、两侧合计数：素材未给，未确认。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>免责</h3>
+        <p>本篇为研究记录，数据以引用来源为准，不构成劳动或投资建议。四条标签为本篇新建的标签族，后续作品须原样复用。</p>
+        <p>研析 · 2026-11-28 · 单文件 HTML · 追踪线：就业与劳动。</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- 断言声明（权威来源 · 与视觉无关）：quote 必须在本文件正文逐字存在 -->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "至少 1 万（约占 11 万人团队 9%）",
+    "label": "SAP拟裁员职位数（11-27报道口径）",
+    "quote": "SAP拟裁员职位数（11-27报道口径）＝至少 1 万（约占 11 万人团队 9%）"
+  },
+  {
+    "value": "最高 1390 人",
+    "label": "Oracle第三轮欧洲裁员上限（11-27报道口径）",
+    "quote": "Oracle第三轮欧洲裁员上限（11-27报道口径）＝最高 1390 人"
+  },
+  {
+    "value": "4746 款／16 类",
+    "label": "AgentLocker统计AI工具竞争职能类数与工具数（16类、4746款，11-27口径）",
+    "quote": "AgentLocker统计AI工具竞争职能类数与工具数（16类、4746款，11-27口径）＝4746 款／16 类"
+  },
+  {
+    "value": "3.0 万亿美元",
+    "label": "对应美国年薪规模（AgentLocker 11-27口径）",
+    "quote": "对应美国年薪规模（AgentLocker 11-27口径）＝3.0 万亿美元"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：区块发丝线自左绘出。指数缓出，尊重 reduced-motion。
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

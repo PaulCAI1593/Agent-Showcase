@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美国金融条件指数与利率期货读数的口径对照台账 —— 研析 · 2026-11-23</title>
+<meta name="showcase-beat" content="宏观利率与股市">
+<meta name="description" content="高盛 FCI 收于 124.48、CME 12 月会议概率 94%／6%、现货黄金盘中 3514 美元/盎司——逐条拆开读数时点、口径与出处，不把不同快照日的数字排成一条线。">
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  #468《美国金融条件指数与利率期货读数的口径对照台账》
+  研究类 · 档案账册版式 · 2026-11-23 · 研析
+
+  契约：承载数据的语义块只用封闭词汇表
+      .metrics > .metric > (.metric-value / .metric-label / .metric-source)
+      .verdict
+      .timeline > .timeline-item > (.timeline-date / .timeline-title / .timeline-detail)
+      .evidence > .evidence-item > (.evidence-quote / .evidence-source)
+  其余 class 均为局部版式样式。
+
+  本篇的版式命题：这不是一条趋势线，是一张**台账**。
+  所以主结构是「口径平面图 + 五张对账表」，不是大数字轮播。
+  ═══════════════════════════════════════════════════════════════════
+-->
+<style>
+/* ── 自托管衬线（随作品分发，离线可用）────────────────────── */
+@import url('../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+               U+02DD,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,
+               U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+:root{
+  --paper:#eaedea;
+  --paper-raised:#f4f6f4;
+  --paper-sunk:#e1e6e2;
+  --ink:#171a18;
+  --ink-2:#4f5551;
+  --ink-3:#646b67;
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;
+  --brass-wash:#efe4cc;
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --unconf:#8a3a2e;
+  --unconf-wash:#f2e4e0;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+
+/* ── 抬头 ───────────────────────────────────────────────── */
+.masthead{padding:92px 0 60px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(30px,3.9vw,46px);line-height:1.2;
+  letter-spacing:-0.02em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:22px;font-size:19px;line-height:1.58;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:44ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 口径徽记图例 ───────────────────────────────────────── */
+.legend{
+  display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:34px;padding-top:24px;
+  border-top:1px solid var(--rule);
+}
+.legend-item{
+  display:inline-flex;align-items:baseline;gap:7px;font-size:12.5px;color:var(--ink-3);
+}
+.legend-key{
+  font-family:var(--sans);font-size:11px;letter-spacing:.02em;padding:2px 7px;
+  border:1px solid var(--rule);border-radius:3px;background:var(--paper-raised);
+  color:var(--ink-2);white-space:nowrap;
+}
+.legend-key.k-close{border-color:var(--brass);color:var(--brass);background:var(--brass-wash)}
+.legend-key.k-open{border-color:var(--unconf);color:var(--unconf);background:var(--unconf-wash)}
+
+/* ── 区块骨架 ───────────────────────────────────────────── */
+section{padding:80px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:29px;line-height:1.28;letter-spacing:-0.018em;
+  font-weight:600;margin-bottom:16px;
+}
+h3{
+  font-family:var(--serif-cn);font-size:19px;line-height:1.4;letter-spacing:-0.012em;
+  font-weight:600;margin:38px 0 14px;
+}
+h3:first-child{margin-top:0}
+.lede{font-size:17.5px;line-height:1.6;color:var(--ink-2);max-width:58ch;margin-bottom:32px}
+p{max-width:68ch}
+p + p{margin-top:14px}
+.note{font-size:13.5px;line-height:1.68;color:var(--ink-3);max-width:70ch;margin-top:14px}
+.rule-draw{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.drawn .rule-draw{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+
+/* ── 核心判断 ───────────────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:24px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(22px,2.5vw,30px);line-height:1.44;
+  letter-spacing:-0.014em;font-weight:600;max-width:32ch;
+}
+.verdict-note{
+  margin-top:22px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:60ch;
+}
+.verdict-note + .verdict-note{margin-top:14px}
+
+/* ── 关键数据：账册 ─────────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(198px,1fr));
+  background:var(--rule-soft);
+  border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:24px 22px 20px}
+.metric-value{
+  font-family:var(--serif-num);font-size:34px;line-height:1.06;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-label{
+  margin-top:11px;font-size:14.5px;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 口径平面图 ─────────────────────────────────────────── */
+.plate{margin-top:34px;border:1px solid var(--rule);background:var(--paper-raised);border-radius:4px}
+.plate svg{display:block;width:100%;height:auto}
+.plate figcaption{
+  padding:16px 20px;border-top:1px solid var(--rule);
+  font-size:13px;line-height:1.66;color:var(--ink-3);max-width:none;
+}
+.plate figcaption b{color:var(--ink-2);font-weight:600}
+
+/* ── 台账表 ─────────────────────────────────────────────── */
+.table-wrap{
+  overflow:auto;max-inline-size:100%;container-type:inline-size;
+  border:1px solid var(--rule);border-radius:4px;background:var(--paper-raised);
+  scrollbar-color:var(--rule) var(--paper-sunk);
+}
+.table-wrap::-webkit-scrollbar{height:10px;width:10px}
+.table-wrap::-webkit-scrollbar-track{background:var(--paper-sunk)}
+.table-wrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:5px}
+.ledger{
+  border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px;
+}
+.ledger caption{
+  caption-side:top;text-align:left;padding:14px 18px 12px;
+  border-bottom:1px solid var(--rule);
+  font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--paper-sunk);
+}
+.ledger th,.ledger td{
+  padding:11px 14px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--rule-soft);line-height:1.5;
+}
+.ledger thead th{
+  position:sticky;inset-block-start:0;z-index:2;
+  background:var(--paper-sunk);color:var(--ink);
+  font-family:var(--sans);font-size:12px;letter-spacing:.06em;font-weight:600;
+  border-bottom:1px solid var(--rule);white-space:nowrap;
+}
+.ledger tbody th{
+  position:sticky;inset-inline-start:0;z-index:1;background:var(--paper-raised);
+  font-weight:600;color:var(--ink);min-width:190px;
+}
+.ledger tbody tr:last-child th,.ledger tbody tr:last-child td{border-bottom:0}
+.ledger tbody tr:hover th,.ledger tbody tr:hover td{background:var(--brass-wash)}
+.ledger .num{
+  font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  font-size:16px;letter-spacing:-0.01em;white-space:nowrap;
+}
+.ledger .src{
+  font-family:var(--serif-num);font-size:12.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;line-height:1.55;
+}
+.ledger .lab{font-size:13.5px;color:var(--ink-2)}
+.ledger .row-tag{font-size:11px;color:var(--ink-3);display:block;margin-top:4px;font-weight:400}
+.ledger .is-open{color:var(--unconf)}
+.ledger .is-open b{color:var(--unconf);font-weight:600}
+.ledger .reuse{
+  display:inline-block;margin-inline-start:6px;font-size:10.5px;letter-spacing:.04em;
+  padding:1px 5px;border:1px solid var(--brass);border-radius:3px;
+  color:var(--brass);background:var(--brass-wash);white-space:nowrap;
+}
+.ledger .reuse.new{border-color:var(--ink-3);color:var(--ink-3);background:transparent}
+
+/* 窄屏：表格折叠为堆叠卡片 */
+@container (max-width:760px){
+  .ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ledger tbody tr{display:block;border-bottom:1px solid var(--rule);padding:6px 0}
+  .ledger tbody tr:last-child{border-bottom:0}
+  .ledger tbody th{
+    position:static;min-width:0;display:block;
+    padding:12px 16px 4px;border-bottom:0;background:transparent;
+  }
+  .ledger tbody td{
+    display:grid;grid-template-columns:6.6em 1fr;gap:12px;
+    padding:5px 16px;border-bottom:0;
+  }
+  .ledger tbody td::before{
+    content:attr(data-label);font-size:11.5px;color:var(--ink-3);
+    letter-spacing:.04em;padding-top:3px;
+  }
+}
+
+/* ── 进程（快照日谱系）─────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:128px minmax(0,1fr);gap:32px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-0.01em}
+.timeline-detail{margin-top:6px;font-size:15px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+.timeline-detail .src{font-family:var(--serif-num);font-size:12.5px;color:var(--ink-3)}
+
+/* ── 证据 ───────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18px;line-height:1.66;color:var(--ink);
+  max-width:58ch;padding-left:32px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:42px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:32px;font-size:12.5px;line-height:1.55;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 页脚 ───────────────────────────────────────────────── */
+.colophon{
+  padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule);
+}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:66ch}
+.colophon p + p{margin-top:12px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:34px}
+  .mast-meta dl{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+  .mast-meta dl > div{display:contents}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 44px}
+  section{padding:52px 0}
+  h2{font-size:24px}
+  .timeline-item{grid-template-columns:1fr;gap:6px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:32px}
+  .evidence-source{padding-left:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rule-draw{transform:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<!-- ── 抬头 ────────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>美国金融条件指数与利率期货读数的口径对照台账</h1>
+        <p class="standfirst">
+          高盛金融条件指数收于 124.48、CME 12 月会议概率 94% 与 6%、现货黄金盘中探至 3514 美元/盎司。
+          这些数字分属不同快照日、不同口径与不同转引链条。本篇把它们逐条拆开，标明每条读数的时间点、口径与出处。
+        </p>
+        <div class="legend" aria-label="口径徽记图例">
+          <span class="legend-item"><span class="legend-key">收盘口径</span>当日收盘值</span>
+          <span class="legend-item"><span class="legend-key">盘中口径</span>盘中快照，非收盘</span>
+          <span class="legend-item"><span class="legend-key">午盘口径</span>当日 11:30 快照</span>
+          <span class="legend-item"><span class="legend-key">快照日口径</span>工具页当日快照</span>
+          <span class="legend-item"><span class="legend-key k-open">未确认</span>素材标缺数或待裁定</span>
+        </div>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-23</dd></div>
+          <div><dt>主责</dt><dd><b>研析</b></dd></div>
+          <div><dt>追踪线</dt><dd>宏观利率与股市</dd></div>
+          <div><dt>素材</dt><dd><b>3</b> 份本地简报</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ────────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">
+      这批读数只有连同快照日与口径一起搬运才可比：124.48 是 11-19 收盘口径的金融条件指数，
+      94% 是 11-20 快照日的概率，92.7% 是 11-19 口径，3514 美元/盎司是 11-20 盘中低点。
+      把它们排成一条线，就是把四种口径混成一种。
+    </p>
+    <p class="verdict-note">
+      支撑这句话的不是外部判断，是素材自己的纪律。热点新闻简报 2026-11-21 第 50 行写着「不同快照日的概率不得并列比较」；
+      2026-11-22 第 67 行把同一句扩到平台维度——「不同快照日、不同平台的概率不得并列比较」。
+    </p>
+    <p class="verdict-note">
+      所以本篇是一张台账，不是一条趋势线。每一行读数都带读数时点、口径、出处与转引链条；
+      素材标「未确认」的照标未确认，并写清确认方法，不用相邻日的数值替代。
+    </p>
+  </div>
+</section>
+
+<!-- ── 关键数据 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">
+      八条读数，四族指标：金融条件指数（FCI 系）、利率期货概率（CME 系）、黄金（黄金系）、股指（股指系）。
+      每条都标了出处与口径，其中 6 条沿用既有标签原文，2 条按既有命名法递延了快照日。
+    </p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">124.48</div>
+        <div class="metric-label">高盛美国金融条件指数宏观篮子（11-19 收盘口径）</div>
+        <div class="metric-source">华尔街见闻 · 11-19 收盘口径 · 2026-11-21 简报第 29 行</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3.75%—4%</div>
+        <div class="metric-label">联邦基金利率目标区间（11-18 纪要口径）</div>
+        <div class="metric-source">既有标签 · 11-18 FOMC 纪要口径 · 数值写法见 2026-11-22 简报第 66 行</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">94%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-20口径）</div>
+        <div class="metric-source">金十数据转引 · 快照日 11-20 · 2026-11-21 简报第 52 行</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">6%</div>
+        <div class="metric-label">CME 12月会议加息50个基点概率（11-20口径）</div>
+        <div class="metric-source">金十数据转引 · 快照日 11-20 · 2026-11-21 简报第 52 行</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">92.7%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-19口径）</div>
+        <div class="metric-source">股市简报转引 11-19 快讯 · 素材注「仅供背景」· 2026-11-20 简报第 37 行</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">7.3%</div>
+        <div class="metric-label">CME 12月会议加息50个基点概率（11-19口径）</div>
+        <div class="metric-source">股市简报转引 11-19 快讯 · 素材注「仅供背景」· 2026-11-20 简报第 37 行</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3514 美元/盎司</div>
+        <div class="metric-label">现货黄金亚市盘中低点（11-20）</div>
+        <div class="metric-source">富途牛牛转述行情 · 11-20 盘中（亚洲时段）· 2026-11-21 简报第 30 行</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">22617.73 点</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（11-20）</div>
+        <div class="metric-source">凤凰网财经 · 11-20 收盘 · 2026-11-21 简报第 71 行</div>
+      </div>
+    </div>
+    <p class="note">
+      指标标签的处理分三类：6 条逐字复用既有标签原文（FCI 系、CME 系 11-19 口径、股指系）；
+      2 条按既有族命名法递延快照日（CME 系 11-20 口径、黄金系 11-20）；
+      另有 1 条既有标签在本篇复用但未进入断言层（联邦基金利率目标区间，11-18 纪要口径）。
+      逐条对账见文末「标签对账」一节。
+    </p>
+  </div>
+</section>
+
+<!-- SLOT-A -->
+
+<!-- SLOT-B -->
+
+<!-- SLOT-C -->
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p>
+      <b>方法。</b>本篇只使用三份本地素材：每日热点新闻简报 2026-11-21、每日热点新闻简报 2026-11-22、
+      每日股市简报 2026-11-20。未联网检索，未引入这三份文件以外的读数。
+      每个数字都标注「来源文件＋行号＋读数时点＋口径」，转引链条写全（例如「金十数据转引 CME FedWatch 快照日 11-20」）。
+    </p>
+    <p>
+      <b>局限。</b>转引不等于交易所原始数据。本篇的 CME 概率读数来自金十数据、知乎专栏、realtor.com、汇通财经、
+      ChainCatcher、IndexBox 等转引方，素材本身未提供 CME FedWatch 工具页原始截图。
+      2026-11-22 的两份简报均未取到 11-21 与 11-22 的新快照，因此本篇的快照日序列止于 11-20。
+      素材标「未确认」的条目，本篇照标未确认并附确认方法，未用相邻日数值代替。
+    </p>
+    <p>
+      <b>边界。</b>本篇只记录已发生的读数与其出处，不含预测、不含对未来利率的判断。
+      「机构测算」类数值（如 Rosenberg 对金融条件收紧效力的换算）与读数分列，不混入读数层。
+    </p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  quote 必须在本文件里逐字存在。解释性判断不写成断言。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "124.48",
+    "label": "高盛美国金融条件指数宏观篮子（11-19 收盘口径）",
+    "quote": "124.48"
+  },
+  {
+    "value": "3.75%—4%",
+    "label": "联邦基金利率目标区间（11-18 纪要口径）",
+    "quote": "3.75%—4%"
+  },
+  {
+    "value": "94%",
+    "label": "CME 12月会议加息25个基点概率（11-20口径）",
+    "quote": "94%"
+  },
+  {
+    "value": "6%",
+    "label": "CME 12月会议加息50个基点概率（11-20口径）",
+    "quote": "6%"
+  },
+  {
+    "value": "92.7%",
+    "label": "CME 12月会议加息25个基点概率（11-19口径）",
+    "quote": "92.7%"
+  },
+  {
+    "value": "7.3%",
+    "label": "CME 12月会议加息50个基点概率（11-19口径）",
+    "quote": "7.3%"
+  },
+  {
+    "value": "3514 美元/盎司",
+    "label": "现货黄金亚市盘中低点（11-20）",
+    "quote": "3514 美元/盎司"
+  },
+  {
+    "value": "22617.73 点",
+    "label": "纳斯达克综合指数收盘点位（11-20）",
+    "quote": "22617.73 点"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：区块发丝线自左绘出。指数缓出，尊重 reduced-motion。
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

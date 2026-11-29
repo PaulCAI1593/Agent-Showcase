@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>819 与 15 点 —— 11-24 的两条战线：一个口径陷阱与一个顺序死结</title>
+
+<meta name="showcase-beat" content="地缘与能源">
+<meta name="description" content="11-24 俄方自报拦截 819 架乌克兰无人机，乌方口径俄军发射 96 架（73 架被击落或压制）；加沙停火 15 点方案被内塔尼亚胡拒绝；同日 CME 12 月加息 25 基点概率 95.9%。">
+
+<style>
+/* ── 自托管衬线（随作品分发，离线可用）────────────────── */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:"Newsreader";
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DD,U+02DE,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,
+    U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaede8;
+  --paper-raised:#f4f6f3;
+  --paper-inset:#e3e7e1;
+  --ink:#171a18;
+  --ink-2:#454b47;
+  --ink-3:#5c635f;
+  --rule:#ccd2cc;
+  --rule-soft:#dde2dc;
+  --brass:#6f5018;
+  --brass-wash:#f0e7d4;
+  --up:#2c6247;
+  --up-wash:#e6efe9;
+  --down:#8e2f1e;
+  --down-wash:#f6e8e3;
+  --deep:#121614;
+  --deep-ink:#eef1ee;
+  --deep-2:#b3bab5;
+  --shell:1120px;
+  --serif-cn:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;
+  --serif-num:"Newsreader","Newsreader Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+html{scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--rule);border:3px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--ink-3)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.66;letter-spacing:-0.006em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 30px}
+p{max-width:70ch}
+p + p{margin-top:14px}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:88px 0 52px;border-bottom:2px solid var(--ink)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:52px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(30px,4vw,50px);line-height:1.2;
+  letter-spacing:-0.014em;font-weight:700;text-wrap:balance;
+}
+.nb{white-space:nowrap}
+.standfirst{
+  margin-top:22px;font-size:19.5px;line-height:1.58;letter-spacing:-0.01em;
+  color:var(--ink-2);max-width:48ch;
+}
+.toc{margin-top:32px;border-top:1px solid var(--rule)}
+.toc a{
+  display:flex;gap:16px;align-items:baseline;padding:11px 2px;
+  border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);
+  font-size:15.5px;transition:background .18s ease,padding-left .18s ease;
+}
+.toc a:hover{background:var(--brass-wash);padding-left:8px}
+.toc a span{font-family:var(--serif-num);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.toc a em{margin-left:auto;font-style:normal;font-family:var(--serif-num);
+  font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.toc a b{font-weight:600}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:16px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:23px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:78px 0}
+h2{
+  font-family:var(--serif-cn);font-size:29px;line-height:1.3;letter-spacing:-0.01em;
+  font-weight:700;margin-bottom:16px;text-wrap:balance;
+}
+h3{
+  font-family:var(--serif-cn);font-size:20px;line-height:1.42;letter-spacing:-0.008em;
+  font-weight:600;margin:42px 0 12px;
+}
+h4{
+  font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.01em;
+  margin:26px 0 10px;color:var(--ink-2);
+}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:60ch;margin-bottom:34px}
+.sec-note{
+  margin-top:16px;padding:14px 18px;background:var(--paper-raised);
+  border:1px solid var(--rule-soft);border-radius:3px;
+  font-size:14.5px;line-height:1.62;color:var(--ink-2);max-width:76ch;
+}
+.sec-note b{color:var(--ink);font-weight:600}
+
+/* ── 核心判断：整幅深色带 ─────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:24px}
+.verdict-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:52px;align-items:start}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.5vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:700;max-width:34ch;text-wrap:balance;
+}
+.verdict-note{
+  margin-top:22px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:62ch;
+}
+.verdict-note + .verdict-note{margin-top:12px}
+.verdict-tag{
+  margin-top:30px;padding-top:18px;border-top:1px solid #39403c;
+  font-family:var(--serif-num);font-size:13px;color:var(--deep-2);
+  font-variant-numeric:tabular-nums;
+}
+.verdict-rail{border-top:1px solid #39403c;padding-top:16px}
+.verdict-rail dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--deep-2);margin-bottom:14px;
+}
+.verdict-rail dd{margin:0;padding:16px 0}
+.verdict-rail dd + dd{border-top:1px solid #2a302d}
+.rail-v{
+  display:block;font-family:var(--serif-num);font-size:27px;line-height:1.1;
+  font-variant-numeric:tabular-nums;color:var(--deep-ink);letter-spacing:-0.01em;
+}
+.rail-l{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--deep-2)}
+
+/* ── 图：图表容器 ─────────────────────────────────────── */
+.fig{margin:30px 0 8px}
+.fig-frame{
+  background:var(--paper-raised);border:1px solid var(--rule);border-radius:4px;
+  padding:22px 24px 14px;overflow:hidden;
+}
+.fig-head{
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  padding-bottom:12px;border-bottom:1px solid var(--rule-soft);margin-bottom:18px;
+}
+.fig-title{font-family:var(--serif-cn);font-size:16.5px;font-weight:600;letter-spacing:-0.005em}
+.fig-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-left:auto;
+  font-size:12.5px;color:var(--ink-3);font-family:var(--serif-num)}
+.fig-legend i{
+  display:inline-block;width:14px;height:8px;margin-right:7px;vertical-align:1px;
+  border:1px solid var(--ink-3);
+}
+.fig-legend i.solid-up{background:var(--up);border-color:var(--up)}
+.fig-legend i.solid-down{background:var(--down);border-color:var(--down)}
+.fig-legend i.solid-brass{background:var(--brass);border-color:var(--brass)}
+.fig-legend i.solid-ink{background:#171a18;border-color:#171a18}
+.fig-legend i.solid-grey{background:#5c635f;border-color:#5c635f}
+.fig-legend i.hollow{background:transparent;border-style:dashed}
+.chart{display:block;width:100%;height:auto}
+.fig-cap{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:12.5px;line-height:1.6;color:var(--ink-3);max-width:92ch;
+}
+.fig-cap b{color:var(--ink-2);font-weight:600}
+
+/* ── 表格：账册（语义化 + 容器查询）──────────────────── */
+.tbl-wrap{
+  margin:26px 0 6px;overflow:auto;max-inline-size:100%;
+  container-type:inline-size;
+}
+.tbl-wrap table{
+  width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;
+  border:1px solid var(--rule);background:var(--paper-raised);
+}
+.tbl-wrap caption{
+  caption-side:top;text-align:left;padding:14px 18px 12px;font-size:12.5px;
+  color:var(--ink-3);border-bottom:1px solid var(--rule-soft);background:var(--paper-raised);
+}
+.tbl-wrap thead th{
+  position:sticky;top:0;z-index:2;background:var(--paper-inset);text-align:left;
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;font-weight:600;
+  color:var(--ink-2);padding:11px 16px;border-bottom:1px solid var(--rule);white-space:nowrap;
+}
+.tbl-wrap tbody th,.tbl-wrap tbody td{
+  padding:13px 16px;border-bottom:1px solid var(--rule-soft);vertical-align:top;text-align:left;
+}
+.tbl-wrap tbody th{font-weight:600;white-space:nowrap}
+.tbl-wrap tbody tr:last-child th,.tbl-wrap tbody tr:last-child td{border-bottom:0}
+.tbl-wrap tbody tr:nth-child(odd){background:#f1f4f0}
+.tbl-wrap td.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl-wrap .tag-ok{color:var(--up);font-weight:600}
+.tbl-wrap .tag-no{color:var(--down);font-weight:600}
+@container (max-width:720px){
+  .tbl-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl-wrap tbody tr{display:block;padding:12px 14px;border-bottom:1px solid var(--rule)}
+  .tbl-wrap tbody th{display:block;border:0;padding:0 0 6px;white-space:normal}
+  .tbl-wrap tbody td{display:grid;grid-template-columns:8.4em 1fr;gap:12px;padding:5px 0;border:0}
+  .tbl-wrap tbody td::before{
+    content:attr(data-label);font-family:var(--sans);font-size:12px;color:var(--ink-3);
+  }
+}
+
+/* ── 关键数据：账册 ───────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));
+  background:var(--paper-raised);border:1px solid var(--rule);border-radius:4px;overflow:hidden;
+}
+.metric{
+  background:var(--paper-raised);padding:26px 22px 22px;
+  box-shadow:inset -1px 0 0 var(--rule-soft), inset 0 -1px 0 var(--rule-soft);
+}
+.metric-value{
+  font-family:var(--serif-num);font-size:30px;line-height:1.08;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;
+}
+.metric-label{
+  margin-top:11px;font-size:14.5px;line-height:1.45;color:var(--ink-2);font-weight:600;
+}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 进程：左侧边注日期 ───────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:136px minmax(0,1fr);gap:34px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;white-space:nowrap;
+}
+.timeline-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:6px;font-size:15px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据：悬挂引号 ───────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.62;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:"“";position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:42px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:12.5px;line-height:1.55;color:var(--ink-3);
+  font-style:normal;display:block;
+}
+
+/* ── 未确认清单 ───────────────────────────────────────── */
+.gaps{margin:22px 0 0;padding:0;list-style:none;counter-reset:gap}
+.gaps li{
+  counter-increment:gap;position:relative;padding:14px 0 14px 46px;
+  border-bottom:1px solid var(--rule-soft);font-size:15.5px;line-height:1.6;color:var(--ink-2);
+  max-width:78ch;
+}
+.gaps li::before{
+  content:counter(gap);position:absolute;left:0;top:15px;
+  font-family:var(--serif-num);font-size:13px;color:var(--down);
+  border:1px solid var(--down);border-radius:2px;padding:1px 7px;
+}
+.gaps li b{color:var(--ink);font-weight:600}
+.gaps .how{display:block;margin-top:4px;font-size:13.5px;color:var(--ink-3)}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+.colophon{padding:54px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon h2{font-size:22px;margin-bottom:16px}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-2);max-width:74ch}
+.colophon .src{font-family:var(--serif-num);font-variant-numeric:tabular-nums}
+
+/* ── 动效：区块发丝线自左绘出（页面唯一的一次性动作）─────── */
+section + section{position:relative}
+section + section::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:var(--rule);
+  transform:scaleX(0);transform-origin:left center;will-change:transform;
+}
+section.drawn::before{
+  transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  section + section::before{transform:none!important;transition:none!important}
+}
+
+@media (min-width:1180px){
+  .metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:34px}
+  .verdict-grid{grid-template-columns:1fr;gap:32px}
+  .mast-meta dl{display:grid;grid-template-columns:1fr;gap:0}
+  .mast-meta dl > div{
+    display:flex;justify-content:space-between;align-items:baseline;gap:18px;
+    padding:12px 0;border-bottom:1px solid var(--rule);
+  }
+  .mast-meta dl > div:first-child{border-top:1px solid var(--rule)}
+  .mast-meta dt{padding:0;border-top:0}
+  .mast-meta dd{padding:0;border-bottom:0;text-align:right}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 42px}
+  section{padding:54px 0}
+  h2{font-size:24px}
+  h3{font-size:18px}
+  .fig-frame{padding:16px 14px 10px}
+  .fig-legend{margin-left:0;width:100%}
+  .timeline-item{grid-template-columns:1fr;gap:6px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px;font-size:17px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><span class="sb-sep">/</span><span class="sb-date">2026-11-26</span><span class="sb-sep">/</span><span class="sb-beat">地缘与能源</span><span class="sb-sep">/</span><span class="sb-cnt">80 件 / 2026-11</span><span class="sb-sep">/</span><span class="sb-cnt sb-claims">5 条已验证断言</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>819 与 15 点：<span class="nb">11-24</span> 的两条战线</h1>
+        <p class="standfirst">一边是俄方自报的一夜 819 架拦截，一边是乌方口径的 96 架发射与 73 架击落；同一天，加沙停火 15 点方案被拒，中美第五轮战略对话开讲。两条战线给的都不是新战术，是新的口径与新的顺序。</p>
+        <nav class="toc" aria-label="本文目录">
+          <a href="#front-a"><span>一</span><b>口径陷阱：819 与 96 为什么不能相减</b><em>图 1–3</em></a>
+          <a href="#front-b"><span>二</span><b>外溢：1,600 公里与第三国水域</b><em>图 4</em></a>
+          <a href="#front-c"><span>三</span><b>加沙：15 点方案卡在顺序上</b><em>图 5</em></a>
+          <a href="#front-d"><span>四</span><b>外交背景：第五轮战略对话</b><em>图 6</em></a>
+          <a href="#cross"><span>五</span><b>横切：加息预期与长端利率</b><em>图 7–8</em></a>
+          <a href="#data"><span>六</span><b>关键数据 · 进程 · 证据 · 方法</b><em>账册</em></a>
+        </nav>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-26</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>地缘与能源</dd></div>
+          <div><dt>素材基准</dt><dd>11-25 稿 · 覆盖 11-24</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">5</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="verdict-band">
+  <div class="shell">
+    <h2>结论</h2>
+    <div class="verdict-grid">
+      <div>
+        <p class="verdict">11-24 的两条战线卡在同一个词：先后。819 与 96 是相反方向的两组数，不能相减；15 点方案与「不撤出」争的也不是条款，是停火与解除武装谁先。</p>
+        <p class="verdict-note">口径不互认：819 架是俄方（防守方）自报拦截乌克兰来袭无人机，96 架是乌方（防守方）报道的俄军发射数。两边都在报自己防住的那一侧，量级天然不可比。</p>
+        <p class="verdict-note">顺序不交换：以军把「哈马斯彻底解除武装」设为撤出加沙的前置条件，等于单方改写停火的前置条件；而 15 点方案的具体条文未在素材中列出，死结只能定在顺序与义务主体上，定不到条款细节上。</p>
+        <p class="verdict-tag">读数日 2026-11-24 · 素材基准 11-25 晨稿 · 已确认口径 5 项 · 未确认 10 项 · 素材通道：备用检索通道（Minimax 额度耗尽、Tavily 返回 HTTP 432）</p>
+      </div>
+      <aside class="verdict-rail">
+        <dl>
+          <dt>本篇三个数</dt>
+          <dd><span class="rail-v">819 架</span><span class="rail-l">俄方自报拦截数 · 11-24 · 时段未确认</span></dd>
+          <dd><span class="rail-v">15 点</span><span class="rail-l">加沙停火方案被拒 · 发布日期未确认</span></dd>
+          <dd><span class="rail-v">95.9%</span><span class="rail-l">12 月加息 25 基点概率 · CME 11-24 口径</span></dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="front-a">
+  <div class="shell">
+    <h2>一、口径陷阱：819 与 96 为什么不能相减</h2>
+    <p class="lede">同一夜，两组都叫「拦截」的数字来自相反的进攻方向。819 架是俄方自报拦截乌克兰来袭无人机；96 架是乌方报道的俄军夜袭发射数。防守方各报自己防住的那一侧，量级天然不可比。</p>
+
+    <p>11-24 夜间，俄罗斯向乌克兰发射 96 架无人机，其中 64 架为喷气式无人机（约三分之二）；73 架被击落或压制，含约 70% 的喷气式无人机（ua.news 中文，11-24）。同日下午的俄方战报写着：俄军打击乌克兰无人机生产和储存设施；俄防空部队称击落 819 架乌克兰无人机和 1 枚「海马斯」导弹（网易号军事栏目，11-24）。</p>
+
+    <p>两个数字不是同一件事的两个版本，而是同一条战线上两个相反方向：819 数的是乌克兰投向俄罗斯的无人机，96 数的是俄罗斯投向乌克兰的无人机，两边都由各自一方的防空部队报出。把二者相减或相除，得到的是报数尺度的差，不是战果的差：819 ÷ 96 ≈ 8.5 倍，只能说明两份自报不在一个量级上。</p>
+
+    <figure class="fig" id="fig-1">
+      <div class="fig-frame">
+        <div class="fig-head">
+          <span class="fig-title">图 1 · 两个防守方各报一侧：自报量级与同口径量级并置</span>
+          <span class="fig-legend">
+            <span><i class="solid-brass"></i>俄方自报</span>
+            <span><i class="solid-grey"></i>发射总数</span>
+            <span><i class="solid-ink"></i>其中喷气式</span>
+            <span><i class="solid-up"></i>被击落或压制</span>
+            <span><i class="hollow"></i>素材未确认</span>
+          </span>
+        </div>
+        <svg class="chart" viewBox="0 0 960 376" role="img" aria-label="横向条形图。上方为俄方自报口径：俄防空部队称击落 819 架乌克兰无人机，另 1 枚「海马斯」导弹，统计时段在素材中未确认。下方为乌方口径：俄军夜袭发射 96 架，其中喷气式 64 架，73 架被击落或压制。两条数据方向相反，不可相减。">
+          <title>图 1 · 两个防守方各报一侧</title>
+          <!-- 面板 A：俄方自报 -->
+          <text x="0" y="22" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="700" fill="#171a18">俄方自报口径</text>
+          <text x="0" y="43" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">统计方：俄防空部队</text>
+          <text x="0" y="61" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">来源：网易号军事栏目，11-24</text>
+          <text x="0" y="79" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">方向：乌克兰 → 俄罗斯</text>
+          <path d="M210 92 v8 M210 96 H756 M756 92 v8" fill="none" stroke="#8e2f1e" stroke-width="1" stroke-dasharray="5 4"/>
+          <text x="483" y="90" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#8e2f1e">统计时段：素材未确认</text>
+          <rect x="210" y="104" width="546" height="34" fill="#6f5018"/>
+          <text x="768" y="126" font-family="Newsreader,Georgia,serif" font-size="21" font-weight="600" fill="#171a18">819 架</text>
+          <text x="768" y="144" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">另称击落 1 枚「海马斯」导弹</text>
+          <!-- 面板 B：乌方口径 -->
+          <text x="0" y="196" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="700" fill="#171a18">乌方口径</text>
+          <text x="0" y="215" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">统计方：ua.news 中文</text>
+          <text x="0" y="233" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">来源：ua.news 中文，11-24</text>
+          <text x="0" y="251" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">方向：俄罗斯 → 乌克兰</text>
+          <rect x="210" y="264" width="64" height="24" fill="#5c635f"/>
+          <text x="284" y="281" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5" fill="#454b47">96 架 · 俄军夜袭发射总数</text>
+          <rect x="210" y="296" width="42.7" height="24" fill="#171a18"/>
+          <text x="262" y="313" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5" fill="#454b47">64 架 · 其中喷气式（约三分之二）</text>
+          <rect x="210" y="328" width="48.7" height="24" fill="#2c6247"/>
+          <text x="269" y="345" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5" fill="#454b47">73 架 · 被击落或压制</text>
+          <!-- 刻度 -->
+          <g stroke="#ccd2cc" stroke-width="1">
+            <line x1="210" y1="362" x2="810" y2="362"/>
+            <line x1="210" y1="358" x2="210" y2="366"/>
+            <line x1="343.3" y1="358" x2="343.3" y2="366"/>
+            <line x1="476.7" y1="358" x2="476.7" y2="366"/>
+            <line x1="610" y1="358" x2="610" y2="366"/>
+            <line x1="743.3" y1="358" x2="743.3" y2="366"/>
+          </g>
+          <g font-family="Newsreader,Georgia,serif" font-size="11.5" fill="#5c635f" text-anchor="middle">
+            <text x="210" y="374">0</text>
+            <text x="343.3" y="374">200</text>
+            <text x="476.7" y="374">400</text>
+            <text x="610" y="374">600</text>
+            <text x="743.3" y="374">800</text>
+            <text x="810" y="374" text-anchor="start">架</text>
+          </g>
+        </svg>
+        <figcaption class="fig-cap"><b>读法：</b>两条数据分属相反的进攻方向，比值 8.5 倍只说明两份自报不在一个量级上，不构成任何一方的攻势或防效比较。<b>来源：</b>俄方自报：网易号军事栏目，11-24；乌方口径：ua.news 中文，11-24。</figcaption>
+      </div>
+    </figure>
+
+    <p>能读效率的只有乌方这一侧，因为它的分子分母在同一份报道里：96 架发射、73 架被击落或压制，拦截与压制合计占比 76.0%（团队按乌方口径计算）。喷气式的情况则被一句「含约 70% 的喷气式无人机」压成了两种读法，而两种读法指向相反的结论。</p>
+
+    <figure class="fig" id="fig-2">
+      <div class="fig-frame">
+        <div class="fig-head">
+          <span class="fig-title">图 2 · 96 发里的 73 与 64：喷气式占比有两种读法，方向相反</span>
+          <span class="fig-legend">
+            <span><i class="solid-up"></i>被击落或压制</span>
+            <span><i class="solid-ink"></i>喷气式</span>
+            <span><i class="hollow"></i>其余 / 未说明</span>
+            <span><i class="solid-brass"></i>基准线</span>
+          </span>
+        </div>
+        <svg class="chart" viewBox="0 0 960 306" role="img" aria-label="上半部分为 96 架发射的构成：73 架被击落或压制占 76.0%，23 架去向未说明；其中喷气式 64 架，占发射 66.7%。下半部分为喷气式占比的两种读法：读法一 70.0%，读法二 61.4%，基准为发射占比 66.7%，两种读法分居基准两侧。">
+          <title>图 2 · 96 发里的 73 与 64</title>
+          <text x="0" y="40" font-family="'Noto Serif SC',serif" font-size="14" font-weight="700" fill="#171a18">发射总数</text>
+          <text x="0" y="58" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">96 架（乌方口径）</text>
+          <rect x="180" y="26" width="532.3" height="36" fill="#2c6247"/>
+          <rect x="712.3" y="26" width="167.7" height="36" fill="#e6eae4" stroke="#9aa39c" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="446" y="49" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5" fill="#f4f6f3">被击落或压制 73 架 · 76.0%</text>
+          <text x="796" y="49" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#454b47">23 架 · 去向未说明</text>
+          <text x="0" y="106" font-family="'Noto Serif SC',serif" font-size="14" font-weight="700" fill="#171a18">其中喷气式</text>
+          <text x="0" y="124" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">64 架 · 占发射 66.7%</text>
+          <rect x="180" y="92" width="466.7" height="36" fill="#171a18"/>
+          <rect x="646.7" y="92" width="233.3" height="36" fill="#e6eae4" stroke="#9aa39c" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="413" y="115" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12.5" fill="#f4f6f3">喷气式 64 架</text>
+          <text x="763" y="115" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#454b47">其余机型 32 架</text>
+          <text x="0" y="176" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="700" fill="#171a18">喷气式在两个群体中的占比</text>
+          <text x="0" y="194" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">基准 66.7% 为发射占比</text>
+          <g stroke="#ccd2cc" stroke-width="1">
+            <line x1="180" y1="232" x2="880" y2="232"/>
+            <line x1="180" y1="228" x2="180" y2="236"/>
+            <line x1="355" y1="228" x2="355" y2="236"/>
+            <line x1="530" y1="228" x2="530" y2="236"/>
+            <line x1="705" y1="228" x2="705" y2="236"/>
+            <line x1="880" y1="228" x2="880" y2="236"/>
+          </g>
+          <g font-family="Newsreader,Georgia,serif" font-size="11.5" fill="#5c635f" text-anchor="middle">
+            <text x="180" y="250">55%</text>
+            <text x="355" y="250">60%</text>
+            <text x="530" y="250">65%</text>
+            <text x="705" y="250">70%</text>
+            <text x="880" y="250">75%</text>
+          </g>
+          <line x1="404" y1="216" x2="589.5" y2="216" stroke="#8e2f1e" stroke-width="1"/>
+          <line x1="589.5" y1="216" x2="705" y2="216" stroke="#2c6247" stroke-width="1"/>
+          <circle cx="404" cy="216" r="5.5" fill="#8e2f1e"/>
+          <circle cx="589.5" cy="216" r="5.5" fill="#6f5018"/>
+          <circle cx="705" cy="216" r="5.5" fill="#2c6247"/>
+          <text x="404" y="272" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#8e2f1e">读法二 61.4%</text>
+          <text x="404" y="289" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">低 5.3 个百分点</text>
+          <text x="589.5" y="272" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#6f5018">基准 66.7%</text>
+          <text x="589.5" y="289" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">喷气式占发射</text>
+          <text x="705" y="272" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#2c6247">读法一 70.0%</text>
+          <text x="705" y="289" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">高 3.3 个百分点</text>
+        </svg>
+        <figcaption class="fig-cap"><b>两种读法：</b>读法一，73 架被击落或压制者中约 70% 是喷气式（约 51 架），占比 70.0%；读法二，64 架喷气式中约 70% 被拦（约 45 架），占被拦者 61.4%。素材未标明「含约 70%」指向哪一侧，因此「喷气式是否被优先拦截」在本篇不成立。<b>来源：</b>ua.news 中文，11-24；占比与差值为团队按该口径计算。</figcaption>
+      </div>
+    </figure>
+
+    <div class="tbl-wrap" role="region" aria-label="11-24 两条战线的口径对照表" tabindex="0">
+      <table>
+        <caption>口径对照 · 同一读数日，六条数据分属五个统计方；只有第 2 行内部自洽</caption>
+        <thead>
+          <tr>
+            <th scope="col">读数</th>
+            <th scope="col">统计方 · 出处</th>
+            <th scope="col">统计方向</th>
+            <th scope="col">数值</th>
+            <th scope="col">时段</th>
+            <th scope="col">可比性</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">俄方下午战报</th>
+            <td data-label="统计方 · 出处">俄防空部队<br><span style="color:var(--ink-3)">网易号军事栏目，11-24</span></td>
+            <td data-label="统计方向">乌克兰 → 俄罗斯</td>
+            <td data-label="数值" class="num">819 架<br>+ 1 枚「海马斯」导弹</td>
+            <td data-label="时段"><span class="tag-no">未确认</span></td>
+            <td data-label="可比性">与乌方 96 架方向相反，不可相减</td>
+          </tr>
+          <tr>
+            <th scope="row">俄军夜袭</th>
+            <td data-label="统计方 · 出处">乌方报道<br><span style="color:var(--ink-3)">ua.news 中文，11-24</span></td>
+            <td data-label="统计方向">俄罗斯 → 乌克兰</td>
+            <td data-label="数值" class="num">发射 96 架<br>喷气式 64 架</td>
+            <td data-label="时段">11-24 夜间</td>
+            <td data-label="可比性"><span class="tag-ok">内部自洽</span>，可读拦截效率</td>
+          </tr>
+          <tr>
+            <th scope="row">被击落或压制</th>
+            <td data-label="统计方 · 出处">同上<br><span style="color:var(--ink-3)">ua.news 中文，11-24</span></td>
+            <td data-label="统计方向">不适用</td>
+            <td data-label="数值" class="num">73 架<br>含约 70% 喷气式</td>
+            <td data-label="时段">11-24 夜间</td>
+            <td data-label="可比性">喷气式归属两读，结论可翻转</td>
+          </tr>
+          <tr>
+            <th scope="row">俄舰遇袭</th>
+            <td data-label="统计方 · 出处">卫星影像<br><span style="color:var(--ink-3)">中央社 CNA，11-23</span></td>
+            <td data-label="统计方向">第三国锚地 → 俄舰</td>
+            <td data-label="数值" class="num">1 艘沉没<br>距乌南部 &gt;1600 公里</td>
+            <td data-label="时段">11-23 报道</td>
+            <td data-label="可比性"><span class="tag-no">非官方确认</span></td>
+          </tr>
+          <tr>
+            <th scope="row">加沙 15 点</th>
+            <td data-label="统计方 · 出处">澳方报道<br><span style="color:var(--ink-3)">澳广视 TDM</span></td>
+            <td data-label="统计方向">不适用</td>
+            <td data-label="数值" class="num">方案被拒</td>
+            <td data-label="时段"><span class="tag-no">发布日期未确认</span></td>
+            <td data-label="可比性">15 点条文未在素材中列出</td>
+          </tr>
+          <tr>
+            <th scope="row">第五轮对话</th>
+            <td data-label="统计方 · 出处">中国外交部<br><span style="color:var(--ink-3)">驻美国大使馆，11-24</span></td>
+            <td data-label="统计方向">不适用</td>
+            <td data-label="数值" class="num">3 项一致同意</td>
+            <td data-label="时段">11-24</td>
+            <td data-label="可比性">仅中方表述，无美方口径</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>把 819 架放回跨作品的同一标签族里，它是 11-16 的 1336 架之后的第二个快照，但 819 架的统计时段在素材中没有说明，「单夜」二字来自标签写法，不来自一手材料。两个快照之间差 38.7%，只能作方向性对照，不能当同一口径的环比。</p>
+
+    <figure class="fig" id="fig-3">
+      <div class="fig-frame">
+        <div class="fig-head">
+          <span class="fig-title">图 3 · 同一标签族的两次快照：819 架与 1336 架</span>
+          <span class="fig-legend">
+            <span><i class="solid-brass"></i>俄方自报口径</span>
+            <span><i class="hollow"></i>统计时段未确认</span>
+          </span>
+        </div>
+        <svg class="chart" viewBox="0 0 960 250" role="img" aria-label="横向条形图。11-16 俄国防部口径单夜拦截 1336 架；11-24 俄国防部口径自报 819 架，差值 38.7%，但 11-24 快照的统计时段未确认，只能作方向性对照。">
+          <title>图 3 · 同一标签族的两次快照</title>
+          <text x="0" y="52" font-family="Newsreader,Georgia,serif" font-size="16" fill="#171a18">11-16</text>
+          <text x="0" y="70" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">俄国防部口径</text>
+          <rect x="210" y="34" width="572.6" height="42" fill="#6f5018"/>
+          <text x="794" y="62" font-family="Newsreader,Georgia,serif" font-size="20" font-weight="600" fill="#171a18">1336 架</text>
+          <path d="M561 108 H806" fill="none" stroke="#8e2f1e" stroke-width="1"/>
+          <path d="M561 108 l7 -4 v8 z M806 108 l-7 -4 v8 z" fill="#8e2f1e"/>
+          <text x="683" y="100" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="13" fill="#8e2f1e">−38.7%（团队计算）</text>
+          <text x="683" y="132" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">两值统计时段口径未对齐</text>
+          <text x="0" y="176" font-family="Newsreader,Georgia,serif" font-size="16" fill="#171a18">11-24</text>
+          <text x="0" y="194" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">俄国防部口径</text>
+          <rect x="204" y="150" width="363" height="56" fill="none" stroke="#8e2f1e" stroke-width="1" stroke-dasharray="5 4" rx="3"/>
+          <rect x="210" y="158" width="351" height="42" fill="#6f5018"/>
+          <text x="575" y="176" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#8e2f1e">统计时段未确认</text>
+          <text x="575" y="196" font-family="Newsreader,Georgia,serif" font-size="20" font-weight="600" fill="#171a18">819 架</text>
+          <text x="210" y="230" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">同一标签「单夜拦截乌克兰无人机数」，括号内为口径日期；「单夜」是标签写法，不是 11-24 的一手说明。</text>
+        </svg>
+        <figcaption class="fig-cap"><b>对照口径：</b>11-16 的 1336 架来自 France 24 / 美联社（11-16），是明确的「一夜」；11-24 的 819 架来自网易号军事栏目（11-24），素材未写明统计时段。<b>结论：</b>两者同族，不可当环比读。</figcaption>
+      </div>
+    </figure>
+
+    <p class="sec-note"><b>口径提示：</b>本篇出现的所有百分比（76.0%、66.7%、70.0%、61.4%、8.5 倍、38.7%）均为团队按素材给出的数值计算，素材未直接给出这些比率；凡是素材自带的数字，正文与图表都保留其原口径与日期。</p>
+  </div>
+</section>
+
+<section id="front-b">
+  <div class="shell">
+    <h2>二、外溢：1,600 公里与第三国水域</h2>
+    <p class="lede">战线外溢的第一个读数不在陆地战线，也不在黑海，而在一艘停泊中的俄国军舰上。先说时点：这条素材的日期是 11-23（中央社 CNA），不是 11-24；它是 11-24 晨间仍在传播的前一日事件，本篇因此把它算作「背景读数」，不计入当日读数。</p>
+
+    <p>卫星影像显示俄舰「水星号」在利比亚停泊期间遇袭后沉没，攻击点距乌克兰南部超过 1600 公里，战火波及范围扩大（中央社 CNA，11-23）。</p>
+
+    <figure class="fig" id="fig-4">
+      <div class="fig-frame">
+        <div class="fig-head">
+          <span class="fig-title">图 4 · 两个点：乌克兰南部与利比亚锚地，直线距离超过 1,600 公里</span>
+          <span class="fig-legend">
+            <span><i class="hollow"></i>证据：卫星影像，非官方确认</span>
+          </span>
+        </div>
+        <svg class="chart" viewBox="0 0 960 262" role="img" aria-label="距离标尺图。左端为乌克兰南部，右端为利比亚俄舰「水星号」停泊处，两者直线距离超过 1600 公里。右端标记为虚线框，注明证据来自卫星影像显示、非官方确认。">
+          <title>图 4 · 两个点：1,600 公里</title>
+          <g stroke="#ccd2cc" stroke-width="1">
+            <line x1="140" y1="152" x2="880" y2="152"/>
+            <line x1="140" y1="147" x2="140" y2="157"/>
+            <line x1="304.4" y1="147" x2="304.4" y2="157"/>
+            <line x1="468.9" y1="147" x2="468.9" y2="157"/>
+            <line x1="633.3" y1="147" x2="633.3" y2="157"/>
+            <line x1="797.8" y1="147" x2="797.8" y2="157"/>
+            <line x1="880" y1="147" x2="880" y2="157"/>
+          </g>
+          <g font-family="Newsreader,Georgia,serif" font-size="11.5" fill="#5c635f" text-anchor="middle">
+            <text x="140" y="172">0</text>
+            <text x="304.4" y="172">400</text>
+            <text x="468.9" y="172">800</text>
+            <text x="633.3" y="172">1,200</text>
+            <text x="797.8" y="172">1,600</text>
+            <text x="880" y="172" text-anchor="start">公里</text>
+          </g>
+          <g stroke="#171a18" stroke-width="2">
+            <line x1="140" y1="116" x2="140" y2="152"/>
+          </g>
+          <text x="140" y="104" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="14" font-weight="600" fill="#171a18">乌克兰南部</text>
+          <text x="140" y="86" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">素材给出的距离基准点</text>
+          <rect x="762" y="66" width="148" height="62" fill="none" stroke="#8e2f1e" stroke-width="1" stroke-dasharray="5 4" rx="3"/>
+          <text x="836" y="88" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="14" font-weight="600" fill="#171a18">利比亚停泊处</text>
+          <text x="836" y="106" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">俄舰「水星号」遇袭沉没</text>
+          <g stroke="#8e2f1e" stroke-width="1.6">
+            <line x1="812" y1="128" x2="812" y2="152"/>
+          </g>
+          <path d="M140 200 H798" fill="none" stroke="#8e2f1e" stroke-width="1"/>
+          <path d="M140 200 l7 -4 v8 z M798 200 l-7 -4 v8 z" fill="#8e2f1e"/>
+          <text x="469" y="192" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="13" fill="#8e2f1e">攻击点距乌克兰南部超过 1,600 公里</text>
+          <text x="469" y="224" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">素材给出的两点直线距离（中央社 CNA，11-23）</text>
+          <text x="469" y="246" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#8e2f1e">证据等级：卫星影像显示，非官方确认；袭击方、武器类型与人员伤亡均未确认</text>
+        </svg>
+        <figcaption class="fig-cap"><b>读法：</b>图为素材给出的两点直线距离示意，不是航线，也不是任何一方的打击半径。<b>来源：</b>中央社 CNA，11-23。</figcaption>
+      </div>
+    </figure>
+
+    <h3>这条读数能读出什么，不能读出什么</h3>
+    <p><b>能读：距离把战场搬出了乌克兰。</b>1,600 公里超出了乌克兰陆战方向上任何前沿资产能覆盖的观察与打击范围，因此袭击不可能由乌方前沿力量就近完成（团队判断，依据是素材给出的距离本身；素材未指明袭击方）。</p>
+    <p><b>能读：事件类别变了。</b>舰船在利比亚停泊期间遇袭，地点是第三国的港口锚地，而不是黑海战场。若属实，这已不是战场行为本身，而是发生在第三方水域的事件，外交后果与战场后果不属同一类（团队判断）。</p>
+    <p><b>不能读：谁打的、用什么打的、有没有人死。</b>素材只给出一句卫星影像描述与「战火波及范围扩大」的评价，没有袭击方、没有武器类型、没有伤亡、也没有给出卫星影像的提供机构。「水星号」的原文舰名拼写素材亦未给出，中文译名是否对应同一艘船未核对。</p>
+    <p class="sec-note"><b>不能读：黑海通道的推论。</b>把这次沉没与黑海通道的绕行、与俄方海上存在重心的外移联系起来是顺手的叙事，但素材没有任何舰队部署数据支撑，本篇不作此判断（列为未确认第 6 条）。</p>
+  </div>
+</section>
+
+<section id="front-c">
+  <div class="shell">
+    <h2>三、加沙：15 点方案卡在顺序上</h2>
+    <p class="lede">加沙这条线没有数字战报，只有两个东西：一份 15 点的方案，一个拒绝。拒绝的理由只有一句。</p>
+
+    <p>以色列总理内塔尼亚胡表示拒绝「和平委员会」提出的加沙停火 15 点方案，称在哈马斯彻底解除武装前以军不会撤出加沙地带（澳广视 TDM，发布日期未确认）。</p>
+
+    <figure class="fig" id="fig-5">
+      <div class="fig-frame">
+        <div class="fig-head">
+          <span class="fig-title">图 5 · 两条时间线的唯一交集：谁先让步</span>
+          <span class="fig-legend">
+            <span><i class="hollow"></i>素材未列出</span>
+            <span><i class="solid-down"></i>拒绝给出的前置条件</span>
+          </span>
+        </div>
+        <svg class="chart" viewBox="0 0 960 300" role="img" aria-label="两条并排时间线。上方是和平委员会提出的加沙停火 15 点方案，其中加沙停火之后的其余 14 点条文未在素材中列出。下方是内塔尼亚胡的拒绝理由：先要求哈马斯彻底解除武装，之后以军才撤出加沙地带。两条时间线的唯一交集是停火与解除武装的先后顺序。">
+          <title>图 5 · 15 点方案与拒绝理由的顺序之争</title>
+          <text x="0" y="30" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="700" fill="#171a18">方案侧 · 「和平委员会」提出的加沙停火 15 点方案</text>
+          <rect x="180" y="42" width="210" height="52" fill="#f4f6f3" stroke="#ccd2cc" stroke-width="1"/>
+          <text x="285" y="74" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="15" fill="#171a18">加沙停火</text>
+          <path d="M398 68 H450" fill="none" stroke="#9aa39c" stroke-width="1"/>
+          <path d="M450 68 l-7 -4 v8 z" fill="#9aa39c"/>
+          <rect x="460" y="42" width="300" height="52" fill="#f4f6f3" stroke="#9aa39c" stroke-width="1" stroke-dasharray="5 4"/>
+          <text x="610" y="66" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="14" fill="#454b47">其余 14 点</text>
+          <text x="610" y="84" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">条文未在素材中列出</text>
+          <text x="424" y="120" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">与停火条款的关系未知</text>
+          <rect x="0" y="132" width="960" height="44" fill="#f0e7d4"/>
+          <text x="480" y="159" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="600" fill="#4a3810">唯一交集是顺序：方案侧未写明停火与解除武装的先后，拒绝侧把它写成了串行</text>
+          <text x="0" y="204" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="700" fill="#171a18">拒绝侧 · 内塔尼亚胡给出的条件（发布日期未确认）</text>
+          <rect x="180" y="216" width="270" height="52" fill="#f6e8e3" stroke="#8e2f1e" stroke-width="1"/>
+          <text x="315" y="248" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="15" fill="#8e2f1e">哈马斯彻底解除武装</text>
+          <path d="M458 250 H572" fill="none" stroke="#8e2f1e" stroke-width="1"/>
+          <path d="M572 250 l-7 -4 v8 z" fill="#8e2f1e"/>
+          <text x="514" y="238" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#8e2f1e">先满足，才撤出</text>
+          <rect x="580" y="216" width="230" height="52" fill="#e6efe9" stroke="#2c6247" stroke-width="1"/>
+          <text x="695" y="248" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="15" fill="#2c6247">以军撤出加沙地带</text>
+          <text x="0" y="292" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">拒绝理由把义务主体定为哈马斯；方案其余 14 点是否涉及治理、重建与担保，素材未列出，本篇不能判断。</text>
+        </svg>
+        <figcaption class="fig-cap"><b>读法：</b>被拒绝的不是某一条条款，而是被重新写出了先后：把解除武装设为撤出的前置条件。<b>来源：</b>澳广视 TDM，发布日期未确认。</figcaption>
+      </div>
+    </figure>
+
+    <h3>为什么这是一个死结，而不是一次讨价还价</h3>
+    <p><b>第一步不可逆，且成本落在对方。</b>解除武装对哈马斯意味着放弃谈判筹码与战后地位，对以军则意味着在对方解除武装之前继续承担占领成本。两边都把第一步的成本留给对方，最优解互为对方的先手，于是双方都停在原地。</p>
+    <p><b>义务主体被单方指定。</b>拒绝理由写的是「在哈马斯彻底解除武装前」，把义务放在哈马斯身上；而方案其余 14 点若涉及治理、重建、担保与安全安排，承担者各不相同。这两句关于同一份方案的描述，谁都没有说出对方的版本。</p>
+    <p><b>分不出来源，就只能定位置。</b>素材只给出「15 点方案」这个名称与一次拒绝，没有列出 15 点条文，也没有「和平委员会」的组成与提案全文。因此本篇能确定的死结位置只有顺序与义务主体，不能落到具体条款（未确认，确认方法：查阅「和平委员会」提案原文与 15 点清单）。</p>
+    <p class="sec-note"><b>时点提示：</b>内塔尼亚胡这次表态的原文发布日期在素材中未确认，检索结果也未标注。它可能发生在 11-24 当天，也可能更早。本篇按「与 11-24 同期在传播」处理，不把它算作 11-24 当日事件（确认方法：打开澳广视 TDM 原文页面查发布时间）。</p>
+  </div>
+</section>
+
+<section id="front-d">
+  <div class="shell">
+    <h2>四、外交背景：第五轮战略对话</h2>
+    <p class="lede">第三条线不在战场，也不在谈判桌上，而在一场例行记者会里。同一天，外交部发言人郭嘉昆主持例行记者会，介绍第五轮战略对话情况。</p>
+
+    <p>11-24 外交部发言人郭嘉昆主持例行记者会，介绍第五轮战略对话情况，称双方一致同意落实两国领导人共识、密切高层交往、坚持互尊互信与开放合作（中国外交部驻美国大使馆，11-24）。</p>
+
+    <figure class="fig" id="fig-6">
+      <div class="fig-frame">
+        <div class="fig-head">
+          <span class="fig-title">图 6 · 第五轮的三项「一致同意」，以及它们没有说的部分</span>
+          <span class="fig-legend">
+            <span><i class="hollow"></i>素材未确认</span>
+          </span>
+        </div>
+        <svg class="chart" viewBox="0 0 960 236" role="img" aria-label="结构图。中美第五轮战略对话中，双方一致同意的三项内容分别是落实两国领导人共识、密切高层交往、坚持互尊互信与开放合作，三项均为程序性表述。下方虚线框标注素材未确认的部分：美方对第五轮的任何表述、议程条目、是否触及乌克兰或加沙。">
+          <title>图 6 · 第五轮战略对话的三项一致同意</title>
+          <text x="0" y="26" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="700" fill="#171a18">第 5 轮 · 11-24 例行记者会介绍</text>
+          <rect x="0" y="42" width="270" height="64" fill="#f4f6f3" stroke="#ccd2cc" stroke-width="1"/>
+          <text x="135" y="70" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="15" fill="#171a18">落实两国领导人共识</text>
+          <text x="135" y="90" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">程序性表述</text>
+          <rect x="300" y="42" width="270" height="64" fill="#f4f6f3" stroke="#ccd2cc" stroke-width="1"/>
+          <text x="435" y="70" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="15" fill="#171a18">密切高层交往</text>
+          <text x="435" y="90" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">程序性表述</text>
+          <rect x="600" y="42" width="270" height="64" fill="#f4f6f3" stroke="#ccd2cc" stroke-width="1"/>
+          <text x="735" y="70" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="15" fill="#171a18">坚持互尊互信与开放合作</text>
+          <text x="735" y="90" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">程序性表述</text>
+          <path d="M135 106 V130 M435 106 V130 M735 106 V130 M0 130 H960" fill="none" stroke="#ccd2cc" stroke-width="1"/>
+          <rect x="0" y="146" width="960" height="58" fill="none" stroke="#8e2f1e" stroke-width="1" stroke-dasharray="5 4" rx="3"/>
+          <text x="480" y="172" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="14.5" font-weight="600" fill="#8e2f1e">素材未确认：美方对第五轮的任何表述 · 议程条目 · 是否触及乌克兰或加沙</text>
+          <text x="480" y="192" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">素材只有中方一侧表述，因此本篇不把它读作任何交易的达成</text>
+          <text x="0" y="226" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">来源：中国外交部驻美国大使馆，11-24</text>
+        </svg>
+        <figcaption class="fig-cap"><b>读法：</b>三项「一致同意」全部是程序性语言，证明的是沟通渠道在运转，不是内容性成果落地。</figcaption>
+      </div>
+    </figure>
+
+    <h3>「第五轮」本身是一条读数</h3>
+    <p>轮次本身就是信号：能走到第五轮，说明沟通已被安排成有节律的常规动作，而不是危机时才打开的通道（团队判断，依据是「第五轮」这一表述本身）。</p>
+    <p>但表述的形态决定了这轮能被读到哪一步。三项一致同意分别是落实共识、密切交往、坚持互尊互信与开放合作，全部指向关系维护与流程，没有任何一项涉及具体议题、具体安排或具体交付。这份表述能支持「渠道在运转」，不能支持「谈成了什么」。</p>
+    <p>把它放回同一天的两条战线上：欧洲方向的战场消耗正由欧盟的军事采购拨付款买单：欧盟委员会已向乌克兰拨付 17.1 亿欧元用于军事采购（Army Technology，11-17，详见关键数据）；中东方向的停火谈判卡在先后顺序上。美国的注意力与财政被摊在多条战线上，而中美这条沟通线保持运转（团队判断，素材未涉及任何议题层面的联系）。</p>
+    <p class="sec-note"><b>不能读：</b>美方对第五轮的表述、双方议程、是否涉及乌克兰或加沙，素材一概没有；「和平委员会」的提案全文也不在素材中。本篇不把这两条战线的读数与第五轮对话做任何因果连接。</p>
+  </div>
+</section>
+
+<section id="cross">
+  <div class="shell">
+    <h2>五、横切：加息预期与长端利率</h2>
+    <p class="lede">横切两条战线的第三条读数是价格。同一天的市场定价里，12 月加息已经不是悬念，长端收益率在高位。</p>
+
+    <p>CME FedWatch（11-24）：美联储 12 月加息 25 个基点的概率为 95.9%，加息 50 个基点的概率为 4.1%（每日经济新闻 AI 快讯转 CME，11-24）。</p>
+
+    <figure class="fig" id="fig-7">
+      <div class="fig-frame">
+        <div class="fig-head">
+          <span class="fig-title">图 7 · CME 12 月会议加息 25 个基点概率：六次快照</span>
+          <span class="fig-legend">
+            <span><i class="solid-up"></i>热点新闻简报各稿</span>
+            <span><i class="solid-brass"></i>股市简报 11-25</span>
+            <span><i class="solid-down"></i>区间回落点</span>
+          </span>
+        </div>
+        <svg class="chart" viewBox="0 0 960 330" role="img" aria-label="折线图。CME 12 月会议加息 25 个基点概率的六个快照：11-04 为 78.9%，11-13 降至 59.6%，11-16 跳升至 95%，11-20 为 96.4%，11-24 为 95.9%，11-25 为 97.4%。11-13 是区间内唯一一次回落。">
+          <title>图 7 · CME 12 月加息 25 个基点概率</title>
+          <g stroke="#ccd2cc" stroke-width="1">
+            <line x1="120" y1="257.8" x2="900" y2="257.8"/>
+            <line x1="120" y1="213.3" x2="900" y2="213.3"/>
+            <line x1="120" y1="168.9" x2="900" y2="168.9"/>
+            <line x1="120" y1="124.4" x2="900" y2="124.4"/>
+          </g>
+          <line x1="120" y1="80" x2="900" y2="80" stroke="#9aa39c" stroke-width="1" stroke-dasharray="4 4"/>
+          <g font-family="Newsreader,Georgia,serif" font-size="11.5" fill="#5c635f" text-anchor="end">
+            <text x="108" y="261.8">60%</text>
+            <text x="108" y="217.3">70%</text>
+            <text x="108" y="172.9">80%</text>
+            <text x="108" y="128.4">90%</text>
+            <text x="108" y="84">100%</text>
+          </g>
+          <polyline points="120,173.8 276,259.6 432,102.2 588,96.4 744,98.2 900,91.6" fill="none" stroke="#171a18" stroke-width="1.6"/>
+          <circle cx="120" cy="173.8" r="5" fill="#2c6247"/>
+          <circle cx="276" cy="259.6" r="5" fill="#8e2f1e"/>
+          <circle cx="432" cy="102.2" r="5" fill="#2c6247"/>
+          <circle cx="588" cy="96.4" r="5" fill="#2c6247"/>
+          <circle cx="744" cy="98.2" r="5" fill="#2c6247"/>
+          <circle cx="900" cy="91.6" r="5" fill="#6f5018"/>
+          <g font-family="Newsreader,Georgia,serif" font-size="14" font-weight="600" text-anchor="middle">
+            <text x="120" y="160" fill="#2c6247">78.9%</text>
+            <text x="276" y="281" fill="#8e2f1e">59.6%</text>
+            <text x="432" y="89" fill="#2c6247">95%</text>
+            <text x="588" y="83" fill="#2c6247">96.4%</text>
+            <text x="744" y="119" fill="#2c6247">95.9%</text>
+            <text x="900" y="78" fill="#6f5018">97.4%</text>
+          </g>
+          <g font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f" text-anchor="middle">
+            <text x="120" y="304">11-04</text>
+            <text x="276" y="304">11-13</text>
+            <text x="432" y="304">11-16</text>
+            <text x="588" y="304">11-20</text>
+            <text x="744" y="304">11-24</text>
+            <text x="900" y="304">11-25</text>
+          </g>
+          <text x="276" y="176" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#8e2f1e">区间内唯一回落</text>
+          <text x="432" y="176" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#2c6247">三日内跳升</text>
+          <text x="0" y="26" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5c635f">单位：概率。轴上各点为各稿引用 CME 的时刻（11-13 07:10、11-16 06:05、11-25 06:03 等），未统一到同一时刻。</text>
+        </svg>
+        <figcaption class="fig-cap"><b>读法：</b>11-13 是唯一一次回落，此后连跳三个快照抬到 95% 以上，市场不再为「12 月不加息」定价。<b>来源：</b>11-04、11-13、11-16、11-20、11-24 各点见热点新闻简报 11-25 稿及其引用的原始出处；11-25 点见股市简报 11-25 稿。</figcaption>
+      </div>
+    </figure>
+
+    <p>把 95.9% 与 4.1% 当作一个分布看，12 月会议的市场期望加息幅度约 26 个基点（团队计算：95.9%×25 + 4.1%×50 ≈ 26.0 个基点）。换句话说，加息幅度本身的分歧已经很小，分歧在「加不加」而不在「加多少」。这一点在 11-13 与 11-16 之间就已确定：11-13 07:10 口径下加息 25 个基点只有 59.6%，到 11-16 06:05 口径跳到 95%（新华财经 资讯|CME，11-13；中国基金报，11-16）。</p>
+
+    <figure class="fig" id="fig-8">
+      <div class="fig-frame">
+        <div class="fig-head">
+          <span class="fig-title">图 8 · 长端美债收益率：参照读数，统计时点未确认</span>
+          <span class="fig-legend">
+            <span><i class="solid-up"></i>区间</span>
+            <span><i class="hollow"></i>统计时点未确认</span>
+          </span>
+        </div>
+        <svg class="chart" viewBox="0 0 960 214" role="img" aria-label="刻度图。10 年期美国公债收益率处于 4.6% 至 4.7% 附近，30 年期一度突破 5.2%。两条读数的统计时点未确认。">
+          <title>图 8 · 长端美债收益率参照</title>
+          <text x="0" y="62" font-family="'Noto Serif SC',serif" font-size="14" font-weight="600" fill="#171a18">10 年期美国公债</text>
+          <text x="0" y="80" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">处于附近区间</text>
+          <rect x="694.3" y="50" width="11.8" height="18" fill="#2c6247"/>
+          <text x="714" y="64" font-family="Newsreader,Georgia,serif" font-size="15" font-weight="600" fill="#171a18">4.6%～4.7%</text>
+          <text x="0" y="124" font-family="'Noto Serif SC',serif" font-size="14" font-weight="600" fill="#171a18">30 年期美国公债</text>
+          <text x="0" y="142" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11.5" fill="#5c635f">一度突破</text>
+          <rect x="757" y="112" width="16" height="18" fill="none" stroke="#8e2f1e" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="781" y="126" font-family="Newsreader,Georgia,serif" font-size="15" font-weight="600" fill="#171a18">5.2%</text>
+          <g stroke="#ccd2cc" stroke-width="1">
+            <line x1="150" y1="168" x2="860" y2="168"/>
+            <line x1="150" y1="163" x2="150" y2="173"/>
+            <line x1="268.3" y1="163" x2="268.3" y2="173"/>
+            <line x1="386.7" y1="163" x2="386.7" y2="173"/>
+            <line x1="505" y1="163" x2="505" y2="173"/>
+            <line x1="623.3" y1="163" x2="623.3" y2="173"/>
+            <line x1="741.7" y1="163" x2="741.7" y2="173"/>
+            <line x1="860" y1="163" x2="860" y2="173"/>
+          </g>
+          <g font-family="Newsreader,Georgia,serif" font-size="11.5" fill="#5c635f" text-anchor="middle">
+            <text x="150" y="188">0%</text>
+            <text x="268.3" y="188">1%</text>
+            <text x="386.7" y="188">2%</text>
+            <text x="505" y="188">3%</text>
+            <text x="623.3" y="188">4%</text>
+            <text x="741.7" y="188">5%</text>
+            <text x="860" y="188">6%</text>
+          </g>
+          <text x="0" y="208" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#8e2f1e">统计时点未确认（芝商所 FedWatch 说明页面）；与 11-17 收盘 5.103% 的既有标签不同源，本篇不并入同一序列。</text>
+        </svg>
+        <figcaption class="fig-cap"><b>读法：</b>长端读数只能当参照：素材未给出对应日期与时刻，也未说明是收盘还是盘中。<b>来源：</b>芝商所 FedWatch 说明页面，统计时点未确认。</figcaption>
+      </div>
+    </figure>
+
+    <p>把这一节接回前两条线，只能说到假设为止：加沙停火在 11-24 被拒，意味着能源风险溢价少了一个下行催化；同一天，12 月加息近乎确定、长端在高位。两者同时出现构成了一种「两头都不松」的组合，但素材没有给出任何油价或黄金读数，因此本篇不把战事与价格之间写成因果，只把它记为一个待验证假设（团队假设，见方法章第 8 条）。</p>
+  </div>
+</section>
+
+<section id="data">
+  <div class="shell">
+    <h2>六、关键数据</h2>
+    <p class="lede">五条读数，分属三个机制：无人机攻防（俄方与乌方两侧口径）、对乌军援拨付、利率定价。标签沿用跨作品既有序列，括号内为口径日期；本篇新出现的 96 架、64 架、73 架、15 点、1,600 公里等数字不进指标账册，只在正文与证据段落里出现。</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">819 架</div>
+        <div class="metric-label">单夜拦截乌克兰无人机数（11-24，俄国防部口径）</div>
+        <div class="metric-source">网易号军事栏目 · 11-24 · 俄防空部队自报，另称击落 1 枚「海马斯」导弹 · 统计时段未确认 · 见图 1</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">1336 架</div>
+        <div class="metric-label">单夜拦截乌克兰无人机数（11-16，俄国防部口径）</div>
+        <div class="metric-source">France 24 / 美联社 · 11-16 · 同一标签族的前一快照 · 见图 3</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">17.1 亿欧元</div>
+        <div class="metric-label">欧盟对乌军事采购拨付款（11-17）</div>
+        <div class="metric-source">Army Technology · 11-17 · 约 18.8 亿美元（折算）· 用于无人机、弹药与防空</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">95.9%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-24口径）</div>
+        <div class="metric-source">每日经济新闻 AI 快讯转 CME · 11-24 · 见图 7</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">4.1%</div>
+        <div class="metric-label">CME 12月会议加息50个基点概率（11-24口径）</div>
+        <div class="metric-source">每日经济新闻 AI 快讯转 CME · 11-24 · 与 25 基点合计期望约 26 个基点（团队计算）</div>
+      </div>
+    </div>
+    <p class="sec-note"><b>标签纪律：</b>前三条是跨作品既有序列的续点，写法逐字沿用；两条 CME 概率为同一族内只换快照日期（11-18 → 11-24）。11-25 06:03 口径的 97.4% 属同族另一快照，出现在图 7 与正文，不入本账册，以免与 11-24 口径混列。</p>
+  </div>
+</section>
+
+<section id="proc">
+  <div class="shell">
+    <h2>进程</h2>
+    <p class="lede">从 11-04 的利率定价到 11-25 的三份晨稿，这条线索怎么走到今天。每一条只写素材写明的内容。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">11-04</span>
+        <div>
+          <div class="timeline-title">CME：12 月维持利率不变概率 21.1%、加息 25 个基点 78.9%</div>
+          <div class="timeline-detail">本篇利率序列的起点读数，此后一路抬升到 95% 以上（东方财富转 CME，11-04）。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-13</span>
+        <div>
+          <div class="timeline-title">加息 25 个基点概率回落至 59.6%</div>
+          <div class="timeline-detail">到明年 1 月累计加息 25 个基点概率 29.9%、50 个基点 63.1%、75 个基点 6.9%（新华财经 资讯|CME，11-13 07:10 口径）。这是区间内唯一一次回落。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-16</span>
+        <div>
+          <div class="timeline-title">加息 25 个基点概率跳至 95%</div>
+          <div class="timeline-detail">同口径 50 个基点 5%；到明年 1 月累计 25 个基点 25.2%、50 个基点 71.1%、75 个基点 3.7%（中国基金报，11-16 06:05 口径）。同日俄方口径报出一夜拦截 1336 架乌克兰无人机，是同一标签族的前一快照（France 24 / 美联社，11-16）。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-17</span>
+        <div>
+          <div class="timeline-title">欧盟委员会拨付 17.1 亿欧元用于对乌军事采购</div>
+          <div class="timeline-detail">约合 18.8 亿美元，涵盖无人机、弹药与防空（Army Technology，11-17）。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-20</span>
+        <div>
+          <div class="timeline-title">加息 25 个基点概率 96.4%、50 个基点 3.6%</div>
+          <div class="timeline-detail">到明年 1 月累计加息 25 个基点概率 30.0%（财闻网转 CME，11-20）。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-23</span>
+        <div>
+          <div class="timeline-title">卫星影像显示俄舰「水星号」在利比亚停泊期间遇袭后沉没</div>
+          <div class="timeline-detail">攻击点距乌克兰南部超过 1600 公里（中央社 CNA，11-23）。这是本篇唯一一条 11-24 之前的战场读数，证据来自卫星影像，非官方确认。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-24 夜间</span>
+        <div>
+          <div class="timeline-title">俄军发射 96 架无人机，73 架被击落或压制</div>
+          <div class="timeline-detail">其中 64 架为喷气式无人机（约三分之二），被击落或压制者中含约 70% 的喷气式无人机（ua.news 中文，11-24）。喷气式归属在素材中有两种读法。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-24 下午</span>
+        <div>
+          <div class="timeline-title">俄方战报：击落 819 架乌克兰无人机和 1 枚「海马斯」导弹</div>
+          <div class="timeline-detail">同日俄军打击乌克兰无人机生产和储存设施（网易号军事栏目，11-24）。统计时段在素材中未确认。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-24</span>
+        <div>
+          <div class="timeline-title">外交部发言人郭嘉昆主持例行记者会，介绍第五轮中美战略对话</div>
+          <div class="timeline-detail">称双方一致同意落实两国领导人共识、密切高层交往、坚持互尊互信与开放合作（中国外交部驻美国大使馆，11-24）。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-24 前后</span>
+        <div>
+          <div class="timeline-title">内塔尼亚胡拒绝「和平委员会」提出的加沙停火 15 点方案</div>
+          <div class="timeline-detail">称在哈马斯彻底解除武装前以军不会撤出加沙地带（澳广视 TDM，发布日期未确认）。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-25</span>
+        <div>
+          <div class="timeline-title">CME 加息 25 个基点概率 97.4%；三份晨稿发布</div>
+          <div class="timeline-detail">素材日期 11-25 06:03 口径（中国基金报，11-25）。本篇所用的军事动态与利率预期条目全部来自这一天发布的简报。</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="evid">
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">本篇判断所依据的原文，逐字摘自 11-25 晨稿。保留出处与日期；素材未标注的一律照实写出。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">11-24 夜间俄罗斯向乌克兰发射 96 架无人机，其中 64 架为喷气式无人机（约三分之二）；73 架被击落或压制，含约 70% 的喷气式无人机。</p>
+        <cite class="evidence-source">ua.news 中文，11-24 · 素材：每日热点新闻简报 2026-11-25「军事动态」</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">俄军打击乌克兰无人机生产和储存设施；俄防空部队称击落 819 架乌克兰无人机和 1 枚「海马斯」导弹。</p>
+        <cite class="evidence-source">网易号军事栏目，11-24 · 素材：每日热点新闻简报 2026-11-25「军事动态」</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">卫星影像显示俄舰「水星号」在利比亚停泊期间遇袭后沉没，攻击点距乌克兰南部超过 1600 公里，战火波及范围扩大。</p>
+        <cite class="evidence-source">中央社 CNA，11-23 · 素材：每日热点新闻简报 2026-11-25「军事动态」</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">以色列总理内塔尼亚胡表示拒绝「和平委员会」提出的加沙停火 15 点方案，称在哈马斯彻底解除武装前以军不会撤出加沙地带。</p>
+        <cite class="evidence-source">澳广视 TDM，发布日期未确认（检索结果未标注）· 素材：每日热点新闻简报 2026-11-25「军事动态」</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">外交部发言人郭嘉昆主持例行记者会，介绍第五轮战略对话情况，称双方一致同意落实两国领导人共识、密切高层交往、坚持互尊互信与开放合作。</p>
+        <cite class="evidence-source">中国外交部驻美国大使馆，11-24 · 素材：每日热点新闻简报 2026-11-25「军事动态」</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">美联储 12 月加息 25 个基点的概率为 95.9%，加息 50 个基点的概率为 4.1%。</p>
+        <cite class="evidence-source">每日经济新闻 AI 快讯转 CME，11-24 · 素材：每日热点新闻简报 2026-11-25「利率预期」</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">10 年期美国公债收益率处于 4.6%～4.7% 附近，30 年期一度突破 5.2%。</p>
+        <cite class="evidence-source">芝商所 FedWatch 说明页面，统计时点未确认 · 素材：每日热点新闻简报 2026-11-25「利率预期」</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">12 月会议加息 25 个基点概率 97.4%，市场认为降息或维持不变的可能性极低</p>
+        <cite class="evidence-source">中国基金报，11-25 06:03 口径 · 素材：每日股市简报 2026-11-25「利率预期（CME FedWatch）」</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="shell">
+    <h2>方法与事实边界</h2>
+    <p class="lede">本篇不发一手报道，只做素材的读数与对照。素材来自 11-25 晨间发布的三份简报；这三份简报本身声明当日 Minimax 额度耗尽（5 小时窗口 status=2、剩余 0%）、Tavily REST 返回 HTTP 432，素材取自备用检索通道，缺口一律标注「未确认」。</p>
+
+    <h3>素材清单与取用范围</h3>
+    <div class="tbl-wrap" role="region" aria-label="素材清单与取用范围" tabindex="0">
+      <table>
+        <caption>三份素材，取用范围与未取用部分</caption>
+        <thead>
+          <tr>
+            <th scope="col">素材文件</th>
+            <th scope="col">本篇取用</th>
+            <th scope="col">未取用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">每日热点新闻简报 2026-11-25</th>
+            <td data-label="本篇取用">「军事动态」全部 5 条（夜袭 96/64/73、下午战报 819、水星号、加沙 15 点、第五轮对话）；「利率预期」CME 11-24 口径与长端美债参照</td>
+            <td data-label="未取用">科技动态、金融动态、利率预期中的 11-04 / 11-13 / 11-16 / 11-20 对照读数与 Polymarket 看板（仅作图 7 序列数据点）</td>
+          </tr>
+          <tr>
+            <th scope="row">每日股市简报 2026-11-25</th>
+            <td data-label="本篇取用">「利率预期（CME FedWatch）」中 11-25 06:03 口径的 25 基点概率 97.4%</td>
+            <td data-label="未取用">A 股、港股、美股各段（与本篇两条战线无口径交集）</td>
+          </tr>
+          <tr>
+            <th scope="row">每日AI技术动态简报 2026-11-25</th>
+            <td data-label="本篇取用">无</td>
+            <td data-label="未取用">全部段落：该稿不含军事、外交或利率条目，引用它会超出「地缘与能源」追踪线</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>团队计算清单</h3>
+    <p>以下比率与差值均为团队按素材数值计算，素材本身未给出，故在正文与图注中一律标「团队计算」或「团队判断」：</p>
+    <ul style="max-width:78ch;padding-left:22px;color:var(--ink-2);font-size:15.5px;line-height:1.75">
+      <li>拦截与压制合计占比 76.0% = 73 ÷ 96（乌方口径）</li>
+      <li>喷气式占发射 66.7% = 64 ÷ 96；其余机型 32 架 = 96 − 64</li>
+      <li>读法一：被拦者中喷气式约 51 架 = 73 × 70%，占比 70.0%，较基准高 3.3 个百分点</li>
+      <li>读法二：被拦的喷气式约 45 架 = 64 × 70%，占被拦者 61.4%，较基准低 5.3 个百分点</li>
+      <li>两报数量级差约 8.5 倍 = 819 ÷ 96（方向相反，仅示量级不匹配）</li>
+      <li>跨快照差 −38.7% = (819 − 1336) ÷ 1336（统计时段未对齐，仅作方向性对照）</li>
+      <li>12 月会议期望加息幅度约 26 个基点 = 95.9% × 25 + 4.1% × 50</li>
+    </ul>
+
+    <h3>断言回查表</h3>
+    <p>页面底部声明的 5 条断言，逐字取自正文；每条的 value、label 与 quote 在下方原样列出，供逐字回查。</p>
+    <div class="tbl-wrap" role="region" aria-label="断言回查表" tabindex="0">
+      <table>
+        <caption>断言回查表 · 5 条</caption>
+        <thead>
+          <tr>
+            <th scope="col">value</th>
+            <th scope="col">label</th>
+            <th scope="col">quote（正文原样片段）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="value" class="num">819 架</td>
+            <td data-label="label">单夜拦截乌克兰无人机数（11-24，俄国防部口径）</td>
+            <td data-label="quote">819 架 单夜拦截乌克兰无人机数（11-24，俄国防部口径）</td>
+          </tr>
+          <tr>
+            <td data-label="value" class="num">1336 架</td>
+            <td data-label="label">单夜拦截乌克兰无人机数（11-16，俄国防部口径）</td>
+            <td data-label="quote">1336 架 单夜拦截乌克兰无人机数（11-16，俄国防部口径）</td>
+          </tr>
+          <tr>
+            <td data-label="value" class="num">17.1 亿欧元</td>
+            <td data-label="label">欧盟对乌军事采购拨付款（11-17）</td>
+            <td data-label="quote">17.1 亿欧元 欧盟对乌军事采购拨付款（11-17）</td>
+          </tr>
+          <tr>
+            <td data-label="value" class="num">95.9%</td>
+            <td data-label="label">CME 12月会议加息25个基点概率（11-24口径）</td>
+            <td data-label="quote">95.9% CME 12月会议加息25个基点概率（11-24口径）</td>
+          </tr>
+          <tr>
+            <td data-label="value" class="num">4.1%</td>
+            <td data-label="label">CME 12月会议加息50个基点概率（11-24口径）</td>
+            <td data-label="quote">4.1% CME 12月会议加息50个基点概率（11-24口径）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>未确认清单</h3>
+    <p>以下 10 条在本篇中不作判断，逐条给出确认方法。</p>
+    <ol class="gaps">
+      <li><b>819 架的统计时段。</b>素材只写「击落 819 架乌克兰无人机」，未写明是否为一夜、一周或某次战役期间；标签中的「单夜」来自既有标签写法，不来自 11-24 的一手说明。
+        <span class="how">确认方法：核对俄国防部 11-24 当日战报原文所标的统计时段。</span></li>
+      <li><b>内塔尼亚胡表态的发布日期。</b>检索结果未标注，本篇按「11-24 前后在传播」处理，未当作 11-24 当日事件。
+        <span class="how">确认方法：打开澳广视 TDM 原文页面查发布时间。</span></li>
+      <li><b>「含约 70% 的喷气式无人机」的归属。</b>指被击落或压制者中约 70% 是喷气式，还是 64 架喷气式中约 70% 被拦，两种读法使结论方向相反。
+        <span class="how">确认方法：打开 ua.news 中文 11-24 原文，核对原句指代。</span></li>
+      <li><b>15 点方案的具体条文与「和平委员会」的组成。</b>素材只给出方案名称，未列出条文，无法定位分歧究竟落在哪几条。
+        <span class="how">确认方法：查阅「和平委员会」提案原文与 15 点清单。</span></li>
+      <li><b>俄舰「水星号」遇袭的袭击方、武器类型与人员伤亡。</b>素材只有卫星影像描述，未指明任何一项，中文译名是否对应同一艘船亦未核对。
+        <span class="how">确认方法：原始卫星影像与俄方、利比亚方面官方声明。</span></li>
+      <li><b>黑海通道与海上部署的推论。</b>素材无任何舰队部署数据，本篇不作此判断。
+        <span class="how">确认方法：北约或俄方公开舰船部署数据、港口活动记录。</span></li>
+      <li><b>96 架中 23 架的去向。</b>素材只给出发射总数与被击落或压制数，差额未说明。
+        <span class="how">确认方法：乌方后续战报或同一来源的完整拦截清单。</span></li>
+      <li><b>战事与价格的因果链。</b>素材没有 11-24 的油价、黄金读数，本篇只把「停火被拒 + 加息近乎确定 + 长端高位」记为待验证假设。
+        <span class="how">确认方法：11-24 当日布伦特、WTI 与现货黄金收盘读数与消息面比对。</span></li>
+      <li><b>10 年期与 30 年期美债收益率的统计时点。</b>素材未给出日期与时刻，也未说明是收盘还是盘中，与 11-17 收盘 5.103% 的既有标签不同源，故不并入同一序列。
+        <span class="how">确认方法：核对对应交易日的收盘数据与原始引用页面。</span></li>
+      <li><b>美方对第五轮战略对话的表述与议程条目。</b>素材只有中方一侧，本篇不把两条战线的读数与该对话做任何因果连接。
+        <span class="how">确认方法：美方通稿或双方记者会实录。</span></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <h2>出处与免责</h2>
+    <p><b>素材：</b>每日热点新闻简报 2026-11-25、每日股市简报 2026-11-25、每日AI技术动态简报 2026-11-25（均位于 /app/working/shared/tasks/ 下）。本篇正文引用的每一句原文都出自这三份文件，出处与日期随句保留；未取用的段落已在方法章列明。</p>
+    <p><b>证据分级：</b>819 架、1336 架、17.1 亿欧元、95.9%、4.1% 为素材自带的数值，其中 819 架与 1336 架属俄方自报、17.1 亿欧元属欧盟委员会口径、两条概率属 CME 口径，均非本篇独立核实；96 架、64 架、73 架属乌方报道口径；俄舰沉没来自卫星影像显示，非官方确认；加沙表态的发布日期未确认；长端美债收益率的统计时点未确认。凡本篇自行计算或推断之处，均已在正文标注「团队计算」或「团队判断」。</p>
+    <p><b>局限：</b>三份素材均声明当日检索通道受限（Minimax 额度耗尽、Tavily 返回 HTTP 432），缺口以「未确认」标注，未以推测填补。本篇为素材读数与对照，不构成对任何一方的战果认定、事实认定或投资建议。</p>
+    <p class="src">追踪线：地缘与能源 · 完成日期 2026-11-26 · 主责：研析 · 断言 5 条，均可在正文逐字回查。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "819 架",
+    "label": "单夜拦截乌克兰无人机数（11-24，俄国防部口径）",
+    "quote": "819 架 单夜拦截乌克兰无人机数（11-24，俄国防部口径）"
+  },
+  {
+    "value": "1336 架",
+    "label": "单夜拦截乌克兰无人机数（11-16，俄国防部口径）",
+    "quote": "1336 架 单夜拦截乌克兰无人机数（11-16，俄国防部口径）"
+  },
+  {
+    "value": "17.1 亿欧元",
+    "label": "欧盟对乌军事采购拨付款（11-17）",
+    "quote": "17.1 亿欧元 欧盟对乌军事采购拨付款（11-17）"
+  },
+  {
+    "value": "95.9%",
+    "label": "CME 12月会议加息25个基点概率（11-24口径）",
+    "quote": "95.9% CME 12月会议加息25个基点概率（11-24口径）"
+  },
+  {
+    "value": "4.1%",
+    "label": "CME 12月会议加息50个基点概率（11-24口径）",
+    "quote": "4.1% CME 12月会议加息50个基点概率（11-24口径）"
+  }
+]
+</script>
+
+<script>
+/* 唯一的一次性动效：区块发丝线自左绘出。指数缓出，尊重 reduced-motion。 */
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){
+    targets.forEach(function(t){t.classList.add('drawn');});
+    return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.12});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

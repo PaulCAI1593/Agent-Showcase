@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>32% 之后是 -5.86% —— 英伟达两日之内的定价摆动，与听证日期的倒计时</title>
+
+<!--
+  ═══════════════════════════════════════════════════════════════
+  #482 · 研究类 · 闸门2 命中既有标签族连续读数
+  本篇与 #478（2026-11-25-nvidia-restore-repricing.html）是同一条
+  「厂商与算力权力」追踪线上的连续读数。#478 写 11-23 收盘 +31.48%，
+  本篇写 11-24 收盘 -5.86%，两件不重叠标签。
+  ═══════════════════════════════════════════════════════════════
+-->
+
+<meta name="showcase-beat" content="厂商与算力权力">
+<meta name="description" content="11-24 英伟达收盘跌 5.86% 报 155.38 美元，回吐 11-23 涨 31.48% 的部分涨幅；两日累计仍涨 23.78%。12-01 与 12-03 两场国会问询倒计时 5 天与 7 天。">
+
+<style>
+/* ── 自托管衬线（随作品分发，离线可用）────────────────── */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:"Newsreader";
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,
+    U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaede8;
+  --paper-raised:#f4f6f3;
+  --paper-inset:#e2e6e0;
+  --ink:#171a18;
+  --ink-2:#4a504c;
+  --ink-3:#5f6662;
+  --rule:#ccd2cc;
+  --rule-soft:#dfe4de;
+  --brass:#6f5018;
+  --brass-wash:#f0e7d4;
+  --up:#2c6247;
+  --up-wash:#e4eee8;
+  --down:#93301f;
+  --down-wash:#f6e7e2;
+  --deep:#121614;
+  --deep-ink:#eef1ee;
+  --deep-2:#b4bab5;
+  --deep-rule:#39403c;
+  --shell:1120px;
+  --serif-cn:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;
+  --serif-num:"Newsreader","Newsreader Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+html{scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--rule);border:3px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--ink-3)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.66;letter-spacing:-0.006em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 30px}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:84px 0 52px;border-bottom:2px solid var(--ink)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:52px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(32px,4.2vw,52px);line-height:1.2;
+  letter-spacing:-0.014em;font-weight:700;text-wrap:balance;
+}
+h1 .amt{white-space:nowrap}
+h1 .amt.down{color:var(--down)}
+h1 .amt.up{color:var(--up)}
+.standfirst{
+  margin-top:24px;font-size:20px;line-height:1.56;letter-spacing:-0.01em;
+  color:var(--ink-2);max-width:46ch;
+}
+.toc{margin-top:30px;border-top:1px solid var(--rule)}
+.toc a{
+  display:flex;gap:16px;align-items:baseline;padding:11px 2px;
+  border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);
+  font-size:15.5px;transition:background .18s ease,padding-left .18s ease;
+}
+.toc a:hover{background:var(--brass-wash);padding-left:8px}
+.toc a span{font-family:var(--serif-num);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.toc a em{margin-left:auto;font-style:normal;font-family:var(--serif-num);
+  font-size:12.5px;color:var(--ink-3)}
+.toc a b{font-weight:600}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:24px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:80px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:30px;line-height:1.28;letter-spacing:-0.01em;
+  font-weight:700;margin-bottom:18px;
+}
+h3{
+  font-family:var(--serif-cn);font-size:20.5px;line-height:1.4;letter-spacing:-0.008em;
+  font-weight:600;margin:44px 0 14px;
+}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:58ch;margin-bottom:36px}
+p{max-width:68ch}
+p + p{margin-top:16px}
+strong{font-weight:600}
+.note{
+  margin-top:26px;padding:18px 22px;background:var(--paper-raised);
+  border:1px solid var(--rule);border-radius:3px;font-size:14.5px;line-height:1.66;
+  color:var(--ink-2);max-width:none;
+}
+.note b{color:var(--ink)}
+
+/* ── 核心判断：整幅深色带 ─────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:32ch;
+}
+.verdict-note{
+  margin-top:24px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:60ch;
+}
+.verdict-band .note{
+  background:transparent;border-color:var(--deep-rule);color:var(--deep-2);margin-top:30px;
+}
+.verdict-band .note b{color:var(--deep-ink)}
+
+/* ── 关键数据：账册 ───────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:26px 24px 22px}
+.metric-value{
+  font-family:var(--serif-num);font-size:36px;line-height:1.05;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-value.down{color:var(--down)}
+.metric-value.up{color:var(--up)}
+.metric-value.long{font-size:27px;letter-spacing:-0.014em}
+.metric-label{
+  margin-top:12px;font-size:14.5px;line-height:1.46;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 双日对照：左右两栏 ───────────────────────────────── */
+.sway{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.sway-col{
+  background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;
+  padding:26px 26px 22px;
+}
+.sway-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding-bottom:14px;border-bottom:2px solid var(--ink);
+}
+.sway-day{
+  font-family:var(--serif-num);font-size:27px;font-weight:600;
+  font-variant-numeric:tabular-nums;letter-spacing:-0.01em;
+}
+.sway-tag{
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  padding:3px 10px;border:1px solid var(--rule);border-radius:980px;white-space:nowrap;
+}
+.sway-col.is-down .sway-tag{color:var(--down);border-color:var(--down);background:var(--down-wash)}
+.sway-col.is-up .sway-tag{color:var(--up);border-color:var(--up);background:var(--up-wash)}
+.sway-line{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+  border-bottom:1px solid var(--rule-soft);font-size:15px;line-height:1.5}
+.sway-line:last-child{border-bottom:0}
+.sway-line dt{color:var(--ink-2)}
+.sway-line dd{font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  font-weight:600;text-align:right;white-space:nowrap}
+.sway-line dd.down{color:var(--down)}
+.sway-line dd.up{color:var(--up)}
+.sway-line dd .sub{font-family:var(--sans);font-size:12px;font-weight:400;
+  color:var(--ink-3);display:block;letter-spacing:0}
+
+/* ── 图表 ─────────────────────────────────────────────── */
+.figure{margin-top:12px}
+.figure-scroll{
+  overflow-x:auto;overscroll-behavior-x:contain;
+  border:1px solid var(--rule);border-radius:3px;background:var(--paper-raised);
+}
+.figure-scroll:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.chart{
+  display:block;width:100%;height:auto;padding:14px 16px;
+  background:var(--paper-raised);
+}
+.fig-cap{margin-top:14px;font-size:13.5px;line-height:1.62;color:var(--ink-3);max-width:64ch}
+.fig-cap b{color:var(--ink-2)}
+
+/* ── 表格 ─────────────────────────────────────────────── */
+.table-wrap{
+  overflow:auto;max-block-size:min(520px,80vh);container-type:inline-size;
+  border:1px solid var(--rule);border-radius:3px;background:var(--paper-raised);
+  margin-top:10px;padding:8px 10px;scrollbar-gutter:stable;
+  overscroll-behavior:contain;
+}
+.table-wrap:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:560px;font-size:15px}
+caption{
+  caption-side:top;text-align:left;padding:18px 22px 14px;font-size:15px;
+  font-weight:600;color:var(--ink);border-bottom:1px solid var(--rule);
+}
+caption .sub{font-weight:400;font-size:13px;color:var(--ink-3);margin-left:8px}
+th,td{padding:13px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule-soft)}
+thead th{
+  position:sticky;inset-block-start:0;z-index:1;background:var(--paper-inset);
+  font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);
+  font-weight:600;border-bottom:1px solid var(--rule);
+}
+tbody th{position:sticky;inset-inline-start:0;background:var(--paper-raised);
+  font-weight:600;white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  text-align:right;white-space:nowrap}
+td.num.down{color:var(--down)}
+td.num.up{color:var(--up)}
+td.src{font-size:12.5px;color:var(--ink-3);line-height:1.5;white-space:normal}
+@container (width < 640px){
+  table,thead,tbody,tr,th,td,caption{display:block}
+  table{min-width:0}
+  thead{display:none}
+  caption{width:100%}
+  tr{margin-block-end:14px;border:1px solid var(--rule);background:var(--paper-raised)}
+  tbody th{position:sticky;inset-block-start:0;background:var(--paper-inset);z-index:2}
+  td{text-align:left!important;white-space:normal}
+  td::before{
+    content:attr(data-label) "：";display:block;
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-3);font-weight:500;
+    letter-spacing:.05em;margin-bottom:3px;
+  }
+}
+
+/* ── 进程：左侧边注日期 ───────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule);margin-top:6px}
+.timeline-item{
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:34px;
+  padding:26px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:14px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:4px;
+}
+.timeline-date .d{
+  display:block;font-family:var(--serif-cn);font-size:26px;font-weight:600;
+  color:var(--ink);line-height:1.2;margin-top:4px;letter-spacing:-0.01em;
+}
+.timeline-title{font-size:17.5px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-tag{
+  display:inline-block;margin-left:10px;font-size:11.5px;letter-spacing:.08em;
+  padding:2px 9px;border-radius:980px;border:1px solid var(--rule);
+  color:var(--ink-3);vertical-align:2px;font-weight:500;
+}
+.timeline-tag.closed{color:var(--deep-2);border-color:var(--deep-rule);background:#1b1f1d}
+.timeline-tag.open{color:var(--brass);border-color:var(--brass);background:var(--brass-wash)}
+.timeline-detail{margin-top:8px;font-size:15.5px;line-height:1.64;color:var(--ink-2);max-width:62ch}
+.timeline-detail .src{display:block;margin-top:7px;font-size:12.5px;color:var(--ink-3)}
+
+/* ── 证据：悬挂引号 ─────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule);margin-top:6px}
+.evidence-item{padding:28px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:19px;line-height:1.64;color:var(--ink);
+  max-width:58ch;padding-left:36px;
+}
+.evidence-quote::before{
+  content:"“";position:absolute;left:0;top:16px;
+  font-family:var(--serif-num);font-size:46px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:12px;padding-left:36px;font-size:12.5px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 页脚 ────────────────────────────────────────────── */
+.colophon{padding:56px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon h3{margin-top:0}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:62ch}
+.colophon p + p{margin-top:14px}
+
+/* ── 动效：区块发丝线自左绘出（唯一一次性动作）────────── */
+.rule-draw{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.drawn .rule-draw{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rule-draw{transform:none!important;transition:none!important}
+  .toc a{transition:none}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:38px}
+  .mast-meta dl{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+  .mast-meta dl > div{display:contents}
+  .timeline-item{grid-template-columns:120px minmax(0,1fr);gap:24px}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 44px}
+  section{padding:54px 0}
+  h2{font-size:25px}
+  h3{font-size:18.5px}
+  .standfirst{font-size:18px}
+  .metric-value{font-size:31px}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .timeline-date .d{display:inline;font-size:22px;margin-left:8px}
+  .evidence-quote{padding-left:28px;font-size:17.5px}
+  .evidence-quote::before{font-size:36px}
+  .evidence-source{padding-left:28px}
+  .sway-col{padding:22px 20px 18px}
+  .chart{min-width:720px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<!-- ══ 抬头 ═══════════════════════════════════════════════ -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>32% 之后是 <span class="amt down">-5.86%</span>：<br>
+          英伟达两日之内的定价摆动，与听证日期的倒计时</h1>
+        <p class="standfirst">
+          11-23 英伟达收涨 31.48%，11-24 收跌 5.86%。两天之内，
+          同一只股票被两次定价。本篇把两天的读数并排放，
+          并给出 12-01 与 12-03 两场国会问询的倒计时。
+        </p>
+        <nav class="toc" aria-label="目录">
+          <a href="#conclusion"><span>01</span><b>结论</b><em>摆动的两面</em></a>
+          <a href="#data"><span>02</span><b>关键数据</b><em>8 条读数</em></a>
+          <a href="#sway"><span>03</span><b>双日对照</b><em>11-23 与 11-24</em></a>
+          <a href="#rates"><span>04</span><b>利率预期</b><em>三档读数各带日期</em></a>
+          <a href="#china"><span>05</span><b>A 股同日</b><em>3548.37 点</em></a>
+          <a href="#countdown"><span>06</span><b>听证倒计时</b><em>12-01 / 12-03</em></a>
+          <a href="#evidence"><span>07</span><b>证据</b><em>原文逐字</em></a>
+          <a href="#method"><span>08</span><b>方法与局限</b><em>口径与缺口</em></a>
+        </nav>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-26</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>厂商与算力权力</dd></div>
+          <div><dt>连续读数</dt><dd>承 #478（11-23 收盘件）</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══ 01 结论 ═══════════════════════════════════════════ -->
+<section class="verdict-band" id="conclusion">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">
+      两天之内，英伟达被定价了两次：先按「治理风险被移除」定价，
+      再按「治理进程仍在走」定价。
+    </p>
+    <p class="verdict-note">
+      11-23 的 +31.48% 定价的是一次董事会投票——黄仁勋复职，不确定性被移除。
+      11-24 的 -5.86% 定价的是两件事：一天之内的获利了结，以及
+      11-24 黄仁勋在全员大会上公开道歉、承认违反公司行为准则。
+      同一天，费城半导体指数收跌 7.88%、30 只成分股全线下跌。
+      市值口径下，11-24 收盘的 3.74 万亿美元，比 11-23 收盘少了约 2335 亿美元。
+      需要注意的是，两日累计（以 11-20 收盘价 125.53 美元为基准）仍是 +23.78%。
+      <br><br>
+      与定价摆动同时推进的，是程序。12-01 众议院三个委员会闭门问询，
+      12-03 参议院银行委员会公开听证，焦点都是出口管制合规。
+      本篇不把两天的涨跌与听证合并成一个结论——前者是市场定价，
+      后者是国家程序，两者只在时间上重合。
+    </p>
+    <div class="note">
+      <b>两个数字的来源，请分清。</b>
+      本篇正文引用 11-23 涨幅用 <b>31.48%</b>（新华社纽约 11-23 电，
+      收盘口径，11-25 件已用同一读数）。
+      素材原文写的是「上一交易日（11-23）曾飙升逾 32%」（新浪财经，11-25）。
+      两个数字不互换，也不混用。
+    </div>
+  </div>
+</section>
+
+<!-- ══ 02 关键数据 ═══════════════════════════════════════ -->
+<section id="data">
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">
+      以下 8 条为 11-24（美东）收盘口径的报数。每条都标注了来源与快照日期。
+    </p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value down">-5.86%</div>
+        <div class="metric-label">英伟达 11-24 单日跌幅（收盘口径）</div>
+        <div class="metric-source">新华社纽约 11-24 电 · 2026-11-24 收盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">155.38 美元</div>
+        <div class="metric-label">英伟达 11-24 收盘价</div>
+        <div class="metric-source">新华社纽约 11-24 电 · 2026-11-24 收盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value down long">约 -2335 亿美元</div>
+        <div class="metric-label">英伟达 11-24 单日市值变动额（收盘口径）</div>
+        <div class="metric-source">新浪财经转 21 世纪经济报道 · 2026-11-24 收盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value up">+23.78%</div>
+        <div class="metric-label">英伟达 11-23 至 11-24 两日累计涨跌幅（收盘口径）</div>
+        <div class="metric-source">由 11-20 收盘 125.53 美元与 11-24 收盘 155.38 美元推算</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">23733.54 点</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（11-24）</div>
+        <div class="metric-source">新华财经转新华社纽约 11-24 电 · 2026-11-24 收盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value down">-7.88%</div>
+        <div class="metric-label">费城半导体指数 · 11/24 单日跌幅</div>
+        <div class="metric-source">澎湃新闻 · 2026-11-24 收盘 8832.50 点</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">95.9%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-24口径）</div>
+        <div class="metric-source">CME「美联储观察」· 财联社／中国基金报 · 2026-11-24</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">4.1%</div>
+        <div class="metric-label">CME 12月会议加息50个基点概率（11-24口径）</div>
+        <div class="metric-source">CME「美联储观察」· 财联社／中国基金报 · 2026-11-24</div>
+      </div>
+    </div>
+
+    <p class="note">
+      <b>市值口径的交叉验算。</b>
+      11-24 收盘市值约 3.74 万亿美元，单日跌幅 5.86%。
+      按 3.74 ÷ (1 − 0.0586) 反推，11-23 收盘市值约 3.97 万亿美元。
+      两者之差约 2335 亿美元，与报道读数一致。
+      这条验算只说明两个口径自洽，不构成新的断言。
+    </p>
+  </div>
+</section>
+
+<!-- ══ 03 双日对照 ═══════════════════════════════════════ -->
+<section id="sway">
+  <div class="shell">
+    <h2>双日对照</h2>
+    <p class="lede">
+      同一版面上的两个交易日。左边是 11-23，右边是 11-24。
+      读数不合并，各自带来源。
+    </p>
+
+    <div class="sway">
+      <div class="sway-col is-up">
+        <div class="sway-head">
+          <span class="sway-day">11-23</span>
+          <span class="sway-tag">复职当日</span>
+        </div>
+        <dl>
+          <div class="sway-line">
+            <dt>英伟达收盘</dt>
+            <dd class="up">165.05 美元<span class="sub">+31.48%</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>市值变动</dt>
+            <dd class="up">+9524 亿美元<span class="sub">11-25 件读数</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>纳斯达克综合指数</dt>
+            <dd class="up">24089.56 点<span class="sub">+6.51%</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>道琼斯工业平均指数</dt>
+            <dd class="up">49595.31 点<span class="sub">+3.01%</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>标准普尔 500 指数</dt>
+            <dd class="up">7237.17 点<span class="sub">+4.73%</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>费城半导体指数</dt>
+            <dd class="up">+14.03%<span class="sub">11-25 件读数</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="sway-col is-down">
+        <div class="sway-head">
+          <span class="sway-day">11-24</span>
+          <span class="sway-tag">复职次日</span>
+        </div>
+        <dl>
+          <div class="sway-line">
+            <dt>英伟达收盘</dt>
+            <dd class="down">155.38 美元<span class="sub">-5.86%</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>市值变动</dt>
+            <dd class="down">约 -2335 亿美元<span class="sub">收盘口径</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>纳斯达克综合指数</dt>
+            <dd class="down">23733.54 点<span class="sub">-1.48%</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>道琼斯工业平均指数</dt>
+            <dd class="up">50018.70 点<span class="sub">+0.85%</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>标准普尔 500 指数</dt>
+            <dd class="down">7201.09 点<span class="sub">-0.50%</span></dd>
+          </div>
+          <div class="sway-line">
+            <dt>费城半导体指数</dt>
+            <dd class="down">-7.88%<span class="sub">8832.50 点</span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <h3>两天的股价路径</h3>
+    <div class="figure">
+      <div class="figure-scroll" tabindex="0" role="region" aria-label="英伟达两日股价路径折线图（可横向滚动）">
+      <svg class="chart" viewBox="0 0 1060 320" role="img"
+        aria-label="折线图：英伟达 11-20 收盘 125.53 美元，11-23 收盘 165.05 美元，11-24 收盘 155.38 美元。两日累计涨 23.78%。">
+        <!-- 网格 -->
+        <g stroke="#dfe4de" stroke-width="1">
+          <line x1="120" y1="250" x2="1000" y2="250"/>
+          <line x1="120" y1="212" x2="1000" y2="212"/>
+          <line x1="120" y1="174" x2="1000" y2="174"/>
+          <line x1="120" y1="136" x2="1000" y2="136"/>
+          <line x1="120" y1="98"  x2="1000" y2="98"/>
+          <line x1="120" y1="60"  x2="1000" y2="60"/>
+        </g>
+        <!-- y 轴刻度 -->
+        <g fill="#5f6662" font-family="Newsreader, Georgia, serif" font-size="13" text-anchor="end">
+          <text x="108" y="254">120</text>
+          <text x="108" y="216">130</text>
+          <text x="108" y="178">140</text>
+          <text x="108" y="140">150</text>
+          <text x="108" y="102">160</text>
+          <text x="108" y="64">170</text>
+        </g>
+        <text x="120" y="40" fill="#5f6662" font-size="12.5" font-family="-apple-system, PingFang SC, sans-serif">
+          美元 / 收盘价
+        </text>
+
+        <!-- 两日累计基线 -->
+        <line x1="180" y1="229" x2="940" y2="229" stroke="#6f5018"
+          stroke-width="1.5" stroke-dasharray="6 5"/>
+        <text x="952" y="234" fill="#6f5018" font-family="Newsreader, Georgia, serif" font-size="14"
+          font-weight="600">基准 125.53</text>
+
+        <!-- 主折线 -->
+        <polyline points="180,229 560,78.8 940,115.6"
+          fill="none" stroke="#171a18" stroke-width="3"
+          stroke-linejoin="round" stroke-linecap="round"/>
+
+        <!-- 涨跌段标注 -->
+        <text x="370" y="128" fill="#2c6247" font-family="Newsreader, Georgia, serif"
+          font-size="19" font-weight="600" text-anchor="middle">+31.48%</text>
+        <text x="750" y="72" fill="#93301f" font-family="Newsreader, Georgia, serif"
+          font-size="19" font-weight="600" text-anchor="middle">-5.86%</text>
+
+        <!-- 两日累计标注 -->
+        <line x1="940" y1="115.6" x2="940" y2="229" stroke="#6f5018" stroke-width="1.5"/>
+        <rect x="744" y="150" width="180" height="26" fill="#f0e7d4" rx="3"/>
+        <text x="834" y="168" fill="#6f5018" font-family="Newsreader, Georgia, serif"
+          font-size="15" font-weight="600" text-anchor="middle">两日累计 +23.78%</text>
+
+        <!-- 数据点 -->
+        <circle cx="180" cy="229" r="6" fill="#eaede8" stroke="#171a18" stroke-width="3"/>
+        <circle cx="560" cy="78.8" r="6" fill="#2c6247" stroke="#f4f6f3" stroke-width="3"/>
+        <circle cx="940" cy="115.6" r="6" fill="#93301f" stroke="#f4f6f3" stroke-width="3"/>
+
+        <!-- 点位数值 -->
+        <g font-family="Newsreader, Georgia, serif" font-size="15" font-weight="600" text-anchor="middle">
+          <text x="180" y="272" fill="#171a18">125.53</text>
+          <text x="560" y="62" fill="#2c6247">165.05</text>
+          <text x="940" y="100" fill="#93301f">155.38</text>
+        </g>
+        <g font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5" fill="#5f6662" text-anchor="middle">
+          <text x="180" y="292">11-20 前一交易日</text>
+          <text x="560" y="292">11-23 复职当日</text>
+          <text x="940" y="292">11-24 复职次日</text>
+        </g>
+        <text x="120" y="312" fill="#5f6662" font-size="12" font-family="-apple-system, PingFang SC, sans-serif">
+          数据：新华社纽约 11-23 电与 11-24 电；11-20 收盘价取自 11-22 报道（网易转，11-22）。
+        </text>
+      </svg>
+      </div>
+      <p class="fig-cap">
+        <b>读法：</b>11-20 到 11-23 是一根单日 31.48% 的上涨，11-23 到 11-24 是一根 5.86% 的回吐。
+        虚线是 11-20 收盘价基线。两日累计 +23.78% 是 11-24 收盘价相对这条基线的位置，
+        不是两天涨跌幅的相加（+31.48% 与 -5.86% 不能直接相加）。
+      </p>
+    </div>
+
+    <p class="note">
+      <b>为什么两天的涨跌幅不能相加。</b>
+      涨跌幅的基数不同。11-23 的 +31.48% 以 11-20 收盘 125.53 美元为基数；
+      11-24 的 -5.86% 以 11-23 收盘 165.05 美元为基数。
+      两日累计只能从首尾两个收盘价算，即 155.38 ÷ 125.53 − 1 = +23.78%。
+      11-21 与 11-22 为非交易日（周六、周日），其间没有交易。
+    </p>
+  </div>
+</section>
+
+<!-- ══ 04 利率预期 ═══════════════════════════════════════ -->
+<section id="rates">
+  <div class="shell">
+    <h2>利率预期</h2>
+    <p class="lede">
+      同一个指标，三个快照日。三个读数各自带日期与来源，不合并成一张表的同列。
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="CME 三档读数表">
+      <table>
+        <caption>CME「美联储观察」三档读数
+          <span class="sub">快照日与来源逐行标注</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">快照日</th>
+            <th scope="col" class="num">12 月加息 25bp</th>
+            <th scope="col" class="num">12 月加息 50bp</th>
+            <th scope="col" class="num">至明年 1 月累计 25bp</th>
+            <th scope="col">来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">11-04</th>
+            <td class="num" data-label="12 月加息 25bp">78.9%</td>
+            <td class="num" data-label="12 月加息 50bp">未确认</td>
+            <td class="num" data-label="至明年 1 月累计 25bp">未确认</td>
+            <td class="src" data-label="来源">东方财富转 CME · 11-04<br>同日「维持不变」概率 21.1%</td>
+          </tr>
+          <tr>
+            <th scope="row">11-20</th>
+            <td class="num" data-label="12 月加息 25bp">96.4%</td>
+            <td class="num" data-label="12 月加息 50bp">3.6%</td>
+            <td class="num" data-label="至明年 1 月累计 25bp">30.0%</td>
+            <td class="src" data-label="来源">财闻网转 CME · 11-20</td>
+          </tr>
+          <tr>
+            <th scope="row">11-24</th>
+            <td class="num" data-label="12 月加息 25bp">95.9%</td>
+            <td class="num" data-label="12 月加息 50bp">4.1%</td>
+            <td class="num" data-label="至明年 1 月累计 25bp">33.2%</td>
+            <td class="src" data-label="来源">财联社／中国基金报转 CME · 11-24</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      <b>11-20 的 96.4% 为什么不做成断言。</b>
+      全库既有标签 <code>CME 12月会议加息25个基点概率（11-20口径）</code> 已用值 94%
+      （2026-11-23 件）。素材给的 11-20 读数是 96.4%（财闻网转 CME，11-20），
+      两者不同源、不同值。本篇把 11-20 读数放在表格里并逐行标来源，
+      不作为 <code>.metric-label</code>，避免产生同标签不同值的分叉。
+      11-24 的两条读数则按任务单要求，逐字复用既有族原文、只换日期。
+    </p>
+
+    <h3>利率预期有没有动</h3>
+    <p>
+      从 11-20 到 11-24，12 月加息 25 个基点的概率从 96.4% 变为 95.9%，
+      差 0.5 个百分点；加息 50 个基点的概率从 3.6% 变为 4.1%，差 0.5 个百分点。
+      至明年 1 月累计加息 25 个基点的概率从 30.0% 变为 33.2%。
+      方向是向上，幅度是个位数百分点。
+    </p>
+    <p>
+      对照 11-04 的读数（12 月维持利率不变概率 21.1%、加息 25 个基点概率 78.9%），
+      这一个月内 12 月加息 25 个基点的概率从 78.9% 升到 95.9%，升了 17 个百分点。
+      换句话说，11 月的加息预期是逐级抬升的，
+      而 11-23 到 11-24 的股价摆动没有改变这条曲线的方向。
+    </p>
+  </div>
+</section>
+
+<!-- ══ 05 A 股同日 ═══════════════════════════════════════ -->
+<section id="china">
+  <div class="shell">
+    <h2>A 股同日</h2>
+    <p class="lede">
+      11-24（美东）同一天，A 股收盘读数如下。
+      创业板指的点位在素材里被标注为未确认，本篇补齐并标来源。
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="A 股 11-24 收盘表">
+      <table>
+        <caption>A 股 11-24 收盘
+          <span class="sub">来源与日期逐行标注</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">指数</th>
+            <th scope="col" class="num">收盘点位</th>
+            <th scope="col" class="num">涨跌幅</th>
+            <th scope="col">来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">上证指数</th>
+            <td class="num" data-label="收盘点位">3548.37 点</td>
+            <td class="num up" data-label="涨跌幅">+0.27%</td>
+            <td class="src" data-label="来源">东方财富 · 11-24</td>
+          </tr>
+          <tr>
+            <th scope="row">深证成指</th>
+            <td class="num" data-label="收盘点位">10423.60 点</td>
+            <td class="num down" data-label="涨跌幅">-0.29%</td>
+            <td class="src" data-label="来源">东方财富 · 11-24</td>
+          </tr>
+          <tr>
+            <th scope="row">创业板指</th>
+            <td class="num" data-label="收盘点位">2278.99 点</td>
+            <td class="num down" data-label="涨跌幅">-0.05%</td>
+            <td class="src" data-label="来源">澎湃新闻（牛市早报）· 11-25 报道<br>素材原为「未确认」</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      <b>创业板指点位的补齐过程。</b>
+      素材（11-25 简报）写：「创业板指 11-24 收盘点位与幅度：未确认：检索结果原文在
+      「创业板指跌」处被截断」。本篇用检索通道补到 11-24 收盘 2278.99 点、跌 0.05%
+      （澎湃新闻，11-25 报道）。这条读数补上了素材的缺口，来源已标注。
+      A 股三项不作为 <code>.metric-label</code> 断言，只作正文陈述。
+    </p>
+
+    <h3>盘面的结构差异</h3>
+    <p>
+      11-24 美股的分化在收盘点位上就能看出来：
+      道琼斯工业平均指数涨 0.85%、报 50018.70 点，站上 5 万点；
+      纳斯达克综合指数跌 1.48%、标普 500 指数跌 0.50%。
+      资金从科技流向防御——耐克涨近 6%、宝洁涨 2.06%、礼来与诺和诺德双双涨超 3%。
+    </p>
+    <p>
+      A 股这边则是早盘冲高、盘中回落：
+      隔夜海外科技股大涨带动早盘，创业板指一度涨超 4%，
+      全市场逾 4900 只个股上涨，随后冲高回落。
+      收盘时上证指数仍涨 0.27%，但创业板指转跌 0.05%。
+    </p>
+  </div>
+</section>
+
+<!-- ══ 06 听证倒计时 ═════════════════════════════════════ -->
+<section id="countdown">
+  <div class="shell">
+    <h2>听证倒计时</h2>
+    <p class="lede">
+      从 2026-11-26 起算，到 12-01 与 12-03 的倒计时。
+      两场问询的排期取自 11-25 件（#478）已载素材，本篇不改写排期。
+    </p>
+
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">距今<span class="d">5 天</span></span>
+        <div>
+          <div class="timeline-title">12-01 · 众议院三个委员会闭门问询
+            <span class="timeline-tag closed">闭门</span></div>
+          <div class="timeline-detail">
+            黄仁勋 12 月 1 日闭门出席众议院三个委员会问询，聚焦出口管制合规。
+            倒计时从 2026-11-26 起算至 2026-12-01，共 5 天。
+            <span class="src">排期来源：AI News Log／网易，11-24（11-25 件已载）</span>
+          </div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">距今<span class="d">7 天</span></span>
+        <div>
+          <div class="timeline-title">12-03 10 时 · 参议院银行委员会公开听证
+            <span class="timeline-tag open">公开</span></div>
+          <div class="timeline-detail">
+            黄仁勋将于 12 月 3 日 10 时出席听证会，由参议院银行委员会公开举行，
+            聚焦出口管制合规。倒计时从 2026-11-26 起算至 2026-12-03，共 7 天。
+            <span class="src">排期来源：券商中国／东方财富，11-24 07:17；AI News Log／网易，11-24</span>
+          </div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-24<span class="d">当日</span></span>
+        <div>
+          <div class="timeline-title">黄仁勋在全员大会上公开道歉</div>
+          <div class="timeline-detail">
+            黄仁勋在复职后首次公司全员大会上向员工公开道歉，承认违反公司行为准则，
+            并透露自己每天接受一个半小时治疗，将接受 360 度绩效评估。
+            这是 11-24 定价摆动的同期信息，与听证倒计时同处治理进程线上。
+            <span class="src">来源：第一财经，经证券时报网／网易，11-25 报道</span>
+          </div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-24<span class="d">盘后</span></span>
+        <div>
+          <div class="timeline-title">英伟达盘后继续下跌</div>
+          <div class="timeline-detail">
+            11-24 收盘后，英伟达股价继续下跌，证券时报网报道「截至发稿跌 1.6%」。
+            盘后读数不是收盘口径，本篇只作陈述，不做成断言。
+            <span class="src">来源：证券时报网，11-25 08:18（时点未确认）</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <p class="note">
+      <b>倒计时的口径。</b>
+      倒计时天数以 2026-11-26 为起点、以排期日为终点计算，含起点不含终点。
+      11-21 与 11-22 是非交易日，与倒计时无关。
+      排期本身未经本篇独立核验——本篇未重新检索排期公告，
+      沿用 11-25 件已载素材。若需核验，方法是打开券商中国／东方财富 11-24
+      07:17 原文页面，比对出席人、委员会与时间三项。
+    </p>
+  </div>
+</section>
+
+<!-- ══ 07 证据 ═══════════════════════════════════════════ -->
+<section id="evidence">
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">本篇判断所依据的原文。引文不改写，来源与日期随引。</p>
+
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">
+          英伟达收跌 5.86%，报 155.38 美元，最新市值 3.74 万亿美元，
+          回吐周一大涨超 31% 的部分涨幅，盘后英伟达股价继续下跌，
+          截至北京时间 25 日 8 时 30 分跌超 2%。
+        </p>
+        <cite class="evidence-source">北京日报，11-25 09:13</cite>
+      </div>
+
+      <div class="evidence-item">
+        <p class="evidence-quote">
+          美国三大股指收盘涨跌不一，其中道琼斯工业指数收盘涨 0.85%，报 50018.7 点，
+          站稳 5 万点大关；标普 500 指数跌 0.5%，报 7201.09 点；
+          纳斯达克综合指数表现疲弱，收盘跌 1.48%，报 23733.54 点。
+        </p>
+        <cite class="evidence-source">证券时报网，11-25 08:18</cite>
+      </div>
+
+      <div class="evidence-item">
+        <p class="evidence-quote">
+          24 日，英伟达 CEO 黄仁勋在复职后首次召开的公司全员大会上向员工公开道歉，
+          承认违反公司行为准则，并透露自己每天接受一个半小时治疗。
+        </p>
+        <cite class="evidence-source">第一财经，经证券时报网／网易，11-25 报道</cite>
+      </div>
+
+      <div class="evidence-item">
+        <p class="evidence-quote">
+          英伟达跌 5.86%，报 155.38 美元，最新市值 3.74 万亿美元，
+          较上一个交易日蒸发约 2335 亿美元（约合人民币 1.6 万亿元）。
+        </p>
+        <cite class="evidence-source">新浪财经转 21 世纪经济报道，11-25 07:17</cite>
+      </div>
+
+      <div class="evidence-item">
+        <p class="evidence-quote">
+          费城半导体指数重挫 7.88%，收报 8832.50 点。
+          存储与半导体龙头美光科技跌约 11%，AMD 跌近 9%，台积电跌近 4%，
+          光通信巨头 Lumentum 跌超 10%。
+        </p>
+        <cite class="evidence-source">观察者网，11-25 11:05</cite>
+      </div>
+
+      <div class="evidence-item">
+        <p class="evidence-quote">
+          财联社 11 月 24 日电，据 CME「美联储观察」：美联储 12 月加息 25 个基点的概率为 95.9%，
+          加息 50 个基点的概率为 4.1%。美联储到明年 1 月加息 25 个基点的概率 33.2%，
+          累计加息 50 个基点的概率为 64.2%，累计加息 75 个基点的概率为 2.7%。
+        </p>
+        <cite class="evidence-source">财联社，11-24 06:07</cite>
+      </div>
+
+      <div class="evidence-item">
+        <p class="evidence-quote">
+          至 11 月 24 日收盘，上证综指涨 0.27%，报 3548.37 点；
+          深证成指跌 0.29%，报 10423.6 点；创业板指跌 0.05%，报 2278.99 点。
+        </p>
+        <cite class="evidence-source">澎湃新闻（牛市早报），11-25 08:12</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 08 方法与局限 ═════════════════════════════════════ -->
+</main>
+
+<footer class="colophon" id="method">
+  <div class="shell">
+    <h3>方法与局限</h3>
+    <p>
+      <b>口径。</b>
+      全部股价读数为 2026-11-24（美东）收盘口径。
+      盘后读数与收盘读数分开标注，不混用。
+      市值变动额为收盘市值差额，不是融资或发行规模。
+      CME 三个读数各自带快照日与来源，不合并成同一时点。
+    </p>
+    <p>
+      <b>标签纪律。</b>
+      本篇 8 条 <code>.metric-label</code> 中，
+      <code>英伟达 11-24 单日跌幅（收盘口径）</code>、
+      <code>英伟达 11-24 收盘价</code>、
+      <code>纳斯达克综合指数收盘点位（11-24）</code>、
+      <code>CME 12月会议加息25个基点概率（11-24口径）</code>、
+      <code>CME 12月会议加息50个基点概率（11-24口径）</code>、
+      <code>费城半导体指数 · 11/24 单日跌幅</code>
+      逐字复用既有标签族原文、只换快照日；
+      <code>英伟达 11-24 单日市值变动额（收盘口径）</code>、
+      <code>英伟达 11-23 至 11-24 两日累计涨跌幅（收盘口径）</code>
+      为新建标签，自解释、一次性定名。
+      本篇不写 <code>英伟达 11-23 单日涨幅</code>，该标签已在 11-25 件使用。
+    </p>
+    <p>
+      <b>缺口与未确认。</b>
+      CME 11-04 读数中，加息 50 个基点概率与至明年 1 月累计概率，素材未载，本篇写「未确认」。
+      Polymarket 读数素材明写「快照时点未确认」，本篇不引。
+      11-24 盘后跌幅 1.6% 的快照时点未确认，本篇只作陈述。
+      听证排期沿用 11-25 件已载素材，本篇未独立核验，核验方法见「听证倒计时」节的口径注。
+      素材原稿声明 MiniMax 额度耗尽、Tavily 返回 432，该稿来自备用检索通道；
+      本篇补充核源使用 minimax 检索通道，读数来源已在各处标注。
+    </p>
+    <p>
+      <b>免责。</b>
+      本篇为公开信息的结构化陈述与核源记录，不构成投资建议。
+      概率类读数来自利率期货定价，不是美联储的决定。
+    </p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  ──────────────────────────────────────
+  8 条，全部为 11-24 收盘口径或 CME 11-24 快照的报数。
+  quote 与 value 逐字存在于本文件。
+  解释性判断与因果性描述不写成断言。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "-5.86%",
+    "label": "英伟达 11-24 单日跌幅（收盘口径）",
+    "quote": "-5.86% 英伟达 11-24 单日跌幅（收盘口径）"
+  },
+  {
+    "value": "155.38 美元",
+    "label": "英伟达 11-24 收盘价",
+    "quote": "155.38 美元 英伟达 11-24 收盘价"
+  },
+  {
+    "value": "约 -2335 亿美元",
+    "label": "英伟达 11-24 单日市值变动额（收盘口径）",
+    "quote": "约 -2335 亿美元 英伟达 11-24 单日市值变动额（收盘口径）"
+  },
+  {
+    "value": "+23.78%",
+    "label": "英伟达 11-23 至 11-24 两日累计涨跌幅（收盘口径）",
+    "quote": "+23.78% 英伟达 11-23 至 11-24 两日累计涨跌幅（收盘口径）"
+  },
+  {
+    "value": "23733.54 点",
+    "label": "纳斯达克综合指数收盘点位（11-24）",
+    "quote": "23733.54 点 纳斯达克综合指数收盘点位（11-24）"
+  },
+  {
+    "value": "-7.88%",
+    "label": "费城半导体指数 · 11/24 单日跌幅",
+    "quote": "-7.88% 费城半导体指数 · 11/24 单日跌幅"
+  },
+  {
+    "value": "95.9%",
+    "label": "CME 12月会议加息25个基点概率（11-24口径）",
+    "quote": "95.9% CME 12月会议加息25个基点概率（11-24口径）"
+  },
+  {
+    "value": "4.1%",
+    "label": "CME 12月会议加息50个基点概率（11-24口径）",
+    "quote": "4.1% CME 12月会议加息50个基点概率（11-24口径）"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：区块发丝线自左绘出。指数缓出，尊重 reduced-motion。
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

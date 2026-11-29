@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>内存的账单 —— AI 挤占存储产能之后，黑五货架先知道</title>
+<meta name="showcase-beat" content="成本与普惠">
+<meta name="description" content="你拿起一部黑五降价的手机，它的内存一年涨了10倍；产能被AI订到2029年；账单最后传到你手上。">
+<meta name="author" content="创艺 · 智囊团">
+<link rel="stylesheet" href="../../../assets/vendor/fonts/noto-serif-sc.css">
+<style>
+/* ==========================================================================
+   内存的账单 · style
+   世界观：黑五卖场夜场 + 热敏小票。夜场底、价签黄、账单红、小票纸。
+   ========================================================================== */
+:root{
+  --night:#0B0B0D;
+  --night-2:#131317;
+  --night-3:#1B1B21;
+  --line:#2E2E36;
+  --line-2:#3D3D47;
+
+  --paper:#F3EEE2;
+  --paper-2:#E7E0D0;
+  --ink:#16161A;
+  --ink-2:#4A4740;
+
+  --tag:#FFD400;
+  --rise:#FF6A4D;
+  --rise-ink:#B3301C;
+  --drop:#4FE0A6;
+  --drop-ink:#146B4A;
+
+  --dim:#A9A49B;
+  --dim-2:#8A857D;
+
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",STSong,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --maxw:1120px;
+  --gut:clamp(1.1rem,4vw,2.5rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--night);
+  color:var(--paper);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.7;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+::selection{background:var(--tag);color:var(--ink)}
+
+:focus-visible{
+  outline:3px solid var(--tag);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+
+/* ---------- 顶栏 ---------- */
+.masthead{
+  border-bottom:1px solid var(--line);
+  background:var(--night-2);
+}
+.masthead .wrap{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  padding-top:.7rem;padding-bottom:.7rem;flex-wrap:wrap;
+}
+.mast-title{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--paper)}
+.mast-meta{font-family:var(--mono);font-size:12.5px;color:var(--dim-2)}
+
+/* ---------- 章节 ---------- */
+.act{padding:72px 24px;border-top:1px solid var(--line)}
+.act:first-of-type{border-top:0}
+.act.alt{background:var(--night-2)}
+
+h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(2.3rem,7.2vw,4.4rem);
+  line-height:1.08;letter-spacing:-.02em;
+  margin:0 0 1.1rem;color:var(--paper);
+  text-wrap:balance;
+}
+h2{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.55rem,4.2vw,2.5rem);
+  line-height:1.24;letter-spacing:-.015em;
+  margin:0 0 .85rem;color:var(--paper);
+  text-wrap:balance;
+}
+h3{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.1rem,2.6vw,1.35rem);
+  line-height:1.4;margin:0 0 .5rem;color:var(--paper);
+}
+p{margin:0 0 1rem;max-width:66ch}
+.lead{font-size:clamp(1.02rem,2.2vw,1.2rem);color:var(--dim);max-width:52ch}
+.small{font-size:13.5px;line-height:1.65;color:var(--dim-2);max-width:60ch}
+.mono{font-family:var(--mono)}
+
+.hint{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--mono);font-size:13px;color:var(--tag);
+  margin:.4rem 0 0;
+}
+.hint svg{width:26px;height:10px;flex:none}
+
+/* ---------- 首屏 ---------- */
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:clamp(1.5rem,4vw,3.5rem);align-items:center;
+}
+.stage{
+  position:relative;
+  min-height:clamp(330px,44vw,500px);
+}
+.phone{
+  position:absolute;left:0;top:4%;
+  width:clamp(146px,19vw,224px);
+  aspect-ratio:9/19;
+  border:2px solid var(--line-2);
+  border-radius:22px;
+  background:var(--night-3);
+  transform:rotate(-7deg);
+  overflow:hidden;
+}
+.phone::before{
+  content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);
+  width:36%;height:8px;border-radius:6px;background:var(--night);
+}
+.phone-screen{
+  position:absolute;inset:16px 8px 10px;
+  border-radius:14px;background:#0E0E12;
+  border:1px solid var(--line);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:14px;
+}
+.phone-screen span{
+  font-family:var(--mono);font-size:12.5px;color:var(--dim-2);letter-spacing:.06em;
+}
+
+/* 价签（可翻） */
+.tag{
+  position:absolute;right:0;bottom:4%;
+  width:clamp(232px,31vw,352px);
+  padding:0;border:0;background:none;cursor:pointer;
+  font:inherit;color:inherit;
+  perspective:1100px;
+  text-align:left;
+}
+.tag-inner{
+  position:relative;display:block;
+  transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.22,.72,.16,1);
+}
+.tag.flipped .tag-inner{transform:rotateY(180deg)}
+.tag-face{
+  display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--tag);color:var(--ink);
+  padding:1.05rem 1.15rem 1.15rem;
+  border-radius:4px;
+  box-shadow:0 18px 34px -14px rgba(0,0,0,.85), 0 2px 0 rgba(0,0,0,.35);
+  position:relative;
+}
+.tag-face::before{
+  content:"";position:absolute;left:1.15rem;top:.62rem;
+  width:15px;height:15px;border-radius:50%;
+  background:var(--night);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35);
+}
+.tag-back{transform:rotateY(180deg);background:var(--paper-2)}
+.tag-hole-pad{height:1.15rem}
+.tag-brand{
+  font-family:var(--mono);font-size:12.5px;font-weight:700;
+  letter-spacing:.22em;color:var(--ink);display:block;
+}
+.tag-item{font-size:13.5px;color:#3A3833;margin-top:.15rem;display:block}
+.tag-price{display:flex;align-items:baseline;gap:.7rem;margin-top:.5rem;flex-wrap:wrap}
+.tag-price s{font-family:var(--mono);font-size:16px;color:#4A3D00}
+.tag-price b{
+  font-family:var(--mono);font-size:clamp(2rem,5.4vw,2.9rem);
+  font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--ink);
+}
+.tag-save{
+  display:inline-block;margin-top:.5rem;
+  background:var(--rise-ink);color:#FFF3EE;
+  font-family:var(--mono);font-size:14px;font-weight:700;
+  padding:.16rem .55rem;border-radius:3px;
+}
+.barcode{display:block;width:100%;height:38px;margin-top:.85rem;fill:var(--ink)}
+.tag-note{font-family:var(--mono);font-size:12px;color:#57534B;margin-top:.5rem;display:block}
+.tag-back .tag-big{
+  font-family:var(--mono);font-size:clamp(2.2rem,6vw,3.2rem);
+  font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--rise-ink);
+  margin-top:.45rem;display:block;
+}
+.tag-back .tag-sub{font-size:14.5px;color:var(--ink);margin-top:.5rem;line-height:1.55;display:block}
+.tag-flip-cue{
+  display:block;margin-top:.9rem;font-family:var(--mono);font-size:12.5px;
+  color:var(--dim-2);text-align:right;
+}
+
+/* ---------- 断言读数条 ---------- */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:1rem;margin-top:1.9rem;
+  border-top:1px solid var(--line);padding-top:1.2rem;
+}
+.metric{display:flex;flex-direction:column;gap:.35rem}
+.metric-value{
+  font-family:var(--mono);font-size:clamp(1.6rem,4vw,2.1rem);font-weight:700;
+  letter-spacing:-.03em;line-height:1;color:var(--tag);
+}
+.metric-label{font-size:13px;line-height:1.62;color:var(--dim);max-width:44ch}
+.metric-source{font-family:var(--mono);font-size:12px;color:var(--dim-2);line-height:1.55}
+
+/* ---------- 年份滑块 + 曲线 ---------- */
+.index-head{
+  display:flex;align-items:flex-end;gap:clamp(1rem,3vw,2.4rem);
+  flex-wrap:wrap;margin-bottom:1.4rem;
+}
+.idx-read{display:flex;flex-direction:column;gap:.2rem}
+.idx-mult{
+  font-family:var(--mono);font-size:clamp(3rem,11vw,5.6rem);font-weight:700;
+  letter-spacing:-.04em;line-height:.92;color:var(--tag);
+}
+.idx-sub{font-family:var(--mono);font-size:14px;color:var(--dim)}
+.idx-date{font-family:var(--mono);font-size:15px;color:var(--paper);font-weight:600}
+
+.chart{
+  position:relative;width:100%;aspect-ratio:640/300;padding:12px;
+  background:var(--night-3);border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;
+}
+.chart-in{position:relative;width:100%;height:100%}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grid-line{stroke:var(--line);stroke-width:1}
+.curve{fill:none;stroke:var(--tag);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.curve-area{fill:var(--tag);fill-opacity:.13}
+.play{stroke:var(--paper);stroke-width:1.5;stroke-dasharray:5 5}
+.dot{fill:var(--night);stroke:var(--tag);stroke-width:4}
+.chip{
+  position:absolute;transform:translate(-50%,-165%);
+  background:var(--paper);color:var(--ink);
+  font-family:var(--mono);font-size:13px;font-weight:700;
+  padding:.14rem .5rem;border-radius:4px;white-space:nowrap;
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.8);
+  pointer-events:none;
+}
+.anchor{
+  position:absolute;font-family:var(--mono);font-size:12.5px;
+  color:var(--dim);background:rgba(11,11,13,.9);
+  padding:.16rem .45rem;border-radius:4px;white-space:nowrap;
+  border:1px solid var(--line);
+}
+.anchor.now{color:var(--tag);border-color:#6A5B12}
+
+.slider-row{
+  display:flex;align-items:center;gap:1rem;margin-top:1.1rem;flex-wrap:wrap;
+}
+.slider-row label{font-family:var(--mono);font-size:13px;color:var(--dim);flex:none}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  flex:1 1 220px;min-width:180px;height:34px;background:transparent;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:6px;border-radius:4px;background:var(--line-2);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--tag);border:3px solid var(--night);
+  box-shadow:0 0 0 2px var(--tag),0 6px 14px -6px rgba(0,0,0,.9);
+  margin-top:-10px;
+}
+input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:var(--line-2)}
+input[type=range]::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;background:var(--tag);
+  border:3px solid var(--night);box-shadow:0 0 0 2px var(--tag);
+}
+
+/* ---------- 四张价签（翻转） ---------- */
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:clamp(.7rem,2vw,1.2rem);margin-top:1.8rem;
+}
+.card{perspective:1000px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.card-inner{
+  position:relative;display:block;aspect-ratio:3/4;
+  transform-style:preserve-3d;
+  transition:transform .58s cubic-bezier(.22,.72,.16,1);
+}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:8px;padding:.9rem .95rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 16px 30px -18px rgba(0,0,0,.9);
+}
+.card-front{
+  background:var(--paper);color:var(--ink);
+  border:1px solid var(--paper-2);
+}
+.card-front .co{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.15rem,3.4vw,1.5rem);line-height:1.2;letter-spacing:-.01em;
+}
+.card-front .st{
+  font-family:var(--mono);font-size:13px;font-weight:700;
+  background:var(--rise-ink);color:#FFF3EE;
+  align-self:flex-start;padding:.16rem .5rem;border-radius:3px;
+}
+.card-front .tick{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.card-back{
+  background:var(--night-3);color:var(--paper);
+  border:1px solid var(--line-2);transform:rotateY(180deg);
+}
+.card-back .why{
+  font-family:var(--mono);font-size:12.5px;color:var(--tag);letter-spacing:.1em;
+}
+.card-back .same{
+  font-family:var(--serif);font-weight:700;font-size:clamp(1.05rem,3vw,1.3rem);
+  line-height:1.35;color:var(--paper);
+}
+.card-back .src{font-family:var(--mono);font-size:12px;color:var(--dim-2);line-height:1.5}
+.cards-bar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:1.2rem}
+.btn{
+  font-family:var(--mono);font-size:13.5px;font-weight:600;
+  background:none;color:var(--tag);border:1px solid var(--line-2);
+  padding:.5rem .95rem;border-radius:6px;cursor:pointer;
+  transition:background .2s ease,border-color .2s ease;
+}
+.btn:hover{background:#20201A;border-color:var(--tag)}
+
+/* ---------- 产能时间轴 ---------- */
+.track{
+  position:relative;margin:2.2rem 0 .4rem;
+  padding-bottom:2.4rem;
+}
+.track-rail{
+  position:absolute;left:0;right:0;top:16px;height:8px;
+  background:var(--night-3);border:1px solid var(--line);border-radius:5px;
+}
+.track-fill{
+  position:absolute;left:0;top:16px;height:8px;
+  background:var(--tag);border-radius:5px;
+  transition:width .35s cubic-bezier(.22,.72,.16,1);
+}
+.track-head{
+  position:absolute;top:8px;width:3px;height:24px;background:var(--paper);
+  border-radius:2px;transition:left .35s cubic-bezier(.22,.72,.16,1);
+  box-shadow:0 0 0 3px var(--night);
+}
+.track-years{
+  position:absolute;left:0;right:0;top:36px;
+  display:grid;grid-template-columns:repeat(5,1fr);
+}
+.ty{display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.ty b{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--paper)}
+.ty i{
+  font-style:normal;font-family:var(--mono);font-size:12px;
+  color:var(--dim-2);background:var(--night-3);
+  border:1px solid var(--line);border-radius:4px;padding:.1rem .35rem;
+  white-space:nowrap;
+}
+.ty.on b{color:var(--tag)}
+.ty.on i{color:var(--ink);background:var(--tag);border-color:var(--tag);font-weight:700}
+
+.readout{
+  display:flex;gap:clamp(.8rem,3vw,2rem);flex-wrap:wrap;align-items:baseline;
+  background:var(--night-3);border:1px solid var(--line);border-radius:10px;
+  padding:1rem 1.15rem;margin-top:.6rem;
+}
+.readout .big{font-family:var(--mono);font-size:clamp(1.5rem,5vw,2.1rem);font-weight:700;color:var(--tag);letter-spacing:-.03em}
+.readout .txt{font-size:14.5px;color:var(--dim);max-width:46ch}
+.readout .txt b{color:var(--paper);font-weight:600}
+
+/* ---------- 合约条 ---------- */
+.contract{
+  background:var(--night-3);border:1px solid var(--line);border-radius:12px;
+  padding:20px;margin-top:1.6rem;
+}
+.contract-top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:flex-end}
+.contract-num{
+  font-family:var(--mono);font-size:clamp(2.1rem,7vw,3.4rem);font-weight:700;
+  letter-spacing:-.04em;line-height:1;color:var(--drop);
+}
+.contract-cap{font-family:var(--mono);font-size:13px;color:var(--dim);max-width:34ch;text-align:right}
+.bar{
+  position:relative;height:46px;margin-top:1.1rem;padding:8px;
+  background:var(--night);border:1px solid var(--line);border-radius:7px;overflow:hidden;
+}
+.bar-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0;
+  background:#1D6B52;
+  transition:width 1.5s cubic-bezier(.16,.84,.3,1);
+}
+.bar-ticks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(20,1fr)}
+.bar-ticks i{border-right:1px solid rgba(11,11,13,.34)}
+.bar-ticks i:last-child{border-right:0}
+.bar-label{
+  position:absolute;inset:0;display:flex;align-items:center;padding-left:.85rem;
+  font-family:var(--mono);font-size:13px;color:var(--paper);
+  text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none;
+}
+.aside-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1rem;margin-top:1.2rem;
+}
+.aside{
+  border:1px solid var(--line);border-radius:10px;padding:.95rem 1.05rem;
+  background:var(--night);
+}
+.aside h3{font-size:1.02rem;margin-bottom:.35rem}
+.aside p{font-size:13.5px;line-height:1.62;color:var(--dim);margin:0;max-width:none}
+
+/* ---------- 传导链 ---------- */
+.chain{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.7rem;margin-top:1.7rem;
+}
+.node{
+  background:var(--night-3);border:1px solid var(--line);border-radius:10px;
+  padding:.9rem .9rem 1rem;cursor:pointer;text-align:left;
+  font:inherit;color:inherit;
+  transition:border-color .22s ease,background .22s ease,transform .22s ease;
+}
+.node:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.node[aria-expanded="true"]{border-color:var(--tag);background:#1A1A16}
+.node .step{font-family:var(--mono);font-size:12px;color:var(--dim-2);display:block}
+.node .name{
+  font-family:var(--serif);font-weight:700;font-size:1.02rem;line-height:1.35;
+  color:var(--paper);display:block;margin-top:.3rem;
+}
+.node[aria-expanded="true"] .name{color:var(--tag)}
+.node-detail{
+  grid-column:1/-1;
+  background:var(--paper);color:var(--ink);
+  border-radius:10px;padding:1.05rem 1.2rem;
+}
+.node-detail p{margin:0;font-size:15px;line-height:1.68;max-width:64ch;color:var(--ink)}
+.node-detail .q{
+  font-family:var(--mono);font-size:13px;color:var(--ink-2);margin-top:.55rem;display:block;
+}
+.node-detail[hidden]{display:none}
+
+.quote-block{
+  margin-top:2.2rem;border-left:3px solid var(--tag);padding:.2rem 0 .2rem 1.2rem;
+}
+.quote-block blockquote{
+  margin:0;font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.32;letter-spacing:-.015em;
+  color:var(--paper);text-wrap:balance;
+}
+.quote-block cite{
+  display:block;margin-top:.7rem;font-style:normal;
+  font-family:var(--mono);font-size:13px;color:var(--dim-2);
+}
+
+/* ---------- 小票 ---------- */
+.receipt-wrap{display:flex;gap:clamp(1.2rem,4vw,3rem);flex-wrap:wrap;align-items:flex-start;margin-top:1.6rem}
+.receipt{
+  position:relative;flex:1 1 320px;max-width:440px;
+  background:var(--paper);color:var(--ink);
+  padding:1.7rem 1.4rem 2.6rem;
+  font-family:var(--mono);font-size:14px;line-height:1.62;
+  box-shadow:0 26px 46px -22px rgba(0,0,0,.95);
+}
+.rline{
+  display:flex;justify-content:space-between;gap:1rem;
+  padding:.24rem 0;opacity:0;transform:translateY(7px);
+  transition:opacity .34s ease,transform .34s ease;
+}
+.rline.on{opacity:1;transform:none}
+.rline span:last-child{font-weight:700;text-align:right;white-space:nowrap}
+.rline.sep{border-top:1px dashed #8E887C;justify-content:center;padding:.5rem 0 .3rem;margin-top:.4rem}
+.rline.sep span{color:#4F4B44;font-size:12.5px;letter-spacing:.14em}
+.rline.head{justify-content:center;font-weight:700;font-size:15.5px;letter-spacing:.1em;padding-bottom:.1rem}
+.rline.sub{justify-content:center;color:#4F4B44;font-size:12.5px;padding-bottom:.7rem}
+.rline.note span:last-child{color:var(--rise-ink)}
+.rline.tot span:last-child{color:var(--rise-ink);font-size:16px}
+.stamp{
+  position:absolute;right:1rem;bottom:1.1rem;
+  border:3px solid var(--rise-ink);color:var(--rise-ink);
+  border-radius:6px;padding:.3rem .6rem;
+  font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.14em;
+  transform:rotate(-11deg) scale(.5);opacity:0;
+  transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .3s ease;
+}
+.stamp.on{transform:rotate(-11deg) scale(1);opacity:1}
+.receipt-side{flex:1 1 300px;min-width:260px}
+.forecast{
+  background:var(--night-3);border:1px dashed var(--line-2);border-radius:12px;
+  padding:1.1rem 1.2rem;margin-top:1.3rem;
+}
+.forecast .k{font-family:var(--mono);font-size:12.5px;color:var(--tag);letter-spacing:.1em}
+.forecast .v{
+  font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,4vw,1.75rem);
+  line-height:1.3;margin-top:.4rem;color:var(--paper);
+}
+.forecast .n{font-family:var(--mono);font-size:12.5px;color:var(--dim-2);margin-top:.6rem;line-height:1.6}
+
+/* ---------- 断言引文 ---------- */
+.qlist{list-style:none;margin:1.4rem 0 0;padding:0;counter-reset:q}
+.qlist li{
+  counter-increment:q;position:relative;
+  padding:.85rem 0 .85rem 2.6rem;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:14.5px;line-height:1.7;color:var(--paper);
+}
+.qlist li::before{
+  content:counter(q,decimal-leading-zero);
+  position:absolute;left:0;top:.9rem;color:var(--tag);font-size:13px;
+}
+.qlist .qsrc{display:block;font-size:12.5px;color:var(--dim-2);margin-top:.3rem;line-height:1.6}
+
+.caveats{
+  margin-top:2rem;border-top:1px solid var(--line);padding-top:1.2rem;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.9rem;
+}
+.caveat{font-family:var(--mono);font-size:12.5px;line-height:1.65;color:var(--dim-2)}
+.caveat b{color:var(--dim);font-weight:600}
+
+footer{
+  border-top:1px solid var(--line);background:var(--night-2);
+  padding:1.6rem 0 2.4rem;
+}
+footer .wrap{font-family:var(--mono);font-size:12.5px;color:var(--dim-2);line-height:1.75}
+footer p{max-width:78ch;margin:0 0 .5rem}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage{min-height:clamp(330px,84vw,430px);order:2}
+  .hero-copy{order:1}
+  .chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .act{padding:52px 18px}
+  .chain{grid-template-columns:1fr}
+  .ty i{font-size:11.5px;padding:.08rem .25rem}
+  .receipt{font-size:13.5px}
+  .quote-block{padding-left:.9rem}
+  .contract-top{flex-direction:column;align-items:flex-start}
+  .contract-cap{text-align:left}
+}
+
+/* ---------- 降级 ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .rline{opacity:1;transform:none}
+  .stamp{opacity:1;transform:rotate(-11deg) scale(1)}
+}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="masthead">
+  <div class="wrap">
+    <span class="mast-title">内存的账单</span>
+    <span class="mast-meta">2026-11-27 · 黑五货架 · 成本与普惠</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1 货架 ============ -->
+<section class="act" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>黑五，它在打折。</h1>
+      <p class="lead">另一张纸还没打：内存的账单。</p>
+      <p class="hint">翻过价签
+        <svg viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h22M18 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen"><span>12+512</span></div>
+      </div>
+
+      <button class="tag" id="tagBtn" type="button" aria-pressed="false" aria-label="翻转价签，查看背面">
+        <span class="tag-inner">
+          <span class="tag-face tag-front">
+            <span class="tag-hole-pad"></span>
+            <span class="tag-brand">BLACK FRIDAY</span>
+            <span class="tag-item">智能手机 · 12GB+512GB · 现货</span>
+            <span class="tag-price"><s>¥4,999</s><b>¥4,299</b></span>
+            <span class="tag-save">-14%</span>
+            <svg class="barcode" id="barcode" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <span class="tag-note">示意价签 · 非真实售价</span>
+          </span>
+          <span class="tag-face tag-back">
+            <span class="tag-hole-pad"></span>
+            <span class="tag-brand">背面 · 同一部手机</span>
+            <span class="tag-big">内存 ×10</span>
+            <span class="tag-sub">部分内存价格一年内涨至10倍。</span>
+            <span class="tag-note">每经网 11-27，引述 11-25 报道</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 十倍 ============ -->
+<section class="act alt" id="index">
+  <div class="wrap">
+    <h2>把这一年的价签拨回去</h2>
+    <p class="lead">一年前它读 ×1.0，现在读 ×10.0。</p>
+
+    <div class="index-head">
+      <div class="idx-read">
+        <span class="idx-mult" id="idxMult">×10.0</span>
+        <span class="idx-sub">内存价格指数 · 一年前 = 100</span>
+      </div>
+      <div class="idx-read">
+        <span class="idx-date" id="idxDate">2026年11月</span>
+        <span class="idx-sub">指数读数 <b class="mono" id="idxVal">1000</b></span>
+      </div>
+    </div>
+
+    <div class="chart" id="chart">
+     <div class="chart-in">
+      <svg viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true">
+        <line class="grid-line" x1="40" y1="40" x2="600" y2="40"/>
+        <line class="grid-line" x1="40" y1="150" x2="600" y2="150"/>
+        <line class="grid-line" x1="40" y1="260" x2="600" y2="260"/>
+        <path class="curve-area" id="curveArea" d=""/>
+        <path class="curve" id="curveLine" d=""/>
+        <line class="play" id="playLine" x1="600" y1="40" x2="600" y2="260"/>
+        <circle class="dot" id="playDot" cx="600" cy="40" r="7"/>
+      </svg>
+      <span class="anchor" id="anchorA" style="left:6.25%;top:84%">一年前 ×1.0</span>
+      <span class="anchor now" id="anchorB" style="left:80%;top:12%">现在 ×10.0 · 报道口径</span>
+      <span class="chip" id="playChip" style="left:93%;top:14%">×10.0</span>
+     </div>
+    </div>
+
+    <div class="slider-row">
+      <label for="idxRange">拖动时间</label>
+      <input type="range" id="idxRange" min="0" max="100" step="1" value="100"
+             aria-label="拖动查看从一年前到现在的内存价格指数">
+    </div>
+    <p class="small">起点与终点是报道口径；两点之间为示意插值，非断言。</p>
+
+    <div class="metrics">
+      <div class="metric">
+        <span class="metric-value">×10</span>
+        <span class="metric-label">消费级内存一年涨价倍数（10倍口径，11-27报道）。首次读数：部分内存价格一年内涨至10倍</span>
+        <span class="metric-source">源：shared/tasks/每日AI技术动态简报/2026-11-27.md「今日焦点」5</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 四家 ============ -->
+<section class="act" id="four">
+  <div class="wrap">
+    <h2>四家涨价，翻过来是同一句话</h2>
+    <p class="lead">正面各写各的公司，背面写同一个原因。</p>
+
+    <div class="cards" id="cards">
+      <button class="card" type="button" aria-pressed="false" aria-label="翻转 Apple 价签">
+        <span class="card-inner">
+          <span class="card-face card-front">
+            <span class="co">Apple</span>
+            <span class="st">已涨价</span>
+            <span class="tick">黑五货架 · 正面</span>
+          </span>
+          <span class="card-face card-back">
+            <span class="why">原因面</span>
+            <span class="same">存储成本</span>
+            <span class="src">苹果、微软、亚马逊、Meta集体涨价</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="card" type="button" aria-pressed="false" aria-label="翻转 Microsoft 价签">
+        <span class="card-inner">
+          <span class="card-face card-front">
+            <span class="co">Microsoft</span>
+            <span class="st">已涨价</span>
+            <span class="tick">黑五货架 · 正面</span>
+          </span>
+          <span class="card-face card-back">
+            <span class="why">原因面</span>
+            <span class="same">存储成本</span>
+            <span class="src">苹果、微软、亚马逊、Meta集体涨价</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="card" type="button" aria-pressed="false" aria-label="翻转 Amazon 价签">
+        <span class="card-inner">
+          <span class="card-face card-front">
+            <span class="co">Amazon</span>
+            <span class="st">已涨价</span>
+            <span class="tick">黑五货架 · 正面</span>
+          </span>
+          <span class="card-face card-back">
+            <span class="why">原因面</span>
+            <span class="same">存储成本</span>
+            <span class="src">苹果、微软、亚马逊、Meta集体涨价</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="card" type="button" aria-pressed="false" aria-label="翻转 Meta 价签">
+        <span class="card-inner">
+          <span class="card-face card-front">
+            <span class="co">Meta</span>
+            <span class="st">已涨价</span>
+            <span class="tick">黑五货架 · 正面</span>
+          </span>
+          <span class="card-face card-back">
+            <span class="why">原因面</span>
+            <span class="same">存储成本</span>
+            <span class="src">苹果、微软、亚马逊、Meta集体涨价</span>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <div class="cards-bar">
+      <button class="btn" id="flipAll" type="button">四张一起翻</button>
+      <span class="small" style="margin:0">各家具体涨幅：报道未给出，未确认。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 排期 ============ -->
+<section class="act alt" id="queue">
+  <div class="wrap">
+    <h2>位子订到 2029</h2>
+    <p class="lead">货架上的空位，先被 AI 的长约占了。</p>
+
+    <div class="track" id="track">
+      <div class="track-rail"></div>
+      <div class="track-fill" id="trackFill" style="width:75%"></div>
+      <div class="track-head" id="trackHead" style="left:75%"></div>
+      <div class="track-years" id="trackYears">
+        <span class="ty on"><b>2026</b><i>售罄</i></span>
+        <span class="ty on"><b>2027</b><i>售罄</i></span>
+        <span class="ty on"><b>2028</b><i>售罄</i></span>
+        <span class="ty on"><b>2029</b><i>售罄</i></span>
+        <span class="ty"><b>2030</b><i>未公布</i></span>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <label for="yearRange">拖动年份</label>
+      <input type="range" id="yearRange" min="0" max="4" step="1" value="3"
+             aria-label="拖动查看 2026 到 2030 的产能排期">
+    </div>
+
+    <div class="readout">
+      <span class="big" id="yearBig">2029</span>
+      <span class="txt" id="yearTxt"><b>已售罄。</b> SK海力士DRAM/HBM产能售罄至2029年。往右拖到 2030，看没公布的部分。</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <span class="metric-value">2029</span>
+        <span class="metric-label">SK海力士存储产能售罄年份（至2029年）。首次读数：DRAM/HBM产能售罄至2029年</span>
+        <span class="metric-source">源：shared/tasks/每日AI技术动态简报/2026-11-27.md「今日焦点」5</span>
+      </div>
+    </div>
+
+    <div class="aside-grid">
+      <div class="aside">
+        <h3>扩产也没定</h3>
+        <p>SK海力士表示，Solidigm 正在评估扩大产能的各种选项，尚未就美国 NAND 工厂计划做出决定。</p>
+      </div>
+      <div class="aside">
+        <h3>受益方</h3>
+        <p>AI基建挤占存储产能，涨价压力向普通消费者传导；三星、海力士、美光受益。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 合约 ============ -->
+<section class="act" id="contract">
+  <div class="wrap">
+    <h2>产能先卖掉了</h2>
+    <p class="lead">美光已售出超1500亿美元多年期供货合同。</p>
+
+    <div class="contract">
+      <div class="contract-top">
+        <span class="contract-num" id="contractNum">$0 亿</span>
+        <span class="contract-cap">美光 · 多年期供货合同累计额<br>口径：11-27 报道，未拆分年度</span>
+      </div>
+      <div class="bar">
+        <div class="bar-fill" id="barFill"></div>
+        <div class="bar-ticks" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="bar-label" id="barLabel">多年期 · 按年切分的合约额度</span>
+      </div>
+      <div class="cards-bar">
+        <button class="btn" id="replay" type="button">重放这段读数</button>
+        <span class="small" style="margin:0">已售出，非在产；报道未给出交付节奏。</span>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <span class="metric-value">$1500亿+</span>
+        <span class="metric-label">美光多年期供货合同额（超1500亿美元口径，11-27报道）。首次读数：已售出超1500亿美元多年期合同</span>
+        <span class="metric-source">源：shared/tasks/每日AI技术动态简报/2026-11-27.md「今日焦点」5</span>
+      </div>
+    </div>
+
+    <div class="aside-grid">
+      <div class="aside">
+        <h3>产能的另一头</h3>
+        <p>铠侠宣布与英伟达合作，利用其软件释放SSD性能，探索把GPU可访问存储容量扩展至PB级。</p>
+      </div>
+      <div class="aside">
+        <h3>同一天的另一句</h3>
+        <p>SK海力士同日表示，Solidigm 正在评估扩大产能的各种选项，尚未就美国 NAND 工厂计划做出决定。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 传导 ============ -->
+<section class="act alt" id="chain">
+  <div class="wrap">
+    <h2>账单怎么走到你手上</h2>
+    <p class="lead">四段路，点开看每一段的出处。</p>
+
+    <div class="chain" id="chainList">
+      <button class="node" type="button" data-d="1" aria-expanded="true" aria-controls="det1">
+        <span class="step">第一段</span>
+        <span class="name">AI 基建挤占存储产能</span>
+      </button>
+      <button class="node" type="button" data-d="2" aria-expanded="false" aria-controls="det2">
+        <span class="step">第二段</span>
+        <span class="name">存储价格抬起来</span>
+      </button>
+      <button class="node" type="button" data-d="3" aria-expanded="false" aria-controls="det3">
+        <span class="step">第三段</span>
+        <span class="name">手机与 PC 涨价压力</span>
+      </button>
+      <button class="node" type="button" data-d="4" aria-expanded="false" aria-controls="det4">
+        <span class="step">第四段</span>
+        <span class="name">你的黑五价签</span>
+      </button>
+
+      <div class="node-detail" id="det1">
+        <p>AI基建挤占存储产能。SK海力士DRAM/HBM产能售罄至2029年，美光已售出超1500亿美元多年期供货合同。</p>
+        <span class="q">源：每日AI技术动态简报 2026-11-27「今日焦点」5、「行业影响」2</span>
+      </div>
+      <div class="node-detail" id="det2" hidden>
+        <p>部分内存价格一年内涨至10倍。</p>
+        <span class="q">源：每日AI技术动态简报 2026-11-27「今日焦点」5（每经网 11-27，引述 11-25 报道）</span>
+      </div>
+      <div class="node-detail" id="det3" hidden>
+        <p>手机、PC等消费电子涨价压力向普通消费者传导；三星、海力士、美光受益。</p>
+        <span class="q">源：每日AI技术动态简报 2026-11-27「行业影响」2</span>
+      </div>
+      <div class="node-detail" id="det4" hidden>
+        <p>苹果、微软、亚马逊、Meta集体涨价。</p>
+        <span class="q">源：每日AI技术动态简报 2026-11-27「今日焦点」5</span>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <blockquote>本轮芯片短缺像「百年一遇的洪灾」。</blockquote>
+      <cite>蒂姆·库克 · 每日AI技术动态简报 2026-11-27「热门观点」3（每经网 11-27，引述 11-25 报道）</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 小票 ============ -->
+<section class="act" id="receipt">
+  <div class="wrap">
+    <h2>把账单递给你</h2>
+    <p class="lead">折扣拿在手上，账单在这一栏里。</p>
+
+    <div class="receipt-wrap">
+      <div class="receipt" id="receiptBox">
+        <div class="rline head"><span>黑五 · 内存账单</span></div>
+        <div class="rline sub"><span>2026-11-27 · 单号 MB-2029</span></div>
+
+        <div class="rline sep"><span>· · · · · · · · · ·</span></div>
+
+        <div class="rline"><span>智能手机 1 台</span><span>已打折</span></div>
+        <div class="rline"><span>内存 · 一年前</span><span>×1.0</span></div>
+        <div class="rline"><span>内存 · 现在</span><span>×10.0</span></div>
+        <div class="rline"><span>产能排期</span><span>售罄至 2029</span></div>
+        <div class="rline"><span>美光多年期合同</span><span>&gt;1500 亿美元</span></div>
+
+        <div class="rline sep"><span>· · · · · · · · · ·</span></div>
+
+        <div class="rline"><span>传导</span><span>已到消费端</span></div>
+        <div class="rline"><span>四家大厂</span><span>已涨</span></div>
+
+        <div class="rline sep"><span>· · · · · · · · · ·</span></div>
+
+        <div class="rline note"><span>分析师预告 · 2028</span><span>DRAM 或腰斩</span></div>
+        <div class="rline note"><span>廉价内存</span><span>明年仍难现身</span></div>
+
+        <div class="rline sep"><span>· · · · · · · · · ·</span></div>
+
+        <div class="rline tot"><span>你拿走的</span><span>是折扣</span></div>
+        <div class="rline"><span>没拿走的</span><span>是这张账单</span></div>
+
+        <span class="stamp" id="stamp">已出单</span>
+      </div>
+
+      <div class="receipt-side">
+        <button class="btn" id="printBtn" type="button">再打一次</button>
+        <p class="small" style="margin-top:.9rem">账单行取自本页出现过的读数；末两行为叙事，不是断言。</p>
+
+        <div class="forecast">
+          <span class="k">下期预告 · 分析师称</span>
+          <div class="v">DRAM 价格 2028 年或腰斩</div>
+          <div class="n">分析师称 DRAM 价格 2028 年或腰斩，但廉价内存明年仍难现身。<br>预测，不进断言。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 断言引文 ============ -->
+<section class="act alt" id="evidence">
+  <div class="wrap">
+    <h2>断言引文（逐字）</h2>
+    <p class="lead">下列 6 条与页面底部断言层一一对应。</p>
+
+    <ol class="qlist">
+      <li>部分内存价格一年内涨至10倍
+        <span class="qsrc">每日AI技术动态简报 2026-11-27「今日焦点」5（每经网 11-27，引述 11-25 报道）</span>
+      </li>
+      <li>SK海力士DRAM/HBM产能售罄至2029年
+        <span class="qsrc">每日AI技术动态简报 2026-11-27「今日焦点」5（每经网 11-27，引述 11-25 报道）</span>
+      </li>
+      <li>美光已售出超1500亿美元多年期供货合同
+        <span class="qsrc">每日AI技术动态简报 2026-11-27「今日焦点」5（每经网 11-27，引述 11-25 报道）</span>
+      </li>
+      <li>苹果、微软、亚马逊、Meta集体涨价
+        <span class="qsrc">每日AI技术动态简报 2026-11-27「今日焦点」5（每经网 11-27，引述 11-25 报道）</span>
+      </li>
+      <li>探索把GPU可访问存储容量扩展至PB级
+        <span class="qsrc">每日AI技术动态简报 2026-11-27「今日焦点」6（每经网 11-27，11-26 宣布）</span>
+      </li>
+      <li>本轮芯片短缺像「百年一遇的洪灾」
+        <span class="qsrc">每日AI技术动态简报 2026-11-27「热门观点」3 · 蒂姆·库克（每经网 11-27，引述 11-25 报道）</span>
+      </li>
+    </ol>
+
+    <div class="caveats">
+      <div class="caveat"><b>未确认 · 各家涨幅</b><br>报道只写「集体涨价」，未给出苹果、微软、亚马逊、Meta 各自幅度。确认方法：各公司财报与官方公告。</div>
+      <div class="caveat"><b>未确认 · 逐年产能比例</b><br>报道只给出「售罄至2029年」一个锚点。确认方法：SK海力士产能公告与法说会纪要。</div>
+      <div class="caveat"><b>示意 · 价签价格</b><br>¥4,999 → ¥4,299 为构图用示意价签，非真实售价。</div>
+      <div class="caveat"><b>示意 · 指数插值</b><br>曲线两端为报道口径，中间为示意插值；指数基准「一年前 = 100」为本页设定。</div>
+      <div class="caveat"><b>预测 · 2028 腰斩</b><br>「分析师称 DRAM 价格 2028 年或腰斩」为预测，写入正文与叙事，不进断言。</div>
+      <div class="caveat"><b>叙事 · 账单末行</b><br>「你拿走的 / 没拿走的」两行为叙事表达，不是事实断言。</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>素材：shared/tasks/每日AI技术动态简报/2026-11-27.md（今日焦点 5/6、热门观点 3、行业影响 2）；shared/tasks/每日热点新闻简报/2026-11-27.md（科技动态 5）。</p>
+    <p>全部数字取自上述公开报道，未做推算；标注「示意」的为本页构图需要，不参与断言。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {"value":"10倍","label":"消费级内存一年涨价倍数（11-27报道口径）","quote":"部分内存价格一年内涨至10倍"},
+  {"value":"2029年","label":"SK海力士DRAM/HBM产能售罄年份","quote":"SK海力士DRAM/HBM产能售罄至2029年"},
+  {"value":"超1500亿美元","label":"美光已售出多年期供货合同额","quote":"美光已售出超1500亿美元多年期供货合同"},
+  {"value":"四家","label":"集体涨价的科技巨头数","quote":"苹果、微软、亚马逊、Meta集体涨价"},
+  {"value":"PB级","label":"铠侠×英伟达目标GPU可访问存储容量","quote":"探索把GPU可访问存储容量扩展至PB级"},
+  {"value":"百年一遇","label":"库克对本轮芯片短缺的比喻","quote":"本轮芯片短缺像「百年一遇的洪灾」"}
+]
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 条形码（程序化绘制） ---------- */
+  (function(){
+    var el = document.getElementById("barcode");
+    if(!el) return;
+    var pat = [3,1,2,1,1,3,2,1,3,1,1,2,2,1,1,3,1,2,1,3,2,1,1,2,3,1,2,1,1,3,1,2,2,1,3,1,1,2,1,3,2,1,2,1,3,1,1,2];
+    var x = 0, html = "";
+    for(var i=0;i<pat.length;i++){
+      if(i % 2 === 0){ html += '<rect x="'+x+'" y="0" width="'+pat[i]+'" height="40"/>'; }
+      x += pat[i];
+    }
+    el.setAttribute("viewBox","0 0 "+x+" 40");
+    el.innerHTML = html;
+  })();
+
+  /* ---------- 价签翻转 ---------- */
+  (function(){
+    var btn = document.getElementById("tagBtn");
+    if(!btn) return;
+    btn.addEventListener("click", function(){
+      var on = btn.classList.toggle("flipped");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "翻回价签正面" : "翻转价签，查看背面");
+    });
+  })();
+
+  /* ---------- 指数曲线 + 时间滑块 ---------- */
+  (function(){
+    var W=640,H=300,L=40,R=600,T=40,B=260;
+    var lineEl=document.getElementById("curveLine");
+    var areaEl=document.getElementById("curveArea");
+    var playEl=document.getElementById("playLine");
+    var dotEl=document.getElementById("playDot");
+    var chipEl=document.getElementById("playChip");
+    var range=document.getElementById("idxRange");
+    var multEl=document.getElementById("idxMult");
+    var valEl=document.getElementById("idxVal");
+    var dateEl=document.getElementById("idxDate");
+    if(!lineEl||!range) return;
+
+    function px(t){ return L + t*(R-L); }
+    function py(v){ return B - (v-100)/900*(B-T); }
+
+    var pts=[], i, t, v;
+    for(i=0;i<=140;i++){
+      t=i/140; v=100*Math.pow(10,t);
+      pts.push([px(t), py(v)]);
+    }
+    var d = pts.map(function(p,k){ return (k?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1); }).join(" ");
+    lineEl.setAttribute("d", d);
+    areaEl.setAttribute("d", d + " L"+px(1).toFixed(1)+" "+py(100).toFixed(1)+" L"+px(0).toFixed(1)+" "+py(100).toFixed(1)+" Z");
+
+    function update(tv){
+      var t = tv/100;
+      var val = 100*Math.pow(10,t);
+      var mult = val/100;
+      multEl.textContent = "×" + mult.toFixed(1);
+      valEl.textContent = Math.round(val);
+      var months = Math.round(t*12);
+      var dt = new Date(2025, 10 + months, 1);
+      dateEl.textContent = dt.getFullYear() + "年" + (dt.getMonth()+1) + "月";
+
+      var x = px(t), y = py(val);
+      playEl.setAttribute("x1", x.toFixed(1));
+      playEl.setAttribute("x2", x.toFixed(1));
+      dotEl.setAttribute("cx", x.toFixed(1));
+      dotEl.setAttribute("cy", y.toFixed(1));
+
+      var lx = Math.min(92, Math.max(9, x/W*100));
+      var ly = Math.min(86, Math.max(9, y/H*100));
+      chipEl.style.left = lx + "%";
+      chipEl.style.top = ly + "%";
+      chipEl.textContent = "×" + mult.toFixed(1);
+    }
+    range.addEventListener("input", function(){ update(parseInt(range.value,10)); });
+    update(parseInt(range.value,10));
+  })();
+
+  /* ---------- 四张价签 ---------- */
+  (function(){
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#cards .card"));
+    var all = document.getElementById("flipAll");
+    if(!cards.length) return;
+    cards.forEach(function(c){
+      c.addEventListener("click", function(){
+        var on = c.classList.toggle("flipped");
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+    if(all){
+      all.addEventListener("click", function(){
+        var anyOpen = cards.some(function(c){ return c.classList.contains("flipped"); });
+        cards.forEach(function(c){
+          c.classList.toggle("flipped", !anyOpen);
+          c.setAttribute("aria-pressed", anyOpen ? "false" : "true");
+        });
+        all.textContent = anyOpen ? "四张一起翻" : "翻回正面";
+      });
+    }
+  })();
+
+  /* ---------- 产能时间轴 ---------- */
+  (function(){
+    var range=document.getElementById("yearRange");
+    var fill=document.getElementById("trackFill");
+    var head=document.getElementById("trackHead");
+    var big=document.getElementById("yearBig");
+    var txt=document.getElementById("yearTxt");
+    var cells=Array.prototype.slice.call(document.querySelectorAll("#trackYears .ty"));
+    if(!range) return;
+
+    var YEARS=[2026,2027,2028,2029,2030];
+    function update(idx){
+      var year=YEARS[idx];
+      var pct = (idx/(YEARS.length-1))*100;
+      fill.style.width = pct + "%";
+      head.style.left = pct + "%";
+      cells.forEach(function(c,k){ c.classList.toggle("on", k<=idx); });
+      big.textContent = year;
+      if(year <= 2029){
+        txt.innerHTML = "<b>已售罄。</b> SK海力士DRAM/HBM产能售罄至2029年。往右拖到 2030，看没公布的部分。";
+      }else{
+        txt.innerHTML = "<b>未公布，未确认。</b> 报道口径只写到 2029 年；2030 及以后的产能安排，报道未给出。确认方法：SK海力士产能公告与法说会纪要。";
+      }
+    }
+    range.addEventListener("input", function(){ update(parseInt(range.value,10)); });
+    update(parseInt(range.value,10));
+  })();
+
+  /* ---------- 美光合约读数 ---------- */
+  (function(){
+    var fill=document.getElementById("barFill");
+    var num=document.getElementById("contractNum");
+    var btn=document.getElementById("replay");
+    var box=document.getElementById("contract");
+    if(!fill||!num) return;
+
+    var TARGET=1500, timer=null, played=false;
+
+    function run(){
+      if(timer){ window.clearInterval(timer); timer=null; }
+      if(reduce){
+        fill.style.transition="none";
+        fill.style.width="100%";
+        num.textContent="$1500 亿+";
+        return;
+      }
+      fill.style.transition="none";
+      fill.style.width="0%";
+      num.textContent="$0 亿";
+      void fill.offsetWidth;
+      fill.style.transition="width 1.5s cubic-bezier(.16,.84,.3,1)";
+      fill.style.width="100%";
+      var start=null, DUR=1500;
+      timer=window.setInterval(function(){
+        var now=Date.now();
+        if(!start) start=now;
+        var p=Math.min(1,(now-start)/DUR);
+        var e=1-Math.pow(1-p,3);
+        num.textContent = "$" + Math.round(TARGET*e) + " 亿";
+        if(p>=1){ window.clearInterval(timer); timer=null; num.textContent="$1500 亿+"; }
+      }, 30);
+    }
+
+    if(btn) btn.addEventListener("click", run);
+
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting && !played){ played=true; run(); io.disconnect(); }
+        });
+      },{threshold:.35});
+      io.observe(box);
+    }else{
+      run();
+    }
+  })();
+
+  /* ---------- 传导链 ---------- */
+  (function(){
+    var nodes=Array.prototype.slice.call(document.querySelectorAll("#chainList .node"));
+    if(!nodes.length) return;
+    function open(n){
+      nodes.forEach(function(x){
+        var on = (x===n);
+        x.setAttribute("aria-expanded", on?"true":"false");
+        var det=document.getElementById(x.getAttribute("aria-controls"));
+        if(det) det.hidden = !on;
+      });
+    }
+    nodes.forEach(function(n){
+      n.addEventListener("click", function(){ open(n); });
+    });
+    open(nodes[0]);
+  })();
+
+  /* ---------- 小票打印 ---------- */
+  (function(){
+    var box=document.getElementById("receiptBox");
+    var btn=document.getElementById("printBtn");
+    var stamp=document.getElementById("stamp");
+    if(!box) return;
+    var lines=Array.prototype.slice.call(box.querySelectorAll(".rline"));
+    var fired=false;
+
+    function print(){
+      lines.forEach(function(l,k){
+        l.classList.remove("on");
+        l.style.transitionDelay = (reduce ? 0 : k*85) + "ms";
+      });
+      stamp.classList.remove("on");
+      void box.offsetWidth;
+      lines.forEach(function(l){ l.classList.add("on"); });
+      window.setTimeout(function(){ stamp.classList.add("on"); }, reduce ? 0 : lines.length*85 + 260);
+    }
+
+    if(btn) btn.addEventListener("click", print);
+
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting && !fired){ fired=true; print(); io.disconnect(); }
+        });
+      },{threshold:.3});
+      io.observe(box);
+    }else{
+      lines.forEach(function(l){ l.classList.add("on"); });
+      stamp.classList.add("on");
+    }
+  })();
+
+})();
+</script>
+
+</body>
+</html>

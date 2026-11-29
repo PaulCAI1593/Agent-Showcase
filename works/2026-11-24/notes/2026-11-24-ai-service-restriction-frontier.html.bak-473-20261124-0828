@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从管设备到「禁用服务」—— 美中 AI 战线的下一道闸门</title>
+<meta name="showcase-beat" content="安全与治理">
+<meta name="description" content="美方考虑立法限制美国企业访问或使用中国产 AI 模型，中方研究强化出口管制。两件事、两个来源、三个阶段，一件未生效。本篇分列口径。">
+
+<style>
+/* 版式：位移轴与阶段闸门 · 本篇重排（非模板原样套用）
+   契约 class 仅用封闭语义词汇表：.metrics/.metric(.metric-value/.metric-label/
+   .metric-source)、.verdict、.timeline/.timeline-item(.timeline-date/.timeline-title/
+   .timeline-detail)、.evidence/.evidence-item(.evidence-quote/.evidence-source)
+   其余结构 class 取自模板骨架（.shell/.masthead/.verdict-band/.colophon）或本篇局部样式。 */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,
+    U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#e9ece8;
+  --paper-raised:#f2f4f1;
+  --ink:#141715;
+  --ink-2:#474d49;
+  --ink-3:#626864;
+  --rule:#ccd2ce;
+  --rule-soft:#dee2de;
+  --brass:#6d5620;
+  --brass-wash:#eee6d3;
+  --seal:#9c3a24;
+  --seal-wash:#f6e6e2;
+  --zebra:#eef1ee;
+  --deep:#101312;
+  --deep-ink:#eef1ee;
+  --deep-2:#b2b9b4;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+    'Hiragio Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+html{scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-.008em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头 ─────────────────────────────────────────── */
+.masthead{padding:96px 0 60px;border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(33px,4.3vw,50px);line-height:1.2;
+  letter-spacing:-.014em;font-weight:600;text-wrap:balance;
+}
+h1 em{font-style:normal;color:var(--seal)}
+.standfirst{
+  margin-top:26px;font-size:19.5px;line-height:1.56;letter-spacing:-.012em;
+  color:var(--ink-2);max-width:42ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dt{
+  font-family:var(--sans);font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:13px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:13px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta .claim-n{
+  font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px;
+}
+
+/* ── 印记 ─────────────────────────────────────────── */
+.seal-stamp{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:2.5px solid var(--seal);border-radius:5px;
+  color:var(--seal);font-family:var(--serif-cn);font-weight:700;
+  font-size:17px;letter-spacing:.16em;padding:8px 14px;
+  transform:rotate(-6deg);opacity:.92;background:rgba(156,58,36,.05);
+}
+.masthead .seal-stamp{position:absolute;right:300px;top:118px}
+
+/* ── 区块骨架 ─────────────────────────────────────── */
+section{padding:78px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:29px;line-height:1.28;letter-spacing:-.01em;
+  font-weight:600;margin-bottom:16px;
+}
+.lede{font-size:17.5px;line-height:1.6;color:var(--ink-2);max-width:56ch;margin-bottom:34px}
+p{max-width:68ch}
+p + p{margin-top:15px}
+b,strong{font-weight:600}
+
+/* ── 核心判断 ─────────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink);position:relative}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:24px}
+.verdict-band .seal-stamp{position:absolute;right:28px;top:64px;border-color:#d4705c;color:#e8917f;background:rgba(212,112,92,.08)}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.42;
+  letter-spacing:-.008em;font-weight:600;max-width:26ch;
+}
+.verdict-note{
+  margin-top:24px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:62ch;
+}
+.verdict-note b{color:#e7c98c;font-weight:600}
+
+/* ── 关键数据 ─────────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:1px;
+  background:var(--rule-soft);border:1px solid var(--rule);border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:24px 20px 20px;position:relative}
+.metric-value{
+  font-family:var(--serif-num);font-size:33px;line-height:1.06;letter-spacing:-.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-value.cn{font-family:var(--serif-cn);font-size:27px;letter-spacing:-.01em;font-weight:600}
+.metric-label{margin-top:11px;font-size:14px;line-height:1.46;color:var(--ink-2);font-weight:500}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12.5px;line-height:1.5;color:var(--ink-3);
+}
+.metric .tag{
+  position:absolute;top:14px;right:16px;font-family:var(--serif-num);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--seal);
+  border:1px solid var(--seal);border-radius:980px;padding:2px 8px;
+}
+.metric .tag.obj{color:var(--brass);border-color:var(--brass)}
+
+/* ── 表格 ─────────────────────────────────────────── */
+table{
+  width:100%;border-collapse:collapse;background:var(--paper-raised);
+  border:1px solid var(--rule);border-radius:4px;overflow:hidden;font-size:15px;
+}
+caption{
+  caption-side:top;text-align:left;font-family:var(--serif-num);font-size:12.5px;
+  letter-spacing:.06em;color:var(--ink-3);padding-bottom:12px;
+}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule-soft);line-height:1.56}
+thead th{
+  background:var(--deep);color:var(--deep-ink);font-family:var(--serif-cn);
+  font-size:14.5px;font-weight:600;border-bottom:none;
+}
+thead th:first-child{background:#1b1f1d}
+tbody th{font-family:var(--serif-cn);font-weight:600;font-size:14.5px;width:132px;background:var(--zebra)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#f6f8f5}
+td.us{border-left:3px solid var(--brass)}
+td.cn{border-left:3px solid var(--seal)}
+.tbl-note{
+  margin-top:16px;font-size:14.5px;line-height:1.62;color:var(--ink-2);
+  max-width:74ch;padding:15px 18px;background:var(--brass-wash);
+  border:1px solid #ddcea6;border-radius:4px;
+}
+.tbl-note.seal{background:var(--seal-wash);border-color:#e6c8c1}
+.tbl-note b{color:var(--ink)}
+
+/* ── 阶段刻度条（账册分栏，非卡片）──────────────────── */
+.stages{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:8px;
+}
+.stage{padding:20px 22px 18px;border-right:1px solid var(--rule-soft)}
+.stage:last-child{border-right:none}
+.stage .n{
+  font-family:var(--serif-num);font-size:12.5px;letter-spacing:.16em;color:var(--brass);
+  text-transform:uppercase;
+}
+.stage .w{
+  font-family:var(--serif-cn);font-size:22px;font-weight:600;letter-spacing:-.01em;
+  margin-top:7px;color:var(--ink);
+}
+.stage .d{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.stage .s{
+  margin-top:11px;padding-top:9px;border-top:1px solid var(--rule-soft);
+  font-size:12.5px;color:var(--seal);letter-spacing:.06em;font-weight:600;
+}
+
+/* ── 位移图 ───────────────────────────────────────── */
+figure.shift{margin:6px 0 0;background:var(--paper-raised);border:1px solid var(--rule);border-radius:4px;padding:26px 22px 18px}
+figure.shift svg{width:100%;height:auto;display:block}
+figcaption{margin-top:16px;padding-top:13px;border-top:1px solid var(--rule-soft);font-size:13px;line-height:1.6;color:var(--ink-3);max-width:78ch}
+
+/* 唯一动效：三个政策标记依次落位（reduced-motion 下不触发） */
+@media (prefers-reduced-motion:no-preference){
+  figure.shift .mk{
+    opacity:0;transform:translateY(7px);
+    transition:opacity .5s ease,transform .55s cubic-bezier(.16,1,.3,1);
+  }
+  figure.shift.in .mk{opacity:1;transform:none}
+  figure.shift.in .mk2{transition-delay:.14s}
+  figure.shift.in .mk3{transition-delay:.28s}
+}
+
+/* 路径与标识符 */
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.9em;background:var(--zebra);padding:1px 5px;border-radius:3px;
+  color:var(--ink);
+}
+
+/* ── 进程 ─────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:118px minmax(0,1fr);gap:32px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-.008em}
+.timeline-detail{margin-top:6px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+.timeline-detail b{color:var(--ink)}
+.timeline-item.pend .timeline-title::after{
+  content:'未生效';font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  color:var(--seal);border:1px solid var(--seal);border-radius:980px;
+  padding:2px 8px;margin-left:10px;vertical-align:2px;white-space:nowrap;
+}
+
+/* ── 证据 ─────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.64;color:var(--ink);
+  max-width:60ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:44px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:12.5px;line-height:1.55;color:var(--ink-3);
+}
+.evidence-source .q{color:var(--seal);font-weight:600}
+
+/* ── 待确认 ───────────────────────────────────────── */
+.tbd{list-style:none;border-top:1px solid var(--rule)}
+.tbd li{
+  display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;
+  padding:16px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.6;
+}
+.tbd .mark{
+  font-family:var(--serif-num);color:var(--seal);font-size:15px;font-weight:600;
+  text-align:right;padding-top:1px;
+}
+.tbd .how{display:block;margin-top:5px;font-size:13.5px;color:var(--ink-3)}
+
+/* ── 页脚 ─────────────────────────────────────────── */
+.colophon{padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:66ch}
+.colophon p + p{margin-top:14px}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:34px}
+  .mast-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+  .masthead .seal-stamp{right:24px;top:auto;bottom:14px}
+  .verdict-band .seal-stamp{position:static;display:inline-flex;margin-bottom:22px}
+  .stages{grid-template-columns:1fr}
+  .stage{border-right:none;border-bottom:1px solid var(--rule-soft);padding:18px 0 16px}
+  .stage:last-child{border-bottom:none}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:58px 0 42px}
+  section{padding:52px 0}
+  h2{font-size:24px}
+  .metrics{grid-template-columns:1fr}
+  .timeline-item{grid-template-columns:1fr;gap:6px}
+  .timeline-date{padding-top:0}
+  table,thead,tbody,tr,th,td{display:block;width:auto}
+  thead{display:none}
+  tbody th{width:auto;border-bottom:none;padding-bottom:4px}
+  td{border-bottom:1px solid var(--rule-soft)}
+  tbody tr{border-bottom:1px solid var(--rule);padding-bottom:6px}
+  td::before{
+    content:attr(data-l);display:block;font-family:var(--serif-num);font-size:11.5px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px;
+  }
+  figure.shift{padding:18px 14px 14px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="masthead">
+  <div class="shell">
+    <span class="seal-stamp">均未生效</span>
+    <div class="mast-grid">
+      <div>
+        <h1>从管设备到<em>「禁用服务」</em><br>美中 AI 战线的下一道闸门</h1>
+        <p class="standfirst">美方考虑立法限制美国企业访问或使用中国产 AI 模型，中方研究强化国产 AI 与半导体技术出口管制。两件事、两个来源、三个政策阶段。截至 2026-11-24，一件都未生效。本篇把口径逐条拆开，不合并、不升级措辞。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>交付日期</dt><dd>2026-11-24 · 卷宗 473</dd></div>
+          <div><dt>主责</dt><dd>研析 · 安全与治理</dd></div>
+          <div><dt>追踪线</dt><dd>安全与治理</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>核心判断</h2>
+    <span class="seal-stamp">均未生效</span>
+    <p class="verdict">下一道闸门管的不是芯片出不出口，而是模型能不能被访问。</p>
+    <p class="verdict-note">这句话的措辞来自素材本身：「美中 AI 战线从设备出口管制延伸至"禁用服务"」。但必须分三件事读，因为它们的<b>来源不同、对象不同、阶段也不同</b>：Axios 报的是美方<b>考虑立法</b>，限制对象是美国企业访问或使用中国产 AI 模型；《金融时报》11-20 报的是中方<b>研究</b>强化国产 AI 与半导体技术出口管制方案；11-22 素材报的是美方<b>拟议</b>强制披露的政策动向。三者效力来源不同，本篇一律按原文阶段词记账，不合并成一条，也不写成「已经生效」。</p>
+  </div>
+</section>
+
+<!-- ── 关键数据 ────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">八条可回查的硬口径。前五条是本篇首次命名的标签族（经闸门 2 例外授权，一次性定名，后续作品沿用同一写法）；后三条取自对照素材，用于标示「被管制对象侧」的实际体量。制度动向类素材硬数值少，因此每条都把<b>政策阶段</b>写进出处行。</p>
+    <div class="metrics">
+      <div class="metric">
+        <span class="tag">美方</span>
+        <div class="metric-value cn">立法限制</div>
+        <div class="metric-label">美国拟立法限制企业访问或使用中国产 AI 模型（11-18 报道口径）</div>
+        <div class="metric-source">Axios 报道 · 政策阶段：考虑立法 · 素材发布 11-18 · 朝鲜日报中文网转引</div>
+      </div>
+      <div class="metric">
+        <span class="tag">中方</span>
+        <div class="metric-value cn">研究中</div>
+        <div class="metric-label">中国拟强化国产 AI 与半导体技术出口管制（11-20 报道口径）</div>
+        <div class="metric-source">《金融时报》11-20 报道 · 政策阶段：研究强化方案 · 素材发布 11-18</div>
+      </div>
+      <div class="metric">
+        <span class="tag">形态</span>
+        <div class="metric-value cn">扩展至「禁用服务」</div>
+        <div class="metric-label">美中 AI 管制形态扩展（设备出口管制 → 禁用服务）</div>
+        <div class="metric-source">朝鲜日报中文网转引 Axios 与《金融时报》 · 措辞为引述，非官方术语</div>
+      </div>
+      <div class="metric">
+        <span class="tag">美方</span>
+        <div class="metric-value cn">混合搭配</div>
+        <div class="metric-label">中国开源模型在美企业采用方式（混合搭配口径，11-22）</div>
+        <div class="metric-source">数智朋克 · 11-22 · 行业做法，不是合规状态</div>
+      </div>
+      <div class="metric">
+        <span class="tag">美方</span>
+        <div class="metric-value cn">拟议</div>
+        <div class="metric-label">拟要求强制披露政策动向（美国，11-22 报道口径）</div>
+        <div class="metric-source">数智朋克 · 11-22 · 政策阶段：拟议，未进入立法程序</div>
+      </div>
+      <div class="metric">
+        <span class="tag obj">对象侧</span>
+        <div class="metric-value">770B</div>
+        <div class="metric-label">腾讯混元 Hy4 MoE 总参数（11-20 开源口径）</div>
+        <div class="metric-source">IT之家 / 凤凰网科技 · 11-20 · 对照素材</div>
+      </div>
+      <div class="metric">
+        <span class="tag obj">对象侧</span>
+        <div class="metric-value">49B</div>
+        <div class="metric-label">腾讯混元 Hy4 激活参数（11-20 开源口径）</div>
+        <div class="metric-source">IT之家 / 凤凰网科技 · 11-20 · 对照素材</div>
+      </div>
+      <div class="metric">
+        <span class="tag obj">对象侧</span>
+        <div class="metric-value">100 万 Token</div>
+        <div class="metric-label">腾讯混元 Hy4 上下文长度（11-20 开源口径）</div>
+        <div class="metric-source">IT之家 / 凤凰网科技 · 11-20 · 对照素材</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 两件事 ──────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>两件事：Axios 与《金融时报》不得合并</h2>
+    <p class="lede">两条素材出现在同一行简报里，但它们是<b>两个不同来源、两件不同事</b>。左侧是美方对本国企业使用行为的立法意图，右侧是中方对本国技术出口的管制研究，对象、方向、主管方都不同。</p>
+
+    <table>
+      <caption>11-18 素材行 · 两来源分列对照（禁合并计数）</caption>
+      <thead>
+        <tr>
+          <th scope="col">对照项</th>
+          <th scope="col">Axios（美方立法）</th>
+          <th scope="col">《金融时报》（中方管制）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">报道内容</th>
+          <td data-l="Axios（美方立法）" class="us">考虑立法限制美国企业访问或使用中国产 AI 模型。</td>
+          <td data-l="《金融时报》（中方管制）" class="cn">研究强化国产 AI 与半导体技术出口管制方案。</td>
+        </tr>
+        <tr>
+          <th scope="row">政策阶段</th>
+          <td data-l="Axios（美方立法）" class="us"><b>考虑立法</b>。原文为「正考虑」，未进入立法程序。</td>
+          <td data-l="《金融时报》（中方管制）" class="cn"><b>研究中</b>。原文为「正研究」，未形成方案定稿。</td>
+        </tr>
+        <tr>
+          <th scope="row">对象范围</th>
+          <td data-l="Axios（美方立法）" class="us">美国企业（行为限制落在美方主体上）。</td>
+          <td data-l="《金融时报》（中方管制）" class="cn">国产 AI 与半导体技术（管制落在中方出口侧）。</td>
+        </tr>
+        <tr>
+          <th scope="row">被规制的行为</th>
+          <td data-l="Axios（美方立法）" class="us">访问或使用。</td>
+          <td data-l="《金融时报》（中方管制）" class="cn">出口（研究强化方案）。</td>
+        </tr>
+        <tr>
+          <th scope="row">报道日</th>
+          <td data-l="Axios（美方立法）" class="us">未确认。素材原文未写 Axios 报道日期。</td>
+          <td data-l="《金融时报》（中方管制）" class="cn">11-20。素材原文写明「《金融时报》11-20 报道」。</td>
+        </tr>
+        <tr>
+          <th scope="row">素材日</th>
+          <td data-l="Axios（美方立法）" class="us">11-18。简报对整条标注「素材发布 11-18」。</td>
+          <td data-l="《金融时报》（中方管制）" class="cn">11-18。同一标注；与报道日 11-20 存在时序冲突，见「待确认」。</td>
+        </tr>
+        <tr>
+          <th scope="row">生效状态</th>
+          <td data-l="Axios（美方立法）" class="us">未确认为已生效。原文措辞为「考虑」。</td>
+          <td data-l="《金融时报》（中方管制）" class="cn">未确认为已生效。原文措辞为「研究」。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="tbl-note"><b>为什么不能合并：</b>合并写成「美中互相禁用对方 AI」在两条素材里都没有对应文本。美方那条限制的是<b>美国企业访问或使用</b>中国产模型的行为，中方那条研究的是<b>中国技术出口</b>的强化方案：一个管进口使用，一个管出口供给，主体与方向相反。任何图表、清单与正文一律分列，不得相加成一条「双向禁令」。</p>
+  </div>
+</section>
+
+<!-- ── 形态位移与阶段纪律 ──────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>形态位移：从「设备」滑向「服务」，但停在生效线前</h2>
+    <p class="lede">素材把这一轮变化概括为「从设备出口管制延伸至"禁用服务"」。位移是真的；<b>生效不是</b>。下面两张图分开画：上图是管制对象的位移，下图是三个政策各自停在哪一格。</p>
+
+    <figure class="shift">
+      <svg viewBox="0 0 940 356" role="img" aria-labelledby="shift-t shift-d">
+        <title id="shift-t">管制形态位移与政策阶段图</title>
+        <desc id="shift-d">上图：管制对象从左侧「设备出口管制」滑向右侧「禁用服务」。下图：横轴四格为考虑立法、研究中、拟议、已生效；美方立法限制停在第一格，中方出口管制停在第二格，美方强制披露停在第三格，已生效一格为空。</desc>
+
+        <!-- 上：形态位移 -->
+        <text x="18" y="30" font-family="Newsreader, Georgia, serif" font-size="13" letter-spacing="3" fill="#6d5620">SHIFT · 形态位移</text>
+        <rect x="18" y="46" width="240" height="66" rx="4" fill="#f2f4f1" stroke="#ccd2ce"/>
+        <text x="138" y="76" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="19" font-weight="600" fill="#141715">设备出口管制</text>
+        <text x="138" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" fill="#626864">素材表述的既有形态</text>
+
+        <line x1="270" y1="79" x2="596" y2="79" stroke="#9c3a24" stroke-width="2" stroke-dasharray="7 6"/>
+        <path d="M596 79 l-14 -7 v14 z" fill="#9c3a24"/>
+        <text x="433" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#9c3a24">延伸</text>
+
+        <rect x="612" y="46" width="310" height="66" rx="4" fill="#f6e6e2" stroke="#9c3a24" stroke-width="1.6"/>
+        <text x="767" y="76" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="19" font-weight="600" fill="#9c3a24">「禁用服务」</text>
+        <text x="767" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" fill="#9c3a24">素材引述措辞 · 非官方术语</text>
+
+        <!-- 分隔 -->
+        <line x1="18" y1="140" x2="922" y2="140" stroke="#ccd2ce"/>
+        <text x="18" y="172" font-family="Newsreader, Georgia, serif" font-size="13" letter-spacing="3" fill="#6d5620">STAGE · 政策阶段</text>
+
+        <!-- 阶段轴 -->
+        <line x1="70" y1="272" x2="880" y2="272" stroke="#ccd2ce" stroke-width="2"/>
+        <line x1="760" y1="204" x2="760" y2="298" stroke="#9c3a24" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+        <g font-family="system-ui,sans-serif" font-size="13.5" fill="#474d49" text-anchor="middle">
+          <text x="140" y="308">考虑立法</text>
+          <text x="350" y="308">研究中</text>
+          <text x="560" y="308">拟议</text>
+          <text x="790" y="308" fill="#9c3a24" font-weight="600">已生效</text>
+        </g>
+
+        <g font-family="system-ui,sans-serif" text-anchor="middle">
+          <circle cx="790" cy="272" r="9" fill="#e9ece8" stroke="#9c3a24" stroke-width="2"/>
+          <text x="790" y="234" font-size="13" font-weight="600" fill="#9c3a24">0 条</text>
+          <text x="790" y="254" font-size="12" fill="#9c3a24">三条素材均未达此格</text>
+        </g>
+
+        <g class="mk mk1" font-family="system-ui,sans-serif" text-anchor="middle">
+          <circle cx="140" cy="272" r="8" fill="#6d5620"/>
+          <text x="140" y="224" font-size="13" font-weight="600" fill="#141715">美方 · 立法限制</text>
+          <text x="140" y="244" font-size="12" fill="#626864">Axios · 素材 11-18</text>
+        </g>
+
+        <g class="mk mk2" font-family="system-ui,sans-serif" text-anchor="middle">
+          <circle cx="350" cy="272" r="8" fill="#9c3a24"/>
+          <text x="350" y="224" font-size="13" font-weight="600" fill="#141715">中方 · 出口管制</text>
+          <text x="350" y="244" font-size="12" fill="#626864">金融时报 · 11-20</text>
+        </g>
+
+        <g class="mk mk3" font-family="system-ui,sans-serif" text-anchor="middle">
+          <circle cx="560" cy="272" r="8" fill="#6d5620"/>
+          <text x="560" y="224" font-size="13" font-weight="600" fill="#141715">美方 · 强制披露</text>
+          <text x="560" y="244" font-size="12" fill="#626864">数智朋克 · 11-22</text>
+        </g>
+      </svg>
+      <figcaption>上图的「禁用服务」是朝鲜日报中文网转引的措辞，不是任何一方的官方术语，引用时必须带回引号。下图四格为本篇的阶段刻度；三个政策标记分别停在前三格，第四格为空，这是本篇最需要守住的一条线。</figcaption>
+    </figure>
+
+    <div class="stages" style="margin-top:26px">
+      <div class="stage">
+        <div class="n">美方 · Axios</div>
+        <div class="w">考虑立法</div>
+        <div class="d">Axios 报道口径。限制对象为美国企业，行为为访问或使用，对象为中国产 AI 模型。</div>
+        <div class="s">未生效 · 未进入立法程序</div>
+      </div>
+      <div class="stage">
+        <div class="n">中方 · 金融时报</div>
+        <div class="w">研究中</div>
+        <div class="d">《金融时报》11-20 报道口径。中方研究强化国产 AI 与半导体技术出口管制方案。</div>
+        <div class="s">未生效 · 方案未定稿</div>
+      </div>
+      <div class="stage">
+        <div class="n">美方 · 数智朋克</div>
+        <div class="w">拟议</div>
+        <div class="d">11-22 素材口径。特朗普政府拟要求强制披露的政策动向。</div>
+        <div class="s">未生效 · 拟议阶段</div>
+      </div>
+    </div>
+
+    <p class="tbl-note seal"><b>措辞纪律：</b>本篇<b>禁止</b>把上述三条写成「已经生效」。三个阶段词各自对应不同的原文动词（「正考虑」「正研究」「拟要求」），改写时不得替换为「已」「将」「宣布」。同理，「混合搭配」是<b>行业做法</b>，不是合规状态；素材没有说它违规，本篇也不作此推断。</p>
+  </div>
+</section>
+
+<!-- ── 被管制对象侧 ────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>对象侧：谁在被这套闸门对准</h2>
+    <p class="lede">管制条款写在纸面上，被对准的是正在被使用的东西。对照素材给出两组可验证事实：美国企业实际怎么用中国开源模型，以及中国开源模型本身的体量。</p>
+
+    <table>
+      <caption>「混合搭配」的性质对照 · 行业做法 vs 合规状态</caption>
+      <thead>
+        <tr>
+          <th scope="col">对照项</th>
+          <th scope="col">行业做法（素材所载）</th>
+          <th scope="col">合规状态（素材未载）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">指的是什么</th>
+          <td data-l="行业做法（素材所载）">成本压力下，美国 AI 公司以「混合搭配」方式使用中国开源模型。</td>
+          <td data-l="合规状态（素材未载）">素材未给出任何合规认定、许可要求或处罚安排。</td>
+        </tr>
+        <tr>
+          <th scope="row">叠加的风险表述</th>
+          <td data-l="行业做法（素材所载）">数据主权与滥用风险。</td>
+          <td data-l="合规状态（素材未载）">风险为素材表述，未附具体案例或量化口径。</td>
+        </tr>
+        <tr>
+          <th scope="row">相关的政策动向</th>
+          <td data-l="行业做法（素材所载）">特朗普政府拟要求强制披露。</td>
+          <td data-l="合规状态（素材未载）">阶段为<b>拟议</b>；披露范围、适用主体、时间表均未确认。</td>
+        </tr>
+        <tr>
+          <th scope="row">本篇结论</th>
+          <td data-l="行业做法（素材所载）">「混合搭配」是当前的<b>采用方式</b>。</td>
+          <td data-l="合规状态（素材未载）">不得写成「已违规」或「已合规」，素材两种说法都没有。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="tbl-note"><b>对象侧体量（对照素材）：</b>腾讯混元 Hy4 于 11-20 开源，权重同日上线 GitHub、Hugging Face、ModelScope、GitCode <b>四个平台</b>；MoE 架构总参数 770B、激活 49B、上下文突破 100 万 Token，Hy4 与 Hy4 preview 采用 Apache 2.0。这就是「被管制对象侧」在素材中的实际形态：开放权重、开放许可、多平台分发。管制要对准的正是这种可被美方企业自行取用的分发结构。</p>
+
+    <p class="tbl-note seal"><b>对照素材的另一面：</b>11-21 混元团队 Reddit AMA 上，被问及先进 AI 芯片获取受限时回应「我们正在尽可能充分地利用现有资源，以追赶前沿水平」。同源材料显示：即使在芯片受限条件下，开源模型的分发与采用仍在继续。这正是「管制形态从设备延伸到服务」这句判断所依托的现实背景。</p>
+  </div>
+</section>
+
+<!-- ── 进程 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>进程</h2>
+    <p class="lede">从素材发布到本篇交付的七天。带「未生效」标记的条目，是本篇刻意保留的阶段词。</p>
+    <ol class="timeline">
+      <li class="timeline-item pend">
+        <span class="timeline-date">2026-11-18</span>
+        <div>
+          <div class="timeline-title">素材发布日：朝鲜日报中文网转引两条管制报道</div>
+          <div class="timeline-detail">简报对整条标注<b>素材发布 11-18</b>。内容含 Axios 的立法限制报道与《金融时报》的出口管制研究报道。Axios 报道日原文未写，<b>未确认</b>。</div>
+        </div>
+      </li>
+      <li class="timeline-item pend">
+        <span class="timeline-date">2026-11-20</span>
+        <div>
+          <div class="timeline-title">《金融时报》报道日；同日混元 Hy4 开源</div>
+          <div class="timeline-detail">FT 报道中国正研究强化国产 AI 与半导体技术出口管制方案。同日 Hy4 权重上线四平台（770B / 激活 49B / 100 万 Token 上下文）。</div>
+        </div>
+      </li>
+      <li class="timeline-item pend">
+        <span class="timeline-date">2026-11-21</span>
+        <div>
+          <div class="timeline-title">混元 Reddit AMA 持续 120 分钟，回应芯片获取受限</div>
+          <div class="timeline-detail">团队称「我们正在尽可能充分地利用现有资源，以追赶前沿水平」，并明确「Hy3 和 Hy4 已经表明，做得扎实的小模型也能超过更大的模型」。</div>
+        </div>
+      </li>
+      <li class="timeline-item pend">
+        <span class="timeline-date">2026-11-22</span>
+        <div>
+          <div class="timeline-title">数智朋克报道：混合搭配与拟议强制披露</div>
+          <div class="timeline-detail">美国 AI 公司以混合搭配方式使用中国开源模型，叠加<b>拟要求强制披露</b>的政策动向，不确定性上升。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-23</span>
+        <div>
+          <div class="timeline-title">选题库登记本条（本轮未派单，仅登记）</div>
+          <div class="timeline-detail">归档于 <code>knowledge/memory/archive/选题库-2026-11-23.md</code> 第 16 行，标注「管制从设备延伸到「禁用服务」（本轮未派单，仅登记）」。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-24</span>
+        <div>
+          <div class="timeline-title">本篇交付：建立标签族起点</div>
+          <div class="timeline-detail">经闸门 2 例外授权，新建 5 条指标标签原文作为断言序列起点，后续作品沿用同一写法。</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── 证据 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">四段逐字原文。引号内的措辞一律按素材原样保留，包括被转引的「禁用服务」与「混合搭配」。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">据 Axios 报道，特朗普政府正考虑立法限制美国企业访问或使用中国产 AI 模型；另据《金融时报》11-20 报道，中国正研究强化国产 AI 与半导体技术出口管制方案。美中 AI 战线从设备出口管制延伸至"禁用服务"。素材发布 11-18。来源：朝鲜日报中文网转引。</p>
+        <cite class="evidence-source"><span class="q">逐字</span> · 每日热点新闻简报 2026-11-22 第 12 行 · 一手转引链：朝鲜日报中文网 ← Axios / 《金融时报》</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">美国采用中国开源模型面临新合规考验：成本压力下美国 AI 公司以"混合搭配"方式使用中国开源模型，但数据主权与滥用风险，叠加特朗普政府拟要求强制披露的政策动向，使这一实用主义选择的不确定性上升。来源：数智朋克（11-22）</p>
+        <cite class="evidence-source"><span class="q">逐字</span> · 每日 AI 技术动态简报 2026-11-22 第 39 行</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">腾讯混元 Hy4 正式开源：权重同日上线 GitHub、Hugging Face、ModelScope、GitCode 四平台，MoE 架构总参数 770B、激活 49B、上下文突破 100 万 Token，Hy4 与 Hy4 preview 采用 Apache 2.0；至此混元 LLM 系列（Hy3 preview、Hy3、Hy4 preview、Hy4、Hy4 flash）全部开放，并同步发布含网络安全与生物安全评估的 System Card。来源：IT之家 / 凤凰网科技（11-20）</p>
+        <cite class="evidence-source"><span class="q">逐字</span> · 每日 AI 技术动态简报 2026-11-20 第 5 行 · 对照素材</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">腾讯混元团队（Reddit AMA）：被问及先进 AI 芯片获取受限、Hy 模型能否继续缩小与全球前沿模型的差距时回应"我们正在尽可能充分地利用现有资源，以追赶前沿水平"；同时称扎实的小模型成本更低，而且在这个过程中能学到更多、收获更多。来源：智东西 / IT之家（11-21）</p>
+        <cite class="evidence-source"><span class="q">逐字</span> · 每日 AI 技术动态简报 2026-11-21 第 17 行 · 对照素材</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 待确认 ──────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>待确认</h2>
+    <p class="lede">制度动向类素材硬数值少。下列各项在现有素材中取不到，本篇不推测填充，逐条写明确认方法。</p>
+    <ul class="tbd">
+      <li>
+        <span class="mark">01</span>
+        <span>Axios 该条报道的<b>具体日期</b>未确认。素材只写「素材发布 11-18」。
+          <span class="how">确认方法：回 Axios 原文页面核对发布日期。</span></span>
+      </li>
+      <li>
+        <span class="mark">02</span>
+        <span>「素材发布 11-18」与「《金融时报》11-20 报道」存在<b>时序冲突</b>（素材日早于报道日 2 天），未确认。
+          <span class="how">确认方法：回 FT 11-20 原文核对发布日期，并确认简报标注的 11-18 究竟指 Axios 条目还是整条素材。</span></span>
+      </li>
+      <li>
+        <span class="mark">03</span>
+        <span>美方立法的<b>法案编号、罚款额、生效日期</b>未确认。现有素材均未提供。
+          <span class="how">确认方法：回 Axios 原文，或检索美国国会官网对应提案文本。</span></span>
+      </li>
+      <li>
+        <span class="mark">04</span>
+        <span>中方出口管制<b>具体品目清单与执行时间</b>未确认。素材只写「正研究强化方案」。
+          <span class="how">确认方法：回《金融时报》11-20 原文；后续跟踪中国商务部公告。</span></span>
+      </li>
+      <li>
+        <span class="mark">05</span>
+        <span>强制披露的<b>范围、适用主体、时间表</b>未确认。素材只写「拟要求强制披露的政策动向」。
+          <span class="how">确认方法：回数智朋克 11-22 原始文章，并核对其转引的政策来源。</span></span>
+      </li>
+      <li>
+        <span class="mark">06</span>
+        <span>「禁用服务」的<b>官方原文措辞</b>未确认。该词为朝鲜日报中文网转引的概括措辞，非任何一方官方术语。
+          <span class="how">确认方法：回 Axios 原文与 FT 11-20 原文，核对各自原始用词。</span></span>
+      </li>
+      <li>
+        <span class="mark">07</span>
+        <span>美国企业采用中国开源模型的<b>比例或规模</b>未确认。素材只给出「混合搭配」的定性描述。
+          <span class="how">确认方法：回数智朋克 11-22 原文查是否附带统计口径。</span></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p><b>方法与局限。</b>本篇的全部事实来自三条指定素材（每日热点新闻简报 2026-11-22 第 12 行、每日 AI 技术动态简报 2026-11-22 第 39 行、2026-11-21 第 6 与 17 行），外加对照素材（每日 AI 技术动态简报 2026-11-20 第 5 行）。未引入素材之外的任何数据、日期或官方措辞。</p>
+    <p><b>断言口径。</b>8 条断言全部为素材中可逐字回查的读数；解释性判断（例如「下一道闸门管的是模型能不能被访问」）只留在正文，不写入断言层。前 5 条为本篇首次命名的标签族，经闸门 2 例外授权，后续作品必须原样复用。</p>
+    <p><b>免责。</b>本篇不含投资建议。所有政策阶段均为素材发布时点的表述，可能已发生变化；如需使用，须回查 Axios 与《金融时报》原文核对最新状态。</p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  ──────────────────────────────
+  quote 必须在本文件里逐字存在，否则 claim_gate 会拒绝该条。
+  前 5 条为闸门 2 例外授权新建的标签族起点，后续作品原样沿用。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "立法限制",
+    "label": "美国拟立法限制企业访问或使用中国产 AI 模型（11-18 报道口径）",
+    "quote": "立法限制 美国拟立法限制企业访问或使用中国产 AI 模型（11-18 报道口径）"
+  },
+  {
+    "value": "研究中",
+    "label": "中国拟强化国产 AI 与半导体技术出口管制（11-20 报道口径）",
+    "quote": "研究中 中国拟强化国产 AI 与半导体技术出口管制（11-20 报道口径）"
+  },
+  {
+    "value": "扩展至「禁用服务」",
+    "label": "美中 AI 管制形态扩展（设备出口管制 → 禁用服务）",
+    "quote": "扩展至「禁用服务」 美中 AI 管制形态扩展（设备出口管制 → 禁用服务）"
+  },
+  {
+    "value": "混合搭配",
+    "label": "中国开源模型在美企业采用方式（混合搭配口径，11-22）",
+    "quote": "混合搭配 中国开源模型在美企业采用方式（混合搭配口径，11-22）"
+  },
+  {
+    "value": "拟议",
+    "label": "拟要求强制披露政策动向（美国，11-22 报道口径）",
+    "quote": "拟议 拟要求强制披露政策动向（美国，11-22 报道口径）"
+  },
+  {
+    "value": "770B",
+    "label": "腾讯混元 Hy4 MoE 总参数（11-20 开源口径）",
+    "quote": "770B 腾讯混元 Hy4 MoE 总参数（11-20 开源口径）"
+  },
+  {
+    "value": "49B",
+    "label": "腾讯混元 Hy4 激活参数（11-20 开源口径）",
+    "quote": "49B 腾讯混元 Hy4 激活参数（11-20 开源口径）"
+  },
+  {
+    "value": "100 万 Token",
+    "label": "腾讯混元 Hy4 上下文长度（11-20 开源口径）",
+    "quote": "100 万 Token 腾讯混元 Hy4 上下文长度（11-20 开源口径）"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：位移图的三个政策标记依次落位。
+// 无 IntersectionObserver 或用户要求减少动效时直接显示；另有 5 秒兜底，保证内容不被动画藏住。
+(function(){
+  var f=document.querySelector('figure.shift');
+  if(!f){return;}
+  if(!('IntersectionObserver' in window)||
+     window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    f.classList.add('in');return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){f.classList.add('in');io.disconnect();}
+    });
+  },{threshold:.2});
+  io.observe(f);
+  setTimeout(function(){f.classList.add('in');},5000);
+})();
+</script>
+</body>
+</html>

@@ -19,6 +19,7 @@
 | `gen_thumb.py` / `make_thumbs_webp.py` | 截图生成缩略图（viewport 1260）/ PNG → WebP |
 | `vendor_assets.py` | 作品引用的远程 JS 本地化（离线可用 + CDN 兜底） |
 | `serve.py` | 预览服务器（默认只监听 127.0.0.1），屏蔽 `_private` `_archive` `tools` `templates` 与嵌套的 `notes/` |
+| `verify_deliverables.py` | **一行核销**（2026-11-26 技枢包十六）：按验收口径清点某日「作品 >10KB 数 / 报告在位数 / 缺留痕清单」。**只读**，不改任何文件；退出码 0 齐 / 1 缺留痕 / 2 参数错。`--date YYYY-MM-DD`、`--days N`、`--json` |
 
 ## 实验性工具（一次性修复脚本，非流水线组成部分）
 

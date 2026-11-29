@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3606 点与一纸国常会 —— 11-27 A股全线上行与「增量政策」的对照账</title>
+<meta name="showcase-beat" content="宏观利率与股市">
+<meta name="description" content="11-27 A股港股全线上行、国常会「谋划出台增量政策」、美股 11-25 分化：三份口径排在同一张对照账上，逐条标注出处与未确认项。">
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  #487《3606 点与一纸国常会 —— 11-27 A股全线上行与「增量政策」的对照账》
+  研究类 · 档案卷宗版式 · 2026-11-27 · 数析
+
+  契约：承载数据的语义块只用封闭词汇表，不自创 class 名
+      .metrics > .metric > (.metric-value / .metric-label / .metric-source)
+      .verdict
+      .timeline > .timeline-item > (.timeline-date / .timeline-title / .timeline-detail)
+      .evidence > .evidence-item > (.evidence-quote / .evidence-source)
+  其余 class 均为局部版式样式（对照脊柱、图版、对账表）。
+
+  本篇的版式命题：这是**对照账**，不是行情复述。
+  所以主结构是「三市对照脊柱 + 午盘→收盘抬升图 + 三市分化图 +
+  政策口径三动作图 + 工业利润数据图 + 两张对账表」。
+  承载读数的数字一律同时出现在 .metric 块里（封闭词汇表，共 7 条 = claims 7 条），
+  图与表只负责对照关系与说明文字。
+  ═══════════════════════════════════════════════════════════════════
+-->
+
+<style>
+/* ── 自托管衬线（随作品分发，离线可用）────────────────────── */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                 U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,
+                 U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;
+  --paper-raised:#f4f6f4;
+  --paper-sunk:#e1e6e2;
+  --ink:#171a18;
+  --ink-2:#4f5551;
+  --ink-3:#646b67;
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;
+  --brass-wash:#efe4cc;
+  --brass-wash-hi:#f3ecdd;
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --unconf:#8a3a2e;
+  --unconf-wash:#f3e7e3;
+  --shell:1120px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+img,svg{max-width:100%}
+
+/* ── 抬头：标题 + 台账元信息（不对称双栏）──────────────── */
+.masthead{padding:88px 0 0;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(30px,3.9vw,46px);line-height:1.2;
+  letter-spacing:-0.02em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:22px;font-size:19px;line-height:1.58;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:46ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dt{
+  font-family:var(--sans);font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:13px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:13px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{
+  font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px;
+}
+
+/* ── 对照脊柱：三市 × 政策（局部版式，读数同时在 .metric 块）── */
+.spine{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:0;
+  margin-top:56px;
+}
+.sp-cell{background:var(--paper-raised);padding:16px 16px 18px;min-width:0}
+.sp-date{
+  font-family:var(--serif-num);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.sp-val{
+  font-family:var(--serif-num);font-size:26px;line-height:1.1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;margin-top:9px;color:var(--ink);
+}
+.sp-note{margin-top:9px;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.sp-cell.is-neg .sp-val{color:var(--unconf)}
+.sp-cell.is-deep{background:var(--deep)}
+.sp-cell.is-deep .sp-val{color:var(--deep-ink)}
+.sp-cell.is-deep .sp-date,.sp-cell.is-deep .sp-note{color:var(--deep-2)}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:84px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:30px;line-height:1.28;letter-spacing:-0.01em;
+  font-weight:600;margin-bottom:18px;
+}
+h3{
+  font-family:var(--serif-cn);font-size:20px;line-height:1.4;letter-spacing:-0.008em;
+  font-weight:600;margin-top:34px;margin-bottom:12px;
+}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:56ch;margin-bottom:34px}
+p{max-width:68ch}
+p + p{margin-top:16px}
+.note-list{margin-top:22px;max-width:70ch;list-style:none}
+.note-list li{
+  font-size:15.5px;line-height:1.66;color:var(--ink-2);
+  padding-left:18px;position:relative;
+}
+.note-list li + li{margin-top:11px}
+.note-list li::before{
+  content:'';position:absolute;left:0;top:.78em;width:9px;height:1px;background:var(--brass);
+}
+.note-list b{color:var(--ink);font-weight:600}
+
+/* ── 核心判断：整幅深色带 ────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict-band p{max-width:none}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.5vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:32ch;
+}
+.verdict-note{
+  margin-top:24px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:60ch;
+}
+.verdict-band .note-list li{color:var(--deep-2)}
+.verdict-band .note-list b{color:var(--deep-ink)}
+.verdict-band .note-list li::before{background:var(--brass)}
+
+/* ── 关键数据：账册（发丝线分隔）────────────────────────── */
+.metric-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:18px;
+  flex-wrap:wrap;margin-top:34px;padding-bottom:11px;
+  border-bottom:1px solid var(--rule);
+}
+.metric-head h3{margin:0;font-size:17px}
+.metric-head span{font-size:12.5px;letter-spacing:.08em;color:var(--ink-3)}
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);border-top:0;
+  border-radius:0 0 4px 4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:24px 20px 20px}
+.metric-value{
+  font-family:var(--serif-num);font-size:34px;line-height:1.05;letter-spacing:-.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-label{margin-top:11px;font-size:14.5px;line-height:1.45;color:var(--ink-2);font-weight:500}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.5;color:var(--ink-3);
+}
+
+/* ── 进程 ─────────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17.5px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:6px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+.timeline-tag{
+  display:inline-block;font-size:12px;letter-spacing:.05em;color:var(--brass);
+  border:1px solid var(--brass);background:var(--brass-wash);border-radius:3px;
+  padding:1px 6px;margin-inline-start:8px;white-space:nowrap;font-weight:400;
+}
+.timeline-tag.t-unconf{color:var(--unconf);border-color:var(--unconf);background:var(--unconf-wash)}
+.timeline-tag.t-deep{color:var(--deep);border-color:var(--deep);background:transparent}
+
+/* ── 图版：SVG 图表（局部版式）────────────────────────── */
+.plate{
+  margin-top:30px;border:1px solid var(--rule);background:var(--paper-raised);
+  border-radius:4px;overflow-x:auto;
+}
+.plate svg{display:block;width:100%;min-width:660px;height:auto}
+.plate figcaption{
+  padding:14px 20px;border-top:1px solid var(--rule);
+  font-size:13px;line-height:1.68;color:var(--ink-3);
+}
+.plate figcaption b{color:var(--ink-2);font-weight:600}
+.plate .p-title{font-family:var(--serif-cn);font-size:15px;font-weight:600;fill:var(--ink)}
+.plate .p-row{font-size:12.5px;fill:var(--ink-2)}
+.plate .p-num{font-family:var(--serif-num);font-size:18px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.plate .p-num-s{font-family:var(--serif-num);font-size:14px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.plate .p-sub{font-size:12.5px;fill:var(--ink-3)}
+.plate .p-axis{font-family:var(--serif-num);font-size:12px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.plate .p-line{stroke:var(--rule);stroke-width:1;fill:none}
+.plate .p-ink{stroke:var(--ink-3);stroke-width:1;fill:none}
+.plate .p-fill{fill:var(--ink)}
+.plate .p-fill-2{fill:var(--brass)}
+.plate .p-fill-3{fill:var(--ink-3)}
+.plate .p-fill-wash{fill:var(--paper-sunk)}
+.plate .p-inv{fill:var(--paper-raised)}
+.plate .p-unconf{fill:var(--unconf)}
+.plate .p-deep{fill:var(--deep)}
+.plate .p-dash{stroke:var(--unconf);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.plate .p-dash-ink{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.plate .p-chip-a{fill:var(--brass-wash);stroke:var(--brass);stroke-width:1}
+.plate .p-chip-b{fill:var(--unconf-wash);stroke:var(--unconf);stroke-width:1}
+.plate .p-chip-ta{font-size:12px;fill:var(--brass)}
+.plate .p-chip-tb{font-size:12px;fill:var(--unconf)}
+
+/* ── 对账表（局部版式）────────────────────────────────── */
+.ledger{
+  border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px;
+  background:var(--paper-raised);
+}
+.ledger caption{
+  caption-side:top;text-align:left;padding:13px 16px 11px;
+  border:1px solid var(--rule);border-bottom:0;
+  font-family:var(--sans);font-size:12px;letter-spacing:.09em;
+  color:var(--ink-2);background:var(--paper-sunk);
+}
+.ledger th,.ledger td{
+  padding:11px 14px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--rule-soft);line-height:1.55;
+}
+.ledger thead th{
+  background:var(--paper-sunk);color:var(--ink);
+  font-family:var(--sans);font-size:12px;letter-spacing:.05em;font-weight:600;
+  border-bottom:1px solid var(--rule);
+}
+.ledger tbody th{
+  font-weight:600;color:var(--ink);min-width:132px;
+  border-inline-start:1px solid var(--rule-soft);
+}
+.ledger tbody tr:last-child th,.ledger tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+.ledger tbody tr:hover th,.ledger tbody tr:hover td{background:var(--brass-wash-hi)}
+.ledger .num{
+  font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  font-size:16px;letter-spacing:-0.01em;white-space:nowrap;
+}
+.ledger .src{font-family:var(--serif-num);font-size:12.5px;color:var(--ink-3);line-height:1.55}
+.ledger .lab{font-size:13.5px;color:var(--ink-2)}
+.ledger .is-up{color:var(--brass);font-weight:600}
+.ledger .is-down{color:var(--unconf);font-weight:600}
+.ledger .is-open{color:var(--unconf)}
+.ledger .tag{
+  display:inline-block;font-size:12px;letter-spacing:.04em;padding:1px 6px;
+  border:1px solid var(--rule);border-radius:3px;background:var(--paper-raised);
+  color:var(--ink-2);white-space:nowrap;
+}
+.ledger .tag.t-close{border-color:var(--brass);color:var(--brass);background:var(--brass-wash)}
+.ledger .tag.t-open{border-color:var(--unconf);color:var(--unconf);background:var(--unconf-wash)}
+.table-wrap{
+  overflow:auto;max-inline-size:100%;border:1px solid var(--rule);border-radius:4px;
+  padding:8px 10px;scrollbar-color:var(--rule) var(--paper-sunk);
+}
+.table-wrap::-webkit-scrollbar{height:10px;width:10px}
+.table-wrap::-webkit-scrollbar-track{background:var(--paper-sunk)}
+.table-wrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:5px}
+.table-wrap .ledger{border:0}
+.table-wrap .ledger caption{border:0;padding:6px 4px 10px;background:transparent}
+
+/* ── 未确认条 ─────────────────────────────────────────── */
+.open-item{
+  margin-top:26px;border:1px solid var(--unconf);border-radius:4px;
+  background:var(--unconf-wash);padding:18px 20px;max-width:74ch;
+}
+.open-item .open-head{
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--unconf);font-weight:600;
+}
+.open-item p{font-size:15px;line-height:1.65;color:var(--ink);margin-top:9px;max-width:none}
+.open-item .open-how{margin-top:11px;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.open-item .open-how b{color:var(--unconf);font-weight:600}
+
+/* ── 证据：悬挂引号 ─────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.62;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:42px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:12.5px;line-height:1.55;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 页脚 ────────────────────────────────────────────── */
+.colophon{padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon h2{font-size:20px;margin-bottom:14px}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:70ch}
+.colophon p + p{margin-top:12px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+/* ── 动效：图版数值条自零绘出（页面唯一的一次性动作）────── */
+.p-bar{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.p-bar-v{transform:scaleY(0);transform-origin:bottom center;will-change:transform}
+.drawn .p-bar{transform:scaleX(1);transition:transform .95s cubic-bezier(.16,1,.3,1)}
+.drawn .p-bar-v{transform:scaleY(1);transition:transform .95s cubic-bezier(.16,1,.3,1)}
+.drawn .d2{transition-delay:.09s}
+.drawn .d3{transition-delay:.18s}
+.drawn .d4{transition-delay:.27s}
+.drawn .d5{transition-delay:.36s}
+.drawn .d6{transition-delay:.45s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .p-bar,.p-bar-v{transform:none!important;transition:none!important}
+}
+
+@media (max-width:1000px){
+  .mast-grid{grid-template-columns:1fr;gap:34px}
+  .spine{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:56px 0 0}
+  section{padding:52px 0}
+  h2{font-size:24px}
+  h3{font-size:18px}
+  .standfirst{font-size:17.5px}
+  .spine{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric-value{font-size:27px}
+  .timeline-item{grid-template-columns:1fr;gap:7px}
+  .timeline-date{padding-top:0}
+  .evidence-quote{padding-left:26px;font-size:17px}
+  .evidence-quote::before{font-size:32px;top:10px}
+  .evidence-source{padding-left:26px}
+  .plate svg{min-width:560px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<!-- ── 抬头 ────────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>3606 点与一纸国常会：11-27 A股全线上行与「增量政策」的对照账</h1>
+        <p class="standfirst">把 11-27 的午盘、收盘、政策表述与 11-25 的美股排在同一张账上：三份口径各自标注快照日与出处，方向能读，因果不写。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-27</dd></div>
+          <div><dt>主责</dt><dd>数析（素材：每日热点新闻简报 / 每日股市简报 11-27）</dd></div>
+          <div><dt>追踪线</dt><dd>宏观利率与股市</dd></div>
+          <div><dt>快照窗</dt><dd>11-25 美股 · 11-26 休市 · 11-27 A股港股</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">7</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <!-- 对照脊柱：读数同时出现在下方 .metric 块，此处只做脊柱 -->
+    <div class="spine">
+      <div class="sp-cell">
+        <div class="sp-date">11-27 收盘 · A股</div>
+        <div class="sp-val">3606.49</div>
+        <div class="sp-note">上证指数点位 · 涨 3.73% · 两市成交突破 2 万亿元</div>
+      </div>
+      <div class="sp-cell">
+        <div class="sp-date">11-27 收盘 · 港股</div>
+        <div class="sp-val">22694.77</div>
+        <div class="sp-note">恒生指数点位 · 涨 467.89 点，涨幅 2.11%</div>
+      </div>
+      <div class="sp-cell is-neg">
+        <div class="sp-date">11-25 收盘 · 美股</div>
+        <div class="sp-val">-0.62%</div>
+        <div class="sp-note">纳斯达克综合指数 · 盘中一度跌 4.6%；道指同期涨 0.33%</div>
+      </div>
+      <div class="sp-cell is-deep">
+        <div class="sp-date">11-27 · 国常会</div>
+        <div class="sp-val">谋划出台</div>
+        <div class="sp-note">增量政策 · 加力「国家队」稳市 · 优化汇金类「平准基金」</div>
+      </div>
+      <div class="sp-cell">
+        <div class="sp-date">11-27 收盘 · 汇率</div>
+        <div class="sp-val">6.6544</div>
+        <div class="sp-note">在岸人民币兑美元 · 较上一交易日上涨 56 点</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ────────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">11-27 A股与港股的涨幅在午后扩大，同日国常会只把增量政策写到「谋划出台」四个字；两份素材给出的都是同日并列，没有一条能支持因果。</p>
+    <p class="verdict-note">这张对照账上能站住的只有三件事：涨幅的扩大发生在午后；政策口径停在「谋划」二字，剂量未见；隔夜美股在休市前是分化的。三件事各自带快照日与出处，本篇不把它们相减。</p>
+    <ul class="note-list">
+      <li><b>涨幅在午后扩大。</b>上证指数午盘涨 0.28%、收盘涨 3.73%；深证成指午盘涨 2.16%、收盘涨 7.24%；创业板指午盘涨 3.79%、收盘涨 11.61%；科创50 午盘涨 4.43%、收盘涨 15.07%。午盘口径下全市场超 4600 只个股上涨。</li>
+      <li><b>政策口径停在「谋划」。</b>国务院常务会议 11-27 研究深化资本市场投融资综合改革，提出「谋划出台增量政策」，明确加力发挥「国家队」稳市作用、进一步优化中央汇金公司类「平准基金」功能。素材没有给出政策文本、规模与出台时间。</li>
+      <li><b>隔夜对照是分化的，而且已经休市一天。</b>11-25 道琼斯工业指数涨 0.33%、纳斯达克综合指数跌 0.62%（盘中一度扩大至跌 4.6%）、标普500 指数跌 0.25%；11-26 感恩节无收盘数据。11-27 的上行不能读成对隔夜美股的跟随。</li>
+      <li><b>同日还有一条数据线。</b>国家统计局 11-27 发布：1-10 月份规模以上工业企业利润同比增长 16.0%，智算中心建设带动光纤制造行业利润增长 6.7 倍。素材把它与行情同日并列，不构成因果。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 关键数据 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">五条复用既有标签族、只换快照日；两条是本篇新建的收评口径。每条都写明快照时点与出处，午盘与收盘不混排。</p>
+
+    <div class="metric-head">
+      <h3>闸门交集标签 · 复用族（只换快照日）</h3>
+      <span>5 条 · 午盘口径</span>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">3486.76</div>
+        <div class="metric-label">上证指数午盘点位（11-27）</div>
+        <div class="metric-source">金融界 / 英为财情 11-27 午评 · 11:30 快照 · 同时报涨 0.28%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">+2.16%</div>
+        <div class="metric-label">深证成指午盘涨跌幅（11-27）</div>
+        <div class="metric-source">金融界 / 英为财情 11-27 午评 · 午盘点位 10301.40 点</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">+3.79%</div>
+        <div class="metric-label">创业板指午盘涨跌幅（11-27）</div>
+        <div class="metric-source">金融界 / 英为财情 11-27 午评 · 午盘点位 2272.72 点</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">+4.43%</div>
+        <div class="metric-label">科创50午盘涨跌幅（11-27）</div>
+        <div class="metric-source">金融界 11-27 午评 · 午盘点位 1221.79 点 · 北证50 同刻涨 3.66%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">22416.44</div>
+        <div class="metric-label">恒生指数午盘点位（11-27）</div>
+        <div class="metric-source">东方财富 11-27 港股午评 · 12:00 快照 · 同刻涨 189.56 点，涨幅 0.85%</div>
+      </div>
+    </div>
+
+    <div class="metric-head">
+      <h3>本篇新建（自解释口径）</h3>
+      <span>2 条 · 收盘口径</span>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">+11.61%</div>
+        <div class="metric-label">创业板指收盘涨跌幅（11-27）</div>
+        <div class="metric-source">证券之星 11-27 收评 · 15:00 快照 · 收报 2443.96 点</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">+15.07%</div>
+        <div class="metric-label">科创50收盘涨跌幅（11-27）</div>
+        <div class="metric-source">证券之星 11-27 收评 · 15:00 快照 · 收报 1346.25 点</div>
+      </div>
+    </div>
+
+    <p style="margin-top:26px">标签台账（逐字）：复用族五条为上证指数午盘点位（11-27）3486.76、深证成指午盘涨跌幅（11-27）+2.16%、创业板指午盘涨跌幅（11-27）+3.79%、科创50午盘涨跌幅（11-27）+4.43%、恒生指数午盘点位（11-27）22416.44；本篇新建（自解释口径）两条为创业板指收盘涨跌幅（11-27）+11.61%、科创50收盘涨跌幅（11-27）+15.07%。</p>
+
+    <div class="open-item">
+      <div class="open-head">未确认 · 不进断言</div>
+      <p>午盘两市成交额、午盘北向资金净买入、港股午间南向资金净买入，三项素材均标注未确认，本篇不作断言、不以收盘值替代。</p>
+      <p class="open-how"><b>已确认的成交口径：</b>收盘后《每日热点新闻简报》金融动态 1 写「两市成交突破 2 万亿元」，这是收盘口径，不是午盘口径。</p>
+      <p class="open-how"><b>确认方法：</b>补取 11-27 11:30 半日成交额与交易所盘后披露，再决定是否立标签。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 图一：午盘 → 收盘 ─────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <p class="lede">同一天的两组快照。午盘那组来自上午收盘，收盘那组来自下午收盘；六个指数的收盘条一律长于午盘条，扩大的幅度各不相同。</p>
+
+    <h3>图一 · 六个指数：午盘涨跌幅 → 收盘涨跌幅</h3>
+    <figure class="plate">
+      <svg viewBox="0 0 900 478" role="img" aria-label="分组条形图：六个指数的午盘涨跌幅与收盘涨跌幅对照，收盘条一律长于午盘条">
+        <text class="p-sub" x="208" y="22">涨跌幅（%）· 相对前一交易日收盘</text>
+
+        <g class="p-line">
+          <line x1="208" y1="34" x2="208" y2="430"/>
+          <line x1="370" y1="34" x2="370" y2="430"/>
+          <line x1="533" y1="34" x2="533" y2="430"/>
+          <line x1="696" y1="34" x2="696" y2="430"/>
+          <line x1="858" y1="34" x2="858" y2="430"/>
+        </g>
+        <g>
+          <rect x="640" y="14" width="14" height="12" class="p-fill-3"/>
+          <text class="p-sub" x="660" y="24">午盘 11:30 / 12:00</text>
+          <rect x="774" y="14" width="14" height="12" class="p-fill"/>
+          <text class="p-sub" x="794" y="24">收盘 15:00 / 16:00</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="66">上证指数</text>
+          <text class="p-sub" x="8" y="84">沪市主板</text>
+          <rect class="p-fill-3 p-bar" x="208.0" y="52" width="11.4" height="18"/>
+          <text class="p-num-s" x="227.4" y="66">+0.28%</text>
+          <rect class="p-fill p-bar d2" x="208.0" y="76" width="151.5" height="18"/>
+          <text class="p-num" x="367.5" y="91">+3.73%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="130">深证成指</text>
+          <text class="p-sub" x="8" y="148">深市</text>
+          <rect class="p-fill-3 p-bar" x="208.0" y="116" width="87.8" height="18"/>
+          <text class="p-num-s" x="303.8" y="130">+2.16%</text>
+          <rect class="p-fill p-bar d2" x="208.0" y="140" width="294.1" height="18"/>
+          <text class="p-num" x="510.1" y="155">+7.24%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="194">创业板指</text>
+          <text class="p-sub" x="8" y="212">深市</text>
+          <rect class="p-fill-3 p-bar" x="208.0" y="180" width="154.0" height="18"/>
+          <text class="p-num-s" x="370.0" y="194">+3.79%</text>
+          <rect class="p-fill p-bar d2" x="208.0" y="204" width="471.7" height="18"/>
+          <text class="p-num" x="687.7" y="219">+11.61%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="258">科创50</text>
+          <text class="p-sub" x="8" y="276">上交所</text>
+          <rect class="p-fill-3 p-bar" x="208.0" y="244" width="180.0" height="18"/>
+          <text class="p-num-s" x="396.0" y="258">+4.43%</text>
+          <rect class="p-fill p-bar d2" x="208.0" y="268" width="612.2" height="18"/>
+          <text class="p-num" x="828.2" y="283">+15.07%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="322">北证50</text>
+          <text class="p-sub" x="8" y="340">北交所</text>
+          <rect class="p-fill-3 p-bar" x="208.0" y="308" width="148.7" height="18"/>
+          <text class="p-num-s" x="364.7" y="322">+3.66%</text>
+          <rect class="p-fill p-bar d2" x="208.0" y="332" width="536.7" height="18"/>
+          <text class="p-num" x="752.7" y="347">+13.21%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="386">恒生指数</text>
+          <text class="p-sub" x="8" y="404">港股</text>
+          <rect class="p-fill-3 p-bar" x="208.0" y="372" width="34.5" height="18"/>
+          <text class="p-num-s" x="250.5" y="386">+0.85%</text>
+          <rect class="p-fill p-bar d2" x="208.0" y="396" width="85.7" height="18"/>
+          <text class="p-num" x="301.7" y="411">+2.11%</text>
+        </g>
+
+        <line class="p-line" x1="208.0" y1="430" x2="858.0" y2="430"/>
+        <g class="p-axis">
+          <text x="208" y="450" text-anchor="middle">0%</text>
+          <text x="370" y="450" text-anchor="middle">4%</text>
+          <text x="533" y="450" text-anchor="middle">8%</text>
+          <text x="696" y="450" text-anchor="middle">12%</text>
+          <text x="858" y="450" text-anchor="middle">16%</text>
+        </g>
+        <text class="p-sub" x="208" y="470">0% = 前一交易日收盘 · 上涨为正</text>
+      </svg>
+      <figcaption>上证指数午盘涨 0.28%、收盘涨 3.73%（收盘 3606.49 点）；深证成指午盘涨 2.16%、收盘涨 7.24%（收盘 10814.02 点）；创业板指午盘涨 3.79%、收盘涨 11.61%；科创50 午盘涨 4.43%、收盘涨 15.07%；北证50 午盘涨 3.66%、收盘涨 13.21%；恒生指数午盘涨 0.85%、收盘涨 2.11%。<b>两组读数相减只是算术</b>：科创50 多走 10.64 个百分点，上证指数多走 3.45 个百分点。它们是两个快照，不是两段独立行情；午盘口径来自金融界 / 英为财情与东方财富午评，收盘口径来自证券之星收评与《每日热点新闻简报》金融动态 1、2。</figcaption>
+    </figure>
+
+    <div class="table-wrap" style="margin-top:34px">
+      <table class="ledger">
+        <caption>表一 · 午盘与收盘读数对账（11-27）</caption>
+        <thead>
+          <tr>
+            <th scope="col">指数</th>
+            <th scope="col">午盘点位</th>
+            <th scope="col">午盘涨跌幅</th>
+            <th scope="col">收盘点位</th>
+            <th scope="col">收盘涨跌幅</th>
+            <th scope="col">出处（午盘 / 收盘）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">上证指数</th>
+            <td class="num">3486.76</td>
+            <td class="num is-up">+0.28%</td>
+            <td class="num">3606.49</td>
+            <td class="num is-up">+3.73%</td>
+            <td class="src">金融界 / 英为财情午评 · 热点新闻简报金融动态 1</td>
+          </tr>
+          <tr>
+            <th scope="row">深证成指</th>
+            <td class="num">10301.40</td>
+            <td class="num is-up">+2.16%</td>
+            <td class="num">10814.02</td>
+            <td class="num is-up">+7.24%</td>
+            <td class="src">金融界 / 英为财情午评 · 热点新闻简报金融动态 1</td>
+          </tr>
+          <tr>
+            <th scope="row">创业板指</th>
+            <td class="num">2272.72</td>
+            <td class="num is-up">+3.79%</td>
+            <td class="num">2443.96</td>
+            <td class="num is-up">+11.61%</td>
+            <td class="src">金融界 / 英为财情午评 · 证券之星收评</td>
+          </tr>
+          <tr>
+            <th scope="row">科创50</th>
+            <td class="num">1221.79</td>
+            <td class="num is-up">+4.43%</td>
+            <td class="num">1346.25</td>
+            <td class="num is-up">+15.07%</td>
+            <td class="src">金融界午评 · 证券之星收评</td>
+          </tr>
+          <tr>
+            <th scope="row">北证50</th>
+            <td class="num is-open">未给出</td>
+            <td class="num is-up">+3.66%</td>
+            <td class="num">851.79</td>
+            <td class="num is-up">+13.21%</td>
+            <td class="src">金融界午评 · 证券之星收评</td>
+          </tr>
+          <tr>
+            <th scope="row">恒生指数</th>
+            <td class="num">22416.44</td>
+            <td class="num is-up">+0.85%</td>
+            <td class="num">22694.77</td>
+            <td class="num is-up">+2.11%</td>
+            <td class="src">东方财富港股午评 · 热点新闻简报金融动态 2</td>
+          </tr>
+          <tr>
+            <th scope="row">沪深300</th>
+            <td class="num is-open">未给出</td>
+            <td class="num is-open">未给出</td>
+            <td class="num">4063.06</td>
+            <td class="num is-up">+4.17%</td>
+            <td class="src">热点新闻简报金融动态 1（收盘口径）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── 图二：三市对照 ─────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <p class="lede">三个市场放在同一根零线上，但各自带着不同的快照日。上行的一侧是 11-27，分化的一侧是 11-25，中间隔着 11-26 的感恩节休市。</p>
+
+    <h3>图二 · A股与港股全线上行 × 美股 11-25 分化</h3>
+    <figure class="plate">
+      <svg viewBox="0 0 900 700" role="img" aria-label="发散条形图：A股与港股 11-27 收盘全线上行，美股 11-25 收盘道指涨、纳指与标普500 跌">
+        <text class="p-sub" x="170" y="22">涨跌幅（%）· 各市场各自快照日</text>
+        <g class="p-line">
+          <line x1="230.9" y1="34" x2="230.9" y2="646"/>
+          <line x1="352.7" y1="34" x2="352.7" y2="646"/>
+          <line x1="474.5" y1="34" x2="474.5" y2="646"/>
+          <line x1="596.3" y1="34" x2="596.3" y2="646"/>
+          <line x1="718.1" y1="34" x2="718.1" y2="646"/>
+          <line x1="839.9" y1="34" x2="839.9" y2="646"/>
+        </g>
+        <text class="p-title" x="8" y="56">A股 · 11-27 收盘</text>
+
+        <g>
+          <text class="p-row" x="8" y="101">上证指数</text>
+          <text class="p-sub" x="150" y="101" text-anchor="end">3606.49 点</text>
+          <rect class="p-fill p-bar" x="466.3" y="86" width="113.6" height="22"/>
+          <text class="p-num" x="587.9" y="103" text-anchor="start">+3.73%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="141">深证成指</text>
+          <text class="p-sub" x="150" y="141" text-anchor="end">10814.02 点</text>
+          <rect class="p-fill p-bar" x="573.2" y="126" width="220.5" height="22"/>
+          <text class="p-num" x="801.7" y="143" text-anchor="start">+7.24%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="181">沪深300</text>
+          <text class="p-sub" x="150" y="181" text-anchor="end">4063.06 点</text>
+          <rect class="p-fill p-bar" x="479.7" y="166" width="127.0" height="22"/>
+          <text class="p-num" x="614.7" y="183" text-anchor="start">+4.17%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="221">创业板指</text>
+          <text class="p-sub" x="150" y="221" text-anchor="end">2443.96 点</text>
+          <rect class="p-fill p-bar" x="706.2" y="206" width="353.5" height="22"/>
+          <text class="p-num" x="1067.7" y="223" text-anchor="start">+11.61%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="261">科创50</text>
+          <text class="p-sub" x="150" y="261" text-anchor="end">1346.25 点</text>
+          <rect class="p-fill p-bar" x="811.6" y="246" width="458.9" height="22"/>
+          <text class="p-num" x="1278.5" y="263" text-anchor="start">+15.07%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="301">北证50</text>
+          <text class="p-sub" x="150" y="301" text-anchor="end">851.79 点</text>
+          <rect class="p-fill p-bar" x="754.9" y="286" width="402.2" height="22"/>
+          <text class="p-num" x="1165.1" y="303" text-anchor="start">+13.21%</text>
+        </g>
+        <text class="p-title" x="8" y="326">港股 · 11-27 收盘</text>
+
+        <g>
+          <text class="p-row" x="8" y="371">恒生指数</text>
+          <text class="p-sub" x="150" y="371" text-anchor="end">22694.77 点</text>
+          <rect class="p-fill p-bar" x="416.9" y="356" width="64.2" height="22"/>
+          <text class="p-num" x="489.1" y="373" text-anchor="start">+2.11%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="411">恒生科技指数</text>
+          <text class="p-sub" x="150" y="411" text-anchor="end">3528.59 点 · 午盘口径</text>
+          <rect class="p-fill-2 p-bar d2" x="451.7" y="396" width="99.0" height="22"/>
+          <text class="p-num" x="558.7" y="413" text-anchor="start">+3.25%</text>
+        </g>
+        <text class="p-title" x="8" y="436">美股 · 11-25 收盘（11-26 感恩节休市）</text>
+
+        <g>
+          <text class="p-row" x="8" y="481">道琼斯工业指数</text>
+          <text class="p-sub" x="150" y="481" text-anchor="end">50182.95 点</text>
+          <rect class="p-fill-3 p-bar" x="362.7" y="466" width="10.0" height="22"/>
+          <text class="p-num" x="380.7" y="483" text-anchor="start">+0.33%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="521">纳斯达克综合指数</text>
+          <text class="p-sub" x="150" y="521" text-anchor="end">23585.80 点</text>
+          <rect class="p-unconf p-bar" x="314.9" y="506" width="18.9" height="22"/>
+          <text class="p-num" x="306.9" y="523" text-anchor="end">-0.62%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="561">标普500 指数</text>
+          <text class="p-sub" x="150" y="561" text-anchor="end">7182.78 点</text>
+          <rect class="p-unconf p-bar" x="337.5" y="546" width="7.6" height="22"/>
+          <text class="p-num" x="329.5" y="563" text-anchor="end">-0.25%</text>
+        </g>
+
+        <line class="p-dash" x1="212.6" y1="556" x2="212.6" y2="646"/>
+        <text class="p-sub p-unconf" x="204.6" y="640" text-anchor="end">纳指 11-25 盘中 -4.6%</text>
+
+        <line class="p-line" x1="170.0" y1="646" x2="839.9" y2="646"/>
+        <g class="p-axis">
+          <text x="230.9" y="666" text-anchor="middle">-4%</text>
+          <text x="352.7" y="666" text-anchor="middle">0%</text>
+          <text x="474.5" y="666" text-anchor="middle">4%</text>
+          <text x="596.3" y="666" text-anchor="middle">8%</text>
+          <text x="718.1" y="666" text-anchor="middle">12%</text>
+          <text x="839.9" y="666" text-anchor="middle">16%</text>
+        </g>
+        <text class="p-sub" x="170" y="688">零线左侧为下跌 · 美股三条为 11-25 收盘，不是 11-27</text>
+      </svg>
+      <figcaption>11-27 收盘，A股六个指数全部上行，科创50 涨 15.07% 为最；港股恒生指数涨 2.11%，恒生科技指数午盘涨 3.25%。美股一侧是 11-25 收盘：道琼斯工业指数涨 0.33%，纳斯达克综合指数跌 0.62%、标普500 指数跌 0.25%。<b>虚线是纳指 11-25 的盘中极值 -4.6%，不是收盘值</b>；11-26 感恩节休市，素材无收盘数据。三组读数分属三个快照日，本图只做对照，不做跨市场相减。</figcaption>
+    </figure>
+
+    <div class="table-wrap" style="margin-top:34px">
+      <table class="ledger">
+        <caption>表二 · 三市对照账（快照日 · 口径 · 出处）</caption>
+        <thead>
+          <tr>
+            <th scope="col">市场</th>
+            <th scope="col">快照日与口径</th>
+            <th scope="col">读数</th>
+            <th scope="col">同批对照读数</th>
+            <th scope="col">出处</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">A股</th>
+            <td class="lab">11-27 15:00 收盘</td>
+            <td class="num is-up">上证 +3.73% · 3606.49 点</td>
+            <td class="lab">深证成指 +7.24% · 沪深300 +4.17%</td>
+            <td class="src">热点新闻简报金融动态 1（新浪行情接口）</td>
+          </tr>
+          <tr>
+            <th scope="row">A股</th>
+            <td class="lab">11-27 收盘 · 成交</td>
+            <td class="num">突破 2 万亿元</td>
+            <td class="lab">午盘成交额未确认</td>
+            <td class="src">热点新闻简报金融动态 1（光大期货经新浪快讯）</td>
+          </tr>
+          <tr>
+            <th scope="row">港股</th>
+            <td class="lab">11-27 16:00 收盘</td>
+            <td class="num is-up">恒指 +2.11% · 22694.77 点</td>
+            <td class="lab">涨 467.89 点</td>
+            <td class="src">热点新闻简报金融动态 2（腾讯财经行情接口）</td>
+          </tr>
+          <tr>
+            <th scope="row">美股</th>
+            <td class="lab">11-25 收盘（11-26 休市）</td>
+            <td class="num is-down">纳指 -0.62% · 23585.80 点</td>
+            <td class="lab">道指 +0.33% · 标普500 -0.25%</td>
+            <td class="src">股市简报美股板块（凤凰新闻 / 东方财富 / 财联社 11-26 报道）</td>
+          </tr>
+          <tr>
+            <th scope="row">美股</th>
+            <td class="lab">11-25 盘中极值</td>
+            <td class="num is-down">纳指一度 -4.6%</td>
+            <td class="lab">标普500 盘中一度跌超 3%</td>
+            <td class="src">股市简报美股板块（财联社 / 东方财富 11-26）</td>
+          </tr>
+          <tr>
+            <th scope="row">汇率</th>
+            <td class="lab">11-27 收盘 · 在岸</td>
+            <td class="num">人民币 6.6544</td>
+            <td class="lab">较上一交易日上涨 56 点</td>
+            <td class="src">热点新闻简报金融动态 4（新浪财经快讯）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── 政策口径 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <p class="lede">政策一侧只有会议表述，没有文本。三个动作分开看：一个指向尚未出台的增量政策，两个指向已经在场的工具。</p>
+
+    <h3>图三 · 国常会 11-27 的三条口径</h3>
+    <figure class="plate">
+      <svg viewBox="0 0 900 404" role="img" aria-label="结构图：国务院常务会议 11-27 向下分出三条口径——谋划出台增量政策、加力发挥国家队稳市作用、优化中央汇金公司类平准基金功能，每条各标出素材给出与未确认">
+        <rect class="p-fill p-inv-none" x="270" y="26" width="360" height="52" fill="#121513"/>
+        <text class="p-title" x="450" y="50" text-anchor="middle" fill="#eef0ee">国务院常务会议 · 11-27</text>
+        <text class="p-sub" x="450" y="69" text-anchor="middle" fill="#b3bbb6">研究深化资本市场投融资综合改革</text>
+
+        <line class="p-ink" x1="450" y1="78" x2="450" y2="106"/>
+        <line class="p-ink" x1="150" y1="106" x2="750" y2="106"/>
+        <line class="p-ink" x1="150" y1="106" x2="150" y2="140"/>
+        <line class="p-ink" x1="450" y1="106" x2="450" y2="140"/>
+        <line class="p-ink" x1="750" y1="106" x2="750" y2="140"/>
+
+        <g>
+          <rect class="p-ink" x="20" y="140" width="260" height="240" fill="#f4f6f4"/>
+          <text class="p-title" x="36" y="170">谋划出台增量政策</text>
+          <line class="p-line" x1="36" y1="186" x2="264" y2="186"/>
+          <text class="p-sub" x="36" y="208">素材给出</text>
+          <text class="p-row" x="36" y="230">会议表述四个字：谋划出台</text>
+          <text class="p-row" x="36" y="250">议题为资本市场投融资综合改革</text>
+          <text class="p-sub p-unconf" x="36" y="282">未确认</text>
+          <text class="p-row" x="36" y="304">政策文本、规模</text>
+          <text class="p-row" x="36" y="324">出台时间表</text>
+          <rect class="p-chip-b" x="36" y="342" width="150" height="26" rx="3"/>
+          <text class="p-chip-tb" x="48" y="360">口径止于「谋划」</text>
+        </g>
+
+        <g>
+          <rect class="p-ink" x="320" y="140" width="260" height="240" fill="#f4f6f4"/>
+          <text class="p-title" x="336" y="170">加力发挥「国家队」</text>
+          <text class="p-title" x="336" y="192">稳市作用</text>
+          <line class="p-line" x1="336" y1="208" x2="564" y2="208"/>
+          <text class="p-sub" x="336" y="230">素材给出</text>
+          <text class="p-row" x="336" y="252">明确「加力」二字</text>
+          <text class="p-row" x="336" y="272">指既有工具，非新设</text>
+          <text class="p-sub p-unconf" x="336" y="304">未确认</text>
+          <text class="p-row" x="336" y="326">加力幅度、资金规模</text>
+          <rect class="p-chip-b" x="336" y="342" width="166" height="26" rx="3"/>
+          <text class="p-chip-tb" x="348" y="360">口径：加力（未量化）</text>
+        </g>
+
+        <g>
+          <rect class="p-ink" x="620" y="140" width="260" height="240" fill="#f4f6f4"/>
+          <text class="p-title" x="636" y="170">优化中央汇金公司类</text>
+          <text class="p-title" x="636" y="192">「平准基金」功能</text>
+          <line class="p-line" x1="636" y1="208" x2="864" y2="208"/>
+          <text class="p-sub" x="636" y="230">素材给出</text>
+          <text class="p-row" x="636" y="252">明确「进一步优化」</text>
+          <text class="p-row" x="636" y="272">对象为汇金公司类平准基金</text>
+          <text class="p-sub p-unconf" x="636" y="304">未确认</text>
+          <text class="p-row" x="636" y="326">功能调整内容与规模</text>
+          <rect class="p-chip-b" x="636" y="342" width="166" height="26" rx="3"/>
+          <text class="p-chip-tb" x="648" y="360">口径：优化（未量化）</text>
+        </g>
+
+        <text class="p-sub" x="450" y="398" text-anchor="middle">三条口径均出自 11-27 同一份会议报道 · 素材未给政策文本</text>
+      </svg>
+      <figcaption>会议研究的是深化资本市场投融资综合改革，落到三句表述上：「谋划出台增量政策」、「加力发挥『国家队』稳市作用」、「进一步优化中央汇金公司类『平准基金』功能」。<b>三张卡的下半部分是本篇的边界</b>：素材只给到表述层，政策文本、规模与时间表都没给，因此这三条只能写成口径，不能写成剂量。</figcaption>
+    </figure>
+
+    <div class="table-wrap" style="margin-top:34px">
+      <table class="ledger">
+        <caption>表三 · 政策口径对账：表述、确认程度与确认方法</caption>
+        <thead>
+          <tr>
+            <th scope="col">动作</th>
+            <th scope="col">素材原文表述</th>
+            <th scope="col">素材给出</th>
+            <th scope="col">未确认</th>
+            <th scope="col">状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">增量政策</th>
+            <td class="lab">谋划出台增量政策</td>
+            <td class="lab">会议表述与议题</td>
+            <td class="lab is-open">政策文本、规模、出台时间表</td>
+            <td><span class="tag t-open">口径确认 · 剂量未确认</span></td>
+          </tr>
+          <tr>
+            <th scope="row">国家队稳市</th>
+            <td class="lab">加力发挥「国家队」稳市作用</td>
+            <td class="lab">方向：加力</td>
+            <td class="lab is-open">加力幅度、资金规模与节奏</td>
+            <td><span class="tag t-open">方向确认 · 幅度未确认</span></td>
+          </tr>
+          <tr>
+            <th scope="row">汇金类平准基金</th>
+            <td class="lab">进一步优化中央汇金公司类「平准基金」功能</td>
+            <td class="lab">方向：进一步优化</td>
+            <td class="lab is-open">功能调整内容、是否扩围</td>
+            <td><span class="tag t-open">方向确认 · 内容未确认</span></td>
+          </tr>
+          <tr>
+            <th scope="row">行情</th>
+            <td class="lab">同日 A股港股全线上行</td>
+            <td class="lab">午盘与收盘两组读数</td>
+            <td class="lab is-open">政策与行情的因果证据</td>
+            <td><span class="tag t-close">读数确认 · 因果不写</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:30px">对照的难点在于：会议、行情、数据三条线都落在 11-27 这一天。素材把它们并排放在一起，没有给出任何一条把它们连起来的证据。本篇因此只做对账，不做归因——读数可以逐条回查，因果在这批素材上读不出来。</p>
+  </div>
+</section>
+
+<!-- ── 数据线：工业利润 ───────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <p class="lede">同一天还有一组来自国家统计局的读数。它解释的是企业盈利，不是行情；本篇把它放在对照账里，是因为它与当日走强的板块指向同一批行业。</p>
+
+    <h3>图四 · 1-10 月规上工业利润与光纤制造</h3>
+    <figure class="plate">
+      <svg viewBox="0 0 900 268" role="img" aria-label="条形图：1-10 月规模以上工业企业利润同比增长 16.0%，光纤制造行业利润增长 6.7 倍，同一根轴上量级悬殊">
+        <text class="p-sub" x="250" y="24">1-10 月份累计同比增幅（%）· 同一根轴</text>
+        <g class="p-line">
+          <line x1="250.0" y1="44" x2="250.0" y2="196"/>
+          <line x1="335.1" y1="44" x2="335.1" y2="196"/>
+          <line x1="420.3" y1="44" x2="420.3" y2="196"/>
+          <line x1="505.4" y1="44" x2="505.4" y2="196"/>
+          <line x1="590.6" y1="44" x2="590.6" y2="196"/>
+          <line x1="675.7" y1="44" x2="675.7" y2="196"/>
+          <line x1="760.9" y1="44" x2="760.9" y2="196"/>
+          <line x1="846.0" y1="44" x2="846.0" y2="196"/>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="76">规模以上工业企业</text>
+          <text class="p-sub" x="8" y="96">全部门 · 1-10 月累计</text>
+          <rect class="p-fill p-bar" x="250.0" y="60" width="13.6" height="34"/>
+          <text class="p-num" x="273.6" y="84">+16.0%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="152">光纤制造行业</text>
+          <text class="p-sub" x="8" y="172">智算中心建设带动</text>
+          <rect class="p-fill-2 p-bar d2" x="250.0" y="136" width="570.5" height="34"/>
+          <text class="p-num p-inv" x="808.5" y="160" text-anchor="end">6.7 倍</text>
+        </g>
+
+        <line class="p-line" x1="250.0" y1="196" x2="846.0" y2="196"/>
+        <g class="p-axis">
+          <text x="250.0" y="216" text-anchor="middle">0%</text>
+          <text x="335.1" y="216" text-anchor="middle">100%</text>
+          <text x="420.3" y="216" text-anchor="middle">200%</text>
+          <text x="505.4" y="216" text-anchor="middle">300%</text>
+          <text x="590.6" y="216" text-anchor="middle">400%</text>
+          <text x="675.7" y="216" text-anchor="middle">500%</text>
+          <text x="760.9" y="216" text-anchor="middle">600%</text>
+          <text x="846.0" y="216" text-anchor="middle">700%</text>
+        </g>
+        <text class="p-sub" x="250" y="244">国家统计局 11-27 发布 · 素材原文写「增长 6.7 倍」，本图按 670% 摆放，仅作量级示意</text>
+        <text class="p-sub" x="8" y="244">两条读数不同口径</text>
+      </svg>
+      <figcaption>国家统计局 11-27 发布：1-10 月份规模以上工业企业利润同比增长 16.0%，智算中心建设带动光纤制造行业利润增长 6.7 倍。<b>两条读数不是同一层</b>：前者是全部门累计同比，后者是单一行业的增幅；图上共用一根轴只为看量级，不为比较增速。同日午评口径下芯片产业链走强、算力硬件与算力租赁板块爆发，素材把两者并列给出，未给因果。</figcaption>
+    </figure>
+
+    <ul class="note-list" style="margin-top:26px">
+      <li><b>口径是累计，不是单月。</b>16.0% 对应 1-10 月份累计，素材未给 10 月单月增速，本篇不拆月。</li>
+      <li><b>「6.7 倍」按原文引用。</b>素材写的是「利润增长 6.7 倍」，本篇不改写成百分比，也不据此推算利润额。</li>
+      <li><b>与行情的关系只到「同日并列」。</b>午评口径的板块走强与这组利润数据落在同一天，素材没有把两者连起来的表述。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 进程 ────────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>进程</h2>
+    <p class="lede">按快照时点排。前两条是对照基线，后面七条都落在 11-27 这一天。</p>
+
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">11-25 收盘</span>
+        <div>
+          <div class="timeline-title">美股：道指涨、纳指跌，盘中一度跌 4.6%<span class="timeline-tag t-deep">对照基线</span></div>
+          <div class="timeline-detail">道琼斯工业指数收盘 50182.95 点，涨 164.25 点，涨幅 0.33%；纳斯达克综合指数收盘 23585.80 点，跌 147.73 点，跌幅 0.62%，盘中一度扩大至跌 4.6%；标普500 指数收盘 7182.78 点，跌 0.25%，盘中一度跌超 3%。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-26</span>
+        <div>
+          <div class="timeline-title">感恩节休市：没有收盘数据<span class="timeline-tag t-deep">口径说明</span></div>
+          <div class="timeline-detail">素材写明 11-26 无收盘报道，符合感恩节休市；最近一个交易日停在 11-25。因此 11-27 的 A股与港股行情，隔夜对照对象仍是 11-25 的美股。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-27 11:30</span>
+        <div>
+          <div class="timeline-title">A股午盘：上证涨 0.28%，超 4600 只个股上涨</div>
+          <div class="timeline-detail">上证指数午盘报 3486.76 点，涨 0.28%；深证成指午盘涨 2.16%；创业板指午盘涨 3.79%；科创50 午盘涨 4.43%，北证50 午盘涨 3.66%。板块上芯片产业链走强，算力硬件、算力租赁板块爆发，全市场超 4600 只个股上涨。午盘两市成交额与北向资金均未确认。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-27 12:00</span>
+        <div>
+          <div class="timeline-title">港股午盘：恒指涨 0.85%，恒生科技涨 3.25%</div>
+          <div class="timeline-detail">恒生指数午盘收报 22416.44 点，涨 189.56 点，涨幅 0.85%；恒生科技指数午盘收报 3528.59 点，涨 111.21 点，涨幅 3.25%。光通信、PCB、芯片股涨幅居前，华虹宏力涨超 9%、中芯国际涨近 8%；美团涨近 5%、阿里巴巴涨 3.52%。南向资金未确认。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-27 15:00</span>
+        <div>
+          <div class="timeline-title">A股收盘：上证 3606.49 点，两市成交突破 2 万亿元</div>
+          <div class="timeline-detail">上证指数 3606.49 点，涨 3.73%；深证成指 10814.02 点，涨 7.24%；沪深300 指数 4063.06 点，涨 4.17%。收评快照另给：创业板指收报 2443.96 点涨 11.61%，科创50 收报 1346.25 点涨 15.07%，北证50 收报 851.79 点涨 13.21%。两市成交突破 2 万亿元。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-27 16:00</span>
+        <div>
+          <div class="timeline-title">港股收盘：恒指 22694.77 点，涨 2.11%</div>
+          <div class="timeline-detail">恒生指数 11-27 收盘 22694.77 点，涨 467.89 点，涨幅 2.11%。午盘的 +0.85% 到收盘的 +2.11%，与 A股同向扩大。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-27 同日</span>
+        <div>
+          <div class="timeline-title">国务院常务会议：谋划出台增量政策<span class="timeline-tag">时点未给</span></div>
+          <div class="timeline-detail">会议研究深化资本市场投融资综合改革，提出「谋划出台增量政策」，明确加力发挥「国家队」稳市作用、进一步优化中央汇金公司类「平准基金」功能。素材未给会议的具体时刻，也未给政策文本。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-27 同日</span>
+        <div>
+          <div class="timeline-title">国家统计局：1-10 月规上工业利润增长 16.0%<span class="timeline-tag">时点未给</span></div>
+          <div class="timeline-detail">1-10 月份规模以上工业企业利润同比增长 16.0%，智算中心建设带动光纤制造行业利润增长 6.7 倍。素材未给发布时刻，也未给单月读数。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-27 收盘</span>
+        <div>
+          <div class="timeline-title">在岸人民币：6.6544，涨 56 点</div>
+          <div class="timeline-detail">在岸人民币兑美元 11-27 收盘报 6.6544，较上一交易日上涨 56 点。与股市同向走强，素材未给两者的关联表述。</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── 证据 ────────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">判断所依据的原文。六条全部逐字取自本地简报，未改标点。</p>
+
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">国务院常务会议 11-27 研究深化资本市场投融资综合改革，提出"谋划出台增量政策"，明确加力发挥"国家队"稳市作用、进一步优化中央汇金公司类"平准基金"功能。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-27.md · 金融动态 3 · 新浪财经快讯</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">A 股 11-27 收盘：上证指数 3606.49 点，涨 3.73%；深证成指 10814.02 点，涨 7.24%；沪深 300 指数 4063.06 点，涨 4.17%。两市成交突破 2 万亿元。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-27.md · 金融动态 1 · 新浪财经行情接口（11-27 收盘）、光大期货（经新浪快讯）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">港股 11-27 收盘：恒生指数 22694.77 点，涨 467.89 点，涨幅 2.11%。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-27.md · 金融动态 2 · 腾讯财经行情接口（11-27 16:00 收盘）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">上证指数午盘报 3486.76 点，涨 0.28%。</p>
+        <cite class="evidence-source">每日股市简报 2026-11-27.md · A股（午盘 11:30）· 金融界 / 英为财情 11-27 午评</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">纳斯达克综合指数 11-25 收盘报 23585.80 点，跌 147.73 点，跌幅 0.62%；盘中一度扩大至跌 4.6%。</p>
+        <cite class="evidence-source">每日股市简报 2026-11-27.md · 美股（前一交易日收盘）· 凤凰新闻 11-26 / 财联社 11-26</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">国家统计局 11-27 发布：1-10 月份规模以上工业企业利润同比增长 16.0%，智算中心建设带动光纤制造行业利润增长 6.7 倍。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-27.md · 科技动态 8 · 国家统计局（经新浪财经快讯）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">在岸人民币兑美元 11-27 收盘报 6.6544，较上一交易日上涨 56 点。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-27.md · 金融动态 4 · 新浪财经快讯</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <h2>方法与局限</h2>
+    <p><b>素材范围。</b>本篇只使用两份本地简报：《每日热点新闻简报 2026-11-27》的金融动态 1/2/3/4 与科技动态 8，《每日股市简报 2026-11-27》的 A股（午盘）、港股（午盘）、美股三个板块。未联网检索，未引入其他日期的行情，未使用任何外部资源。</p>
+    <p><b>口径纪律。</b>午盘（11:30 / 12:00）、收盘（15:00 / 16:00）、盘中极值、隔夜收盘四类读数分列，不混排。美股三条是 11-25 收盘，不是 11-27；11-26 感恩节休市，素材无收盘数据。恒生科技指数 +3.25% 是午盘口径，与恒生指数收盘 +2.11% 不同层，图二中单独标出。图一中「多走多少个百分点」是两组涨跌幅相减的算术结果，非素材原文。</p>
+    <p><b>因果边界。</b>国常会、行情、工业利润三条线都落在 11-27，素材只有同日并列，没有任何一条把它们连起来的表述。本篇不写「因为政策所以上行」，也不写「因为利润所以板块走强」。表三的最后一行把这条边界单列出来。</p>
+    <p><b>未确认清单。</b>午盘两市成交额、午盘北向资金净买入、港股午间南向资金净买入，素材均标未确认，不进断言、不以收盘值替代；北证50 与沪深300 的午盘点位素材未给出，表一中写「未给出」；国常会与统计局两条的发布时刻素材未给，时间线中标「时点未给」。确认方法：补取 11-27 半日成交与盘后披露、以及两条发布的原始时刻。</p>
+    <p><b>断言层。</b>页面底部 claims 块共 7 条：5 条复用既有标签族、只换快照日；2 条为本篇新建的自解释口径（创业板指收盘涨跌幅（11-27）、科创50收盘涨跌幅（11-27））。每条 quote 均在本页正文中逐字命中。</p>
+    <p><b>免责。</b>本篇为信息整理与口径对照，不构成投资建议。台账上的每个数字都带快照日与出处；把不同快照日、不同市场的数字连成一条趋势，是本篇明确拒绝的读法。</p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  ──────────────────────────────
+  7 条，value / label / quote 三段；quote 必须在正文逐字命中。
+  5 条复用既有族（只换快照日），2 条新建（自解释口径）。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "3486.76",
+    "label": "上证指数午盘点位（11-27）",
+    "quote": "上证指数午盘点位（11-27）3486.76"
+  },
+  {
+    "value": "+2.16%",
+    "label": "深证成指午盘涨跌幅（11-27）",
+    "quote": "深证成指午盘涨跌幅（11-27）+2.16%"
+  },
+  {
+    "value": "+3.79%",
+    "label": "创业板指午盘涨跌幅（11-27）",
+    "quote": "创业板指午盘涨跌幅（11-27）+3.79%"
+  },
+  {
+    "value": "+4.43%",
+    "label": "科创50午盘涨跌幅（11-27）",
+    "quote": "科创50午盘涨跌幅（11-27）+4.43%"
+  },
+  {
+    "value": "22416.44",
+    "label": "恒生指数午盘点位（11-27）",
+    "quote": "恒生指数午盘点位（11-27）22416.44"
+  },
+  {
+    "value": "+11.61%",
+    "label": "创业板指收盘涨跌幅（11-27）",
+    "quote": "创业板指收盘涨跌幅（11-27）+11.61%"
+  },
+  {
+    "value": "+15.07%",
+    "label": "科创50收盘涨跌幅（11-27）",
+    "quote": "科创50收盘涨跌幅（11-27）+15.07%"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：图版数值条自零绘出。指数缓出，尊重 reduced-motion。
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+
+</body>
+</html>

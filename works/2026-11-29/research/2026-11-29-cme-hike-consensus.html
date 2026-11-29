@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="showcase-beat" content="宏观利率与股市">
+<title>97.2% 的十二月 —— 加息定价成形与四家机构的路径分歧</title>
+<style>
+:root{
+  --bg:#F8F9FA; --surface:#FFFFFF; --ink:#2C3E50; --ink-2:#5D6D7E;
+  --line:#D5DBDF; --accent:#B85C00; --accent-deep:#8B4500;
+  --accent-soft:#F5CBA7; --track:#E9EDEF; --dark:#2C3E50;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:17px; line-height:1.75;
+}
+::selection{background:var(--accent-soft); color:var(--ink)}
+body>header, main, body>footer{max-width:64rem; margin:0 auto; padding:0 1.25rem}
+body>header{padding-top:2.5rem; padding-bottom:1.5rem}
+body>header h1{
+  margin:0 0 .6rem; font-size:clamp(1.75rem,4.5vw,2.75rem); font-weight:700;
+  line-height:1.25; letter-spacing:-0.02em; color:var(--ink);
+}
+body>header p{margin:0; color:var(--ink-2); font-size:.95rem}
+main>section{padding:1.75rem 0 .5rem}
+main>section>h2{
+  margin:0 0 1rem; font-size:clamp(1.35rem,3.5vw,1.75rem); font-weight:700;
+  color:var(--accent-deep); letter-spacing:-0.01em;
+}
+main>section>p{max-width:70ch; margin:.4rem 0 1rem}
+.verdict{
+  margin:1.25rem 0 .5rem; padding:1.4rem 1.5rem; background:var(--dark);
+  color:#FFFFFF; border-radius:14px;
+  font-size:clamp(1.3rem,3.6vw,1.75rem); font-weight:700; line-height:1.55;
+  letter-spacing:-0.01em;
+}
+.verdict strong{color:var(--accent-soft); font-weight:700}
+.metrics{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); margin:1rem 0}
+.metric{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem}
+.metric-value{font-size:clamp(1.7rem,4vw,2.3rem); font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; letter-spacing:-0.02em; line-height:1.2}
+.metric-label{margin-top:.4rem; font-weight:600; font-size:.98rem; color:var(--ink)}
+.metric-source{margin-top:.5rem; font-size:.85rem; line-height:1.65; color:var(--ink-2)}
+.timeline{margin:.75rem 0 1rem; border-bottom:1px solid var(--line)}
+.timeline-item{
+  display:grid; gap:.45rem .75rem; align-items:center;
+  grid-template-columns:auto 1fr;
+  padding:.9rem 0; border-top:1px solid var(--line);
+}
+.timeline-item time{font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink)}
+.timeline-item b{justify-self:end; font-variant-numeric:tabular-nums; font-size:1.05rem; color:var(--accent-deep)}
+.timeline-item>div{grid-column:1/-1; background:var(--track); border-radius:4px; height:.85rem; overflow:hidden}
+.timeline-item>div>span{display:block; height:100%; background:var(--accent); border-radius:4px; transform-origin:left center; animation:grow .8s cubic-bezier(.16,.84,.44,1) both}
+.timeline-item p{grid-column:1/-1; margin:.15rem 0 0; font-size:.85rem; line-height:1.65; color:var(--ink-2)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.timeline-item>div>span{animation:none}}
+@media (min-width:700px){
+  .timeline-item{grid-template-columns:5rem minmax(0,1fr) 6rem}
+  .timeline-item time{grid-column:1; grid-row:1}
+  .timeline-item>div{grid-column:2; grid-row:1}
+  .timeline-item b{grid-column:3; grid-row:1}
+  .timeline-item p{grid-column:1/-1; grid-row:2}
+}
+.evidence{display:grid; gap:.75rem; margin:1rem 0}
+.evidence-item{
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  padding:.95rem 1.15rem; font-size:.95rem; line-height:1.7;
+}
+.evidence-item strong{color:var(--accent-deep)}
+.timeline-item:nth-child(2)>div>span{animation-delay:.07s}
+.timeline-item:nth-child(3)>div>span{animation-delay:.14s}
+.timeline-item:nth-child(4)>div>span{animation-delay:.21s}
+.timeline-item:nth-child(5)>div>span{animation-delay:.28s}
+.timeline-item:nth-child(6)>div>span{animation-delay:.35s}
+.timeline-item:nth-child(7)>div>span{animation-delay:.42s}
+main>section>h3{margin:1.5rem 0 .5rem; font-size:1.375rem; font-weight:700; color:var(--ink)}
+main>section>ul{margin:.75rem 0 1rem; padding-left:1.2rem; color:var(--ink-2); font-size:.9rem}
+main>section>ul li{margin:.35rem 0; max-width:70ch}
+[role="region"]{overflow:auto; max-inline-size:100%; container-type:inline-size; margin:1rem 0; padding:8px; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+table{border-collapse:separate; border-spacing:0; width:100%; min-width:44rem; font-size:.93rem; font-variant-numeric:tabular-nums}
+caption{text-align:left; padding:.85rem 1.1rem .35rem; font-size:.85rem; line-height:1.6; color:var(--ink-2)}
+th,td{padding:.75rem 1.1rem; text-align:left; vertical-align:top; border-top:1px solid var(--line)}
+thead th{position:sticky; inset-block-start:0; z-index:1; background:var(--dark); color:#FFFFFF; font-weight:600; border-top:none}
+tbody th{position:sticky; inset-inline-start:0; z-index:0; background:var(--surface); font-weight:600; white-space:nowrap}
+tbody tr:hover, tbody tr:hover th{background:#F2F5F6}
+@container (width < 600px){
+  table{min-width:0}
+  table,thead,tbody,tr,th,td{display:block}
+  caption{display:block}
+  thead{display:none}
+  tr{margin:.75rem 1rem; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+  tbody th{position:sticky; inset-block-start:0; z-index:2; border-top:none; border-radius:12px 12px 0 0}
+  td{border-top:1px solid var(--line)}
+  td:nth-child(2)::before{content:var(--label-2) "："; font-weight:600; color:var(--accent-deep)}
+  td:nth-child(3)::before{content:var(--label-3) "："; font-weight:600; color:var(--accent-deep)}
+  table{--label-2:"加息路径"; --label-3:"首次降息"}
+}
+body>footer{padding-top:2rem; padding-bottom:3rem; margin-top:1.5rem; border-top:1px solid var(--line); color:var(--ink-2); font-size:.88rem}
+body>footer h2{font-size:1.375rem; color:var(--ink); margin:1.5rem 0 .5rem}
+body>footer ul{padding-left:1.2rem; margin:.4rem 0}
+body>footer li{margin:.3rem 0; max-width:75ch}
+a{color:var(--accent-deep)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+html{scrollbar-color:var(--accent) var(--track); scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--track)}
+::-webkit-scrollbar-thumb{background:var(--accent); border-radius:6px}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+<header>
+  <h1>97.2% 的十二月 —— 加息定价成形与四家机构的路径分歧</h1>
+  <p>追踪线：宏观利率与股市 ｜ 台账区间：2026-11-19 至 2026-11-26 ｜ 生成日：2026-11-29</p>
+</header>
+<main>
+  <p class="verdict">12 月加息 25 个基点已被定价到 97.2%，维持不变只剩 2.8%。</p>
+  <section>
+    <h2>十二月定价核心读数</h2>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">97.2%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-26口径）</div>
+        <div class="metric-source">来源：财联社 11-26（《每日热点新闻简报》2026-11-28 利率预期第 1 条）。同条记：12 月维持利率不变概率 2.8%，到明年 1 月维持利率不变概率 1%。</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">97.4%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-25口径）</div>
+        <div class="metric-source">来源：财联社 11-25（《每日热点新闻简报》2026-11-28 利率预期第 2 条）。11-25 快照加息 25 个基点概率为 97.4%。</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3.75%—4.00%</div>
+        <div class="metric-label">联邦基金利率目标区间（11-18纪要口径）</div>
+        <div class="metric-source">来源：新华财经 11-19（《每日热点新闻简报》2026-11-19）。美联储 11-18 公布 10 月 27—28 日 FOMC 纪要，以 10 比 2 维持联邦基金利率目标区间在 3.75%—4.00%。</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>CME 逐日读数序列（11-19 至 11-26）</h2>
+    <p>下列七个快照日均为 CME「美联储观察」12 月会议加息 25 个基点概率读数。上海证券报 11-28 记：交易员几近完全定价美联储 12 月加息 25 个基点，并预计 2027 年继续加息。来源：上海证券报（中国经济网转载）11-28（《每日热点新闻简报》2026-11-28 利率预期第 5 条）。</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <time datetime="2026-11-19">11-19</time>
+        <b>92.7%</b>
+        <div><span style="width:92.7%"></span></div>
+        <p>加息 50 个基点 7.3%。来源：新浪财经转引 CME FedWatch，快照日 11-19（《每日热点新闻简报》2026-11-20 第 1 条）。</p>
+      </div>
+      <div class="timeline-item">
+        <time datetime="2026-11-20">11-20</time>
+        <b>94%</b>
+        <div><span style="width:94%"></span></div>
+        <p>加息 50 个基点 6%。来源：金十数据，快照日 11-20（《每日热点新闻简报》2026-11-21 第 1 条）。</p>
+      </div>
+      <div class="timeline-item">
+        <time datetime="2026-11-22">11-22</time>
+        <b>91.4%</b>
+        <div><span style="width:91.4%"></span></div>
+        <p>维持利率不变 8.6%、加息 50 个基点 0%。来源：一亩三分地转引 CME／Binance Square，快照日 11-22（《每日热点新闻简报》2026-11-23 第 1 条）。</p>
+      </div>
+      <div class="timeline-item">
+        <time datetime="2026-11-23">11-23</time>
+        <b>93.2%</b>
+        <div><span style="width:93.2%"></span></div>
+        <p>维持利率不变 6.8%。来源：TradingView，11-23 盘中 09:41（《每日股市简报》2026-11-23 利率预期节）。</p>
+      </div>
+      <div class="timeline-item">
+        <time datetime="2026-11-24">11-24</time>
+        <b>95.9%</b>
+        <div><span style="width:95.9%"></span></div>
+        <p>加息 50 个基点 4.1%；到明年 1 月加息 25 个基点 33.2%。来源：财联社 11-24（《每日热点新闻简报》2026-11-28 利率预期第 3 条）。</p>
+      </div>
+      <div class="timeline-item">
+        <time datetime="2026-11-25">11-25</time>
+        <b>97.4%</b>
+        <div><span style="width:97.4%"></span></div>
+        <p>来源：财联社 11-25（《每日热点新闻简报》2026-11-28 利率预期第 2 条）。</p>
+      </div>
+      <div class="timeline-item">
+        <time datetime="2026-11-26">11-26</time>
+        <b>97.2%</b>
+        <div><span style="width:97.2%"></span></div>
+        <p>维持利率不变 2.8%；到明年 1 月维持利率不变 1%。来源：财联社 11-26（《每日热点新闻简报》2026-11-28 利率预期第 1 条）。</p>
+      </div>
+    </div>
+    <ul>
+      <li>每条读数标注各自快照日与来源文件；不同快照日的数值不合并、不互相替代。</li>
+      <li>11-20 另有 96.4% 读数（财闻网转引 CME，11-20 口径，见《每日热点新闻简报》2026-11-25），与本序列 94% 为不同转引源，未合并，列为待裁定。</li>
+      <li>11-21 读数方向相反，单列于下方口径对照格。</li>
+    </ul>
+    <h3>口径对照格：11-21 与 11-26 两条读数分列</h3>
+    <div class="evidence">
+      <div class="evidence-item">读数一（快照日 11-21）：12 月降息 25 个基点概率 39.6%、维持利率不变概率 60.4%。来源：财联社 11-21，见《每日股市简报》2026-11-27 利率预期节。</div>
+      <div class="evidence-item">读数二（快照日 11-26）：12 月加息 25 个基点概率 97.2%、维持利率不变概率 2.8%。来源：财联社 11-26，见《每日热点新闻简报》2026-11-28 利率预期第 1 条。</div>
+      <div class="evidence-item"><strong>差异说明：</strong>两条读数的快照日不同（11-21 与 11-26），方向不同（降息与加息）。本篇把它们当作不同事件陈述，不使用同一标签承载两个方向，不合并数值。</div>
+    </div>
+  </section>
+  <section>
+    <h2>四家机构的路径分歧</h2>
+    <p>同一来源同框对照四家机构的加息路径与首次降息判断。来源：上海证券报 11-28（《每日热点新闻简报》2026-11-28 利率预期第 7 条）。</p>
+    <div tabindex="0" role="region" aria-labelledby="inst-table-caption">
+      <table>
+        <caption id="inst-table-caption">四家机构加息路径与首次降息预测对照表（来源：上海证券报 11-28，转引自《每日热点新闻简报》2026-11-28 利率预期第 7 条）</caption>
+        <thead>
+          <tr>
+            <th scope="col">机构</th>
+            <th scope="col">加息路径</th>
+            <th scope="col">首次降息</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">高盛</th>
+            <td>12 月与 2027 年 3 月分别加息 25 个基点</td>
+            <td>推迟至 2027 年 12 月</td>
+          </tr>
+          <tr>
+            <th scope="row">野村</th>
+            <td>将 2027 年 3 月加息纳入基准预测</td>
+            <td>未确认</td>
+          </tr>
+          <tr>
+            <th scope="row">德意志银行</th>
+            <td>在 12 月、明年 3 月之外增加 2027 年 1 月加息预测</td>
+            <td>未确认</td>
+          </tr>
+          <tr>
+            <th scope="row">东方金诚</th>
+            <td>2027 年大概率再加息 1 至 2 次</td>
+            <td>2027 年底至 2028 年</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>野村的 12 月立场在本条素材中未单列。确认方法：核对上海证券报 11-28 原文。对照：野村 11-12 曾预计 12 月与明年 3 月各加息一次（《每日热点新闻简报》2026-11-12 利率预期第 6 条）；两条为不同日期素材，不合并。</li>
+      <li>野村与德意志银行的首次降息时点在本条素材中未给出，记为未确认。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>数据归因：核心 PCE 与修正后 GDP</h2>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">3.3%</div>
+        <div class="metric-label">美国10月核心PCE同比（11-27发布口径）</div>
+        <div class="metric-source">10 月核心 PCE 同比涨 3.3%，为 2023 年 11 月以来最高（9 月为 3.1%）。来源：上海证券报 11-28（《每日热点新闻简报》2026-11-28 金融动态第 10 条）。</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">4.3%</div>
+        <div class="metric-label">美国第三季度GDP年化增速（11-27修正值口径）</div>
+        <div class="metric-source">第三季度实际 GDP 按年率计算增长 4.3%，高于初值 3.4% 与市场预期 3.5%。来源：上海证券报 11-28（《每日热点新闻简报》2026-11-28 金融动态第 10 条）。</div>
+      </div>
+    </div>
+    <div class="evidence">
+      <div class="evidence-item">10 月 PCE 同比涨 3.8%，9 月为 3.6%。来源：上海证券报 11-28（《每日热点新闻简报》2026-11-28 金融动态第 10 条）。</div>
+      <div class="evidence-item">Polymarket：美国 10 月核心 PCE 同比升至 3.3% 后，12 月加息 25 个基点的概率升至 94%。来源：CryptoBriefing、KuCoin 快讯 11-26（《每日热点新闻简报》2026-11-28 利率预期第 4 条）。该 94% 为 Polymarket 报价，不并入 CME 序列。</div>
+    </div>
+  </section>
+  <section>
+    <h2>隔夜市场反应（11-27 半日交易）</h2>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">24129.50</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（11-27）</div>
+        <div class="metric-source">11-27 收盘报 24129.50 点，涨 2.31%。来源：中新经纬、新浪财经 11-28（《每日热点新闻简报》2026-11-28 金融动态第 5 条）。</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">23585.80</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（11-25）</div>
+        <div class="metric-source">11-25 收盘报 23585.80 点，跌 147.73 点，跌幅 0.62%。来源：凤凰新闻、财联社 11-26（《每日股市简报》2026-11-27 美股节）。</div>
+      </div>
+    </div>
+    <div class="evidence">
+      <div class="evidence-item">道琼斯工业平均指数 11-27 涨 591.99 点，报 50774.94 点，涨幅 1.18%。标普 500 指数 11-27 涨 1.6%，报 7297.49 点。来源：中新经纬、新浪财经 11-28（《每日热点新闻简报》2026-11-28 金融动态第 5 条）。</div>
+      <div class="evidence-item">11-27 为感恩节假期后半日交易，美东 13:00 提前收盘。来源：同上。</div>
+      <div class="evidence-item">11-26 因感恩节休市无收盘数据；11-25 收盘道指报 50182.95 点，涨 164.25 点，标普 500 报 7182.78 点，跌 0.25%。来源：凤凰新闻、东方财富 11-26（《每日股市简报》2026-11-27 美股节）。</div>
+    </div>
+  </section>
+  <section>
+    <h2>下期对账钩子</h2>
+    <div class="evidence">
+      <div class="evidence-item">12 月议息会议：12 月 8 至 9 日举行（和讯网／汇通财经 11-17，见《每日热点新闻简报》2026-11-19）；北京时间 12 月 10 日 03:00 公布决议（24K99 引 CME FedWatch，见《每日热点新闻简报》2026-11-02）。</div>
+      <div class="evidence-item">隔夜指数互换合约（OIS）：到明年 3 月累计两次加息的可能性为 100%，到明年年中第三次加息的可能性接近 90%；两周前市场预计明年 9 月前加息三次、第四次加息可能性 35%。来源：财闻 11-28（《每日热点新闻简报》2026-11-28 利率预期第 6 条）。</div>
+      <div class="evidence-item">对账动作：12 月 10 日 03:00（北京时间）决议公布后，用同一标签族的新快照日读数替换本篇 11-26 口径读数，并逐条核对 OIS 的 100% 与接近 90% 两个读数是否变化。</div>
+    </div>
+  </section>
+</main>
+<footer>
+  <h2>素材与口径</h2>
+  <ul>
+    <li>本篇素材全部来自本地简报文件，未联网检索。主素材：《每日热点新闻简报》2026-11-28（利率预期第 1 至 7 条、金融动态第 5/10 条）、《每日股市简报》2026-11-27（利率预期节、美股节）、《每日AI技术动态简报》2026-11-28（已核，无利率条目）。</li>
+    <li>序列中 11-19、11-20、11-22、11-23 四个读数不在上述三份主素材内，取自同系列本地简报并在读数行逐条标注：《每日热点新闻简报》2026-11-20（11-19 读数）、2026-11-21（11-20 读数）、2026-11-23（11-22 读数）、2026-11-25（11-20 对照 96.4%，待裁定）、2026-11-12（野村对照）、2026-11-19（11-18 纪要与会议日期）、2026-11-02（决议时点）；《每日股市简报》2026-11-23（11-23 读数）。</li>
+    <li>不同快照日、不同平台的概率不并列比较、不合并：11-21 降息方向读数与 11-24 起加息方向读数分列陈述；Polymarket 94% 不并入 CME 序列。</li>
+    <li>断言声明块 <code>id="claims"</code> 共 7 条，每条 quote 均在本页正文逐字存在；解释性判断未写入断言。</li>
+    <li>生成日 2026-11-29；追踪线：宏观利率与股市。</li>
+  </ul>
+  <script type="application/json" id="claims">[
+  {
+    "value": "97.2%",
+    "label": "CME 12月会议加息25个基点概率（11-26口径）",
+    "quote": "12 月加息 25 个基点已被定价到 97.2%，维持不变只剩 2.8%。"
+  },
+  {
+    "value": "97.4%",
+    "label": "CME 12月会议加息25个基点概率（11-25口径）",
+    "quote": "11-25 快照加息 25 个基点概率为 97.4%。"
+  },
+  {
+    "value": "3.75%—4.00%",
+    "label": "联邦基金利率目标区间（11-18纪要口径）",
+    "quote": "美联储 11-18 公布 10 月 27—28 日 FOMC 纪要，以 10 比 2 维持联邦基金利率目标区间在 3.75%—4.00%。"
+  },
+  {
+    "value": "24129.50",
+    "label": "纳斯达克综合指数收盘点位（11-27）",
+    "quote": "11-27 收盘报 24129.50 点，涨 2.31%。"
+  },
+  {
+    "value": "23585.80",
+    "label": "纳斯达克综合指数收盘点位（11-25）",
+    "quote": "11-25 收盘报 23585.80 点，跌 147.73 点，跌幅 0.62%。"
+  },
+  {
+    "value": "3.3%",
+    "label": "美国10月核心PCE同比（11-27发布口径）",
+    "quote": "10 月核心 PCE 同比涨 3.3%，为 2023 年 11 月以来最高（9 月为 3.1%）。"
+  },
+  {
+    "value": "4.3%",
+    "label": "美国第三季度GDP年化增速（11-27修正值口径）",
+    "quote": "第三季度实际 GDP 按年率计算增长 4.3%，高于初值 3.4% 与市场预期 3.5%。"
+  }
+]</script>
+</footer>
+</body>
+</html>

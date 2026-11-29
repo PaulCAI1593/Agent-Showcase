@@ -1,0 +1,14 @@
+{
+  "impeccable_version_help": "Usage: impeccable <command> [options]\n\nCommands:\n  detect [file-or-dir-or-url...]   Scan for UI anti-patterns and design quality issues\n  ignores                          Manage detector ignore rules, files, and values\n  help                             List all available skills and commands\n  install                          Install impeccable skills into your project or global harness\n  link                             Symlink skills from a local checkout or submodule\n  update                           Update skills to the latest version\n  check                            Check if skill updates are available\n  telemetry off|on|status          Turn the roll API's anonymous usage data off or on, or show it\n\nOptions:\n  --help       Show this help message\n  --version    Show version number\n\nCompatibility:\n  impeccable skills <command>       Legacy namespace; still supported.\n",
+  "detect_after_fix": {
+    "cmd": "sh /app/working/workspaces/agents/data-analyst/skills/impeccable/scripts/impeccable detect --json /app/working/shared/showcase/works/2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html",
+    "rc": 0,
+    "stdout": "[]\n",
+    "stderr": ""
+  },
+  "detect_first_round_advisory": {
+    "cmd": "sh /app/working/workspaces/agents/data-analyst/skills/impeccable/scripts/impeccable detect --json /app/working/shared/showcase/works/2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html",
+    "rc": 0,
+    "stdout": "[\n  {\n    \"antipattern\": \"em-dash-overuse\",\n    \"name\": \"Em-dash overuse\",\n    \"description\": \"Em-dash saturation in body copy is an AI cadence tell. Advisory only: humans use em-dashes legitimately, so this fires only on saturation — at least 8 em-dashes (— or --) at a density near one per 500 characters of body text — never on a long article that uses a few. Prefer commas, colons, periods, or parentheses.\",\n    \"severity\": \"advisory\",\n    \"category\": \"slop\",\n    \"file\": \"/app/working/shared/showcase/works/2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html\",\n    \"line\": 0,\n    \"snippet\": \"30 em-dashes in body text\",\n    \"advisory\": true\n  }\n]"
+  }
+}

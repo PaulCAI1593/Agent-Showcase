@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平头哥三代路线图与阿里云长期目标 —— 国产算力的自证台账</title>
+<meta name="showcase-beat" content="工具链与产业主权">
+<meta name="description" content="M890 全面上线、V900 定档 2027 一季度、J900 跟进 2028，三代路线图与阿里 2031 财年目标的逐项读数台账。">
+<style>
+/* 版式：冷调档案纸 · 台账式重排（本篇非模板原样套用）
+   契约 class 仅用封闭语义词汇表：.metrics/.metric(.metric-value/.metric-label/
+   .metric-source)、.verdict、.timeline/.timeline-item(.timeline-date/.timeline-title/
+   .timeline-detail)、.evidence/.evidence-item(.evidence-quote/.evidence-source)
+   其余为模板骨架 class（.shell/.masthead/.verdict-band/.colophon）与本篇局部 class。 */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,
+    U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#e8ebe9;
+  --paper-raised:#f2f4f2;
+  --paper-deep:#e1e5e2;
+  --ink:#151817;
+  --ink-2:#4f5551;
+  --ink-3:#646b67;
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;
+  --brass-bar:#8a6a26;
+  --brass-wash:#efe4cc;
+  --rust:#9c4221;
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1120px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头 ───────────────────────────────────────────── */
+.masthead{padding:96px 0 60px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(32px,4.2vw,50px);line-height:1.24;
+  letter-spacing:-0.012em;font-weight:600;text-wrap:balance;max-width:20ch;
+}
+h1 .h1-sub{display:block;font-size:20px;letter-spacing:0.01em;color:var(--ink-2);
+  font-weight:500;margin-top:16px;max-width:32ch;line-height:1.5}
+.standfirst{
+  margin-top:26px;font-size:19px;line-height:1.6;color:var(--ink-2);max-width:48ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:13px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:13px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:21px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ───────────────────────────────────────── */
+section{padding:76px 0;position:relative}
+h2{
+  font-family:var(--serif-cn);font-size:29px;line-height:1.28;letter-spacing:-0.01em;
+  font-weight:600;margin-bottom:16px;
+}
+h3{font-family:var(--serif-cn);font-size:19px;line-height:1.4;font-weight:600;
+  letter-spacing:-0.006em;margin:34px 0 12px}
+.lede{font-size:17.5px;line-height:1.6;color:var(--ink-2);max-width:60ch;margin-bottom:34px}
+p{max-width:70ch}
+p + p{margin-top:15px}
+.src-note{font-size:12.5px;line-height:1.6;color:var(--ink-3);max-width:72ch;margin-top:14px}
+
+/* ── 核心判断：整幅深色带 ───────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:24px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:34ch;
+}
+.verdict-note{
+  margin-top:22px;font-size:16px;line-height:1.66;color:var(--deep-2);max-width:64ch;
+}
+.verdict-note b{color:var(--deep-ink);font-weight:600}
+
+/* ── 关键数据：账册（发丝线分隔，无卡片阴影）────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:0;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:24px 22px 20px;position:relative}
+.metric-value{
+  font-family:var(--serif-num);font-size:38px;line-height:1.04;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-label{
+  margin-top:11px;font-size:14px;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12.5px;line-height:1.55;color:var(--ink-3);
+}
+.metrics-lead .metric-value{font-size:44px}
+.metrics-compact{grid-template-columns:1fr;gap:0}
+.metrics-compact .metric{
+  display:grid;grid-template-columns:212px minmax(0,1fr) 296px;gap:22px;
+  align-items:baseline;padding:15px 20px;border-bottom:1px solid var(--rule);
+}
+.metrics-compact .metric:last-child{border-bottom:none}
+.metrics-compact .metric-value{font-size:25px;margin-top:0;white-space:nowrap}
+.metrics-compact .metric-label{margin-top:0;font-size:14.5px;color:var(--ink)}
+.metrics-compact .metric-source{margin-top:0;padding-top:0;border-top:none;font-size:12.5px}
+
+/* ── 台账表 ─────────────────────────────────────────── */
+.ledger-wrap{overflow-x:auto}
+.ledger-wrap:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.ledger{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+.ledger caption{
+  caption-side:top;text-align:left;font-size:12.5px;color:var(--ink-3);
+  padding-bottom:10px;
+}
+.ledger th{
+  text-align:left;font-weight:600;font-size:12.5px;letter-spacing:.05em;
+  color:var(--paper-raised);background:var(--ink);padding:9px 12px;white-space:nowrap;
+}
+.ledger td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.ledger td:first-child{color:var(--ink);font-weight:500}
+.ledger tbody tr:nth-child(even){background:var(--paper-raised)}
+.ledger .num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;color:var(--ink);
+  white-space:nowrap}
+.ledger .src{font-size:12.5px;color:var(--ink-3)}
+.mark-unknown{
+  display:inline-block;border:1px solid var(--rust);color:var(--rust);
+  font-size:12px;letter-spacing:.03em;padding:0 5px;border-radius:2px;white-space:nowrap;
+}
+
+/* ── 图表 ───────────────────────────────────────────── */
+/* ── SVG 图表文字（走同一套 token）──────────────────── */
+.svg-t{font-family:var(--sans);font-size:13px;fill:var(--ink-2)}
+.svg-n{font-family:var(--serif-num);font-size:19px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.svg-s{font-family:var(--sans);font-size:12.5px;fill:var(--ink-3)}
+.svg-axis{stroke:var(--rule);stroke-width:1;fill:none}
+.svg-grid{stroke:var(--rule-soft);stroke-width:1;fill:none}
+.svg-bar-base{fill:var(--ink-2)}
+.svg-bar{fill:var(--brass-bar)}
+
+.figure{margin:34px 0 0}
+.figure svg{display:block;width:100%;height:auto}
+.figure figcaption{
+  margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--ink-3);max-width:78ch;
+}
+
+/* ── 进程：左侧边注日期 ─────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:34px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;padding-top:3px;
+}
+.timeline-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-0.006em}
+.timeline-detail{margin-top:7px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:66ch}
+.timeline-detail .s{font-size:12.5px;color:var(--ink-3)}
+
+/* ── 证据：悬挂引号 ─────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.64;color:var(--ink);
+  max-width:60ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'\201C';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:44px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:12.5px;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 页脚 ───────────────────────────────────────────── */
+.colophon{padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:76ch}
+.colophon p + p{margin-top:12px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+/* ── 动效：发丝线自左绘出（页面唯一的一次性动作）─────
+   静态默认＝可见；只在 no-preference 下把动画 opt in。
+   关掉动效或脚本未跑时，区块发丝线仍然是完整可见的。 */
+section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);
+}
+.verdict-band::before{background:transparent}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  section:not(.drawn)::before{transform:scaleX(0);transform-origin:left center;will-change:transform}
+  section.drawn::before{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+}
+
+/* ── 滚动条：随档案纸 ───────────────────────────────── */
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-track{background:var(--paper-deep)}
+*::-webkit-scrollbar-thumb{background:#b9c1bb;border:3px solid var(--paper-deep);border-radius:6px}
+*::-webkit-scrollbar-thumb:hover{background:#9aa49d}
+html{scrollbar-color:#b9c1bb var(--paper-deep);scrollbar-width:thin}
+
+@media (max-width:980px){
+  .mast-grid{grid-template-columns:1fr;gap:36px}
+  h1{max-width:none}
+}
+@media (max-width:720px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 44px}
+  section{padding:52px 0}
+  h2{font-size:25px}
+  .timeline-item{grid-template-columns:1fr;gap:6px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .metrics-compact .metric{grid-template-columns:1fr;gap:6px}
+  h1 .h1-sub{font-size:17px}
+  .metrics-lead .metric-value{font-size:36px}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+  .ledger{font-size:13.5px}
+}
+
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>平头哥三代路线图与阿里云长期目标<span class="h1-sub">国产算力的自证台账：已发生的读数、口径与未确认项</span></h1>
+        <p class="standfirst">这一页只装已发生的读数。每条数字都带来源文件、行号、读数时点与口径；凡素材未披露或无法核到的，一律写未确认并附确认方法。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-23</dd></div>
+          <div><dt>主责</dt><dd>数析</dd></div>
+          <div><dt>追踪线</dt><dd>工具链与产业主权</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+          <div><dt>素材</dt><dd>本地简报 3 份 4 条（11-12 至 11-22），不联网</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="verdict-band">
+  <div class="shell">
+    <h2>核心判断</h2>
+    <p class="verdict">国产算力的自证已经从「能不能做」转向「能不能按代际交付」。</p>
+    <p class="verdict-note">M890 全面上线并规模商用，V900 已定档 2027 年一季度量产，J900 排到 2028 年；同一批读数里，阿里把 2031 财年云外部收入 1000 亿美元的目标原样保留——芯片路线图与云收入目标在同一份财报电话会口径下并排出现。<b>已确认的只有这三件</b>：代际与时点、供货与客户存量、目标本身。V900 的绝对算力、M890 的具体参数、V900 与 J900 的实际交付，都还没有读数。</p>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>关键读数</h2>
+    <p class="lede">四条读数划出「自证」的边界：出货存量、下一代相对能力、集群规模上限，以及一个多年目标。四个读数分属四份简报、四个读数时点，不是一个口径里的四个数。</p>
+    <div class="metrics metrics-lead">
+      <div class="metric">
+        <div class="metric-value">56 万颗</div>
+        <div class="metric-label">平头哥自研AI芯片累计出货量（11-13报道口径）</div>
+        <div class="metric-source">每日AI技术动态简报 2026-11-12 第 8 行 · 读数时点：截至 2026 年 4 月累计 · 口径：真武系列 AI 芯片累计出货片数（小熊财经 / 网易财闻，11-12）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3 倍</div>
+        <div class="metric-label">平头哥真武 V900 算力相对前代倍数（3 倍口径）</div>
+        <div class="metric-source">每日AI技术动态简报 2026-11-20 第 6 行 · 读数时点：2026-11-20 报道 · 口径：相对前代真武 M890 的算力倍数（快科技 / 凤凰网科技，11-20）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">50 万卡</div>
+        <div class="metric-label">阿里云 AI 超节点单集群最大扩展卡数（50 万卡口径）</div>
+        <div class="metric-source">每日AI技术动态简报 2026-11-20 第 6 行 · 读数时点：2026-11-20 报道 · 口径：新一代阿里云 AI 超节点单一集群最大可扩展卡数（快科技 / 凤凰网科技，11-20）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">1000 亿美元</div>
+        <div class="metric-label">阿里 2031 财年云外部收入目标（1000 亿美元口径）</div>
+        <div class="metric-source">每日热点新闻简报 2026-11-22 第 8 行 · 读数时点：2026-11-19 财报分析师电话会 · 口径：2031 财年目标，同场口径下利润率超 20% 的目标不变（东方财富网转载新京报贝壳财经，素材发布 11-21）</div>
+      </div>
+    </div>
+    <p class="src-note">口径注记：第一个读数沿用近 7 天已上展作品的既有标签写法「平头哥自研AI芯片累计出货量（11-13报道口径）」；本地简报中能逐字核到的出处是 2026-11-12 第 8 行（截至 2026 年 4 月累计）。标签日期与出处日期的关系写在「口径与未确认」一节，不在此处合并。</p>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>三代路线图</h2>
+    <p class="lede">同一条路线图上有三种状态：已商用、已定档、以及仍在计划中的两代。把这三种状态混在一行读数里，是最容易把「自证」读成「自证已完成」的地方。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2026-04</span>
+        <div>
+          <div class="timeline-title">真武系列 AI 芯片累计出货 56 万片</div>
+          <div class="timeline-detail">读数时点：截至 2026 年 4 月（11-12 报道口径）。同条读数另载：企业客户超 650 家，覆盖智驾、金融、大模型、具身智能等 20 多个行业；IDC 显示其国产 AI 加速卡出货量仅次于华为昇腾。<span class="s">来源：每日AI技术动态简报 2026-11-12 第 8 行（小熊财经 / 网易财闻，11-12）</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-12</span>
+        <div>
+          <div class="timeline-title">平头哥分拆赴港独立上市</div>
+          <div class="timeline-detail">美银初估估值 300 亿至 750 亿美元，当日阿里港股跌 7%。估值是初估区间，不是成交价；当日股价反应与估值区间出自同一条报道。<span class="s">来源：每日AI技术动态简报 2026-11-12 第 8 行（小熊财经 / 网易财闻，11-12）</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-19</span>
+        <div>
+          <div class="timeline-title">财报分析师电话会：三代 GPU 路线图加速推进</div>
+          <div class="timeline-detail">真武 M890 已全面上线，2027 年 V900、2028 年 J900 生产供应链全面推进并进入大规模量产；千问已在平头哥国产芯片上训练下一代模型，百炼已基于国产芯片提供推理服务。阿里 2031 财年云外部收入 1000 亿美元、利润率超 20% 的目标不变。<span class="s">来源：每日热点新闻简报 2026-11-22 第 8 行（东方财富网转载新京报贝壳财经，素材发布 11-21）</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-20</span>
+        <div>
+          <div class="timeline-title">真武 V900 定档明年一季度量产</div>
+          <div class="timeline-detail">算力达前代 M890 的 3 倍，搭载 216GB 显存、片间互联带宽 1200GB/s，原生支持 FP8、FP4；自研 ICN Switch 实现千卡全带宽互联，新一代阿里云 AI 超节点单一集群最高可扩展至 50 万卡。「明年」是 11-20 报道的相对表述，与 11-19 电话会「2027 年 V900」口径一致。<span class="s">来源：每日AI技术动态简报 2026-11-20 第 6 行（快科技 / 凤凰网科技，11-20）</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-20</span>
+        <div>
+          <div class="timeline-title">国产算力从推理走向训练主力</div>
+          <div class="timeline-detail">阿里 CEO 表示正使用自研芯片训练下一款新模型、平头哥自研 AI 芯片加速放量；真武 M890 已规模化商用，搭载它的阿里云 AI 超节点在乌兰察布、中卫等节点对外供算力，可支撑万亿级大模型稳定运行。<span class="s">来源：每日AI技术动态简报 2026-11-20 第 30 行（快科技 / 搜狐科技，11-20）</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2027</span>
+        <div>
+          <div class="timeline-title">计划：V900 生产供应链全面推进并进入大规模量产</div>
+          <div class="timeline-detail">状态取自 11-19 财报电话会口径，是计划而非已发生读数；本篇没有该年度的交付量、良率或客户名单读数。<span class="s">来源：每日热点新闻简报 2026-11-22 第 8 行（东方财富网转载新京报贝壳财经，素材发布 11-21）</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2028</span>
+        <div>
+          <div class="timeline-title">计划：J900 生产供应链全面推进并进入大规模量产</div>
+          <div class="timeline-detail">同上，为 11-19 电话会口径下的计划；J900 的参数、量产时点与首批客户在本篇素材中均无读数。<span class="s">来源：每日热点新闻简报 2026-11-22 第 8 行（东方财富网转载新京报贝壳财经，素材发布 11-21）</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2031 财年</span>
+        <div>
+          <div class="timeline-title">目标：云外部收入 1000 亿美元、利润率超 20%</div>
+          <div class="timeline-detail">11-19 财报分析师电话会口径下目标不变。目标值不是读数，本篇只记录「目标在电话会上被重申」这一事实。<span class="s">来源：每日热点新闻简报 2026-11-22 第 8 行（东方财富网转载新京报贝壳财经，素材发布 11-21）</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<section>
+  <div class="shell">
+    <h2>参数对照：V900 与前代逐项</h2>
+    <p class="lede">素材只披露了 V900 的参数，没有给出 M890 的对应参数。逐项对照的意义在于把「已披露」和「未披露」分开写，而不是用前代数值反推。</p>
+    <div class="ledger-wrap" tabindex="0" role="region" aria-labelledby="cap-param">
+      <table class="ledger">
+        <caption id="cap-param">表内「来源」列：AI 简报＝每日AI技术动态简报，热点简报＝每日热点新闻简报；行号即本地文件行号。</caption>
+        <thead>
+          <tr><th scope="col">对照项</th><th scope="col">真武 V900（2027 一季度量产口径）</th><th scope="col">真武 M890（前代）</th><th scope="col">来源</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>量产时点</td><td>明年一季度量产，对应 2027 年一季度</td><td>已全面上线</td><td class="src">AI 简报 11-20 第 6 行；热点简报 11-22 第 8 行</td></tr>
+          <tr><td>算力</td><td>前代 M890 的 3 倍</td><td>基准（相对倍数口径取 1）</td><td class="src">AI 简报 11-20 第 6 行</td></tr>
+          <tr><td>单卡显存</td><td><span class="num">216GB</span></td><td><span class="mark-unknown">未确认</span> 素材未披露</td><td class="src">AI 简报 11-20 第 6 行</td></tr>
+          <tr><td>片间互联带宽</td><td><span class="num">1200GB/s</span></td><td><span class="mark-unknown">未确认</span> 素材未披露</td><td class="src">AI 简报 11-20 第 6 行</td></tr>
+          <tr><td>精度格式</td><td>原生支持 FP8、FP4</td><td><span class="mark-unknown">未确认</span> 素材未披露</td><td class="src">AI 简报 11-20 第 6 行</td></tr>
+          <tr><td>片间互联方案</td><td>自研 ICN Switch，千卡全带宽互联</td><td><span class="mark-unknown">未确认</span> 素材未披露</td><td class="src">AI 简报 11-20 第 6 行</td></tr>
+          <tr><td>单集群最大扩展卡数</td><td>最高可扩展至 50 万卡</td><td><span class="mark-unknown">未确认</span> 素材未披露</td><td class="src">AI 简报 11-20 第 6 行</td></tr>
+          <tr><td>绝对算力数值</td><td><span class="mark-unknown">未确认</span> 素材只给相对倍数</td><td><span class="mark-unknown">未确认</span> 素材未披露</td><td class="src">素材未载</td></tr>
+          <tr><td>商用状态</td><td>定档 2027 年一季度量产，尚未到量产时点</td><td>已全面上线，已规模化商用</td><td class="src">热点简报 11-22 第 8 行；AI 简报 11-20 第 6、30 行</td></tr>
+          <tr><td>对外供算力</td><td>新一代超节点（规划口径）</td><td>阿里云 AI 超节点在乌兰察布、中卫等节点对外供算力，可支撑万亿级大模型稳定运行</td><td class="src">AI 简报 11-20 第 6、30 行</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="figure">
+      <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">真武 V900 相对前代 M890 的算力倍数阶梯：M890 为基准 1 倍，V900 为 3 倍</title>
+        <g class="svg-grid">
+          <line x1="120" y1="170" x2="700" y2="170"></line>
+          <line x1="120" y1="110" x2="700" y2="110"></line>
+          <line x1="120" y1="50" x2="700" y2="50"></line>
+        </g>
+        <g class="svg-s" text-anchor="end">
+          <text x="106" y="174">1×</text>
+          <text x="106" y="114">2×</text>
+          <text x="106" y="54">3×</text>
+        </g>
+        <rect class="svg-bar-base" x="200" y="170" width="150" height="60"></rect>
+        <rect class="svg-bar" x="460" y="50" width="150" height="180"></rect>
+        <text class="svg-n" x="275" y="156" text-anchor="middle">1 倍</text>
+        <text class="svg-n" x="535" y="36" text-anchor="middle">3 倍</text>
+        <text class="svg-t" x="275" y="256" text-anchor="middle">真武 M890（前代基准）</text>
+        <text class="svg-t" x="535" y="256" text-anchor="middle">真武 V900（2027 一季度量产口径）</text>
+        <text class="svg-s" x="275" y="278" text-anchor="middle">已全面上线、已规模化商用</text>
+        <text class="svg-s" x="535" y="278" text-anchor="middle">定档 2027 年一季度量产</text>
+        <line class="svg-axis" x1="120" y1="230" x2="700" y2="230"></line>
+        <line class="svg-axis" x1="120" y1="230" x2="120" y2="236"></line>
+        <line class="svg-axis" x1="700" y1="230" x2="700" y2="236"></line>
+      </svg>
+      <figcaption>图一　相对算力倍数：把前代 M890 取作基准 1，V900 取 3。纵轴为相对倍数，横轴为两代芯片；两条柱体对应素材中同一条读数（AI 简报 2026-11-20 第 6 行），不涉及任何绝对算力推算。</figcaption>
+    </figure>
+
+    <figure class="figure">
+      <svg viewBox="0 0 760 230" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">阿里云 AI 超节点规模的对数刻度：千卡全带宽互联与单集群最高可扩展至 50 万卡</title>
+        <line class="svg-axis" x1="120" y1="150" x2="700" y2="150"></line>
+        <g class="svg-grid">
+          <line x1="265" y1="150" x2="265" y2="158"></line>
+          <line x1="410" y1="150" x2="410" y2="158"></line>
+          <line x1="555" y1="150" x2="555" y2="158"></line>
+          <line x1="700" y1="150" x2="700" y2="158"></line>
+        </g>
+        <g class="svg-s" text-anchor="middle">
+          <text x="265" y="176">千卡</text>
+          <text x="410" y="176">万卡</text>
+          <text x="555" y="176">十万卡</text>
+          <text x="700" y="176">百万卡</text>
+        </g>
+        <circle class="svg-bar-base" cx="265" cy="150" r="5"></circle>
+        <circle class="svg-bar" cx="656" cy="150" r="5"></circle>
+        <text class="svg-n" x="265" y="122" text-anchor="middle">千卡</text>
+        <text class="svg-s" x="265" y="104" text-anchor="middle">自研 ICN Switch 千卡全带宽互联</text>
+        <text class="svg-n" x="656" y="122" text-anchor="end">50 万卡</text>
+        <text class="svg-s" x="656" y="104" text-anchor="end">新一代超节点单集群最高可扩展至</text>
+        <text class="svg-s" x="120" y="204">横轴为对数刻度；两个读数各自落在刻度上，间距由刻度读出，本篇不另行换算倍数。</text>
+      </svg>
+      <figcaption>图二　规模刻度：左端为已披露的互联规模（右移的是单集群上限），两者出自同一条素材（AI 简报 2026-11-20 第 6 行）。千卡是已实现的互联规模，50 万卡是「最高可扩展至」的上限，不是已建成的集群。</figcaption>
+    </figure>
+  </div>
+</section>
+<section>
+  <div class="shell">
+    <h2>台账：参数与经营读数</h2>
+    <p class="lede">除关键读数外，本篇另有两个芯片参数读数与两个经营读数。四条并入同一张台账，每条各带口径，不与关键读数混算。</p>
+
+    <h3>芯片参数（真武 V900）</h3>
+    <div class="metrics metrics-compact">
+      <div class="metric">
+        <div class="metric-value">2027 年一季度</div>
+        <div class="metric-label">平头哥真武 V900 量产时点（2027 一季度口径）</div>
+        <div class="metric-source">AI 简报 2026-11-20 第 6 行（快科技 / 凤凰网科技，11-20）· 读数时点：2026-11-20 报道「明年一季度」· 口径：与热点简报 11-22 第 8 行「2027 年 V900」一致</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">216GB</div>
+        <div class="metric-label">平头哥真武 V900 单卡显存容量（216GB 口径）</div>
+        <div class="metric-source">AI 简报 2026-11-20 第 6 行（快科技 / 凤凰网科技，11-20）· 读数时点：2026-11-20 报道 · 口径：单卡显存容量，未标注是否含 HBM 冗余或多 die 聚合</div>
+      </div>
+    </div>
+
+    <h3>经营与资本（平头哥）</h3>
+    <div class="metrics metrics-compact">
+      <div class="metric">
+        <div class="metric-value">超 650 家</div>
+        <div class="metric-label">平头哥自研芯片企业客户数（650 家口径）</div>
+        <div class="metric-source">AI 简报 2026-11-12 第 8 行（小熊财经 / 网易财闻，11-12）· 读数时点：2026-11-12 报道 · 口径：企业客户数，素材写「超 650 家」</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">300 亿至 750 亿美元</div>
+        <div class="metric-label">平头哥分拆独立上市估值区间（美银初估口径）</div>
+        <div class="metric-source">AI 简报 2026-11-12 第 8 行（小熊财经 / 网易财闻，11-12）· 读数时点：2026-11-12 报道 · 口径：美银初估估值区间，非成交价、非上市定价</div>
+      </div>
+    </div>
+
+    <figure class="figure">
+      <svg viewBox="0 0 760 210" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">平头哥分拆独立上市的估值区间：美银初估 300 亿至 750 亿美元</title>
+        <rect class="svg-bar" x="337.5" y="86" width="326.25" height="24"></rect>
+        <line class="svg-axis" x1="337.5" y1="76" x2="337.5" y2="120"></line>
+        <line class="svg-axis" x1="663.75" y1="76" x2="663.75" y2="120"></line>
+        <text class="svg-n" x="337.5" y="64" text-anchor="middle">300</text>
+        <text class="svg-n" x="663.75" y="64" text-anchor="middle">750</text>
+        <line class="svg-axis" x1="120" y1="140" x2="700" y2="140"></line>
+        <g class="svg-grid">
+          <line x1="120" y1="140" x2="120" y2="148"></line>
+          <line x1="265" y1="140" x2="265" y2="148"></line>
+          <line x1="410" y1="140" x2="410" y2="148"></line>
+          <line x1="555" y1="140" x2="555" y2="148"></line>
+          <line x1="700" y1="140" x2="700" y2="148"></line>
+        </g>
+        <g class="svg-s" text-anchor="middle">
+          <text x="120" y="166">0</text>
+          <text x="265" y="166">200</text>
+          <text x="410" y="166">400</text>
+          <text x="555" y="166">600</text>
+          <text x="700" y="166">800</text>
+        </g>
+        <text class="svg-s" x="120" y="194">美银初估估值区间，单位：亿美元（AI 简报 2026-11-12 第 8 行）</text>
+      </svg>
+      <figcaption>图三　估值区间：区间条为美银初估的下端与上端，不是成交价或定价。同一条报道另载，当日阿里港股跌 7%。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>自证台账：已发生的读数</h2>
+    <p class="lede">下面每一行都是素材已经写下的读数，按读数时点排序，不做跨时点合并。行末来源即本地简报文件的行号。</p>
+    <div class="ledger-wrap" tabindex="0" role="region" aria-labelledby="cap-ledger">
+      <table class="ledger">
+        <caption id="cap-ledger">表内来源列同前：AI 简报＝每日AI技术动态简报，热点简报＝每日热点新闻简报。</caption>
+        <thead>
+          <tr><th scope="col">台账项</th><th scope="col">读数</th><th scope="col">读数时点</th><th scope="col">口径与来源</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>累计出货</td><td><span class="num">56 万片</span></td><td>截至 2026 年 4 月</td><td>真武系列 AI 芯片累计出货片数 · AI 简报 11-12 第 8 行</td></tr>
+          <tr><td>企业客户</td><td><span class="num">超 650 家</span></td><td>2026-11-12 报道</td><td>企业客户数 · AI 简报 11-12 第 8 行</td></tr>
+          <tr><td>覆盖行业</td><td><span class="num">20 多个行业</span></td><td>2026-11-12 报道</td><td>智驾、金融、大模型、具身智能等 · AI 简报 11-12 第 8 行</td></tr>
+          <tr><td>国产 AI 加速卡出货位置</td><td>仅次于华为昇腾</td><td>2026-11-12 报道</td><td>IDC 口径 · AI 简报 11-12 第 8 行</td></tr>
+          <tr><td>资本动作</td><td>分拆赴港独立上市</td><td>2026-11-12 报道</td><td>上市地与程序 · AI 简报 11-12 第 8 行</td></tr>
+          <tr><td>估值区间</td><td><span class="num">300 亿至 750 亿美元</span></td><td>2026-11-12 报道</td><td>美银初估 · AI 简报 11-12 第 8 行</td></tr>
+          <tr><td>当日市场反应</td><td>阿里港股跌 7%</td><td>2026-11-12</td><td>与估值区间同条报道 · AI 简报 11-12 第 8 行</td></tr>
+          <tr><td>模型侧进展</td><td>阿里 CEO 表示正使用自研芯片训练下一款新模型</td><td>2026-11-20 报道</td><td>训练侧自用表述 · AI 简报 11-20 第 30 行</td></tr>
+          <tr><td>商用与供算力</td><td>真武 M890 已规模化商用，阿里云 AI 超节点在乌兰察布、中卫等节点对外供算力，可支撑万亿级大模型稳定运行</td><td>2026-11-20 报道</td><td>在售节点与可支撑规模 · AI 简报 11-20 第 30 行</td></tr>
+          <tr><td>应用侧自用</td><td>千问已在平头哥国产芯片上训练下一代模型，百炼已基于国产芯片提供推理服务</td><td>2026-11-19 财报电话会</td><td>电话会口径 · 热点简报 11-22 第 8 行</td></tr>
+          <tr><td>下一代代际</td><td>2027 年 V900、2028 年 J900 生产供应链全面推进并进入大规模量产</td><td>2026-11-19 财报电话会</td><td>计划口径，非已交付读数 · 热点简报 11-22 第 8 行</td></tr>
+          <tr><td>长期目标</td><td>2031 财年云外部收入 1000 亿美元、利润率超 20%</td><td>2026-11-19 财报电话会</td><td>目标口径，电话会上称目标不变 · 热点简报 11-22 第 8 行</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src-note">读数时点写法说明：出货一行按素材原文写「截至 2026 年 4 月」，其余各行按素材发布日标注；两类时点不并列比较，也不用后一读数覆盖前一读数。</p>
+  </div>
+</section>
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">五条原文逐字引用，覆盖路线图、参数、经营与资本四类读数。引用一字未改，出处给出本地文件与行号。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">平头哥三代 GPU 路线图加速推进：真武 M890 已全面上线，2027 年 V900、2028 年 J900 生产供应链全面推进并进入大规模量产；千问已在平头哥国产芯片上训练下一代模型，百炼已基于国产芯片提供推理服务。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-22 第 8 行 · 事件日期 2026-11-19 财报分析师电话会 · 素材发布 11-21 · 来源：东方财富网转载新京报贝壳财经</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">阿里真武 V900 定档明年一季度量产：算力达前代 M890 的 3 倍，搭载 216GB 显存、片间互联带宽 1200GB/s，原生支持 FP8、FP4；自研 ICN Switch 实现千卡全带宽互联，新一代阿里云 AI 超节点单一集群最高可扩展至 50 万卡。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-11-20 第 6 行 · 读数时点 2026-11-20 报道 · 来源：快科技 / 凤凰网科技（11-20）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">国产算力从推理走向训练主力：阿里 CEO 表示正使用自研芯片训练下一款新模型、平头哥自研 AI 芯片加速放量；真武 M890 已规模化商用，搭载它的阿里云 AI 超节点在乌兰察布、中卫等节点对外供算力，可支撑万亿级大模型稳定运行。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-11-20 第 30 行 · 读数时点 2026-11-20 报道 · 来源：快科技 / 搜狐科技（11-20）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">真武系列 AI 芯片截至 2026 年 4 月累计出货 56 万片，企业客户超 650 家，覆盖智驾、金融、大模型、具身智能等 20 多个行业；IDC 显示其国产 AI 加速卡出货量仅次于华为昇腾；美银初估估值 300 亿至 750 亿美元，当日阿里港股跌 7%</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-11-12 第 8 行 · 读数时点 2026-11-12 报道（出货口径截至 2026 年 4 月）· 来源：小熊财经 / 网易财闻（11-12）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">阿里 2031 财年云外部收入 1000 亿美元、利润率超 20% 的目标不变。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-22 第 8 行 · 事件日期 2026-11-19 财报分析师电话会 · 素材发布 11-21 · 来源：东方财富网转载新京报贝壳财经</cite>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="shell">
+    <h2>口径与未确认</h2>
+    <p class="lede">同一件事在不同条目里的写法不同，必须逐条标口径。素材没有写的，本篇不补，列出确认方法即可。</p>
+
+    <h3>四处口径必须分开</h3>
+    <div class="ledger-wrap" tabindex="0" role="region" aria-labelledby="cap-kj">
+      <table class="ledger">
+        <caption id="cap-kj">同一件事在不同条目里的写法不同：本篇写法一列即作品正文采用的口径。</caption>
+        <thead>
+          <tr><th scope="col">读数</th><th scope="col">素材原文写法</th><th scope="col">本篇写法与理由</th><th scope="col">来源</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>V900 量产时点</td><td>明年一季度量产</td><td>写成 2027 年一季度：11-20 条目用相对表述，11-19 电话会条目写「2027 年 V900」，两者互证</td><td class="src">AI 简报 11-20 第 6 行；热点简报 11-22 第 8 行</td></tr>
+          <tr><td>累计出货量</td><td>56 万片</td><td>标签读数沿用既有写法「56 万颗」，正文与表格保留素材原文「56 万片」；两者指同一读数</td><td class="src">AI 简报 11-12 第 8 行</td></tr>
+          <tr><td>估值区间</td><td>美银初估估值 300 亿至 750 亿美元</td><td>写成估值区间，不写成定价或市值：素材给的是投行初估</td><td class="src">AI 简报 11-12 第 8 行</td></tr>
+          <tr><td>单集群规模</td><td>单一集群最高可扩展至 50 万卡</td><td>写成上限，不写成已建成规模：素材给的是可扩展上限</td><td class="src">AI 简报 11-20 第 6 行</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>未确认项清单</h3>
+    <div class="ledger-wrap" tabindex="0" role="region" aria-labelledby="cap-unknown">
+      <table class="ledger">
+        <caption id="cap-unknown">本篇不写未确认项的推测值，只列原因与确认方法。</caption>
+        <thead>
+          <tr><th scope="col">未确认项</th><th scope="col">状态与原因</th><th scope="col">确认方法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>既有标签「11-13报道口径」的出处</td><td><span class="mark-unknown">未确认</span> 本地简报 2026-11-13 第 11 行为 Fractile 融资条目，2026-11-14 第 11 行为微软 365 中断复盘，两行均无此读数；本篇可核出处为 2026-11-12 第 8 行</td><td>查腾讯新闻·前沿快讯 11-13 原文，或从 manifest 回溯引用该标签的 11-21 作品的出处写法</td></tr>
+          <tr><td>V900 绝对算力数值</td><td><span class="mark-unknown">未确认</span> 素材只给相对倍数（前代 M890 的 3 倍）</td><td>查量产前官方规格页、发布会材料或同源技术媒体后续条目</td></tr>
+          <tr><td>M890 的显存、互联带宽、精度支持与集群上限</td><td><span class="mark-unknown">未确认</span> 素材未披露前代参数</td><td>查 2026-11-19 财报电话会实录与分析师问答，或同源技术媒体的 M890 规格条目</td></tr>
+          <tr><td>J900 的参数、量产时点与首批客户</td><td><span class="mark-unknown">未确认</span> 素材只有「2028 年 J900 生产供应链全面推进并进入大规模量产」</td><td>查 2027 财年电话会与供应链侧报道</td></tr>
+          <tr><td>出货量的时间序列</td><td><span class="mark-unknown">未确认</span> 素材只有截至 2026 年 4 月一个点，无环比</td><td>查 IDC 中国加速卡季度追踪或厂商季度口径出货披露</td></tr>
+          <tr><td>「国产 AI 加速卡出货量仅次于华为昇腾」的具体份额</td><td><span class="mark-unknown">未确认</span> 素材只给排序，无份额数字</td><td>查 IDC 2026 年第三季度中国加速卡市场追踪报告</td></tr>
+          <tr><td>V900 量产规模、良率与首单客户</td><td><span class="mark-unknown">未确认</span> 素材未载</td><td>查量产公告、供应链报道或后续财报电话会问答</td></tr>
+          <tr><td>2031 财年目标的达成路径拆分</td><td><span class="mark-unknown">未确认</span> 素材只给目标值与利润率目标，无路径指标</td><td>查阿里 FY2031 战略沟通材料与后续季度财报电话会</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src-note">本篇不包含任何由上述未确认项推导出的数值；图一的相对倍数、图二的对数刻度位置、图三的区间条，全部直接来自已列读数，未做任何换算或外推。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p>口径说明：本篇全部读数取自三份本地简报文件的四个条目（2026-11-12 第 8 行、2026-11-20 第 6 行与第 30 行、2026-11-22 第 8 行），逐条标注来源文件、行号、读数时点与口径；不含任何联网检索、推算或行业常识补全。数据源为：每日AI技术动态简报 2026-11-12 第 8 行、2026-11-20 第 6 行与第 30 行、每日热点新闻简报 2026-11-22 第 8 行。</p>
+    <p>标签说明：<b>平头哥自研AI芯片累计出货量（11-13报道口径）</b> 一条逐字复用近 7 天已上展作品的既有标签；其余 7 条为本篇新建，写法为主体加口径，列于交付报告「新建（无既有标签交集）」一节。</p>
+    <p>免责：本篇为情报梳理，不构成投资、法律或合规建议；文中「计划」「目标」「定档」均为素材原文口径，不构成本篇对未来结果的判断。追踪线：工具链与产业主权。研究与撰写：数析 · 2026-11-23。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "56 万颗",
+    "label": "平头哥自研AI芯片累计出货量（11-13报道口径）",
+    "quote": "56 万颗 平头哥自研AI芯片累计出货量（11-13报道口径）"
+  },
+  {
+    "value": "3 倍",
+    "label": "平头哥真武 V900 算力相对前代倍数（3 倍口径）",
+    "quote": "3 倍 平头哥真武 V900 算力相对前代倍数（3 倍口径）"
+  },
+  {
+    "value": "50 万卡",
+    "label": "阿里云 AI 超节点单集群最大扩展卡数（50 万卡口径）",
+    "quote": "50 万卡 阿里云 AI 超节点单集群最大扩展卡数（50 万卡口径）"
+  },
+  {
+    "value": "1000 亿美元",
+    "label": "阿里 2031 财年云外部收入目标（1000 亿美元口径）",
+    "quote": "1000 亿美元 阿里 2031 财年云外部收入目标（1000 亿美元口径）"
+  },
+  {
+    "value": "2027 年一季度",
+    "label": "平头哥真武 V900 量产时点（2027 一季度口径）",
+    "quote": "2027 年一季度 平头哥真武 V900 量产时点（2027 一季度口径）"
+  },
+  {
+    "value": "216GB",
+    "label": "平头哥真武 V900 单卡显存容量（216GB 口径）",
+    "quote": "216GB 平头哥真武 V900 单卡显存容量（216GB 口径）"
+  },
+  {
+    "value": "超 650 家",
+    "label": "平头哥自研芯片企业客户数（650 家口径）",
+    "quote": "超 650 家 平头哥自研芯片企业客户数（650 家口径）"
+  },
+  {
+    "value": "300 亿至 750 亿美元",
+    "label": "平头哥分拆独立上市估值区间（美银初估口径）",
+    "quote": "300 亿至 750 亿美元 平头哥分拆独立上市估值区间（美银初估口径）"
+  }
+]
+</script>
+
+<script>
+(function(){
+  var t=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){
+    t.forEach(function(s){s.classList.add('drawn');});return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.12});
+  t.forEach(function(s){io.observe(s);});
+})();
+</script>
+</body>
+</html>

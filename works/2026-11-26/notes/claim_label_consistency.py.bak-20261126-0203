@@ -1,0 +1,777 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+claim_label_consistency.py — 同标签跨件同值校验器
+
+规则15 ④「持续跟踪指标：标签必须与既往完全一致」的机器化。
+
+为什么需要它
+------------
+断言闸门（claim_gate.py）只保证「quote 在本作品原文逐字命中」——
+它保证的是**单件内部**的一致性。它不保证**跨件**的一致性：
+同一个指标标签在不同作品里是否取同一个值。
+
+没有这道校验，「同一指标连成时间线」的跨作品断言序列就没有地基 ——
+历史出现过「现货黄金收盘价」跨件分叉、「港股收盘参考值」冲突。
+
+三件事
+------
+  a. 扫全库作品，按 .metric-label 原文分组，列出同标签不同值的组；
+  b. 每组给出可读结论：
+       合法差异 —— 标签里的快照日期不同 / 口径不同
+       真分叉   —— 同标签 + 同日期 + 同口径 + 不同值 → 必须人工裁定
+  c. 输出 JSON / CSV 机器可读清单，供以后接入 build_manifest.py --check
+     或 claim_gate 作闸门（本单不接入）。
+
+判定逻辑为什么必须区分「带日期」与「不带日期」
+----------------------------------------------
+  「现货黄金收盘价（11-13）」与「现货黄金收盘价（11-17）」是**两个快照**，
+  值不同是合法的；若把日期剥掉再比，整条指标序列全是噪音。
+  「表外承诺合计上限」不带日期也不带口径，值 8,249 与 8,954 就是真分叉。
+  所以：**先剥日期得到 base 标签，再按 (base, 日期) 分组比较**。
+
+日期识别的三条信号（满足其一即认作快照日期）
+  1. 完整日期 2026-11-13 / 2026年11月13日 / 2026/11/13
+  2. 月-日 / 月/日 形式，且**两侧不紧邻 ASCII 字母数字**
+     （排除 Ling-3.2-flash、CloudRobo-WM1.2、ERNIE-5.5 这类版本号）
+  3. 且满足：在括号内 / 紧邻日期语境词（收盘·盘中·口径·发布…）
+     / 距作品日期 <= --date-window 天
+
+用法
+----
+  python3 tools/claim_label_consistency.py                 # 全量扫描 + 三份输出
+  python3 tools/claim_label_consistency.py --source both   # 另并入 <script id="claims">
+  python3 tools/claim_label_consistency.py --report-only   # 强制退出码 0
+  python3 tools/claim_label_consistency.py --selftest      # 内置自测
+
+退出码
+------
+  0  通过：没有需要人工裁定的真分叉
+  1  发现需人工裁定项（真分叉组 >= 1）
+  2  运行错误（路径不存在 / 参数非法）
+"""
+
+import argparse
+import csv
+import datetime
+import json
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+from html.parser import HTMLParser
+
+# ---------------------------------------------------------------- path
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def today_local():
+    """展厅口径日期 = Asia/Shanghai。容器时钟是 UTC，直接用 date.today()
+    会把 11-24 02:00 的产物写成 11-23（实测踩过）。"""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo('Asia/Shanghai')).date()
+    except Exception:
+        return (datetime.datetime.utcnow()
+                + datetime.timedelta(hours=8)).date()
+SHOWCASE = os.path.dirname(HERE)
+DEFAULT_WORKS = os.path.join(SHOWCASE, 'works')
+
+EXCLUDE_DIRS = {'_archive', 'thumbs', '.git', '__pycache__', 'notes',
+                'templates', 'tools', 'assets', 'workspaces'}
+
+# ---------------------------------------------------------------- date
+FULL_DATE = re.compile(r'(?:19|20)\d{2}\s*[-/.年]\s*\d{1,2}\s*[-/.月]\s*\d{1,2}')
+# 两侧不紧邻 ASCII 字母数字，分隔符只认 - 和 /
+MD_DATE = re.compile(r'(?<![0-9A-Za-z.])(\d{1,2})\s*([-/])\s*(\d{1,2})(?![0-9A-Za-z.])')
+DATE_CTX = re.compile(
+    r'收盘|盘中|盘前|午盘|口径|发布|报道|披露|截至|单日|点位|涨跌幅|跌幅|涨幅|'
+    r'结算|报价|低点|高点|指引|财报|纪要|目标价|挂牌日|读数|周|季|时|分')
+PAREN_OPEN = re.compile(r'[（(【\[][^（()）【\]】]*$')
+
+# ---------------------------------------------------------------- value
+NUM_RE = re.compile(r'[-+]?\d[\d,]*\.?\d*')
+# 全角数字/符号在中文作品里常见（78％、１２３），比较前折成半角
+_FW = str.maketrans({'％': '%', '～': '~', '．': '.', '，': ',', '＋': '+',
+                     '－': '-', '０': '0', '１': '1', '２': '2', '３': '3',
+                     '４': '4', '５': '5', '６': '6', '７': '7', '８': '8',
+                     '９': '9'})
+APPROX_PREFIX = re.compile(r'^(约|大约|近|大概|~|≈|左右)\s*')
+APPROX_TOKEN = re.compile(r'约|~|≈|左右|上下')
+
+
+class _HTMLScanner(HTMLParser):
+    """抽取 .metric-label / .metric-value / .metric-source 与 <script id="claims">。
+
+    用 html.parser 建最小事件流，按 .metric 元素的作用域配对 value/label ——
+    不用正则近邻配对：正则会把「人民币融资规模」配到「12年」（实测误配）。
+    """
+
+    VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+            'link', 'meta', 'param', 'source', 'track', 'wbr'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.metric_stack = []
+        self.blocks = []
+        self.loose = []
+        self._open_stack = []
+        self.claims = None
+        self._in_claims = False
+        self._claims_buf = ''
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = (a.get('class') or '').split()
+        self.depth += 1
+        if tag == 'script' and a.get('id') == 'claims':
+            self._in_claims = True
+            self._claims_buf = ''
+            self._open_stack.append((tag, None, None))
+            return
+        if tag in self.VOID or tag in ('script', 'style'):
+            self._open_stack.append((tag, None, None))
+            return
+        target, key = None, None
+        if 'metric' in cls:
+            self.metric_stack.append(self.depth)
+            self.blocks.append({})
+        for k in ('metric-label', 'metric-value', 'metric-source'):
+            if k in cls:
+                bucket = self.blocks[-1] if self.metric_stack else None
+                if bucket is None:
+                    bucket = {}
+                    self.loose.append(bucket)
+                bucket[k] = ''
+                target, key = bucket, k
+                break
+        self._open_stack.append((tag, target, key))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if self._in_claims and tag == 'script':
+            self._in_claims = False
+            try:
+                self.claims = json.loads(self._claims_buf)
+            except (ValueError, TypeError):
+                self.claims = None
+        if self._open_stack:
+            self._open_stack.pop()
+        if self.metric_stack and self.metric_stack[-1] == self.depth:
+            self.metric_stack.pop()
+        self.depth -= 1
+
+    def handle_data(self, data):
+        if self._in_claims:
+            self._claims_buf += data
+            return
+        for _t, target, key in reversed(self._open_stack):
+            if target is not None and key:
+                target[key] = target.get(key, '') + data
+                return
+
+
+def clean(s):
+    return re.sub(r'\s+', ' ', s or '').strip()
+
+
+def extract_dates(label, work_date, window):
+    """返回 (dates, residual)。
+
+    dates: 完整日期 -> 'YYYY-MM-DD'；年月 -> 'YYYY-MM'；月-日 -> 'MM-DD'。
+    residual: 剥掉日期后的标签，用作跨件分组的 base。
+    """
+    dates = []
+    s = label
+    for m in list(FULL_DATE.finditer(s)):
+        nums = re.findall(r'\d+', m.group(0))
+        if len(nums) >= 3:
+            y, mo, d = int(nums[0]), int(nums[1]), int(nums[2])
+            if 1 <= mo <= 12 and 1 <= d <= 31:
+                dates.append('%04d-%02d-%02d' % (y, mo, d))
+                s = s[:m.start()] + ' ' + s[m.end():]
+    # ⚠️ 不把「2027 年 1 月」「2026-05」当快照日期剥掉：
+    #    它们是**期间参照**（预测窗口 / 统计期），必须留在 base 标签里，
+    #    否则「CME 至 2027 年 1 月累计加息50个基点概率」会掉一个词，
+    #    且会顶掉真正的观测日（11-13）成为 snapshot，把合法时序判成真分叉。
+    # 月-日：先按**正向顺序**判定，再**倒序**删除，
+    # 这样既保住日期的出现顺序，又不会让前面的删除把后面的下标带偏
+    md_hits = []
+    for m in MD_DATE.finditer(s):
+        mo, d = int(m.group(1)), int(m.group(3))
+        if not (1 <= mo <= 12 and 1 <= d <= 31):
+            continue
+        pre, post = s[:m.start()], s[m.end():]
+        in_paren = bool(PAREN_OPEN.search(pre))
+        near_ctx = bool(DATE_CTX.search(pre[-8:]) or DATE_CTX.search(post[:8]))
+        try:
+            cand = datetime.date(work_date.year, mo, d)
+        except ValueError:
+            continue
+        if in_paren or near_ctx or abs((cand - work_date).days) <= window:
+            md_hits.append((m.start(), m.end(), '%02d-%02d' % (mo, d)))
+    for start, end, _token in reversed(md_hits):
+        s = s[:start] + ' ' + s[end:]
+    dates += [t for _a, _b, t in md_hits]
+    return dates, s
+
+
+def _date_distance(token, work_date):
+    """候选日期到作品日期的天数；解析不出就返回一个大数。"""
+    try:
+        if len(token) == 10:            # YYYY-MM-DD
+            d = datetime.date(*map(int, token.split('-')))
+        elif len(token) == 7:            # YYYY-MM
+            y, m = token.split('-')
+            d = datetime.date(int(y), int(m), 15)
+        elif len(token) == 5:            # MM-DD（按作品年份就近取）
+            m, dd = token.split('-')
+            d = datetime.date(work_date.year, int(m), int(dd))
+        else:
+            return 10 ** 6
+    except ValueError:
+        return 10 ** 6
+    return abs((d - work_date).days)
+
+
+def nearest_date(dates, work_date):
+    """快照日期 = 离作品日期最近的那个候选。"""
+    return min(dates, key=lambda t: (_date_distance(t, work_date), t))
+
+
+def norm_base(residual):
+    """把剥掉日期的标签变成可跨件比较的 base 标签。"""
+    s = residual
+    s = re.sub(r'[（(]\s*[)）]', '', s)
+    s = re.sub(r'[（(][\s，,、；;]*([^）)]*?)[\s，,、；;]*[)）]', r'（\1）', s)
+    s = re.sub(r'\s+', ' ', s).strip()
+    return s.strip(' ，,、；;·—-')
+
+
+def parse_value(v):
+    """-> (num, unit, approx, key)。num 为 None 表示值里没有数字。"""
+    raw = clean(v)
+    s = raw
+    approx = bool(APPROX_PREFIX.match(s)) or bool(APPROX_TOKEN.search(s[:4]))
+    s = APPROX_PREFIX.sub('', s)
+    s = s.translate(_FW).replace(',', '').replace('，', '')
+    m = NUM_RE.search(s)
+    if not m:
+        return None, '', approx, re.sub(r'\s+', '', raw)
+    num = float(m.group(0))
+    unit = s[m.end():].strip()
+    return num, unit, approx, re.sub(r'\s+', '', s)
+
+
+def classify(sub_occ, tolerance):
+    """同一 (base, 日期) 子组内的值是否一致。
+
+    -> (verdict, detail)
+       verdict in consistent | format_diff | approx_match | conflict
+    """
+    vals = [o['value'] for o in sub_occ if o['value']]
+    if len(vals) <= 1:
+        return 'consistent', '单条记录，无从比较'
+    parsed = [parse_value(v) for v in vals]
+    nums = [p[0] for p in parsed if p[0] is not None]
+    keys = {p[3] for p in parsed}
+    if len(keys) == 1:
+        return 'consistent', '归一后完全相同'
+    if nums and len(nums) == len(parsed):
+        lo, hi = min(nums), max(nums)
+        if lo == hi:
+            units = sorted({p[1] for p in parsed})
+            return 'format_diff', '数值相同、写法不同（单位：%s）' % ' / '.join(units)
+        if lo != 0 and (hi - lo) / abs(lo) <= tolerance:
+            return 'approx_match', '数值在容差 %.1f%% 内（%s）' % (
+                tolerance * 100, ' / '.join(sorted(keys)))
+        kind = conflict_kind(parsed)
+        return 'conflict', '数值不同（%s）：%s' % (
+            kind, ' / '.join(sorted(keys)))
+    kind = conflict_kind(parsed)
+    return 'conflict', '值不可比（%s）：%s' % (
+        kind, ' / '.join(sorted(keys)))
+
+
+def conflict_kind(parsed):
+    """真分叉的分诊提示，供人工裁定时先看哪一类。
+
+      unit  —— 量纲不同（点 vs %、亿美元 vs 家）
+               ⇒ 标签没承载主体/口径，同名不同物，先给标签加限定词
+      sign  —— 绝对值相同、符号相反（-10.73% vs 10.73%）
+               ⇒ 跌幅/涨幅的正负号约定不一致，统一约定即可
+      value —— 同量纲不同数值
+               ⇒ 真值分叉，回原文逐条核对出处与快照日期
+    """
+    units = {p[1] for p in parsed}
+    if len(units) > 1:
+        return 'unit'
+    nums = [p[0] for p in parsed if p[0] is not None]
+    if len(nums) >= 2 and len({abs(n) for n in nums}) == 1:
+        return 'sign'
+    return 'value'
+
+
+# ---------------------------------------------------------------- scan
+def iter_works(works_root):
+    """-> [(rel, work_date, path)]，排除 notes/ 与备份文件。"""
+    out = []
+    for dirpath, dirnames, filenames in os.walk(works_root):
+        dirnames[:] = [d for d in dirnames if d not in EXCLUDE_DIRS]
+        rel_dir = os.path.relpath(dirpath, works_root)
+        parts = rel_dir.split(os.sep)
+        if len(parts) < 2 or not re.match(r'^\d{4}-\d{2}-\d{2}$', parts[0]):
+            continue
+        try:
+            wd = datetime.date(*map(int, parts[0].split('-')))
+        except ValueError:
+            continue
+        for fn in filenames:
+            if not fn.endswith('.html') or '.bak' in fn:
+                continue
+            out.append((os.path.relpath(os.path.join(dirpath, fn), works_root),
+                        wd, os.path.join(dirpath, fn)))
+    out.sort()
+    return out
+
+
+def scan(works_root, source, window):
+    """扫全库，返回 occurrences 列表。"""
+    occ = []
+    works = iter_works(works_root)
+    for rel, wd, path in works:
+        try:
+            with open(path, encoding='utf-8') as f:
+                raw = f.read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        sc = _HTMLScanner()
+        try:
+            sc.feed(raw)
+            sc.close()
+        except Exception:
+            continue
+        seen = set()
+        buckets = []
+        if source in ('metric', 'both'):
+            buckets += sc.blocks + sc.loose
+        for b in buckets:
+            lab = clean(b.get('metric-label'))
+            if not lab:
+                continue
+            val = clean(b.get('metric-value'))
+            if (lab, val) in seen:
+                continue
+            seen.add((lab, val))
+            occ.append({'file': rel, 'work_date': wd.isoformat(),
+                        'kind': 'metric-label', 'label': lab, 'value': val})
+        if source in ('claims', 'both') and isinstance(sc.claims, list):
+            for c in sc.claims:
+                if not isinstance(c, dict):
+                    continue
+                lab = clean(str(c.get('label') or ''))
+                if not lab:
+                    continue
+                val = clean(str(c.get('value') or ''))
+                if (lab, val) in seen:
+                    continue
+                seen.add((lab, val))
+                occ.append({'file': rel, 'work_date': wd.isoformat(),
+                            'kind': 'claims', 'label': lab, 'value': val})
+    for o in occ:
+        wd = datetime.date(*map(int, o['work_date'].split('-')))
+        dates, residual = extract_dates(o['label'], wd, window)
+        o['dates'] = dates
+        o['base'] = norm_base(residual)
+        o['snapshot'] = nearest_date(dates, wd) if dates else ''
+        o['num'], o['unit'], o['approx'], _ = parse_value(o['value'])
+    return occ
+
+
+def group_and_judge(occ, tolerance):
+    """按 base 分组 -> 按 (base, snapshot) 子组比较 -> 组级结论。"""
+    by_base = defaultdict(list)
+    for o in occ:
+        by_base[o['base']].append(o)
+
+    groups = []
+    for base, items in by_base.items():
+        if len(items) < 2:
+            continue
+        files = sorted({i['file'] for i in items})
+        sub = defaultdict(list)
+        for i in items:
+            sub[i['snapshot']].append(i)
+
+        sub_reports, verdicts = [], set()
+        for snap in sorted(sub):
+            occs = sub[snap]
+            v, detail = classify(occs, tolerance)
+            verdicts.add(v)
+            sub_reports.append({
+                'snapshot': snap or '（无日期）',
+                'n': len(occs),
+                'values': sorted({o['value'] for o in occs if o['value']}),
+                'files': sorted({o['file'] for o in occs}),
+                'verdict': v,
+                'kind': (detail.split('（')[1].rstrip('）')
+                         if v == 'conflict' and '（' in detail else ''),
+                'detail': detail,
+            })
+
+        has_date = any(i['snapshot'] for i in items)
+        no_date = any(not i['snapshot'] for i in items)
+        mixed = has_date and no_date
+
+        cross = len(files) >= 2          # 跨件：>=2 件作品
+        if 'conflict' in verdicts and cross:
+            verdict = 'conflict'
+            if len(sub) > 1:
+                concl = ('真分叉（跨 %d 件）：同一快照下取到不同值，须人工裁定。'
+                         '（该 base 下另有 %d 个不同快照）'
+                         % (len(files), len(sub) - 1))
+            else:
+                concl = ('真分叉（跨 %d 件）：同标签同日期不同值，'
+                         '须人工裁定。' % len(files))
+        elif 'conflict' in verdicts:
+            # 同一件作品内重复同标签 —— 多为对比表的并列行（估值/PS倍数/制程…），
+            # 属正当写法，不计入需裁定项，只留档。
+            verdict = 'intra_work_repeat'
+            concl = ('同一件作品内同标签出现多个值（对比表并列行的常见写法），'
+                     '不构成跨件分叉，仅留档。')
+        elif mixed:
+            verdict = 'mixed_snapshot'
+            concl = ('同标签部分带日期、部分不带日期，无法判定是否同一快照，'
+                     '须人工确认标签是否该补日期。')
+        elif len(sub) > 1:
+            verdict = 'legitimate_variation'
+            concl = '合法差异：%d 个不同快照日期/口径，各快照内部值一致。' % len(sub)
+        elif 'approx_match' in verdicts:
+            verdict = 'approx_match'
+            concl = '近似一致：数值在容差内，写法不同。'
+        elif 'format_diff' in verdicts:
+            verdict = 'format_diff'
+            concl = '写法差异：数值相同，单位或千分位写法不同。'
+        else:
+            verdict = 'consistent'
+            concl = '一致：同标签同快照跨件取值相同。'
+
+        groups.append({
+            'base': base,
+            'verdict': verdict,
+            'conclusion': concl,
+            'scope': 'cross_work' if len(files) >= 2 else 'intra_work',
+            'conflict_kinds': sorted({k for s in sub_reports
+                                      for k in (s.get('kind') or '').split(',')
+                                      if k}),
+            'n_occurrences': len(items),
+            'n_files': len(files),
+            'files': files,
+            'snapshots': sorted({i['snapshot'] for i in items if i['snapshot']}),
+            'label_variants': sorted({i['label'] for i in items}),
+            'subgroups': sub_reports,
+        })
+
+    order = {'conflict': 0, 'mixed_snapshot': 1, 'approx_match': 2,
+             'format_diff': 3, 'legitimate_variation': 4,
+             'intra_work_repeat': 5, 'consistent': 6}
+    groups.sort(key=lambda g: (order.get(g['verdict'], 9),
+                               -g['n_occurrences'], g['base']))
+    return groups
+
+# ---------------------------------------------------------------- output
+VERDICT_CN = {
+    'conflict': '真分叉（需人工裁定）',
+    'mixed_snapshot': '日期标注不齐（需人工确认）',
+    'approx_match': '近似一致（容差内）',
+    'format_diff': '写法差异（数值相同）',
+    'legitimate_variation': '合法差异（快照不同）',
+    'intra_work_repeat': '同件内重复（对比表，非跨件分叉）',
+    'consistent': '一致',
+}
+
+
+def write_json(path, payload):
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+
+def write_csv(path, groups):
+    with open(path, 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['verdict', 'base_label', 'snapshot', 'n_occurrences',
+                    'n_files', 'values', 'files', 'detail', 'label_variants'])
+        for g in groups:
+            for s in g['subgroups']:
+                w.writerow([g['verdict'], g['base'], s['snapshot'], s['n'],
+                            len(s['files']), ' | '.join(s['values']),
+                            ' ; '.join(s['files']), s['detail'],
+                            ' | '.join(g['label_variants'])])
+
+
+def write_md(path, meta, groups):
+    counts = Counter(g['verdict'] for g in groups)
+    conflicts = [g for g in groups if g['verdict'] == 'conflict']
+    mixed = [g for g in groups if g['verdict'] == 'mixed_snapshot']
+    legit = [g for g in groups if g['verdict'] == 'legitimate_variation']
+    L = []
+    A = L.append
+    A('# 同标签跨件同值 · 首轮实测清单')
+    A('')
+    A('生成时间：%s　工具：`tools/claim_label_consistency.py`'
+      % meta['generated_at'])
+    A('')
+    A('## 1. 结论')
+    A('')
+    if conflicts:
+        A('**发现 %d 组真分叉，须人工裁定。**' % len(conflicts))
+    else:
+        A('**未发现真分叉。**')
+    A('')
+    A('## 2. 覆盖与判定口径')
+    A('')
+    A('| 项 | 值 |')
+    A('|---|---|')
+    A('| 扫描作品 | %d 件 |' % meta['n_works'])
+    A('| 断言来源 | %s |' % meta['source'])
+    A('| 抽到标签-值对 | %d 条 |' % meta['n_occurrences'])
+    A('| 唯一 base 标签 | %d 个 |' % meta['n_base'])
+    A('| 参与跨件比较的 base 组 | %d 个 |' % meta['n_groups'])
+    A('| 数值容差 | %.1f%% |' % (meta['tolerance'] * 100))
+    A('| 月-日识别窗口 | ±%d 天 |' % meta['date_window'])
+    A('')
+    A('判定规则：先从标签里剥出快照日期得到 base 标签，再按 **(base, 快照日期)** '
+      '分子组比较。**同 base + 同日期 + 不同值 = 真分叉**；'
+      '不同日期 = 合法快照差异，不报。')
+    A('')
+    A('## 3. 组级结论分布')
+    A('')
+    A('| 结论 | 组数 |')
+    A('|---|---|')
+    for k in ['conflict', 'mixed_snapshot', 'approx_match', 'format_diff',
+              'legitimate_variation', 'intra_work_repeat', 'consistent']:
+        if counts.get(k):
+            A('| %s | %d |' % (VERDICT_CN[k], counts[k]))
+    A('')
+    A('## 4. 真分叉（须人工裁定）')
+    A('')
+    if not conflicts:
+        A('无。')
+    for i, g in enumerate(conflicts, 1):
+        A('### 4.%d %s' % (i, g['base']))
+        A('')
+        A('- 出现：%d 次 / %d 件作品' % (g['n_occurrences'], g['n_files']))
+        A('- 标签原文：%s'
+          % ' ／ '.join('`%s`' % v for v in g['label_variants']))
+        A('- 结论：%s' % g['conclusion'])
+        A('')
+        A('| 快照 | 值 | 作品 | 判定 |')
+        A('|---|---|---|---|')
+        for s in g['subgroups']:
+            A('| %s | %s | %s | %s |' % (
+                s['snapshot'],
+                ' ／ '.join('`%s`' % v for v in s['values']),
+                '<br>'.join('`%s`' % f for f in s['files']),
+                s['detail']))
+        A('')
+    A('## 5. 日期标注不齐（须人工确认）')
+    A('')
+    if not mixed:
+        A('无。')
+    for i, g in enumerate(mixed, 1):
+        A('%d. **%s** — %s' % (i, g['base'], g['conclusion']))
+        A('   - 标签：%s'
+          % ' ／ '.join('`%s`' % v for v in g['label_variants']))
+        A('   - 值：%s' % ' ／ '.join(
+            '`%s`' % v for s in g['subgroups'] for v in s['values']))
+    A('')
+    A('## 6. 合法差异（快照不同，仅留档）')
+    A('')
+    if not legit:
+        A('无。')
+    for g in legit:
+        A('- **%s** — %d 个快照：%s' % (
+            g['base'], len(g['subgroups']),
+            '、'.join(s['snapshot'] for s in g['subgroups'])))
+    A('')
+    A('## 7. 输出文件')
+    A('')
+    A('- `%s` — 机器可读全量清单' % os.path.basename(meta['path_json']))
+    A('- `%s` — 每个子组一行，便于表格筛选'
+      % os.path.basename(meta['path_csv']))
+    A('- `%s` — 本报告' % os.path.basename(path))
+    A('')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(L))
+
+
+# ---------------------------------------------------------------- selftest
+def selftest():
+    """纯函数自测：日期识别 / base 归一 / 值比较。不碰作品文件。"""
+    ok, fail = 0, 0
+
+    def chk(name, got, want):
+        nonlocal ok, fail
+        if got == want:
+            ok += 1
+        else:
+            fail += 1
+            print('  FAIL %s: got=%r want=%r' % (name, got, want))
+
+    wd = datetime.date(2026, 11, 16)
+    chk('paren-date', extract_dates('现货黄金收盘价（11-13）', wd, 60)[0], ['11-13'])
+    chk('slash-date', extract_dates('费城半导体指数 · 11/05 单日跌幅', wd, 60)[0],
+        ['11-05'])
+    chk('inline-date', extract_dates('英伟达 11-13 收盘价', wd, 60)[0], ['11-13'])
+    chk('full-date', extract_dates('Anthropic 现金及流动性（2026-09-30）', wd, 60)[0],
+        ['2026-09-30'])
+    chk('ver-dash', extract_dates('Ling-3.2-flash 上下文长度', wd, 60)[0], [])
+    chk('ver-dot', extract_dates('CloudRobo-WM1.2 基准排名', wd, 60)[0], [])
+    chk('no-date', extract_dates('全球 HBM 制造商数量', wd, 60)[0], [])
+    chk('two-dates',
+        extract_dates('纳斯达克综合指数本周累跌（11-16 至 11-20 收盘口径）', wd, 60)[0],
+        ['11-16', '11-20'])
+    chk('base-strip', norm_base(extract_dates('现货黄金收盘价（11-13）', wd, 60)[1]),
+        '现货黄金收盘价')
+    chk('base-inline', norm_base(extract_dates('英伟达 11-13 收盘价', wd, 60)[1]),
+        '英伟达 收盘价')
+    chk('base-caliber',
+        norm_base(extract_dates('CME 12月会议加息25个基点概率（11-13口径）', wd, 60)[1]),
+        'CME 12月会议加息25个基点概率（口径）')
+
+    # 期间参照（2027 年 1 月）留在 base，快照日期取观测日
+    per = extract_dates('CME 至 2027 年 1 月累计加息50个基点概率（11-13口径）', wd, 60)
+    chk('period-not-snapshot', per[0], ['11-13'])
+    chk('period-in-base', norm_base(per[1]),
+        'CME 至 2027 年 1 月累计加息50个基点概率（口径）')
+    chk('nearest-date',
+        nearest_date(['2027-01', '11-13'], wd), '11-13')
+
+    def cls(vals, tol=0.005):
+        return classify([{'value': v} for v in vals], tol)[0]
+
+    chk('val-comma', cls(['3,894.52 美元/盎司', '3894.52 美元/盎司']), 'consistent')
+    chk('val-suffix', cls(['78%', '78％']), 'consistent')
+    chk('val-unit', cls(['1,080 亿美元', '1,080']), 'format_diff')
+    chk('val-approx', cls(['约 9000 亿美元', '9,009 亿美元']), 'approx_match')
+    chk('val-conflict', cls(['8,249 亿美元', '8,954 亿美元']), 'conflict')
+    chk('val-same', cls(['78%', '78%']), 'consistent')
+    chk('val-none-vs-num', cls(['不适用', '3.03 倍']), 'conflict')
+    chk('kind-sign', classify([{'value': '-10.73%'}, {'value': '10.73%'}], 0.005)[0],
+        'conflict')
+    chk('kind-sign-det',
+        conflict_kind([parse_value('-10.73%'), parse_value('10.73%')]), 'sign')
+    chk('kind-unit-det',
+        conflict_kind([parse_value('10,328.3 点'), parse_value('62.1%')]), 'unit')
+    chk('kind-value-det',
+        conflict_kind([parse_value('8,249 亿美元'), parse_value('8,954 亿美元')]),
+        'value')
+    print('selftest: %d passed, %d failed' % (ok, fail))
+    return 0 if fail == 0 else 1
+
+
+# ---------------------------------------------------------------- main
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        description='同标签跨件同值校验器（规则15 ④ 机器化）')
+    ap.add_argument('--works-root', default=DEFAULT_WORKS,
+                    help='作品根目录（默认 %s）' % DEFAULT_WORKS)
+    ap.add_argument('--source', choices=['metric', 'claims', 'both'],
+                    default='metric',
+                    help='断言来源：metric=.metric-label DOM（默认）；'
+                         'claims=<script id="claims">；both=两者并集')
+    ap.add_argument('--out-dir', default=None,
+                    help='输出目录（默认 <showcase>/works/<today>/notes）')
+    ap.add_argument('--format', choices=['json', 'csv', 'md', 'all'],
+                    default='all')
+    ap.add_argument('--tolerance', type=float, default=0.005,
+                    help='数值相对容差（默认 0.005 = 0.5%%）')
+    ap.add_argument('--date-window', type=int, default=60,
+                    help='月-日与作品日期最大间隔天数（默认 60）')
+    ap.add_argument('--suffix', default='',
+                    help='输出文件名后缀，便于同一天跑多组参数不互相覆盖')
+    ap.add_argument('--stamp', default=None,
+                    help='输出文件名日期戳（默认 Asia/Shanghai 今日）')
+    ap.add_argument('--report-only', action='store_true',
+                    help='强制退出码 0（只出报告，不作闸门）')
+    ap.add_argument('--selftest', action='store_true', help='跑内置自测')
+    ap.add_argument('--quiet', action='store_true')
+    args = ap.parse_args(argv)
+
+    if args.selftest:
+        return selftest()
+
+    if not os.path.isdir(args.works_root):
+        print('错误：作品根目录不存在 %s' % args.works_root, file=sys.stderr)
+        return 2
+
+    stamp = args.stamp or today_local().isoformat()
+    if not re.match(r'^\d{4}-\d{2}-\d{2}$', stamp):
+        print('错误：--stamp 须为 YYYY-MM-DD，收到 %r' % stamp, file=sys.stderr)
+        return 2
+    out_dir = args.out_dir or os.path.join(SHOWCASE, 'works', stamp, 'notes')
+    os.makedirs(out_dir, exist_ok=True)
+
+    occ = scan(args.works_root, args.source, args.date_window)
+    groups = group_and_judge(occ, args.tolerance)
+    conflicts = [g for g in groups if g['verdict'] == 'conflict']
+    mixed = [g for g in groups if g['verdict'] == 'mixed_snapshot']
+
+    base_name = '%s-label-consistency%s' % (stamp, args.suffix)
+    pj = os.path.join(out_dir, base_name + '-首轮清单.json')
+    pc = os.path.join(out_dir, base_name + '-首轮清单.csv')
+    pm = os.path.join(out_dir, base_name + '-首轮报告.md')
+
+    meta = {
+        'generated_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'tool': 'tools/claim_label_consistency.py',
+        'works_root': os.path.abspath(args.works_root),
+        'source': args.source,
+        'tolerance': args.tolerance,
+        'date_window': args.date_window,
+        'n_works': len(iter_works(args.works_root)),
+        'n_occurrences': len(occ),
+        'n_base': len({o['base'] for o in occ}),
+        'n_groups': len(groups),
+        'n_conflicts': len(conflicts),
+        'n_mixed_snapshot': len(mixed),
+        'path_json': pj, 'path_csv': pc, 'path_md': pm,
+    }
+
+    if args.format in ('json', 'all'):
+        write_json(pj, {'meta': meta, 'groups': groups, 'occurrences': occ})
+    if args.format in ('csv', 'all'):
+        write_csv(pc, groups)
+    if args.format in ('md', 'all'):
+        write_md(pm, meta, groups)
+
+    if not args.quiet:
+        print('同标签跨件同值校验')
+        print('  作品 %d 件 / 标签-值 %d 条 / base 标签 %d 个 / 参比组 %d 个'
+              % (meta['n_works'], meta['n_occurrences'],
+                 meta['n_base'], meta['n_groups']))
+        print('  真分叉 %d 组 · 日期标注不齐 %d 组'
+              % (len(conflicts), len(mixed)))
+        c = Counter(g['verdict'] for g in groups)
+        for k in ['conflict', 'mixed_snapshot', 'approx_match', 'format_diff',
+                  'legitimate_variation', 'intra_work_repeat', 'consistent']:
+            if c.get(k):
+                print('    %-28s %d' % (VERDICT_CN[k], c[k]))
+        if args.format in ('json', 'all'):
+            print('  -> %s' % pj)
+        if args.format in ('csv', 'all'):
+            print('  -> %s' % pc)
+        if args.format in ('md', 'all'):
+            print('  -> %s' % pm)
+
+    if args.report_only:
+        return 0
+    return 1 if conflicts else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,8 +1,8 @@
 # 智囊团档案柜 · Zhinang Archive
 
-> A self-hosted, machine-verified research archive. 163 Chinese-language works across 7 months — every numeric claim re-checked verbatim against its own source page.
+> A self-hosted, machine-verified research archive. 190 Chinese-language works across 7 months — every numeric claim re-checked verbatim against its own source page.
 
-一个自托管的**中文研究档案柜**：163 件作品按月份归档，每一条数值断言都由机器逐字回查原文后才准入库。
+一个自托管的**中文研究档案柜**：190 件作品按月份归档，每一条数值断言都由机器逐字回查原文后才准入库。
 
 **直接双击 `index.html` 即可浏览** —— 页面不依赖任何服务器或网络（离线快照已内嵌）。
 
@@ -18,10 +18,10 @@
 
 | | |
 |---|---|
-| **作品** | 163 件（研究类 88 · 创意类 75），覆盖 2026-05 → 2026-11 |
+| **作品** | 190 件（研究类 105 · 创意类 85），覆盖 2026-05 → 2026-11 |
 | **追踪线** | 13 条主题线（地缘与能源 / 估值与资本 / Agent 与编排 / 工具链与产业主权 …） |
-| **已验证断言** | 1421 条，**每条都逐字回查过原文**（机器校验，不是人工声称） |
-| **标签** | 289 个，跨全部作品 |
+| **已验证断言** | 1589 条，**每条都逐字回查过原文**（机器校验，不是人工声称） |
+| **标签** | 301 个，跨全部作品 |
 | **形态** | 研究类＝可解析的「档案卷宗」（**参考模板不套壳**，多配图表 / 数据图 / 表格）；创意类＝单文件交互作品（**文字做减法、媒介做加法**：图片 / 三维 / 视频 + 故事性 · 交互性 · 游戏性表达） |
 
 ### 为什么不一样：断言层
@@ -60,7 +60,7 @@ showcase/
 ├── index.html            # 档案柜首页（双击即开，含离线快照）
 ├── manifest.json         # 作品清单（生成物，已入库作为发布快照）
 ├── enrich.json           # 人工维护的描述/标签/署名（生成器保留这些字段）
-├── works/                # ★ 作品本体：75 个日期目录
+├── works/                # ★ 作品本体：83 个日期目录
 │   └── YYYY-MM-DD/
 │       ├── research/     # 研究类：YYYY-MM-DD-<slug>.html
 │       ├── creative/     # 创意类：单文件交互作品

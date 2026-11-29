@@ -342,9 +342,21 @@ def fix_cramped_padding(html, findings, rule):
     #    padding 声明覆盖（同规则内后者胜）—— 实测这样改 33 件一条没降。
     rules = '\n'.join(f'.{c}{{padding:10px !important}}' for c in sorted(classes))
     css = '/* cramped-padding 修复 */\n' + rules + '\n'
-    if '</style>' in html:
-        i = html.rfind('</style>')
-        out = html[:i] + css + html[i:]
+    # ⚠️ 不能简单用 rfind('</style>')：有的作品最后一个 <style> 在 <noscript> 里
+    # （no-JS 兜底样式），插进去等于只在禁用 JS 时生效 —— 实测这样改
+    # 「复验 9→9」毫无变化。改为取**不在 noscript 内**的最后一个 </style>。
+    insert_at = None
+    for m in re.finditer(r"</style>", html):
+        ns = html.rfind("<noscript", 0, m.start())
+        nsend = html.find("</noscript>", m.start())
+        if ns != -1 and ns < m.start() and (nsend == -1 or nsend > m.start()):
+            continue          # 这个 </style> 落在 noscript 内部，跳过
+        insert_at = m.start()
+    if insert_at is None:
+        i = html.find("</style>")
+        insert_at = i if i != -1 else None
+    if insert_at is not None:
+        out = html[:insert_at] + css + html[insert_at:]
     else:
         out = html + css
     return out, [{'rule': 'cramped-padding', 'to': 'padding:10px !important',

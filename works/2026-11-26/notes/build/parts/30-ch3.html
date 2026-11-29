@@ -1,0 +1,74 @@
+
+<!-- ============ 一台机器 ============ -->
+<section class="chapter" id="ch-machine">
+  <div class="wrap">
+    <div class="chapter__head">
+      <h2>一台机器</h2>
+      <span class="chapter__tag">显存 / Token</span>
+    </div>
+    <p class="lede rv">同一份活，可以自己买断，也可以按量付。拨滑杆，看你的显存装得下谁——以及装不下时的代价。</p>
+
+    <div class="mode rv" role="group" aria-label="预算类型">
+      <button type="button" data-mode="local" aria-pressed="true">本地：占显存</button>
+      <button type="button" data-mode="api" aria-pressed="false">云端：按 Token</button>
+    </div>
+
+    <div class="scrub rv">
+      <span class="scrub__k">拖动</span>
+      <input type="range" id="vram-range" data-mode="local" min="0" max="1000" step="1" value="360" aria-label="调节显存或 Token 预算">
+    </div>
+
+    <div class="vram-head rv">
+      <span class="vram-head__now" id="vram-now">24 GB</span>
+      <span class="vram-head__q" id="vram-question">你的显存能装下谁？</span>
+    </div>
+
+    <div class="shelf is-on" id="shelf-local">
+      <div class="shelf__track">
+        <div class="shelf__fill" id="shelf-fill"></div>
+        <div class="shelf__cursor" id="shelf-cursor"></div>
+        <span class="shelf__mark" id="mark-ternary">5.9GB</span>
+        <span class="shelf__mark" id="mark-hy4">64GB</span>
+        <span class="shelf__mark" id="mark-v900">216GB</span>
+      </div>
+      <div class="fit">
+        <div class="fit__row is-in" data-gb="5.9"><b>5.9GB</b><span>Ternary Bonsai 2.5 · 27B 三值权重 · 262K 上下文</span><span class="fit__flag">装得下</span></div>
+        <div class="fit__row is-in" data-gb="64"><b>64GB</b><span>混元 Hy4 flash GGUF · 224B 模型塞进 64GB Mac mini</span><span class="fit__flag">装得下</span></div>
+        <div class="fit__row is-out" data-gb="216"><b>216GB</b><span>平头哥真武 V900 · 单卡 216GB 显存</span><span class="fit__flag">装不下</span></div>
+      </div>
+      <p class="src" style="margin-top:1rem">同一块显存能同时驻留 Ternary Bonsai 2.5（27B → 5.9GB）：<b id="copies" class="num" style="color:#63D2A6">4 份</b>。份数为本篇换算（显存 ÷ 5.9GB 向下取整）。</p>
+    </div>
+
+    <div class="shelf" id="shelf-api">
+      <div class="shelf__track shelf__track--api">
+        <div class="shelf__fill" id="api-fill"></div>
+      </div>
+      <p class="stage__line" id="token-money" style="margin-top:1rem"></p>
+    </div>
+
+    <div class="cost rv">
+      <span class="cost__k" id="cost-k">本地代价</span>
+      <span class="cost__v" id="cost-v"></span>
+    </div>
+
+    <div class="grid-metrics rv" style="margin-top:2.4rem">
+      <div class="metric">
+        <span class="metric-value">50 万卡</span>
+        <span class="metric-label">阿里云 AI 超节点单集群最大扩展卡数（50 万卡口径）</span>
+      </div>
+      <div class="fact">
+        <b>64GB</b>
+        <span>混元 Hy4 flash 的 GGUF 量化权重，让 224B 模型能塞进一台 Mac mini（AI 技术进展早报 / AIbase 11-25）</span>
+      </div>
+      <div class="fact">
+        <b>100 万 Token</b>
+        <span>百度文心 5.5 Flash Preview 的上下文窗口，Apache 2.0 开源（SegmentFault / AIbase 11-25）</span>
+      </div>
+    </div>
+
+    <blockquote class="pull rv">
+      <p>PrismML Ternary Bonsai 2.5 以 -1、0、+1 三值权重把 27B 模型压到 5.9GB、支持 262K 上下文，可在笔记本与单张 GPU 运行；腾讯混元同步开源 Hy4 flash 的 GGUF 量化权重，224B 模型可塞进 64GB Mac mini。</p>
+      <p class="src">每日 AI 技术动态简报 2026-11-25 · AI 技术进展早报 / AIbase 11-25</p>
+    </blockquote>
+  </div>
+</section>

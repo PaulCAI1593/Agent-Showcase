@@ -1,0 +1,109 @@
+<section class="act act--climax" id="act-climax">
+  <div class="act-inner">
+    <h2>一根断供，一方断通道</h2>
+    <p class="lede">同一个「切断」，落在管子的不同位置。<br>扳动闸刀，看代价落在哪一段。</p>
+
+    <div class="switcher">
+      <span class="sw-label">切 哪 一 根</span>
+      <div class="switch" role="radiogroup" aria-label="切断哪一根管子">
+        <input type="radio" name="cutmode" id="cm-cobalt" value="cobalt">
+        <label for="cm-cobalt">矿管</label>
+        <input type="radio" name="cutmode" id="cm-swift" value="swift">
+        <label for="cm-swift">清算管</label>
+        <input type="radio" name="cutmode" id="cm-both" value="both" checked>
+        <label for="cm-both">两根都切</label>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <p class="compound" id="compound">两根都断的时候，中间那一段（冶炼厂、电池厂、代理行、结算行）既拿不到矿，也发不出款。断点不在两端，断点在中间。</p>
+    </div>
+
+    <div class="duel">
+      <article class="panel" data-pipe="cobalt">
+        <div class="panel-head"><span class="tag">矿</span><h3>断供</h3></div>
+        <svg class="panelsvg" viewBox="0 0 460 272" role="img" aria-labelledby="pc-title">
+  <title id="pc-title">断供断面：矿坑、关闭的阀门、下游空掉的冶炼厂</title>
+  <defs>
+    <pattern id="groundu" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#565D64" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <text class="plabel" x="16" y="34">刚果（金）· 全球最大产钴国</text>
+  <text class="plabel plabel-strong" x="16" y="58">ARECOMS 阀门关闭</text>
+
+  <rect x="8" y="168" width="444" height="74" fill="url(#groundu)" opacity=".38"/>
+  <line class="ground" x1="8" y1="168" x2="452" y2="168"/>
+
+  <path class="orebody" d="M36 242 L48 198 L92 188 L128 200 L138 242 Z"/>
+  <polygon class="ore-in" points="58,205.0 69.0,210.0 72.0,221.0 61.0,225.0 51.0,217.0"/><polygon class="ore-in" points="92,205.0 103.0,210.0 106.0,221.0 95.0,225.0 85.0,217.0"/><polygon class="ore-in" points="126,205.0 137.0,210.0 140.0,221.0 129.0,225.0 119.0,217.0"/>
+  <path class="shaft" d="M80 190 L80 168 M100 188 L100 168"/>
+
+  <rect class="sect-pipe" x="94" y="128" width="300" height="40"/>
+  <rect class="bore-c" x="98" y="134" width="292" height="28"/>
+  <rect class="bore-empty" x="214" y="134" width="176" height="28"/>
+  <line class="sect-flow flowband-c" x1="100" y1="148" x2="206" y2="148"/>
+  <g id="chunks-c"><polygon class="ore-mark" points="120,120 131,115 135,127 124,131 114,124"/><polygon class="ore-mark" points="152,120 163,115 167,127 156,131 146,124"/><polygon class="ore-mark" points="178,120 189,115 193,127 182,131 172,124"/></g>
+
+  <g class="valve">
+    <polygon class="vbody" points="188,130 210,148 188,166"/>
+    <polygon class="vbody" points="232,130 210,148 232,166"/>
+    <circle class="wheel" cx="210" cy="108" r="15"/>
+    <path class="wspoke" d="M210 93 L210 123 M195 108 L225 108 M199 97 L221 119 M221 97 L199 119"/>
+    <path class="wstem" d="M210 123 L210 132"/>
+  </g>
+  <path class="lead" d="M150 54 L196 54 L196 92"/>
+
+  <g class="plant">
+    <rect class="factory" x="384" y="140" width="56" height="28"/>
+    <rect class="chimney" x="424" y="112" width="9" height="28"/>
+  </g>
+  <text class="plabel" x="360" y="104">冶炼厂 · 电池厂</text>
+
+  <text class="plabel plabel-strong" x="16" y="264">矿留在矿坑里</text>
+</svg>
+        <button class="metric" type="button" aria-expanded="false">
+          <span class="metric-label">刚果（金）钴出口暂停生效日（11-30 口径）</span>
+          <span class="metric-value">11 月 30 日</span>
+          <span class="metric-note">ARECOMS 11-23 宣布，自 11 月 30 日起暂停所有钴出口直至另行通知。「直至另行通知」是一个没有到期日的说法。</span>
+        </button>
+        <button class="metric" type="button" aria-expanded="false">
+          <span class="metric-label">LME 期钴 11-23 收盘价（美元/吨）</span>
+          <span class="metric-value">33525</span>
+          <span class="metric-note">LME 期钴 11-23 收盘 33525 美元/吨。这是断口之前的读数——出口暂停的公告已经发出，价格却还没动。</span>
+        </button>
+        <p class="conseq">断点在<b>源头</b>：阀门关上，矿留在矿坑里。</p>
+      </article>
+
+      <article class="panel" data-pipe="swift">
+        <div class="panel-head"><span class="tag">清算</span><h3>断通道</h3></div>
+        <svg class="panelsvg" viewBox="0 0 460 250" role="img" aria-labelledby="ps-title">
+  <title id="ps-title">断通道断面：六十个银行方块被划掉，报文从路由中枢被弹回</title>
+
+  <text class="plabel" x="16" y="58">第 22 轮对俄制裁</text>
+  <text class="plabel plabel-strong" x="16" y="86">拟移出 SWIFT 的俄罗斯银行</text>
+
+  <g class="sqgrid"><rect class="sq" x="20" y="104" width="12" height="12"/><line class="sqx" x1="21" y1="105" x2="31" y2="115"/><line class="sqx" x1="31" y1="105" x2="21" y2="115"/><rect class="sq" x="36" y="104" width="12" height="12"/><line class="sqx" x1="37" y1="105" x2="47" y2="115"/><line class="sqx" x1="47" y1="105" x2="37" y2="115"/><rect class="sq" x="52" y="104" width="12" height="12"/><line class="sqx" x1="53" y1="105" x2="63" y2="115"/><line class="sqx" x1="63" y1="105" x2="53" y2="115"/><rect class="sq" x="68" y="104" width="12" height="12"/><line class="sqx" x1="69" y1="105" x2="79" y2="115"/><line class="sqx" x1="79" y1="105" x2="69" y2="115"/><rect class="sq" x="84" y="104" width="12" height="12"/><line class="sqx" x1="85" y1="105" x2="95" y2="115"/><line class="sqx" x1="95" y1="105" x2="85" y2="115"/><rect class="sq" x="100" y="104" width="12" height="12"/><line class="sqx" x1="101" y1="105" x2="111" y2="115"/><line class="sqx" x1="111" y1="105" x2="101" y2="115"/><rect class="sq" x="116" y="104" width="12" height="12"/><line class="sqx" x1="117" y1="105" x2="127" y2="115"/><line class="sqx" x1="127" y1="105" x2="117" y2="115"/><rect class="sq" x="132" y="104" width="12" height="12"/><line class="sqx" x1="133" y1="105" x2="143" y2="115"/><line class="sqx" x1="143" y1="105" x2="133" y2="115"/><rect class="sq" x="148" y="104" width="12" height="12"/><line class="sqx" x1="149" y1="105" x2="159" y2="115"/><line class="sqx" x1="159" y1="105" x2="149" y2="115"/><rect class="sq" x="164" y="104" width="12" height="12"/><line class="sqx" x1="165" y1="105" x2="175" y2="115"/><line class="sqx" x1="175" y1="105" x2="165" y2="115"/><rect class="sq" x="180" y="104" width="12" height="12"/><line class="sqx" x1="181" y1="105" x2="191" y2="115"/><line class="sqx" x1="191" y1="105" x2="181" y2="115"/><rect class="sq" x="196" y="104" width="12" height="12"/><line class="sqx" x1="197" y1="105" x2="207" y2="115"/><line class="sqx" x1="207" y1="105" x2="197" y2="115"/><rect class="sq" x="20" y="120" width="12" height="12"/><line class="sqx" x1="21" y1="121" x2="31" y2="131"/><line class="sqx" x1="31" y1="121" x2="21" y2="131"/><rect class="sq" x="36" y="120" width="12" height="12"/><line class="sqx" x1="37" y1="121" x2="47" y2="131"/><line class="sqx" x1="47" y1="121" x2="37" y2="131"/><rect class="sq" x="52" y="120" width="12" height="12"/><line class="sqx" x1="53" y1="121" x2="63" y2="131"/><line class="sqx" x1="63" y1="121" x2="53" y2="131"/><rect class="sq" x="68" y="120" width="12" height="12"/><line class="sqx" x1="69" y1="121" x2="79" y2="131"/><line class="sqx" x1="79" y1="121" x2="69" y2="131"/><rect class="sq" x="84" y="120" width="12" height="12"/><line class="sqx" x1="85" y1="121" x2="95" y2="131"/><line class="sqx" x1="95" y1="121" x2="85" y2="131"/><rect class="sq" x="100" y="120" width="12" height="12"/><line class="sqx" x1="101" y1="121" x2="111" y2="131"/><line class="sqx" x1="111" y1="121" x2="101" y2="131"/><rect class="sq" x="116" y="120" width="12" height="12"/><line class="sqx" x1="117" y1="121" x2="127" y2="131"/><line class="sqx" x1="127" y1="121" x2="117" y2="131"/><rect class="sq" x="132" y="120" width="12" height="12"/><line class="sqx" x1="133" y1="121" x2="143" y2="131"/><line class="sqx" x1="143" y1="121" x2="133" y2="131"/><rect class="sq" x="148" y="120" width="12" height="12"/><line class="sqx" x1="149" y1="121" x2="159" y2="131"/><line class="sqx" x1="159" y1="121" x2="149" y2="131"/><rect class="sq" x="164" y="120" width="12" height="12"/><line class="sqx" x1="165" y1="121" x2="175" y2="131"/><line class="sqx" x1="175" y1="121" x2="165" y2="131"/><rect class="sq" x="180" y="120" width="12" height="12"/><line class="sqx" x1="181" y1="121" x2="191" y2="131"/><line class="sqx" x1="191" y1="121" x2="181" y2="131"/><rect class="sq" x="196" y="120" width="12" height="12"/><line class="sqx" x1="197" y1="121" x2="207" y2="131"/><line class="sqx" x1="207" y1="121" x2="197" y2="131"/><rect class="sq" x="20" y="136" width="12" height="12"/><line class="sqx" x1="21" y1="137" x2="31" y2="147"/><line class="sqx" x1="31" y1="137" x2="21" y2="147"/><rect class="sq" x="36" y="136" width="12" height="12"/><line class="sqx" x1="37" y1="137" x2="47" y2="147"/><line class="sqx" x1="47" y1="137" x2="37" y2="147"/><rect class="sq" x="52" y="136" width="12" height="12"/><line class="sqx" x1="53" y1="137" x2="63" y2="147"/><line class="sqx" x1="63" y1="137" x2="53" y2="147"/><rect class="sq" x="68" y="136" width="12" height="12"/><line class="sqx" x1="69" y1="137" x2="79" y2="147"/><line class="sqx" x1="79" y1="137" x2="69" y2="147"/><rect class="sq" x="84" y="136" width="12" height="12"/><line class="sqx" x1="85" y1="137" x2="95" y2="147"/><line class="sqx" x1="95" y1="137" x2="85" y2="147"/><rect class="sq" x="100" y="136" width="12" height="12"/><line class="sqx" x1="101" y1="137" x2="111" y2="147"/><line class="sqx" x1="111" y1="137" x2="101" y2="147"/><rect class="sq" x="116" y="136" width="12" height="12"/><line class="sqx" x1="117" y1="137" x2="127" y2="147"/><line class="sqx" x1="127" y1="137" x2="117" y2="147"/><rect class="sq" x="132" y="136" width="12" height="12"/><line class="sqx" x1="133" y1="137" x2="143" y2="147"/><line class="sqx" x1="143" y1="137" x2="133" y2="147"/><rect class="sq" x="148" y="136" width="12" height="12"/><line class="sqx" x1="149" y1="137" x2="159" y2="147"/><line class="sqx" x1="159" y1="137" x2="149" y2="147"/><rect class="sq" x="164" y="136" width="12" height="12"/><line class="sqx" x1="165" y1="137" x2="175" y2="147"/><line class="sqx" x1="175" y1="137" x2="165" y2="147"/><rect class="sq" x="180" y="136" width="12" height="12"/><line class="sqx" x1="181" y1="137" x2="191" y2="147"/><line class="sqx" x1="191" y1="137" x2="181" y2="147"/><rect class="sq" x="196" y="136" width="12" height="12"/><line class="sqx" x1="197" y1="137" x2="207" y2="147"/><line class="sqx" x1="207" y1="137" x2="197" y2="147"/><rect class="sq" x="20" y="152" width="12" height="12"/><line class="sqx" x1="21" y1="153" x2="31" y2="163"/><line class="sqx" x1="31" y1="153" x2="21" y2="163"/><rect class="sq" x="36" y="152" width="12" height="12"/><line class="sqx" x1="37" y1="153" x2="47" y2="163"/><line class="sqx" x1="47" y1="153" x2="37" y2="163"/><rect class="sq" x="52" y="152" width="12" height="12"/><line class="sqx" x1="53" y1="153" x2="63" y2="163"/><line class="sqx" x1="63" y1="153" x2="53" y2="163"/><rect class="sq" x="68" y="152" width="12" height="12"/><line class="sqx" x1="69" y1="153" x2="79" y2="163"/><line class="sqx" x1="79" y1="153" x2="69" y2="163"/><rect class="sq" x="84" y="152" width="12" height="12"/><line class="sqx" x1="85" y1="153" x2="95" y2="163"/><line class="sqx" x1="95" y1="153" x2="85" y2="163"/><rect class="sq" x="100" y="152" width="12" height="12"/><line class="sqx" x1="101" y1="153" x2="111" y2="163"/><line class="sqx" x1="111" y1="153" x2="101" y2="163"/><rect class="sq" x="116" y="152" width="12" height="12"/><line class="sqx" x1="117" y1="153" x2="127" y2="163"/><line class="sqx" x1="127" y1="153" x2="117" y2="163"/><rect class="sq" x="132" y="152" width="12" height="12"/><line class="sqx" x1="133" y1="153" x2="143" y2="163"/><line class="sqx" x1="143" y1="153" x2="133" y2="163"/><rect class="sq" x="148" y="152" width="12" height="12"/><line class="sqx" x1="149" y1="153" x2="159" y2="163"/><line class="sqx" x1="159" y1="153" x2="149" y2="163"/><rect class="sq" x="164" y="152" width="12" height="12"/><line class="sqx" x1="165" y1="153" x2="175" y2="163"/><line class="sqx" x1="175" y1="153" x2="165" y2="163"/><rect class="sq" x="180" y="152" width="12" height="12"/><line class="sqx" x1="181" y1="153" x2="191" y2="163"/><line class="sqx" x1="191" y1="153" x2="181" y2="163"/><rect class="sq" x="196" y="152" width="12" height="12"/><line class="sqx" x1="197" y1="153" x2="207" y2="163"/><line class="sqx" x1="207" y1="153" x2="197" y2="163"/><rect class="sq" x="20" y="168" width="12" height="12"/><line class="sqx" x1="21" y1="169" x2="31" y2="179"/><line class="sqx" x1="31" y1="169" x2="21" y2="179"/><rect class="sq" x="36" y="168" width="12" height="12"/><line class="sqx" x1="37" y1="169" x2="47" y2="179"/><line class="sqx" x1="47" y1="169" x2="37" y2="179"/><rect class="sq" x="52" y="168" width="12" height="12"/><line class="sqx" x1="53" y1="169" x2="63" y2="179"/><line class="sqx" x1="63" y1="169" x2="53" y2="179"/><rect class="sq" x="68" y="168" width="12" height="12"/><line class="sqx" x1="69" y1="169" x2="79" y2="179"/><line class="sqx" x1="79" y1="169" x2="69" y2="179"/><rect class="sq" x="84" y="168" width="12" height="12"/><line class="sqx" x1="85" y1="169" x2="95" y2="179"/><line class="sqx" x1="95" y1="169" x2="85" y2="179"/><rect class="sq" x="100" y="168" width="12" height="12"/><line class="sqx" x1="101" y1="169" x2="111" y2="179"/><line class="sqx" x1="111" y1="169" x2="101" y2="179"/><rect class="sq" x="116" y="168" width="12" height="12"/><line class="sqx" x1="117" y1="169" x2="127" y2="179"/><line class="sqx" x1="127" y1="169" x2="117" y2="179"/><rect class="sq" x="132" y="168" width="12" height="12"/><line class="sqx" x1="133" y1="169" x2="143" y2="179"/><line class="sqx" x1="143" y1="169" x2="133" y2="179"/><rect class="sq" x="148" y="168" width="12" height="12"/><line class="sqx" x1="149" y1="169" x2="159" y2="179"/><line class="sqx" x1="159" y1="169" x2="149" y2="179"/><rect class="sq" x="164" y="168" width="12" height="12"/><line class="sqx" x1="165" y1="169" x2="175" y2="179"/><line class="sqx" x1="175" y1="169" x2="165" y2="179"/><rect class="sq" x="180" y="168" width="12" height="12"/><line class="sqx" x1="181" y1="169" x2="191" y2="179"/><line class="sqx" x1="191" y1="169" x2="181" y2="179"/><rect class="sq" x="196" y="168" width="12" height="12"/><line class="sqx" x1="197" y1="169" x2="207" y2="179"/><line class="sqx" x1="207" y1="169" x2="197" y2="179"/></g>
+  <text class="plabel plabel-quiet" x="20" y="196">示意：每个方块代表一家银行</text>
+
+  <line class="link" x1="212" y1="110" x2="326" y2="104"/><line class="link" x1="212" y1="126" x2="326" y2="110"/><line class="link" x1="212" y1="142" x2="326" y2="116"/><line class="link" x1="212" y1="158" x2="326" y2="122"/><line class="link" x1="212" y1="174" x2="326" y2="128"/>
+  <circle class="hub" cx="358" cy="126" r="34"/>
+  <text class="hubtext" x="358" y="131">SWIFT</text>
+
+  <path class="bounce" d="M326 100 C 268 58, 232 62, 254 100"/>
+  <path class="bounce head" d="M254 100 l10 -7 l-1 10 l-9 5 z"/>
+  <text class="plabel" x="196" y="48">报文找不到路</text>
+
+  <path class="third" d="M384 96 C 412 76, 430 68, 444 62"/>
+  <path class="third head" d="M444 62 l-11 -1 l4 8 l8 -1 z"/>
+  <text class="plabel" x="368" y="86">第三国</text>
+</svg>
+        <button class="metric" type="button" aria-expanded="false">
+          <span class="metric-label">欧盟第 22 轮对俄制裁拟移出 SWIFT 的俄罗斯银行数（11-24 口径）</span>
+          <span class="metric-value">约 60</span>
+          <span class="metric-note">拟将约 60 家俄罗斯银行移出 SWIFT 系统。同一方案还加强对加密货币平台与支付网络的限制，并把协助俄方规避制裁的第三国纳入打击范围。</span>
+        </button>
+        <p class="conseq">断点在<b>中途</b>：报文还在，路由没了。</p>
+      </article>
+    </div>
+  </div>
+</section>

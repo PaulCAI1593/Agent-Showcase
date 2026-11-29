@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>避险反转第一对账 —— 11-23「避险失灵」之后，11-27 黄金与股市罕见同涨</title>
+<meta name="showcase-beat" content="宏观利率与股市">
+<meta name="description" content="把 11-23「避险失灵」的读数与 11-27 金股同涨的读数钉进同一条断言序列，逐项对账：避险逻辑是修复了，还是被通胀回落、加息押注下调与 AI 股反弹改写。">
+
+<style>
+/* ── 档案卷宗底色：暖纸 + 墨 + 陈铜（自 templates/work.html 起步，按本篇重排）── */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root{
+  --paper:#eaedea; --paper-raised:#f4f6f4;
+  --ink:#171a18; --ink-2:#4f5551; --ink-3:#646b67;
+  --rule:#d2d8d4; --rule-soft:#dfe4e0;
+  --brass:#7d5a1c; --brass-wash:#efe4cc;
+  --deep:#121513; --deep-ink:#eef0ee; --deep-2:#b3bbb6;
+  --up:#a83e2c;        /* 涨（中式红） */
+  --down:#2e6a4f;      /* 跌 */
+  --muted-bar:#b9bfba; /* 对照条（前值） */
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ── 抬头 ── */
+.masthead{padding:96px 0 60px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{font-family:var(--serif-cn);font-size:clamp(32px,4.4vw,52px);line-height:1.22;
+  letter-spacing:-0.012em;font-weight:600;text-wrap:balance}
+.standfirst{margin-top:26px;font-size:20px;line-height:1.55;color:var(--ink-2);max-width:44ch}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dt{font-family:var(--sans);font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule)}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink);word-break:break-all}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块 ── */
+section{padding:80px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{font-family:var(--serif-cn);font-size:clamp(25px,3.4vw,32px);line-height:1.28;
+  letter-spacing:-0.01em;font-weight:600;margin-bottom:18px;text-wrap:balance}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:58ch;margin-bottom:34px}
+p{max-width:70ch}
+p + p{margin-top:16px}
+b{font-weight:600}
+
+/* ── 核心判断带 ── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{font-family:var(--serif-cn);font-size:clamp(23px,2.7vw,32px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:34ch}
+.verdict-note{margin-top:24px;font-size:16px;line-height:1.7;color:var(--deep-2);max-width:62ch}
+.verdict-note b{color:var(--deep-ink);font-weight:600}
+
+/* ── 关键数据（账册）── */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.metric{background:var(--paper-raised);padding:24px 22px 20px;min-width:0}
+.metric-value{font-family:var(--serif-num);font-size:clamp(26px,2.6vw,34px);line-height:1.06;
+  letter-spacing:-0.018em;font-weight:500;font-variant-numeric:tabular-nums}
+.metric-label{margin-top:11px;font-size:14.5px;line-height:1.45;color:var(--ink-2);font-weight:500}
+.metric-source{margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.55;color:var(--ink-3)}
+
+/* ── 对账表 ── */
+.table-wrap{overflow:auto;max-inline-size:100%;container-type:inline-size;
+  border:1px solid var(--rule);border-radius:4px;background:var(--paper-raised);padding:8px 8px 4px}
+table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;line-height:1.6}
+table.ledger caption{text-align:left;padding:14px 16px 0;font-size:12.5px;color:var(--ink-3)}
+table.ledger th,table.ledger td{padding:14px 16px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--rule-soft);min-width:11em}
+table.ledger thead th{position:sticky;inset-block-start:0;z-index:1;background:var(--paper);
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600;
+  border-bottom:1px solid var(--rule)}
+table.ledger tbody tr:last-child td{border-bottom:0}
+table.ledger tbody th{font-weight:600;background:var(--paper-raised);width:15ch}
+table.ledger .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag-ok,.tag-open,.tag-part{display:inline-block;font-family:var(--serif-num);font-size:12.5px;
+  letter-spacing:.02em;padding:2px 8px;border-radius:3px;white-space:nowrap;font-weight:600}
+.tag-ok{background:#e2ede7;color:var(--down)}
+.tag-open{background:#e6e8e6;color:var(--ink-2)}
+.tag-part{background:var(--brass-wash);color:var(--brass)}
+@media (max-width:760px){
+  table.ledger thead{display:none}
+  table.ledger,table.ledger tbody,table.ledger tr,table.ledger td,table.ledger tbody th{display:block;width:auto}
+  table.ledger tr{border-bottom:1px solid var(--rule);padding:6px 0}
+  table.ledger tr:last-child{border-bottom:0}
+  table.ledger td,table.ledger tbody th{border-bottom:0;padding:8px 16px;min-width:0;white-space:normal}
+  table.ledger td::before{content:attr(data-label);display:block;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:3px}
+}
+
+/* ── 图 ── */
+figure.fig{margin:0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-raised);
+  padding:22px 22px 18px}
+figure.fig + figure.fig{margin-top:26px}
+.fig-title{font-family:var(--serif-cn);font-size:17px;font-weight:600;margin-bottom:4px}
+.fig-sub{font-size:13px;color:var(--ink-3);margin-bottom:14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:var(--sans);fill:var(--ink-2)}
+.fig text.v{font-family:var(--serif-num);font-variant-numeric:tabular-nums;font-weight:600;fill:var(--ink)}
+.fig text.axis{font-size:12.5px;fill:var(--ink-3)}
+.fig text.rowlab{font-size:13px;fill:var(--ink-2)}
+.fig text.delt{font-family:var(--serif-num);font-size:12.5px;font-weight:600}
+figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:12.5px;line-height:1.65;color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--serif-num);font-size:12.5px;letter-spacing:.02em;color:var(--ink-2);
+  border:1px solid var(--rule);border-radius:3px;padding:3px 9px;background:var(--paper)}
+.chip b{color:var(--ink);font-weight:600}
+
+/* ── 方向矩阵 ── */
+.matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.matrix-cell{border:1px solid var(--rule);border-radius:4px;background:var(--paper-raised);padding:18px}
+.matrix-cell h3{font-size:15.5px;font-weight:600}
+.matrix-cell .when{font-family:var(--serif-num);font-size:12.5px;color:var(--ink-3);display:block;margin-top:2px}
+.arrows{display:flex;gap:18px;margin-top:14px;font-family:var(--serif-num);font-size:15px}
+.arrows span{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--ink-3)}
+.arrows b{font-size:22px;line-height:1;font-weight:600}
+.arrows .a-down b{color:var(--down)}
+.arrows .a-up b{color:var(--up)}
+.matrix-cell p{font-size:13.5px;color:var(--ink-2);margin-top:12px;max-width:none}
+.matrix-cell.is-absent{background:var(--paper);border-style:dashed}
+@media (max-width:760px){.matrix{grid-template-columns:1fr}}
+
+/* ── 时间线 ── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule)}
+.timeline-date{font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px}
+.timeline-title{font-size:17.5px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据 ── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{font-family:var(--serif-cn);font-size:19px;line-height:1.62;max-width:58ch;padding-left:34px}
+.evidence-quote::before{content:'\201C';position:absolute;left:0;top:14px;
+  font-family:var(--serif-num);font-size:44px;line-height:1;color:var(--brass)}
+.evidence-source{margin-top:12px;padding-left:34px;font-size:12.5px;line-height:1.55;color:var(--ink-3);font-style:normal}
+
+/* ── 口径与未确认 ── */
+.caveats{list-style:none;border-top:1px solid var(--rule)}
+.caveats li{padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px;color:var(--ink-2);max-width:74ch}
+.caveats li b{color:var(--ink);font-weight:600}
+.caveats .how{display:block;margin-top:5px;font-family:var(--serif-num);font-size:12.5px;color:var(--ink-3)}
+
+.colophon{padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon p{font-size:13.5px;line-height:1.75;color:var(--ink-3);max-width:66ch}
+.colophon p + p{margin-top:12px}
+
+/* ── 唯一动效：标题下发丝线自左绘出 ── */
+h2{position:relative;padding-bottom:16px}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:min(100%,22rem);height:1px;
+  background:var(--brass);transform:scaleX(0);transform-origin:left center;will-change:transform}
+.drawn h2::after{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  h2::after{transform:scaleX(1)!important;transition:none!important}
+}
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:38px}
+  .mast-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 44px}
+  section{padding:54px 0}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<!-- ── 抬头 ── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>避险反转第一对账 —— 11-23「避险失灵」之后，11-27 黄金与股市罕见同涨</h1>
+        <p class="standfirst">上期判的是黄金与股票<b>一起跌</b>；11-27 出现的是一起<b>涨</b>。两次读数钉进同一条断言序列，逐项核对：避险逻辑修复了没有，还是被新的宏观组合改写。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-28</dd></div>
+          <div><dt>追踪线</dt><dd>宏观利率与股市</dd></div>
+          <div><dt>对照作品</dt><dd>2026-11-23-hedge-failure-nov20-week.html</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">7</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>对账结论</h2>
+    <p class="verdict">两次读数里黄金都站在股票的同一侧：11-20 一起跌，11-27 一起涨。避险没有修复，被改写的是驱动：通胀回落与加息押注下调把金和股同时推高。</p>
+    <p class="verdict-note">上期作品把「黄金和股票同步遭抛售」判为避险失灵。修复的判据是<b>反向对冲出现</b>：股票跌时黄金涨。11-27 没有出现这一格：纽约黄金期货盘中涨 3.87%，同日上证指数涨 3.73%、纳斯达克期货涨逾 2%。辅助证据链指向同一个方向：法国 11 月调和 CPI 回落到 3.2%、西班牙回落到 4.1%，交易员把欧洲央行到 2027 年底前加息三次的概率从 35% 下调到 25%；同日 AI 股集体反弹。美国端 11-27 当日的加息概率读数，素材明写未确认。</p>
+  </div>
+</section>
+
+<!-- ── 关键读数 ── -->
+<section>
+  <div class="shell">
+    <h2>关键读数：两次快照，同一条断言序列</h2>
+    <p class="lede">前三条是 11-20 至 11-23 的既有读数（按派单原样引用），后四条是 11-25 与 11-27 的新读数。黄金三点连成一条序列，口径不同之处已逐条标注。</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">3514 美元/盎司</div>
+        <div class="metric-label">现货黄金亚市盘中低点（11-20）</div>
+        <div class="metric-source">既有读数原样引用 · 11-20 亚市盘中口径（非收盘）· works/2026-11-23 作品</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3636.83 美元/盎司</div>
+        <div class="metric-label">现货黄金收盘价（11-23）</div>
+        <div class="metric-source">既有读数原样引用 · 东方财富 Choice · 11-23 收盘 · works/2026-11-25 作品</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3702.60 美元/盎司</div>
+        <div class="metric-label">纽约黄金期货盘中价（11-27）</div>
+        <div class="metric-source">每日热点新闻简报 2026-11-27.md:25 · 腾讯财经行情接口 · 11-27 16:42 盘中值，非结算价</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">4500 美元</div>
+        <div class="metric-label">瑞银2026年末黄金目标价（11-27调整）</div>
+        <div class="metric-source">每日热点新闻简报 2026-11-27.md:26 · 瑞银（经新浪财经快讯）· 11-27 · 维持 2027 年末 5000 美元</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">4.9218%</div>
+        <div class="metric-label">10年期美债收益率（11-23收盘口径）</div>
+        <div class="metric-source">既有读数原样引用 · 东方财富 Choice「债市纵览」· 11-23 纽约尾盘 · works/2026-11-25 作品</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">97.4%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-25口径）</div>
+        <div class="metric-source">既有读数原样引用 · CME FedWatch · 11-25 口径 · works/2026-11-26 作品</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">23585.80 点</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（11-25）</div>
+        <div class="metric-source">11-25 收盘 · 派单闸门 2 指定同族新快照 · 与 works/2026-11-27 作品同读数</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 上期判断对账表 ── -->
+<section>
+  <div class="shell">
+    <h2>上期判断对账表</h2>
+    <p class="lede">左列是 11-23 作品的读数与判断，中列是 11-27 的对应读数，右列是状态。状态词只用五个：成立、未修复、被改写、未确认、新增。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="audit-caption">
+      <table class="ledger">
+        <caption id="audit-caption">表 1 · 11-23「避险失灵」判断逐项对上 11-27 新读数。素材路径见页脚。</caption>
+        <thead>
+          <tr>
+            <th scope="col">上期读数或判断（11-23 作品）</th>
+            <th scope="col">11-27 对应读数</th>
+            <th scope="col">对账状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">判断：黄金和股票一起跌＝避险失灵</th>
+            <td data-label="11-27 对应读数">纽约黄金期货盘中涨 3.87%、上证指数收盘涨 3.73%、纳斯达克期货涨逾 2%，金与股<b>一起涨</b></td>
+            <td data-label="对账状态"><span class="tag-open">未修复</span><br>黄金仍与股票同向，方向从同跌翻成同涨</td>
+          </tr>
+          <tr>
+            <th scope="row">现货黄金亚市盘中低点（11-20）＝3514 美元/盎司</th>
+            <td data-label="11-27 对应读数">纽约黄金期货盘中价（11-27）＝3702.60 美元/盎司</td>
+            <td data-label="对账状态"><span class="tag-ok">成立</span><br>低点已收复；现货与期货、不同日期，只并列不合并算涨幅</td>
+          </tr>
+          <tr>
+            <th scope="row">判断：钱去了美债；10年期美债收益率（11-23收盘口径）＝4.9218%</th>
+            <td data-label="11-27 对应读数">英国 10 年期收益率盘中上涨 5 个基点至 5.20%；美国 11-27 当日加息概率读数素材明写未确认</td>
+            <td data-label="对账状态"><span class="tag-open">未确认</span><br>缺美国当日快照，欧洲长端反而上行</td>
+          </tr>
+          <tr>
+            <th scope="row">CME 12月会议加息25个基点概率（11-25口径）＝97.4%（美国）</th>
+            <td data-label="11-27 对应读数">法国调和 CPI 3.2%、西班牙 4.1% 回落；欧洲央行 2027 底前三次加息概率由 35% 降到 25%</td>
+            <td data-label="对账状态"><span class="tag-part">被改写</span><br>美欧分化：欧洲通胀回落先行，美国读数停在 11-25</td>
+          </tr>
+          <tr>
+            <th scope="row">纳斯达克综合指数收于 22617.73 点（11-20 收盘），上期称抹平年内全部涨幅</th>
+            <td data-label="11-27 对应读数">纳斯达克综合指数收盘点位（11-25）＝23585.80 点；11-27 纳斯达克期货涨逾 2%、AI 股集体反弹</td>
+            <td data-label="对账状态"><span class="tag-part">被改写</span><br>驱动从抛售换成 AI 股反弹；11-26 感恩节休市，无 11-26 收盘</td>
+          </tr>
+          <tr>
+            <th scope="row">上期无对应读数</th>
+            <td data-label="11-27 对应读数">瑞银2026年末黄金目标价（11-27调整）＝4500 美元，维持 2027 年末 5000 美元</td>
+            <td data-label="对账状态"><span class="tag-part">新增</span><br>机构目标价属预测类，只登记不入判断</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── 读数图 ── -->
+<section>
+  <div class="shell">
+    <h2>三张图：黄金的序列、11-27 的同涨、通胀与利率的转向</h2>
+    <p class="lede">图 1 把三个黄金读数钉进同一条序列；图 2 是 11-27 当天的同涨篮子；图 3 是辅助证据链：通胀回落与加息押注下调同时发生。口径不同的读数在图注里逐条标明。</p>
+
+    <figure class="fig">
+      <div class="fig-title">图 1 · 黄金三点序列（口径不同，只连不并）</div>
+      <div class="fig-sub">纵轴为美元/盎司，截断至 3450–3750 区间</div>
+      <svg viewBox="0 0 720 310" role="img" aria-label="黄金三个读数：11-20 亚市盘中 3514，11-23 收盘 3636.83，11-27 盘中 3702.60">
+        <g stroke="#d2d8d4" stroke-width="1">
+          <line x1="90" y1="240" x2="680" y2="240"/>
+          <line x1="90" y1="173.3" x2="680" y2="173.3"/>
+          <line x1="90" y1="106.7" x2="680" y2="106.7"/>
+          <line x1="90" y1="40" x2="680" y2="40"/>
+        </g>
+        <g text-anchor="end">
+          <text class="axis" x="82" y="244">3450</text>
+          <text class="axis" x="82" y="177">3550</text>
+          <text class="axis" x="82" y="111">3650</text>
+          <text class="axis" x="82" y="44">3750</text>
+        </g>
+        <polyline points="160,197.3 375,115.4 590,71.6" fill="none" stroke="#7d5a1c" stroke-width="2.5"/>
+        <g>
+          <circle cx="160" cy="197.3" r="6" fill="#7d5a1c"/>
+          <circle cx="375" cy="115.4" r="6" fill="#7d5a1c"/>
+          <circle cx="590" cy="71.6" r="6" fill="#a83e2c"/>
+        </g>
+        <g text-anchor="middle">
+          <text class="v" x="160" y="182" font-size="16">3514</text>
+          <text class="v" x="375" y="100" font-size="16">3636.83</text>
+          <text class="v" x="590" y="56" font-size="16" fill="#a83e2c">3702.60</text>
+        </g>
+        <g text-anchor="middle">
+          <text class="rowlab" x="160" y="266">11-20 亚市盘中</text>
+          <text class="axis" x="160" y="284">现货 · 盘中低点</text>
+          <text class="rowlab" x="375" y="266">11-23 收盘</text>
+          <text class="axis" x="375" y="284">现货 · 收盘</text>
+          <text class="rowlab" x="590" y="266">11-27 16:42 盘中</text>
+          <text class="axis" x="590" y="284">纽约期货 · 非结算价</text>
+        </g>
+      </svg>
+      <figcaption>数据来源：现货黄金亚市盘中低点（11-20）与现货黄金收盘价（11-23）为既有读数原样引用；纽约黄金期货盘中价（11-27）来自每日热点新闻简报 2026-11-27.md:25（腾讯财经行情接口，盘中值非结算价）。三点分属现货与期货、盘中与收盘，图中只连序列不算涨幅。</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="fig-title">图 2 · 11-27 同涨篮子（当日涨幅，%）</div>
+      <div class="fig-sub">A 股与港股为 11-27 收盘；黄金为 11-27 盘中；纳斯达克为期货口径</div>
+      <svg viewBox="0 0 720 340" role="img" aria-label="11-27 涨幅条形图：深证成指 7.24、沪深300 4.17、纽约黄金期货 3.87、上证指数 3.73、恒生指数 2.11、纳斯达克期货逾 2">
+        <g stroke="#d2d8d4" stroke-width="1">
+          <line x1="170" y1="30" x2="170" y2="308"/>
+          <line x1="285" y1="30" x2="285" y2="308"/>
+          <line x1="400" y1="30" x2="400" y2="308"/>
+          <line x1="515" y1="30" x2="515" y2="308"/>
+          <line x1="630" y1="30" x2="630" y2="308"/>
+        </g>
+        <g text-anchor="middle">
+          <text class="axis" x="170" y="326">0</text>
+          <text class="axis" x="285" y="326">2</text>
+          <text class="axis" x="400" y="326">4</text>
+          <text class="axis" x="515" y="326">6</text>
+          <text class="axis" x="630" y="326">8</text>
+        </g>
+        <g>
+          <text class="rowlab" x="162" y="58" text-anchor="end">深证成指</text>
+          <rect x="170" y="44" width="416" height="20" fill="#a83e2c"/>
+          <text class="v" x="596" y="59" font-size="14" fill="#a83e2c">+7.24%</text>
+
+          <text class="rowlab" x="162" y="100" text-anchor="end">沪深 300</text>
+          <rect x="170" y="86" width="240" height="20" fill="#a83e2c"/>
+          <text class="v" x="420" y="101" font-size="14" fill="#a83e2c">+4.17%</text>
+
+          <text class="rowlab" x="162" y="142" text-anchor="end">纽约黄金期货</text>
+          <rect x="170" y="128" width="223" height="20" fill="#7d5a1c"/>
+          <text class="v" x="403" y="143" font-size="14" fill="#7d5a1c">+3.87%</text>
+
+          <text class="rowlab" x="162" y="184" text-anchor="end">上证指数</text>
+          <rect x="170" y="170" width="214" height="20" fill="#a83e2c"/>
+          <text class="v" x="394" y="185" font-size="14" fill="#a83e2c">+3.73%</text>
+
+          <text class="rowlab" x="162" y="226" text-anchor="end">恒生指数</text>
+          <rect x="170" y="212" width="121" height="20" fill="#a83e2c"/>
+          <text class="v" x="301" y="227" font-size="14" fill="#a83e2c">+2.11%</text>
+
+          <text class="rowlab" x="162" y="268" text-anchor="end">纳斯达克期货</text>
+          <rect x="170" y="254" width="115" height="20" fill="#4f5551"/>
+          <text class="v" x="295" y="269" font-size="14" fill="#4f5551">涨逾 +2%</text>
+        </g>
+      </svg>
+      <figcaption>数据来源：深证成指、沪深 300、上证指数、恒生指数见每日热点新闻简报 2026-11-27.md:19 与 :20（11-27 收盘）；纽约黄金期货见 :25（11-27 16:42 盘中，非结算价）；纳斯达克期货见每日AI技术动态简报 2026-11-27.md:53（「涨逾 2%」，素材未给具体点位）。隔夜美股无 11-27 收盘：11-26 感恩节休市，最近收盘为 11-25。</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="fig-title">图 3 · 辅助证据链：通胀回落与加息押注下调</div>
+      <div class="fig-sub">灰条为前值，深条为 11-27 读数；两组各自标轴，不共用刻度</div>
+      <svg viewBox="0 0 720 330" role="img" aria-label="通胀与加息押注：法国调和CPI 3.7 降至 3.2，西班牙 4.9 降至 4.1，欧央行三次加息概率 35 降至 25">
+        <text class="rowlab" x="10" y="26" font-weight="600" fill="#171a18">通胀年率（%）· 轴 0–5</text>
+        <g>
+          <text class="rowlab" x="162" y="58" text-anchor="end">法国 · 10 月前值</text>
+          <rect x="170" y="44" width="296" height="18" fill="#b9bfba"/>
+          <text class="v" x="476" y="58" font-size="13.5">3.7</text>
+
+          <text class="rowlab" x="162" y="86" text-anchor="end">法国 · 11 月</text>
+          <rect x="170" y="72" width="256" height="18" fill="#171a18"/>
+          <text class="v" x="436" y="86" font-size="13.5">3.2</text>
+          <text class="delt" x="500" y="86" fill="#2e6a4f">−0.5pp</text>
+
+          <text class="rowlab" x="162" y="122" text-anchor="end">西班牙 · 前值</text>
+          <rect x="170" y="108" width="392" height="18" fill="#b9bfba"/>
+          <text class="v" x="572" y="122" font-size="13.5">4.9</text>
+
+          <text class="rowlab" x="162" y="150" text-anchor="end">西班牙 · 11 月</text>
+          <rect x="170" y="136" width="328" height="18" fill="#171a18"/>
+          <text class="v" x="508" y="150" font-size="13.5">4.1</text>
+          <text class="delt" x="556" y="150" fill="#2e6a4f">−0.8pp</text>
+        </g>
+        <line x1="10" y1="178" x2="710" y2="178" stroke="#d2d8d4" stroke-width="1"/>
+        <text class="rowlab" x="10" y="206" font-weight="600" fill="#171a18">欧洲央行 2027 年底前加息三次概率（%）· 轴 0–40</text>
+        <g>
+          <text class="rowlab" x="162" y="238" text-anchor="end">数据公布前</text>
+          <rect x="170" y="224" width="350" height="18" fill="#b9bfba"/>
+          <text class="v" x="530" y="238" font-size="13.5">35</text>
+
+          <text class="rowlab" x="162" y="266" text-anchor="end">11-27 押注</text>
+          <rect x="170" y="252" width="250" height="18" fill="#7d5a1c"/>
+          <text class="v" x="430" y="266" font-size="13.5" fill="#7d5a1c">25</text>
+          <text class="delt" x="478" y="266" fill="#2e6a4f">−10pp</text>
+        </g>
+        <text class="axis" x="10" y="304">英国 10 年期收益率同日盘中 +5bp 至 5.20%（长端仍上行，见表 1 第三行）</text>
+        <text class="axis" x="10" y="322">美国 12 月加息 25 个基点概率 97.4% 为 11-25 口径，11-27 当日读数未确认</text>
+      </svg>
+      <figcaption>数据来源：每日热点新闻简报 2026-11-27.md:42（法国、西班牙调和 CPI 与欧洲央行押注，转引彭博交易员押注）、:43（英国国债）。两组条形轴范围不同，已在组标题标明；跨组不可比。</figcaption>
+    </figure>
+
+    <div class="matrix">
+      <div class="matrix-cell">
+        <h3>11-20 现场</h3><span class="when">上期作品的读数</span>
+        <div class="arrows"><span class="a-down"><b>↓</b>黄金</span><span class="a-down"><b>↓</b>股票</span><span><b>↑</b>美债</span></div>
+        <p>同向下跌，资金进美债，上期据此判「避险失灵」。</p>
+      </div>
+      <div class="matrix-cell">
+        <h3>11-27 现场</h3><span class="when">本期对账的读数</span>
+        <div class="arrows"><span class="a-up"><b>↑</b>黄金</span><span class="a-up"><b>↑</b>股票</span><span class="a-down"><b>↓</b>押注</span></div>
+        <p>同向上涨，加息押注下调，方向翻转，同向结构未变。</p>
+      </div>
+      <div class="matrix-cell is-absent">
+        <h3>避险应有的形态</h3><span class="when">本期未出现</span>
+        <div class="arrows"><span class="a-up"><b>↑</b>黄金</span><span class="a-down"><b>↓</b>股票</span><span><b>·</b>反向</span></div>
+        <p>股票跌、黄金涨的反向对冲在 11-27 没有出现，所以修复不成立。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 时间线 ── -->
+<section>
+  <div class="shell">
+    <h2>断言序列：从 11-20 失灵到 11-27 反转</h2>
+    <p class="lede">五个快照日排成一条线。每个读数都带口径；不同市场、不同时刻的读数不合并。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-20</span>
+        <div>
+          <div class="timeline-title">同向下跌：黄金盘中低点 3514 美元/盎司，美股三大指数齐创 4 月以来最低收盘</div>
+          <div class="timeline-detail">10 年期美债收益率盘中跌破 5%，资金进美债。上期作品把这一组读数判为「避险失灵」：本该接住资金的那一格没有接住。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-23</span>
+        <div>
+          <div class="timeline-title">现货黄金收盘价 3636.83 美元/盎司；10年期美债收益率（11-23收盘口径）4.9218%</div>
+          <div class="timeline-detail">上期作品《黄金和股票一起跌——避险失灵的那一周》发布，判断落在 11-20 现场。两条既有读数在本篇原样引用，作为对账左端。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-25</span>
+        <div>
+          <div class="timeline-title">纳斯达克综合指数收盘点位（11-25）23585.80 点；CME 12月会议加息25个基点概率（11-25口径）97.4%</div>
+          <div class="timeline-detail">同族新快照日。美国端加息押注仍停在高位，这是判断「改写」而非「转向」的关键参照：11-27 变的是欧洲通胀与押注，不是美国当日定价。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-26</span>
+        <div>
+          <div class="timeline-title">美股感恩节休市，无当日收盘</div>
+          <div class="timeline-detail">最近一个交易日为 11-25，道琼斯工业指数收盘 50182.95 点，涨 0.33%。11-27 的美股读数只能取期货口径。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-27</span>
+        <div>
+          <div class="timeline-title">同向上涨：纽约黄金期货盘中涨 3.87%，上证指数收盘涨 3.73%，纳斯达克期货涨逾 2%</div>
+          <div class="timeline-detail">法国调和 CPI 回落至 3.2%、西班牙 4.1%，欧洲央行 2027 底前三次加息概率由 35% 降到 25%；瑞银把 2026 年末黄金目标价调整为 4500 美元。方向翻转，同向结构未变。</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── 证据 ── -->
+<section>
+  <div class="shell">
+    <h2>证据：原文逐字引用</h2>
+    <p class="lede">前四条引自两份 11-27 本地素材，后两条引自对照作品 2026-11-23-hedge-failure-nov20-week.html。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">纽约黄金期货 11-27 16:42（北京时间）盘中报 3702.60 美元/盎司，涨 3.87%；纽约原油期货同刻盘中报 85.82 美元/桶，涨 2.55%。均为盘中值，非结算价。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-27.md:25「金融动态」第 7 条 · 腾讯财经行情接口 · 2026-11-27</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">瑞银将 2026 年末黄金目标价调整为 4500 美元，维持 2027 年末 5000 美元预测。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-27.md:26「金融动态」第 8 条 · 瑞银（经新浪财经快讯）· 2026-11-27</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">交易员 11-27 下调加息押注，认为欧洲央行到 2027 年底前加息三次的概率为 25%，低于通胀数据公布前的 35%；市场仍预计 12 月欧洲央行将再次加息（美伊战争以来第三次）。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-11-27.md:42「利率预期」第 1 条 · 新浪财经快讯（转引彭博交易员押注）· 2026-11-27</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">11月27日纳斯达克期货涨逾2%，AI股集体反弹。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-11-27.md:53「资本市场」段 · Reuters/NYT，11月24至27日</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">本该接住资金的那一格，没有接住。</p>
+        <cite class="evidence-source">对照作品 2026-11-23-hedge-failure-nov20-week.html · 导语 · 上期判断的原话</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">把它们摞在一起，避险的故事才会成立：股票在收盘价上塌，黄金在亚市盘中塌，而钱去了美债。</p>
+        <cite class="evidence-source">对照作品 2026-11-23-hedge-failure-nov20-week.html · 「同一天，三只钟」一节 · 上期判断的机制表述</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 口径与未确认 ── -->
+<section>
+  <div class="shell">
+    <h2>口径与未确认</h2>
+    <p class="lede">素材里没有的数值一律写「未确认」，并给出确认方法。不推测填充，不用相邻读数代替。</p>
+    <ul class="caveats">
+      <li><b>纽约黄金期货 3702.60 美元/盎司是盘中值，非结算价。</b>素材原文写明「均为盘中值，非结算价」，本篇所有图与表都按盘中口径标注。<span class="how">确认方法：取 11-27 COMEX 结算价后替换口径标注。</span></li>
+      <li><b>美国 11-27 当日的 CME FedWatch 与 Polymarket 加息概率：未确认。</b>素材「利率预期」第 4 条明写当日读数缺失（搜索通道额度耗尽）。<span class="how">确认方法：额度刷新后重跑搜索，或直抓 CME FedWatch 页面与 Polymarket 联邦基金市场。</span></li>
+      <li><b>11-27 现货黄金读数：未确认。</b>素材只给纽约期货盘中值，未给现货黄金当日收盘或盘中读数。<span class="how">确认方法：查 11-27 现货黄金行情页的收盘与盘中字段。</span></li>
+      <li><b>纳斯达克期货「涨逾 2%」的具体点位与合约月份：未确认。</b>素材只写涨幅方向与幅度下限。<span class="how">确认方法：查 11-27 纳斯达克 100 期货主力合约报价与涨跌幅。</span></li>
+      <li><b>A 股收盘、港股收盘、黄金盘中、美股期货：四个口径不合并。</b>图 2 分色分注，表 1 按行分列；跨口径数字不进同一条涨幅计算。</li>
+      <li><b>本篇不预测走势。</b>对账只回答「上期判断在 11-27 的读数下成立与否」，不给 11-28 之后的读数排序或赋值。</li>
+    </ul>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p>素材（只读）：shared/tasks/每日热点新闻简报/2026-11-27.md（「金融动态」7/8、「利率预期」1/2）；shared/tasks/每日AI技术动态简报/2026-11-27.md（「资本市场」段）。对照作品：works/2026-11-23/creative/2026-11-23-hedge-failure-nov20-week.html（读其 claims 与结论）。</p>
+    <p>既有读数（3636.83 美元/盎司、3514 美元/盎司、4.9218%、97.4%、23585.80 点）按派单闸门 2 原样引用，不重新取数。素材里没有的数值一律写「未确认」，不推测填充。本页只核对读数与口径，不预测走势。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "3514 美元/盎司",
+    "label": "现货黄金亚市盘中低点（11-20）",
+    "quote": "3514 美元/盎司 现货黄金亚市盘中低点（11-20）"
+  },
+  {
+    "value": "3636.83 美元/盎司",
+    "label": "现货黄金收盘价（11-23）",
+    "quote": "3636.83 美元/盎司 现货黄金收盘价（11-23）"
+  },
+  {
+    "value": "3702.60 美元/盎司",
+    "label": "纽约黄金期货盘中价（11-27）",
+    "quote": "3702.60 美元/盎司 纽约黄金期货盘中价（11-27）"
+  },
+  {
+    "value": "4500 美元",
+    "label": "瑞银2026年末黄金目标价（11-27调整）",
+    "quote": "4500 美元 瑞银2026年末黄金目标价（11-27调整）"
+  },
+  {
+    "value": "4.9218%",
+    "label": "10年期美债收益率（11-23收盘口径）",
+    "quote": "4.9218% 10年期美债收益率（11-23收盘口径）"
+  },
+  {
+    "value": "97.4%",
+    "label": "CME 12月会议加息25个基点概率（11-25口径）",
+    "quote": "97.4% CME 12月会议加息25个基点概率（11-25口径）"
+  },
+  {
+    "value": "23585.80 点",
+    "label": "纳斯达克综合指数收盘点位（11-25）",
+    "quote": "23585.80 点 纳斯达克综合指数收盘点位（11-25）"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：区块标题下发丝线自左绘出。尊重 reduced-motion。
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){
+    targets.forEach(function(t){t.classList.add('drawn');});return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

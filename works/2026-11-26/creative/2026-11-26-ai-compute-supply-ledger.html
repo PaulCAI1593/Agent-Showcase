@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>算力粮草台账 —— 谁在给 AI 供电片、供电、供许可</title>
+<meta name="showcase-beat" content="工具链与产业主权">
+<meta name="description" content="一纸许可、一颗芯片、一台机器、一度电：AI 算力的粮草台账。素材取自 2026-11-25 三份简报。">
+<meta name="author" content="绘界 · 智囊团">
+<link rel="stylesheet" href="../../../assets/vendor/fonts/noto-serif-sc.css">
+<style>
+/* ==========================================================================
+   算力粮草台账 · style
+   世界观：地下供电所 + 军需台账。深墨底、纸白字、铜排主色、通电绿。
+   ========================================================================== */
+
+:root{
+  /* 表面 */
+  --ink:#0E1211;
+  --ink-2:#151A19;
+  --ink-3:#1D2422;
+  --rule:#2C3533;
+  --rule-2:#3C4846;
+
+  /* 纸（字） */
+  --paper:#EFE9DA;
+  --paper-2:#D6D0C0;
+  --paper-dim:#A9A395;
+
+  /* 强调 */
+  --copper:#D97B3C;
+  --live:#63D2A6;
+  --amber:#E7B84B;
+  --alarm:#E9705C;
+
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --maxw:1180px;
+  --gut:clamp(1.1rem,4vw,3.2rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.68;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+::selection{background:var(--copper);color:#0B0E0D}
+
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:2px}
+
+img,svg,video{max-width:100%}
+button{font:inherit;color:inherit}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:99;
+  background:var(--paper);color:var(--ink);padding:.6rem 1rem;border-radius:0 0 8px 0;
+}
+.skip:focus{left:0}
+
+/* ---------- 通用排版 ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+.serif{font-family:var(--serif)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.18}
+h1{font-size:clamp(2.7rem,9.2vw,5.4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,5vw,2.9rem)}
+h3{font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:600}
+p{margin:0}
+
+.lede{
+  text-wrap:pretty;
+  font-size:clamp(1rem,2.1vw,1.12rem);
+  color:var(--paper-2);
+  max-width:34em;
+  line-height:1.75;
+}
+.dim{color:var(--paper-dim)}
+.mono{font-family:var(--mono)}
+
+.src{
+  font-size:.75rem;
+  color:var(--paper-dim);
+  line-height:1.5;
+  letter-spacing:.01em;
+}
+
+/* ---------- 章节骨架 ---------- */
+.chapter{
+  padding-top:clamp(3.4rem,8vw,6.5rem);
+  padding-bottom:clamp(3.4rem,8vw,6.5rem);
+  border-top:1px solid var(--rule);
+  position:relative;
+}
+/* 直接子元素与 border-top 之间留出内缩，避免内容贴线 */
+.chapter>.wrap{margin-top:1.25rem}
+.chapter__head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.5rem 1.4rem;
+  margin-bottom:clamp(1.6rem,4vw,2.6rem);
+}
+.chapter__tag{
+  font-family:var(--mono);
+  font-size:.75rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--paper-dim);
+  white-space:nowrap;
+}
+.chapter__note{
+  font-size:.9rem;
+  color:var(--paper-dim);
+  max-width:40em;
+  margin-top:.9rem;
+}
+
+/* ==========================================================================
+   HERO — 总闸与供电链
+   ========================================================================== */
+.hero{
+  padding-block:clamp(2.6rem,7vw,5rem) clamp(2.4rem,6vw,4rem);
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;inset:auto 0 0 0;height:1px;background:var(--rule-2);
+}
+.hero__meta{
+  display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;
+  color:var(--paper-dim);margin-top:1.6rem;
+}
+.hero__title{position:relative;z-index:1}
+.hero__sub{
+  font-family:var(--serif);
+  font-size:clamp(1.02rem,3vw,1.6rem);
+  color:var(--paper-2);
+  margin-top:.9rem;
+  max-width:22em;
+  letter-spacing:.01em;
+}
+.hero__grid{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:1.2rem 2.4rem;flex-wrap:wrap;margin-bottom:1.4rem;
+}
+.hero__mark{
+  margin:0;font-family:var(--mono);font-size:.75rem;letter-spacing:.16em;
+  color:var(--paper-dim);text-align:right;line-height:1.9;flex:none;
+}
+
+/* 总闸 */
+.switch{
+  margin-top:clamp(1.8rem,4vw,2.6rem);
+  display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;
+}
+.switch__btn{
+  appearance:none;border:0;background:none;padding:.35rem;cursor:pointer;
+  display:flex;align-items:center;gap:.85rem;
+}
+.switch__plate{
+  width:74px;height:74px;flex:none;
+  border:1px solid var(--rule-2);border-radius:10px;
+  background:linear-gradient(180deg,var(--ink-3),var(--ink-2));
+  display:grid;place-items:center;
+  box-shadow:0 10px 26px -16px #000;
+  transition:border-color .35s ease;
+}
+.switch__btn:hover .switch__plate{border-color:var(--copper)}
+.switch__lever{width:44px;height:44px;overflow:visible}
+.switch__lever .lever{
+  transform-origin:13px 40px;
+  transform:rotate(-54deg);
+  transition:transform .5s cubic-bezier(.2,.9,.25,1);
+}
+.switch__lever .contact{fill:none;stroke:var(--rule-2);stroke-width:2.2;stroke-linecap:round}
+.switch__lever .lever path{stroke:var(--paper-2);stroke-width:4.5;stroke-linecap:round;fill:none;transition:stroke .5s ease}
+.switch__lever .pivot{fill:var(--paper-dim);transition:fill .5s ease}
+.switch__label{
+  text-align:left;font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;
+  color:var(--paper-dim);line-height:1.7;
+}
+.switch__label b{display:block;color:var(--paper);font-weight:500;letter-spacing:.08em}
+body.live .switch__lever .lever{transform:rotate(0deg)}
+body.live .switch__lever .lever path{stroke:var(--live)}
+body.live .switch__lever .pivot{fill:var(--live)}
+body.live .switch__label b{color:var(--live)}
+
+/* 供电链 */
+.chain{
+  list-style:none;margin:clamp(2rem,5vw,3.2rem) 0 0;padding:0;
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;
+  align-items:center;gap:0;
+}
+.chain__node{
+  position:relative;text-align:center;padding:.9rem .2rem;
+  opacity:.8;transition:opacity .5s ease;
+  display:flex;flex-direction:column;align-items:center;
+}
+.chain__node.is-lit{opacity:1}
+.chain__dot{
+  width:13px;height:13px;border-radius:50%;
+  border:1.5px solid var(--rule-2);background:var(--ink);
+  margin:0 auto .75rem;position:relative;z-index:1;
+  transition:background .5s ease,border-color .5s ease,outline-color .5s ease;
+}
+.chain__node.is-lit .chain__dot{
+  background:var(--live);border-color:var(--live);
+  outline:5px solid rgba(99,210,166,.14);outline-offset:0;
+}
+.chain__txt{display:block;font-family:var(--serif);font-size:clamp(.9rem,2.3vw,1.12rem);color:var(--paper);line-height:1.3}
+.chain__sub{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:var(--paper-dim);margin-top:.3rem}
+.chain__link{
+  height:1px;background:var(--rule-2);position:relative;overflow:hidden;min-width:18px;
+}
+.chain__link::after{
+  content:"";position:absolute;inset:0;width:38%;
+  background:linear-gradient(90deg,transparent,var(--live),transparent);
+  transform:translateX(-120%);opacity:0;
+}
+body.live .chain__link::after{opacity:1;animation:sweep 1.15s cubic-bezier(.45,0,.2,1) forwards}
+.chain:nth-of-type(2) .chain__link::after{animation-delay:.16s}
+.chain:nth-of-type(3) .chain__link::after{animation-delay:.32s}
+.chain:nth-of-type(4) .chain__link::after{animation-delay:.48s}
+@keyframes sweep{to{transform:translateX(320%)}}
+
+.hint{
+  margin-top:1.5rem;font-size:.82rem;color:var(--paper-dim);
+  display:flex;align-items:center;gap:.55rem;
+}
+.hint svg{width:17px;height:17px;flex:none;stroke:var(--paper-dim);fill:none;stroke-width:1.6}
+
+/* ==========================================================================
+   台账条目（值 + 标签）
+   ========================================================================== */
+.metric{
+  display:flex;flex-direction:column;gap:.22rem;
+  padding:.85rem 0 0;border-top:1px solid var(--rule);
+}
+.metric-value{
+  font-family:var(--mono);font-size:clamp(1.22rem,3vw,1.55rem);
+  font-weight:600;letter-spacing:-.025em;color:var(--paper);line-height:1.25;
+}
+.metric-label{
+  font-size:.76rem;line-height:1.5;color:var(--paper-dim);max-width:32em;
+}
+.grid-metrics{
+  display:grid;gap:0 clamp(1.2rem,3vw,2.4rem);
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+}
+
+/* ==========================================================================
+   CH1 — 时间轴
+   ========================================================================== */
+.ruler{
+  position:relative;margin:1.6rem 26px;padding:0;height:142px;
+  touch-action:none;user-select:none;
+}
+.ruler__track{position:absolute;left:0;right:0;top:96px;height:2px;background:var(--rule-2)}
+.ruler__span{
+  position:absolute;top:52px;height:24px;border-radius:3px;
+  background:var(--rule-2);
+  border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);
+}
+.ruler__spanlabel{
+  position:absolute;top:28px;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;
+  color:var(--paper-dim);transform:translateX(-50%);white-space:nowrap;
+}
+.ruler__mark{
+  position:absolute;top:82px;transform:translateX(-50%);
+  width:44px;padding:0;background:none;border:0;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+}
+.ruler__tick{width:1px;height:14px;background:var(--rule-2);transition:background .3s ease,height .3s ease}
+.ruler__cap{
+  font-family:var(--mono);font-size:.75rem;color:var(--paper-dim);letter-spacing:.04em;
+  transition:color .3s ease;white-space:nowrap;
+}
+.ruler__mark:hover .ruler__cap{color:var(--paper)}
+.ruler__mark.is-on .ruler__tick{background:var(--copper);height:22px}
+.ruler__mark.is-on .ruler__cap{color:var(--copper)}
+.ruler__mark--year .ruler__tick{height:9px}
+
+.readout{
+  margin-top:1.1rem;display:grid;gap:1.2rem clamp(1.4rem,4vw,3rem);
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  align-items:start;
+  border-top:1px solid var(--rule);padding-top:1.3rem;
+}
+.readout__date{
+  font-family:var(--mono);font-size:clamp(1.5rem,4.2vw,2.2rem);font-weight:600;
+  letter-spacing:-.03em;color:var(--copper);line-height:1.1;
+}
+.readout__what{font-family:var(--serif);font-size:clamp(1.02rem,2.5vw,1.28rem);margin-top:.4rem;line-height:1.5}
+.readout__body{font-size:.92rem;color:var(--paper-2);line-height:1.72;margin-top:.6rem;max-width:36em}
+.readout__foot{font-size:.76rem;color:var(--paper-dim);margin-top:.7rem}
+
+/* 申请 / 获批 比例条 */
+.quota{margin-top:1.6rem}
+.quota__bar{
+  height:44px;display:flex;border-radius:6px;overflow:hidden;
+  border:1px solid var(--rule-2);background:var(--ink-2);
+}
+.quota__seg{
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;
+}
+.quota__seg--ask{background:#252E2B;color:var(--paper-2);flex:1}
+.quota__seg--ok{background:var(--copper);color:#140B05;font-weight:600;flex:0 0 25.9%;min-width:0;white-space:nowrap;overflow:hidden}
+.quota__legend{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:.6rem;font-size:.76rem;color:var(--paper-dim)}
+.quota__legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:.45rem;vertical-align:baseline}
+.quota__note{font-size:.76rem;color:var(--paper-dim);margin-top:.8rem}
+
+/* ==========================================================================
+   CH2 — 六方对比舞台
+   ========================================================================== */
+.tabs{
+  display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem;
+  border-bottom:1px solid var(--rule);padding-bottom:1rem;
+}
+.tab{
+  appearance:none;cursor:pointer;
+  background:transparent;border:1px solid var(--rule-2);border-radius:999px;
+  padding:.44rem .95rem;font-size:.84rem;color:var(--paper-2);
+  transition:color .2s ease,border-color .2s ease,background .2s ease;
+}
+.tab:hover{border-color:var(--copper);color:var(--paper)}
+.tab[aria-selected="true"]{background:var(--copper);border-color:var(--copper);color:#140B05;font-weight:600}
+
+.stage{
+  display:grid;gap:clamp(1.4rem,4vw,2.6rem);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  align-items:center;
+}
+.stage__art{
+  background:var(--ink-2);border:1px solid var(--rule);border-radius:14px;padding:1rem;
+  box-shadow:0 22px 50px -34px #000;
+}
+.stage__art svg{display:block;width:100%;height:auto}
+.stage__body h3{margin-bottom:.5rem}
+.stage__line{font-size:.95rem;color:var(--paper-2);line-height:1.72;max-width:34em}
+.stage__facts{margin-top:1.1rem;display:grid;gap:0 1.6rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stage__fact{border-top:1px solid var(--rule);padding-top:.6rem;margin-top:.7rem}
+.stage__fact b{display:block;font-family:var(--mono);font-size:1.05rem;color:var(--paper);font-weight:600;letter-spacing:-.02em}
+.stage__fact span{display:block;font-size:.75rem;color:var(--paper-dim);line-height:1.5;margin-top:.15rem}
+
+/* 行情条 */
+.ticker{
+  margin-top:2.2rem;border-top:1px solid var(--rule);padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.45rem .9rem;align-items:center;
+}
+.ticker__tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;color:var(--paper-dim);margin-right:.3rem}
+.tick{
+  display:inline-flex;align-items:baseline;gap:.4rem;
+  font-size:.8rem;color:var(--paper-2);
+  border:1px solid var(--rule);border-radius:5px;padding:.22rem .55rem;
+}
+.tick b{font-family:var(--mono);font-weight:600;color:var(--alarm)}
+.tick--up b{color:var(--live)}
+
+/* ==========================================================================
+   CH3 — 显存滑块
+   ========================================================================== */
+.mode{
+  display:inline-flex;border:1px solid var(--rule-2);border-radius:999px;overflow:hidden;margin-bottom:1.3rem;
+}
+.mode button{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  padding:.5rem 1.15rem;font-size:.85rem;color:var(--paper-dim);
+  transition:background .25s ease,color .25s ease;
+}
+.mode button[aria-pressed="true"]{background:var(--ink-3);color:var(--paper)}
+
+.shelf{margin-top:.6rem}
+.shelf__track{
+  position:relative;height:120px;border:1px solid var(--rule-2);border-radius:12px;
+  padding-top:12px;padding-right:12px;padding-bottom:12px;padding-left:12px;
+  background:
+    linear-gradient(180deg,rgba(217,123,60,.10),rgba(217,123,60,.02)),
+    var(--ink-2);
+  overflow:hidden;
+}
+.shelf__fill{
+  position:absolute;inset:0 auto 0 0;width:10%;
+  background:linear-gradient(180deg,rgba(99,210,166,.30),rgba(99,210,166,.10));
+  border-right:1px solid var(--live);
+  transition:width .12s linear;
+}
+.shelf__cursor{
+  position:absolute;top:0;bottom:0;width:2px;background:var(--live);
+  left:10%;transition:left .12s linear;box-shadow:0 2px 6px rgba(0,0,0,.55);
+}
+.shelf__mark{
+  position:absolute;bottom:6px;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.75rem;color:var(--paper-dim);white-space:nowrap;
+}
+.shelf__mark::before{
+  content:"";position:absolute;left:50%;bottom:100%;width:1px;height:22px;
+  background:var(--rule-2);transform:translateX(-50%);
+}
+.shelf__mark.is-in{color:var(--live)}
+.shelf__mark.is-in::before{background:var(--live)}
+
+.vram-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.2rem;margin-top:1rem;
+}
+.vram-head__now{font-family:var(--mono);font-size:clamp(1.5rem,4.4vw,2.3rem);font-weight:600;color:var(--live);letter-spacing:-.03em}
+.vram-head__q{font-family:var(--serif);font-size:1.02rem;color:var(--paper-2)}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;background:transparent;margin:1rem 0 .2rem;
+}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--rule-2);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--rule-2);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+  background:var(--live);border:3px solid var(--ink);margin-top:-11px;
+  box-shadow:0 4px 14px -4px rgba(0,0,0,.6);cursor:grab;
+}
+input[type=range]::-moz-range-thumb{
+  width:26px;height:26px;border-radius:50%;background:var(--live);border:3px solid var(--ink);
+  box-shadow:0 4px 14px -4px rgba(0,0,0,.6);cursor:grab;
+}
+input[type=range]:active::-webkit-slider-thumb{cursor:grabbing}
+
+.fit{margin-top:1.5rem;display:grid;gap:0 clamp(1.2rem,3vw,2.2rem);grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.fit__row{
+  display:flex;align-items:baseline;gap:.7rem;border-top:1px solid var(--rule);padding:.75rem 0;
+}
+.fit__row b{font-family:var(--mono);font-size:1.05rem;font-weight:600;letter-spacing:-.02em}
+.fit__row span{font-size:.8rem;color:var(--paper-dim);line-height:1.5}
+.fit__row.is-out b{color:var(--paper-dim)}
+.fit__row.is-in b{color:var(--paper)}
+.fit__row.is-out span{opacity:.75}
+
+.cost{
+  margin-top:1.6rem;border:1px solid var(--rule);border-radius:12px;padding:1.1rem 1.2rem;background:var(--ink-2);
+  display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;align-items:baseline;
+}
+.cost__k{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;color:var(--paper-dim)}
+.cost__v{font-family:var(--mono);font-size:clamp(1.15rem,3vw,1.5rem);color:var(--paper);font-weight:600;letter-spacing:-.02em}
+.cost__v em{font-style:normal;color:var(--copper)}
+
+/* ==========================================================================
+   CH4 — 一度电（三维片段）
+   ========================================================================== */
+.power{
+  display:grid;gap:clamp(1.4rem,4vw,2.6rem);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  align-items:center;
+}
+.reel{
+  position:relative;border:1px solid var(--rule);border-radius:14px;overflow:hidden;
+  background:var(--ink-2);box-shadow:0 26px 56px -36px #000;
+}
+.reel video{display:block;width:100%;height:auto;background:var(--ink-2)}
+.reel__bar{
+  position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;
+  gap:1rem;padding:.6rem .85rem;
+  background:linear-gradient(180deg,rgba(14,18,17,0),rgba(14,18,17,.88));
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;color:var(--paper-2);
+}
+.reel__btn{
+  appearance:none;background:rgba(14,18,17,.7);border:1px solid var(--rule-2);color:var(--paper);
+  border-radius:5px;padding:.3rem .7rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;cursor:pointer;
+}
+.reel__btn:hover{border-color:var(--copper)}
+.power__facts{display:grid;gap:0 1.6rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+
+/* ==========================================================================
+   CH5 — 供应链地图
+   ========================================================================== */
+.mapgrid{
+  display:grid;gap:clamp(1.4rem,3.5vw,2.6rem);
+  grid-template-columns:minmax(0,392px) minmax(0,1fr);
+  align-items:start;
+}
+.mapgrid .panels{margin-top:0}
+.mapwrap{position:relative}
+.mapwrap svg{display:block;width:100%;height:auto}
+.mapnode{cursor:pointer}
+.mapnode__box{
+  fill:var(--ink-2);stroke:var(--rule-2);stroke-width:1.5;
+  transition:fill .25s ease,stroke .25s ease;
+}
+.mapnode:hover .mapnode__box{fill:var(--ink-3);stroke:var(--copper)}
+.mapnode.is-on .mapnode__box{fill:var(--ink-3);stroke:var(--copper);stroke-width:2}
+.mapnode__icon{fill:none;stroke:var(--paper-dim);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s ease}
+.mapnode:hover .mapnode__icon,.mapnode.is-on .mapnode__icon{stroke:var(--copper)}
+.mapnode__name{font-family:var(--serif);font-size:16px;fill:var(--paper);text-anchor:start}
+.mapnode__cap{font-family:var(--mono);font-size:12px;fill:var(--paper-dim);text-anchor:start;letter-spacing:.06em}
+.maproute{fill:none;stroke:var(--rule-2);stroke-width:1.5;stroke-dasharray:5 7;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+
+.panel{
+  margin-top:1.6rem;border:1px solid var(--rule);border-radius:12px;background:var(--ink-2);
+  padding-top:clamp(28px,4.4vw,56px);
+  padding-right:clamp(28px,4.4vw,56px);
+  padding-bottom:clamp(28px,4.4vw,56px);
+  padding-left:clamp(28px,4.4vw,56px);
+}
+.panel__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin-bottom:1rem}
+.panel__head h3{font-size:1.22rem}
+.panel__rows{display:grid;gap:0 clamp(1.2rem,3vw,2.2rem);grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.panel__rows .metric{border-top-color:var(--rule-2)}
+
+/* ==========================================================================
+   CH6 — 交割单
+   ========================================================================== */
+.slip{
+  border:1px solid var(--rule-2);border-radius:14px;background:var(--ink-2);overflow:hidden;
+  box-shadow:0 28px 60px -40px #000;
+}
+.slip__head{
+  display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:space-between;align-items:baseline;
+  padding:.85rem 1.2rem;border-bottom:1px dashed var(--rule-2);
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;color:var(--paper-dim);
+}
+.slip__body{padding:.3rem 1.2rem}
+.slip__row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:.6rem 1.2rem;align-items:baseline;
+  padding:1rem 0;border-bottom:1px solid var(--rule);
+}
+.slip__row:last-child{border-bottom:0}
+.slip__beat{font-family:var(--serif);font-size:1.08rem;color:var(--paper);white-space:nowrap}
+.slip__what{font-size:.86rem;color:var(--paper-dim);line-height:1.6}
+.slip__v{font-family:var(--mono);font-size:1.02rem;color:var(--copper);white-space:nowrap;letter-spacing:-.02em}
+.slip__foot{padding:.9rem 1.2rem;border-top:1px dashed var(--rule-2);font-size:.76rem;color:var(--paper-dim);line-height:1.7}
+
+.scale{
+  margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.4rem;
+}
+.scale__row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.6rem 1.2rem;align-items:baseline;
+  padding:.7rem 0;border-bottom:1px solid var(--rule);
+}
+.scale__new{font-family:var(--mono);font-size:.98rem;color:var(--paper)}
+.scale__op{font-family:var(--mono);font-size:.78rem;color:var(--copper);white-space:nowrap}
+.scale__old{font-size:.82rem;color:var(--paper-dim);text-align:right;line-height:1.55}
+
+footer{
+  border-top:1px solid var(--rule);padding-block:2.4rem 3.4rem;
+  font-size:.78rem;color:var(--paper-dim);line-height:1.8;
+}
+footer h3{font-size:.92rem;color:var(--paper-2);margin-bottom:.7rem;font-family:var(--sans);font-weight:600}
+.srcs{list-style:none;margin:0;padding:0;columns:2;column-gap:2.4rem}
+.srcs li{break-inside:avoid;padding:.28rem 0}
+
+/* ---------- 入场（每节不同手法，不做统一入场） ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.is-in{opacity:1;transform:none}
+.rv--wipe{transform:clip-path:inset(0 100% 0 0);opacity:1;transition:clip-path .9s cubic-bezier(.3,.9,.2,1)}
+.rv--wipe.is-in{transform:none;clip-path:inset(0 0 0 0)}
+.rv--scale{transform:scale(.96);opacity:0}
+.rv--scale.is-in{transform:none;opacity:1}
+
+@media (max-width:880px){
+  .stage,.power,.readout{grid-template-columns:minmax(0,1fr)}
+  .srcs{columns:1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .chain{grid-template-columns:1fr;gap:.1rem}
+  .chain__node{display:flex;align-items:center;gap:.8rem;text-align:left;padding:.45rem 0}
+  .chain__dot{margin:0}
+  .chain__link{width:1px;height:18px;margin-left:6px}
+  .chain__link::after{display:none}
+  .chain__txt{font-size:1rem}
+  .hero__mark{position:static;text-align:left;margin-top:1.4rem}
+  .scale__row{grid-template-columns:1fr;gap:.2rem}
+  .scale__old{text-align:left}
+  .slip__row{grid-template-columns:1fr auto;gap:.2rem .8rem}
+  .slip__what{grid-column:1/-1}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .rv{opacity:1;transform:none;clip-path:none}
+  .maproute{animation:none}
+}
+
+/* ==========================================================================
+   补充件
+   ========================================================================== */
+.scrub{display:flex;align-items:center;gap:.9rem;margin-top:.4rem}
+.scrub__k{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;color:var(--paper-dim);white-space:nowrap;flex:none}
+.scrub input[type=range]{flex:1;min-width:0;margin:.35rem 0}
+
+.readout__blocks{position:relative;min-width:0}
+.readout__block{display:none}
+.readout__block.is-on{display:block}
+.readout__metrics{align-self:start;min-width:0}
+
+.stage__panel{display:none}
+.stage__panel.is-on{display:block}
+
+.fact{border-top:1px solid var(--rule);padding-top:.7rem;margin-top:.7rem}
+.fact b{display:block;font-family:var(--mono);font-size:1.05rem;color:var(--paper);font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.fact span{display:block;font-size:.75rem;color:var(--paper-dim);line-height:1.55;margin-top:.2rem}
+.grid-metrics .fact{margin-top:0;padding-top:.85rem}
+.stage__facts .fact{margin-top:0;padding-top:.7rem}
+
+.pull{margin:2.8rem 0 0;border:0;padding:0;max-width:46em}
+.pull p:first-child{
+  font-family:var(--serif);font-size:clamp(1.02rem,2.4vw,1.2rem);
+  line-height:1.78;color:var(--paper);
+}
+.pull p:first-child::before{content:"\300C";color:var(--copper)}
+.pull p:first-child::after{content:"\300D";color:var(--copper)}
+.pull .src{margin-top:.7rem}
+
+.map__panel{display:none}
+.map__panel.is-on{display:block}
+
+.shelf{display:none}
+.shelf.is-on{display:block}
+.shelf__track--api{
+  background:linear-gradient(180deg,rgba(231,184,75,.12),rgba(231,184,75,.02)),
+             var(--ink-2);
+}
+#api-fill{
+  position:absolute;inset:0 auto 0 0;width:10%;
+  background:linear-gradient(180deg,rgba(231,184,75,.34),rgba(231,184,75,.10));
+  border-right:1px solid var(--amber);transition:width .12s linear;
+}
+.fit__row span:nth-of-type(1){flex:1}
+.fit__flag{margin-left:auto;font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;white-space:nowrap;flex:none}
+.fit__row.is-in .fit__flag{color:var(--live)}
+.fit__row.is-out .fit__flag{color:var(--paper-dim)}
+
+@media (max-width:640px){
+  .hero__mark{text-align:left}
+}
+
+@media (max-width:880px){
+  .mapgrid{grid-template-columns:minmax(0,1fr)}
+  .mapwrap{max-width:420px;margin-inline:auto}
+}
+@media (max-width:640px){
+  .ruler{margin-inline:16px}
+  .ruler__cap{font-size:.75rem}
+}
+
+
+/* cramped-padding 修复：.panel 原先无任何规则，内容紧贴边框/底色 */
+.panel{padding:10px}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><span class="sb-sep">/</span><span class="sb-date">2026-11-26</span><span class="sb-sep">/</span><span class="sb-beat">工具链与产业主权</span><span class="sb-sep">/</span><span class="sb-cnt">80 件 / 2026-11</span><span class="sb-sep">/</span><span class="sb-cnt sb-claims">8 条已验证断言</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<style id="showcase-rescue">/* 死规则救援：把被永久隐藏的内容放出来 *//* ---------- 入场（每节不同手法，不做统一入场） ---------- */ .rv{opacity:1!important;visibility:visible!important;transform:none!important}</style>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6"/><path d="M9 17h4"/></symbol>
+<symbol id="i-wafer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></symbol>
+<symbol id="i-dimm" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="5" rx="1"/><rect x="3" y="14" width="18" height="5" rx="1"/><path d="M6.5 9.5h1M6.5 16.5h1"/></symbol>
+<symbol id="i-rack" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 9h14M5 15h14"/><path d="M8 6h.01M8 12h.01M8 18h.01"/></symbol>
+<symbol id="i-ops" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01M12 7h4M12 17h4"/></symbol>
+<symbol id="i-pylon" viewBox="0 0 24 24"><path d="M12 3 7.4 21.5M12 3l4.6 18.5M7.4 21.5h9.2"/><path d="M9.6 8.5h4.8M8.6 13h6.8M7.6 17.5h8.8"/><path d="M3.6 8c2.4 1 5 1.6 8.4 1.6S18 9 20.4 8"/></symbol>
+</defs></svg>
+
+<noscript><style>.rv{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
+<a class="skip" href="#ledger">跳到台账正文</a>
+
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <h1 class="hero__title">算力粮草台账</h1>
+      <p class="hero__sub">谁在给 AI 供电片、供电、供许可</p>
+    </div>
+    <p class="hero__mark">NO. 2026-11-26<br>第 485 号</p>
+  </div>
+
+  <div class="wrap">
+    <div class="switch">
+      <button class="switch__btn" id="switch-btn" type="button" aria-pressed="false">
+        <span class="switch__plate">
+          <svg class="switch__lever" viewBox="0 0 52 52" aria-hidden="true">
+            <rect class="contact" x="38" y="33" width="9" height="14" rx="1.5"/>
+            <g class="lever"><path d="M13 40 H40"/></g>
+            <circle class="pivot" cx="13" cy="40" r="4.6"/>
+          </svg>
+        </span>
+        <span class="switch__label"><b>总闸</b><span id="switch-state">待上电</span></span>
+      </button>
+    </div>
+
+    <ol class="chain">
+      <li class="chain__node"><span class="chain__dot"></span><span class="chain__txt">一纸许可</span><span class="chain__sub">87.9 万块获批</span></li>
+      <li class="chain__link" aria-hidden="true"></li>
+      <li class="chain__node"><span class="chain__dot"></span><span class="chain__txt">一颗芯片</span><span class="chain__sub">国产市占预测 50%</span></li>
+      <li class="chain__link" aria-hidden="true"></li>
+      <li class="chain__node"><span class="chain__dot"></span><span class="chain__txt">一台机器</span><span class="chain__sub">216GB · 50 万卡</span></li>
+      <li class="chain__link" aria-hidden="true"></li>
+      <li class="chain__node"><span class="chain__dot"></span><span class="chain__txt">一度电</span><span class="chain__sub">100 座燃气电厂</span></li>
+    </ol>
+
+    <p class="hint">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14"/><path d="m6 13 6 6 6-6"/></svg>
+      拧下总闸，向下拉台账
+    </p>
+    <p class="hero__meta">素材：每日 AI 技术动态简报 2026-11-25 · 每日热点新闻简报 2026-11-25 · 每日股市简报 2026-11-25</p>
+  </div>
+</header>
+
+<main id="ledger">
+
+<!-- ============ 一纸许可 ============ -->
+<section class="chapter" id="ch-permit">
+  <div class="wrap">
+    <div class="chapter__head">
+      <h2>一纸许可</h2>
+      <span class="chapter__tag">2025-12 → 2031</span>
+    </div>
+    <p class="lede rv">芯片到机房之前，先要有一张纸。拖时间轴，看这卷粮草怎么一份一份批下来。</p>
+
+    <div class="ruler rv rv--wipe" id="ruler">
+      <div class="ruler__track"></div>
+      <div class="ruler__span" style="left:33.33%;width:33.33%"></div>
+      <div class="ruler__spanlabel" style="left:50%">2027-2029 内存长约锁定</div>
+      <button class="ruler__mark" type="button" data-pos="0" style="left:0%"><span class="ruler__tick"></span><span class="ruler__cap">2025-12</span></button>
+      <button class="ruler__mark" type="button" data-pos="5" style="left:6.94%"><span class="ruler__tick"></span><span class="ruler__cap">2026-05</span></button>
+      <button class="ruler__mark" type="button" data-pos="12" style="left:16.67%"><span class="ruler__tick"></span><span class="ruler__cap">2026</span></button>
+      <button class="ruler__mark" type="button" data-pos="24" style="left:33.33%"><span class="ruler__tick"></span><span class="ruler__cap">2027-2029</span></button>
+      <button class="ruler__mark ruler__mark--year" type="button" data-pos="36" style="left:50%"><span class="ruler__tick"></span><span class="ruler__cap">2028</span></button>
+      <button class="ruler__mark" type="button" data-pos="72" style="left:100%"><span class="ruler__tick"></span><span class="ruler__cap">2031</span></button>
+    </div>
+
+    <div class="scrub rv">
+      <span class="scrub__k">拖动</span>
+      <input type="range" id="tl-range" min="0" max="72" step="1" value="0" aria-label="拖动时间轴，查看各时点的供给状态">
+    </div>
+
+    <div class="readout rv">
+      <div class="readout__blocks">
+        <div class="readout__block is-on">
+          <p class="readout__date">2025-12</p>
+          <p class="readout__what">许可窗口打开</p>
+          <p class="readout__body">美国企业开始排队申请向中国出售 AI 芯片。2025 年 12 月至 2026 年 5 月，累计申请 340 万枚。</p>
+          <p class="readout__foot">每日热点新闻简报 2026-11-25 · VOA 中文 11-20</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2026-05</p>
+          <p class="readout__what">累计获批 87.9 万块</p>
+          <p class="readout__body">340 万枚申请里，超 87.9 万枚拿到美国商务部 BIS 批准，其中含涉军企业。逐案放行、单案算力封顶在 1200 万 TPP。</p>
+          <p class="readout__foot">每日热点新闻简报 2026-11-25 · VOA 中文 11-20</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2026</p>
+          <p class="readout__what">国产 AI 芯片市占首破 50%</p>
+          <p class="readout__body">Bernstein Research 预测，2026 年以华为昇腾为首的国产 AI 芯片市占率有望首次超过 50%。</p>
+          <p class="readout__foot">每日热点新闻简报 2026-11-25 · 证券之星 11-24</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2027-2029</p>
+          <p class="readout__what">内存长约锁定</p>
+          <p class="readout__body">三星 2027 至 2029 年内存产能大部分已通过合同锁定，领先厂商目前仅能满足约 60% 至 70% 的需求。</p>
+          <p class="readout__foot">每日 AI 技术动态简报 2026-11-25 · 华尔街见闻 11-25</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2028</p>
+          <p class="readout__what">本土产量覆盖国内需求</p>
+          <p class="readout__body">到 2028 年中国本土 AI 芯片产量即可覆盖国内需求。供给的瓶颈从「能不能造」挪到「有没有内存、接不接得上电」。</p>
+          <p class="readout__foot">每日热点新闻简报 2026-11-25 · 证券之星 11-24</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2031</p>
+          <p class="readout__what">长约延展请求</p>
+          <p class="readout__body">部分客户寻求把长约延至 2031 年。内存的账期比芯片的路线图还长。</p>
+          <p class="readout__foot">每日 AI 技术动态简报 2026-11-25 · 华尔街见闻 11-25</p>
+        </div>
+      </div>
+
+      <div class="readout__metrics">
+        <div class="metric">
+          <span class="metric-value">87.9 万块</span>
+          <span class="metric-label">美国对华 AI 芯片许可批准量（截至 2026-05，11-19 众议院外委会披露）</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">五国</span>
+          <span class="metric-label">纳入先进半导体出口许可范围的国家数（马来西亚、新加坡、印尼、泰国、巴西）</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">1200 万 TPP</span>
+          <span class="metric-label">BIS 逐案许可算力门槛（1200 万 TPP 聚合算力）</span>
+        </div>
+        <p class="src" style="margin-top:.9rem">许可口径：11-19 众议院外委会披露（见既有标签），11-25 热点简报转引 VOA 中文 11-20。</p>
+      </div>
+    </div>
+
+    <div class="quota rv">
+      <div class="quota__bar">
+        <span class="quota__seg quota__seg--ask"></span>
+        <span class="quota__seg quota__seg--ok"></span>
+      </div>
+      <div class="quota__legend">
+        <span><i style="background:#252E2B"></i>申请量 340 万枚（2025-12 至 2026-05）</span>
+        <span><i style="background:#D97B3C"></i>获批量 87.9 万块</span>
+        <span>获批率 25.9%（本篇换算：87.9 万块 ÷ 340 万枚）</span>
+      </div>
+      <p class="quota__note">换算值由两个素材数字相除得到，素材本身未给出该比率。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 一颗芯片 ============ -->
+<section class="chapter" id="ch-chip">
+  <div class="wrap">
+    <div class="chapter__head">
+      <h2>一颗芯片</h2>
+      <span class="chapter__tag">六种供电方式</span>
+    </div>
+    <p class="lede rv">同一条链，六种给法。选一款，看它站在链条哪一环。</p>
+
+    <div class="tabs rv" role="tablist" aria-label="芯片供应商">
+      <button class="tab" type="button" role="tab" aria-selected="true" data-vendor="nvidia">英伟达</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="ascend">华为昇腾</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="v900">平头哥真武 V900</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="tpu">谷歌 TPU</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="decart">Decart 优化栈</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="ternary">三值本地模型</button>
+    </div>
+
+    <div class="stage">
+      <div class="stage__art">
+        <div class="stage__panel is-on" data-vendor="nvidia"><svg viewBox="0 0 520 320" role="img" aria-label="英伟达芯片示意：中央芯粒与两侧高带宽内存" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="92" width="460" height="190" rx="12" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><rect x="200" y="130" width="120" height="120" rx="4" fill="#1B2422" stroke="#D97B3C" stroke-width="1.4"/><rect x="222" y="152" width="76" height="76" rx="2" fill="none" stroke="#D97B3C" stroke-width="1" opacity="0.4"/><rect x="60" y="130" width="30" height="38" rx="2" fill="#232C29" stroke="#D97B3C" stroke-width="1.1"/><rect x="60" y="198" width="30" height="38" rx="2" fill="#232C29" stroke="#D97B3C" stroke-width="1.1"/><rect x="430" y="130" width="30" height="38" rx="2" fill="#232C29" stroke="#D97B3C" stroke-width="1.1"/><rect x="430" y="198" width="30" height="38" rx="2" fill="#232C29" stroke="#D97B3C" stroke-width="1.1"/><path d="M200 149 H90" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M320 149 H430" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M200 217 H90" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M320 217 H430" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><text x="30" y="66" font-family="ui-monospace,Menlo,monospace" font-size="12.5" letter-spacing="2" fill="#D97B3C">逐案许可 · HBM</text><text x="490" y="306" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#A9A395">英伟达</text><rect x="34" y="296" width="10" height="10" rx="2" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><text x="50" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">封装基板</text><rect x="116.0" y="296" width="10" height="10" rx="2" fill="#1B2422" stroke="#D97B3C" stroke-width="1.4"/><text x="132.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">计算芯粒</text><rect x="198.0" y="296" width="10" height="10" rx="2" fill="#232C29" stroke="#D97B3C" stroke-width="1.1"/><text x="214.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">HBM 堆栈</text><path d="M284.6 301 H294.6" stroke="#3C4846" stroke-width="1.8" fill="none"/><text x="300.6" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">互连走线</text></svg></div>
+        <div class="stage__panel" data-vendor="ascend"><svg viewBox="0 0 520 320" role="img" aria-label="华为昇腾芯片示意：芯粒与两侧内存" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="92" width="460" height="190" rx="12" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><rect x="196" y="126" width="128" height="128" rx="4" fill="#1B2422" stroke="#63D2A6" stroke-width="1.4"/><rect x="218" y="148" width="84" height="84" rx="2" fill="none" stroke="#63D2A6" stroke-width="1" opacity="0.4"/><rect x="66" y="140" width="30" height="44" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><rect x="66" y="196" width="30" height="44" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><rect x="424" y="140" width="30" height="44" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><rect x="424" y="196" width="30" height="44" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><path d="M196 162 H96" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M324 162 H424" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M196 218 H96" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M324 218 H424" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><text x="30" y="66" font-family="ui-monospace,Menlo,monospace" font-size="12.5" letter-spacing="2" fill="#D97B3C">国产主力 · 预测市占 50%</text><text x="490" y="306" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#A9A395">华为昇腾</text><rect x="34" y="296" width="10" height="10" rx="2" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><text x="50" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">封装基板</text><rect x="116.0" y="296" width="10" height="10" rx="2" fill="#1B2422" stroke="#63D2A6" stroke-width="1.4"/><text x="132.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">计算芯粒</text><rect x="198.0" y="296" width="10" height="10" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><text x="214.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">内存堆栈</text><path d="M280.0 301 H290.0" stroke="#3C4846" stroke-width="1.8" fill="none"/><text x="296.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">互连走线</text></svg></div>
+        <div class="stage__panel" data-vendor="v900"><svg viewBox="0 0 520 320" role="img" aria-label="平头哥真武 V900 芯片示意：大芯粒与单侧内存" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="92" width="460" height="190" rx="12" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><rect x="186" y="116" width="144" height="144" rx="4" fill="#1B2422" stroke="#E7B84B" stroke-width="1.4"/><rect x="210" y="140" width="96" height="96" rx="2" fill="none" stroke="#E7B84B" stroke-width="1" opacity="0.4"/><rect x="58" y="132" width="30" height="54" rx="2" fill="#232C29" stroke="#E7B84B" stroke-width="1.1"/><rect x="58" y="198" width="30" height="54" rx="2" fill="#232C29" stroke="#E7B84B" stroke-width="1.1"/><rect x="428" y="164" width="30" height="54" rx="2" fill="#232C29" stroke="#E7B84B" stroke-width="1.1"/><path d="M186 159 H88" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M186 225 H88" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M330 191 H428" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><text x="30" y="66" font-family="ui-monospace,Menlo,monospace" font-size="12.5" letter-spacing="2" fill="#D97B3C">自研自产 · 单卡 216GB</text><text x="490" y="306" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#A9A395">平头哥真武 V900</text><rect x="34" y="296" width="10" height="10" rx="2" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><text x="50" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">封装基板</text><rect x="116.0" y="296" width="10" height="10" rx="2" fill="#1B2422" stroke="#E7B84B" stroke-width="1.4"/><text x="132.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">计算芯粒</text><rect x="198.0" y="296" width="10" height="10" rx="2" fill="#232C29" stroke="#E7B84B" stroke-width="1.1"/><text x="214.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">内存堆栈</text><path d="M280.0 301 H290.0" stroke="#3C4846" stroke-width="1.8" fill="none"/><text x="296.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">互连走线</text></svg></div>
+        <div class="stage__panel" data-vendor="tpu"><svg viewBox="0 0 520 320" role="img" aria-label="谷歌 TPU 示意：芯粒、内存与卫星小芯粒" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="92" width="460" height="190" rx="12" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><rect x="210" y="140" width="100" height="100" rx="4" fill="#1B2422" stroke="#63D2A6" stroke-width="1.4"/><rect x="232" y="162" width="56" height="56" rx="2" fill="none" stroke="#63D2A6" stroke-width="1" opacity="0.4"/><rect x="66" y="130" width="30" height="36" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><rect x="66" y="210" width="30" height="36" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><rect x="424" y="130" width="30" height="36" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><rect x="424" y="210" width="30" height="36" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><rect x="52" y="104" width="28" height="28" rx="3" fill="#1B2422" stroke="#63D2A6" stroke-width="1.1" opacity="0.85"/><rect x="440" y="242" width="28" height="28" rx="3" fill="#1B2422" stroke="#63D2A6" stroke-width="1.1" opacity="0.85"/><path d="M210 148 H96" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M310 148 H424" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M210 228 H96" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><path d="M310 228 H424" stroke="#3C4846" stroke-width="1" fill="none" opacity="0.75"/><text x="30" y="66" font-family="ui-monospace,Menlo,monospace" font-size="12.5" letter-spacing="2" fill="#D97B3C">自研闭环 · TPU 8tx / 8i Max</text><text x="490" y="306" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#A9A395">谷歌 TPU</text><rect x="34" y="296" width="10" height="10" rx="2" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><text x="50" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">封装基板</text><rect x="116.0" y="296" width="10" height="10" rx="2" fill="#1B2422" stroke="#63D2A6" stroke-width="1.4"/><text x="132.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">计算芯粒</text><rect x="198.0" y="296" width="10" height="10" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><text x="214.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">内存堆栈</text><rect x="281.0" y="297" width="8" height="8" rx="2" fill="#1B2422" stroke="#63D2A6" stroke-width="1.1" opacity="0.85"/><text x="296.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">卫星小芯粒</text></svg></div>
+        <div class="stage__panel" data-vendor="decart"><svg viewBox="0 0 520 320" role="img" aria-label="Decart 优化栈示意：叠在别人芯片上的软件层" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="92" width="460" height="190" rx="12" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><rect x="204.0" y="134.0" width="112.0" height="112.0" rx="4" fill="#1B2422" stroke="#5A6664" stroke-width="1.4" stroke-dasharray="5 4"/><rect x="222.5" y="141.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="243.9" y="141.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="265.4" y="141.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="286.8" y="141.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="211.8" y="152.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="222.5" y="152.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="233.2" y="152.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="243.9" y="152.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="254.6" y="152.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="265.4" y="152.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="276.1" y="152.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="286.8" y="152.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="297.5" y="152.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="211.8" y="163.2" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="222.5" y="163.2" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="233.2" y="163.2" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="243.9" y="163.2" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="254.6" y="163.2" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="265.4" y="163.2" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="276.1" y="163.2" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="286.8" y="163.2" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="297.5" y="163.2" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="211.8" y="173.9" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="233.2" y="173.9" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="254.6" y="173.9" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="276.1" y="173.9" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="297.5" y="173.9" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="211.8" y="184.6" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="222.5" y="184.6" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="233.2" y="184.6" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="243.9" y="184.6" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="254.6" y="184.6" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="265.4" y="184.6" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="276.1" y="184.6" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="286.8" y="184.6" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="297.5" y="184.6" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="211.8" y="195.4" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="222.5" y="195.4" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="233.2" y="195.4" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="243.9" y="195.4" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="254.6" y="195.4" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="265.4" y="195.4" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="276.1" y="195.4" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="286.8" y="195.4" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="297.5" y="195.4" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="222.5" y="206.1" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="243.9" y="206.1" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="265.4" y="206.1" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="286.8" y="206.1" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="211.8" y="216.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="222.5" y="216.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="233.2" y="216.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="243.9" y="216.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="254.6" y="216.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="265.4" y="216.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="276.1" y="216.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="286.8" y="216.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="297.5" y="216.8" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="211.8" y="227.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="222.5" y="227.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="233.2" y="227.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="243.9" y="227.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="254.6" y="227.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="265.4" y="227.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="276.1" y="227.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="286.8" y="227.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="297.5" y="227.5" width="7.5" height="7.5" rx="0.8" fill="#5A6664" opacity="0.26"/><rect x="176" y="126" width="168" height="130" rx="6" fill="#E7B84B" fill-opacity="0.18" stroke="#E7B84B" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M192 140 H328" stroke="#E7B84B" stroke-width="1.6" opacity="0.75"/><path d="M192 152 H328" stroke="#E7B84B" stroke-width="1.6" opacity="0.75"/><path d="M192 164 H328" stroke="#E7B84B" stroke-width="1.6" opacity="0.75"/><path d="M192 176 H328" stroke="#E7B84B" stroke-width="1.6" opacity="0.75"/><path d="M192 188 H328" stroke="#E7B84B" stroke-width="1.6" opacity="0.75"/><path d="M214 258 v14 M214 272 l-6 -7 M214 272 l6 -7" stroke="#E7B84B" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M260 258 v14 M260 272 l-6 -7 M260 272 l6 -7" stroke="#E7B84B" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M306 258 v14 M306 272 l-6 -7 M306 272 l6 -7" stroke="#E7B84B" stroke-width="1.6" fill="none" stroke-linecap="round"/><text x="260" y="196" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="2" fill="#E7B84B">OPTIMIZATION</text><text x="30" y="66" font-family="ui-monospace,Menlo,monospace" font-size="12.5" letter-spacing="2" fill="#D97B3C">软件层 · 不造芯片</text><text x="490" y="306" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#A9A395">Decart 优化栈</text><rect x="34" y="296" width="10" height="10" rx="2" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><text x="50" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">封装基板</text><rect x="116.0" y="296" width="10" height="10" rx="2" fill="#151A19" stroke="#5A6664" stroke-width="1.2" stroke-dasharray="3 2"/><text x="132.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">他人芯片</text><rect x="198.0" y="296" width="10" height="10" rx="2" fill="#E7B84B" fill-opacity="0.18" stroke="#E7B84B" stroke-width="1.2" stroke-dasharray="3 2"/><text x="214.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">优化栈层</text><path d="M285.0 296 V305 M282.0 302 L285.0 305 L288.0 302" stroke="#E7B84B" stroke-width="1.4" fill="none"/><text x="296.0" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">输出箭头</text></svg></div>
+        <div class="stage__panel" data-vendor="ternary"><svg viewBox="0 0 520 320" role="img" aria-label="三值本地模型示意：笔记本里的 27B 三值模型" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="92" width="460" height="190" rx="12" fill="#151A19" stroke="#2C3533" stroke-width="1.2"/><path d="M184 118 H336 L344 226 H176 Z" fill="#1B2422" stroke="#63D2A6" stroke-width="1.4"/><rect x="248" y="158" width="24" height="24" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.2"/><rect x="256.0" y="160.0" width="5" height="5" fill="#63D2A6" opacity="0.8"/><rect x="250.0" y="166.0" width="5" height="5" fill="#63D2A6" opacity="0.8"/><rect x="262.0" y="166.0" width="5" height="5" fill="#63D2A6" opacity="0.8"/><rect x="256.0" y="172.0" width="5" height="5" fill="#63D2A6" opacity="0.8"/><rect x="231" y="194" width="20" height="16" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1" opacity="0.9"/><text x="241" y="206" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#A9A395">-1</text><rect x="255" y="194" width="20" height="16" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1" opacity="0.9"/><text x="265" y="206" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#A9A395">0</text><rect x="279" y="194" width="20" height="16" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1" opacity="0.9"/><text x="289" y="206" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#A9A395">+1</text><rect x="166" y="230" width="188" height="12" rx="3" fill="#232C29" stroke="#63D2A6" stroke-width="1.2"/><text x="260" y="222" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1" fill="#63D2A6">27B  →  5.9GB</text><text x="30" y="66" font-family="ui-monospace,Menlo,monospace" font-size="12.5" letter-spacing="2" fill="#D97B3C">三值权重 · 笔记本级</text><text x="490" y="306" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#A9A395">本地模型</text><rect x="34" y="296" width="10" height="10" rx="2" fill="#1B2422" stroke="#63D2A6" stroke-width="1.2"/><text x="50" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">笔记本机身</text><rect x="127.5" y="296" width="10" height="10" rx="2" fill="#232C29" stroke="#63D2A6" stroke-width="1.1"/><text x="143.5" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">三值权重</text><rect x="210.5" y="299" width="8" height="4" rx="1" fill="#63D2A6" opacity="0.8"/><text x="225.5" y="306" font-family="ui-monospace,Menlo,monospace" font-size="11.5" fill="#A9A395">取值 -1 0 +1</text></svg></div>
+      </div>
+
+      <div class="stage__body">
+        <div class="stage__panel is-on" data-vendor="nvidia">
+          <h3>英伟达</h3>
+          <p class="stage__line">最贵的一格，靠一张张许可放行。逐案审批、单案算力封顶，出口这条路随时可能被掐。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>155.38 美元</b><span>11-24 收盘价，总市值回落至约 3.74 万亿美元（新浪财经 11-25）</span></div>
+            <div class="fact"><b>-5.86%</b><span>11-24 收盘跌幅，前一交易日曾飙升逾 32%（新浪财经 11-25）</span></div>
+            <div class="fact"><b>340 万枚</b><span>2025-12 至 2026-05 对华申请总量（VOA 中文 11-20）</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="ascend">
+          <h3>华为昇腾</h3>
+          <p class="stage__line"> Bernstein 的预测把节奏定了下来：2026 年国产 AI 芯片市占率有望首次超过 50%。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>50%</b><span>2026 年国产 AI 芯片市占率预测首次超过（Bernstein Research · 证券之星 11-24）</span></div>
+            <div class="fact"><b>2028</b><span>中国本土 AI 芯片产量覆盖国内需求的时点（Bernstein Research · 证券之星 11-24）</span></div>
+            <div class="fact"><b>华为</b><span>预测里点名的国产主力（证券之星 11-24）</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="v900">
+          <h3>平头哥真武 V900</h3>
+          <p class="stage__line">自研自产，出货口径已经跑起来；单卡 216GB 显存，把「一颗芯片能装多大模型」推到新一档。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>3 倍</b><span>算力相对前代倍数</span></div>
+            <div class="fact"><b>216GB</b><span>单卡显存容量</span></div>
+            <div class="fact"><b>56 万颗</b><span>自研 AI 芯片累计出货量（11-13 报道口径）</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="tpu">
+          <h3>谷歌 TPU</h3>
+          <p class="stage__line">11-9 推出两款自研 AI 芯片 TPU 8tx 与 TPU 8i Max。不走对华许可这条线，但算力收回自家云里。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>2 款</b><span>11-9 推出的自研 AI 芯片：TPU 8tx 与 TPU 8i Max（经济日报-国际经济网转上海证券报 11-25 07:44）</span></div>
+            <div class="fact"><b>-1%+</b><span>谷歌 11-24 收盘跌幅（新浪财经 11-25）</span></div>
+            <div class="fact"><b>自研</b><span>不依赖逐案许可的另一条路</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="decart">
+          <h3>Decart 优化栈</h3>
+          <p class="stage__line">亚马逊 75 亿美元收购 Decart 的优化栈。CNBC 称其为「反向收购招聘」——它不造芯片，只在别人的芯片上榨性能。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>75 亿美元</b><span>亚马逊收购 Decart Optimization Stack 的对价（AI News 11-25 / 金十数据 11-24）</span></div>
+            <div class="fact"><b>非英伟达</b><span>这块栈的目标平台（AI News 11-25）</span></div>
+            <div class="fact"><b>竞购</b><span>Anthropic 与英伟达据报也曾竞购（AI News 11-25）</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="ternary">
+          <h3>三值本地模型</h3>
+          <p class="stage__line">把权重砍到 -1、0、+1，模型就小到可以躲进笔记本——这一格不需要许可，也不需要电网。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>5.9GB</b><span>27B 三值模型压缩后的体积（AI 技术进展早报 / AIbase 11-25）</span></div>
+            <div class="fact"><b>262K</b><span>Ternary Bonsai 2.5 上下文长度（AI 技术进展早报 / AIbase 11-25）</span></div>
+            <div class="fact"><b>64GB</b><span>能装下 224B 混元 Hy4 flash 的 Mac mini 内存（AI 技术进展早报 / AIbase 11-25）</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-metrics rv" style="margin-top:2.4rem">
+      <div class="metric">
+        <span class="metric-value">3 倍</span>
+        <span class="metric-label">平头哥真武 V900 算力相对前代倍数（3 倍口径）</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value">216GB</span>
+        <span class="metric-label">平头哥真武 V900 单卡显存容量（216GB 口径）</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value">56 万颗</span>
+        <span class="metric-label">平头哥自研AI芯片累计出货量（11-13报道口径）</span>
+      </div>
+    </div>
+
+    <blockquote class="pull rv">
+      <p>Bernstein Research 预测 2026 年以华为昇腾为首的国产 AI 芯片市占率有望首次超过 50%，到 2028 年中国本土 AI 芯片产量即可覆盖国内需求。</p>
+      <p class="src">每日热点新闻简报 2026-11-25 · 证券之星 11-24</p>
+    </blockquote>
+
+    <div class="ticker rv">
+      <span class="ticker__tag">11-24 收盘 · 粮草一起回吐</span>
+      <span class="tick">费城半导体指数 <b>-7.88%</b></span>
+      <span class="tick">美光科技 <b>-10.97%</b></span>
+      <span class="tick">AMD <b>-8.86%</b></span>
+      <span class="tick">Lumentum <b>超 -10%</b></span>
+      <span class="tick">台积电 <b>近 -4%</b></span>
+      <span class="tick">A股华虹宏力 <b>跌超 10%</b></span>
+      <span class="tick">港股天数智芯 <b>跌超 14%</b></span>
+      <p class="src" style="flex-basis:100%">每日股市简报 2026-11-25 · 美股 11-24 收盘、A 股与港股 11-25 午盘口径</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 一台机器 ============ -->
+<section class="chapter" id="ch-machine">
+  <div class="wrap">
+    <div class="chapter__head">
+      <h2>一台机器</h2>
+      <span class="chapter__tag">显存 / Token</span>
+    </div>
+    <p class="lede rv">同一份活，可以自己买断，也可以按量付。拨滑杆，看你的显存装得下谁——以及装不下时的代价。</p>
+
+    <div class="mode rv" role="group" aria-label="预算类型">
+      <button type="button" data-mode="local" aria-pressed="true">本地：占显存</button>
+      <button type="button" data-mode="api" aria-pressed="false">云端：按 Token</button>
+    </div>
+
+    <div class="scrub rv">
+      <span class="scrub__k">拖动</span>
+      <input type="range" id="vram-range" data-mode="local" min="0" max="1000" step="1" value="360" aria-label="调节显存或 Token 预算">
+    </div>
+
+    <div class="vram-head rv">
+      <span class="vram-head__now" id="vram-now">24 GB</span>
+      <span class="vram-head__q" id="vram-question">你的显存能装下谁？</span>
+    </div>
+
+    <div class="shelf is-on" id="shelf-local">
+      <div class="shelf__track">
+        <div class="shelf__fill" id="shelf-fill"></div>
+        <div class="shelf__cursor" id="shelf-cursor"></div>
+        <span class="shelf__mark" id="mark-ternary">5.9GB</span>
+        <span class="shelf__mark" id="mark-hy4">64GB</span>
+        <span class="shelf__mark" id="mark-v900">216GB</span>
+      </div>
+      <div class="fit">
+        <div class="fit__row is-in" data-gb="5.9"><b>5.9GB</b><span>Ternary Bonsai 2.5 · 27B 三值权重 · 262K 上下文</span><span class="fit__flag">装得下</span></div>
+        <div class="fit__row is-in" data-gb="64"><b>64GB</b><span>混元 Hy4 flash GGUF · 224B 模型塞进 64GB Mac mini</span><span class="fit__flag">装得下</span></div>
+        <div class="fit__row is-out" data-gb="216"><b>216GB</b><span>平头哥真武 V900 · 单卡 216GB 显存</span><span class="fit__flag">装不下</span></div>
+      </div>
+      <p class="src" style="margin-top:1rem">同一块显存能同时驻留 Ternary Bonsai 2.5（27B → 5.9GB）：<b id="copies" class="num" style="color:#63D2A6">4 份</b>。份数为本篇换算（显存 ÷ 5.9GB 向下取整）。</p>
+    </div>
+
+    <div class="shelf" id="shelf-api">
+      <div class="shelf__track shelf__track--api">
+        <div class="shelf__fill" id="api-fill"></div>
+      </div>
+      <p class="stage__line" id="token-money" style="margin-top:1rem"></p>
+    </div>
+
+    <div class="cost rv">
+      <span class="cost__k" id="cost-k">本地代价</span>
+      <span class="cost__v" id="cost-v"></span>
+    </div>
+
+    <div class="grid-metrics rv" style="margin-top:2.4rem">
+      <div class="metric">
+        <span class="metric-value">50 万卡</span>
+        <span class="metric-label">阿里云 AI 超节点单集群最大扩展卡数（50 万卡口径）</span>
+      </div>
+      <div class="fact">
+        <b>64GB</b>
+        <span>混元 Hy4 flash 的 GGUF 量化权重，让 224B 模型能塞进一台 Mac mini（AI 技术进展早报 / AIbase 11-25）</span>
+      </div>
+      <div class="fact">
+        <b>100 万 Token</b>
+        <span>百度文心 5.5 Flash Preview 的上下文窗口，Apache 2.0 开源（SegmentFault / AIbase 11-25）</span>
+      </div>
+    </div>
+
+    <blockquote class="pull rv">
+      <p>PrismML Ternary Bonsai 2.5 以 -1、0、+1 三值权重把 27B 模型压到 5.9GB、支持 262K 上下文，可在笔记本与单张 GPU 运行；腾讯混元同步开源 Hy4 flash 的 GGUF 量化权重，224B 模型可塞进 64GB Mac mini。</p>
+      <p class="src">每日 AI 技术动态简报 2026-11-25 · AI 技术进展早报 / AIbase 11-25</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ 一度电 ============ -->
+<section class="chapter" id="ch-power">
+  <div class="wrap">
+    <div class="chapter__head">
+      <h2>一度电</h2>
+      <span class="chapter__tag">空间关系</span>
+    </div>
+    <p class="lede rv">链条最后一环不在采购单上。芯片躺在地板上，机房在楼里，楼在电网边上。</p>
+
+    <div class="power rv rv--scale">
+      <div class="reel">
+        <video id="reel-video" autoplay muted playsinline loop poster="data:image/jpeg;base64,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" aria-label="芯片、机柜、数据中心与电网的空间关系渲染片段"><source src="data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAlREU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEuTbuMU6uEHFO7a1Osggko7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDJXQYxMYXZmNjEuNy4xMDJEiYhAn0AAAAAAABZUrmvTrgEAAAAAAABK14EBc8WI8TN2XStGyZ2cgQAitZyDdW5kiIEAhoVWX1ZQOYOBASPjg4QE95DV4JuwggHguoIBaFWwkFW6gQFVsYEBVbuBAVW5gQESVMNnQKFzc+ljwIBnyJRFo4RGSUxFRIeKPHVudGl0bGVkPmfInUWjhERBVEVEh5MyMDI2LzExLzI2IDAwOjM2OjM0Z8iQRaOFU0NFTkVEh4VTY2VuZWfImUWjh0VOQ09ERVJEh4xMYXZmNjEuNy4xMDJzc7JjwItjxYjxM3ZdK0bJnWfIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDIuMDAwMDAwMDAwAB9DtnVHTeeBAKNCM4EAAICCSYNCQB3wFnYEOCQcGB4QANBh9jwX/Fv/689cZvE2n9X709wvx9FXtHeAAAAAAR0Yn4MSAdUSpR0p2foMhei+7XyQy2TgOOxuVW5nhy4DAFiObMXtL1q4SeoZPhesAS5krQcQFm3t8rAyYtxkHdM4gQVl6+87BQv9ONydr1+rXoIUH9bLy2VesCxQvX6cYuGJlN+GTKACHCMMAPdYXmrVCDIPNoEOqQv9ZZJfk4gQnNAD3ejetQ9oAo+WnOc9gHmWGV2J1jmUVGOJ1fc1abGXRrVXy37hrQuvcSja3Ki5Nug5qIBHMkxEuRL7bTtaiezm2ZeiBow3jpgpgDdG/Sy8xkDw8XAAAAJ7gAejegA6EYAAAW4C/cLkAAAAAAACyYFipUAABdMAAAAGPhtCmyn2Q6y6cvC0j49PHV+zg6qEq1qIoQ0g2w9rqNxTFgAYn4MRYP3EA7l5FPt/qMZAgt0IMhSoX1wJ09yfQDEwGzzfG4Ev29fpyX+8DJla9z2i1DntB6HgvFARawv9WAcCAiLBf4esum/oicFhVRQgoB0/KdPdMpZUCAWb/yBNoPU/W94fEBFBvDaTb8L+86n8L/TtUa1BR9f/8asn7LXvkVQfa6ikd9iT09ciVD+Mk217sgMgeSi5dEAR8ABxKYkA+ztqgAAK2sAAAAAAAACawtSguaD1eua0TZ1oEPYVLCeropDnBGs6lt0XUj694qCJ1AYOgENJwKZ7lKAszCABZ6oAo6OBAFMAhgBAkpwASgEAA4An0X6OGAAAAAAABGwn9YBsLArtmKOfgQCnAIYAQJKcAEhhAAGAIAAAAAAABGwn9YBsLArtmKOfgQD6AIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmKOfgQFNAIYAQJKcAEbBAAGAIAAAAAAABGwn9YBsLArtmKOfgQGhAIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmKOfgQH0AIYAQJKcAEhhAAGAIAAAAAAABGwn9YBsLArtmKOfgQJHAIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmKOfgQKbAIYAQJKcAEShAAGAIAAAAAAABGwn9YBsLArtmKOfgQLuAIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmKOfgQNBAIYAwJKcAEShAAGAIAAAAAAABGwn9YBsLArtmKOfgQOVAIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmKOfgQPoAIYAQJKcAEbBAAGAIAAAAAAABGwn9YBsLArtmKOfgQQ7AIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmKOfgQSPAIYAQJKcAEhhAAGAIAAAAAAABGwn9YBsLArtmKOfgQTiAIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmKOfgQU1AIYAQJKcAEShAAGAIAAAAAAABGwn9YBsLArtmKOfgQWJAIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmKNCM4EF3ICCSYNCQB3wFnYEOCQcGB4QANBh9jwX/Fv/689cZvE2n9X709wvx9FXtHeAAAAAAR0Yn4MSAdUSpR0p2foMhei+7XyQy2TgOOxuVW5nhy4DAFiObMXtL1q4SeoZPhesAS5krQcQFm3t8rAyYtxkHdM4gQVl6+87BQv9ONydr1+rXoIUH9bLy2VesCxQvX6cYuGJlN+GTKACHCMMAPdYXmrVCDIPNoEOqQv9ZZJfk4gQnNAD3ejetQ9oAo+WnOc9gHmWGV2J1jmUVGOJ1fc1abGXRrVXy37hrQuvcSja3Ki5Nug5qIBHMkxEuRL7bTtaiezm2ZeiBow3jpgpgDdG/Sy8xkDw8XAAAAJ7gAejegA6EYAAAW4C/cLkAAAAAAACyYFipUAABdMAAAAGPhtCmyn2Q6y6cvC0j49PHV+zg6qEq1qIoQ0g2w9rqNxTFgAYn4MRYP3EA7l5FPt/qMZAgt0IMhSoX1wJ09yfQDEwGzzfG4Ev29fpyX+8DJla9z2i1DntB6HgvFARawv9WAcCAiLBf4esum/oicFhVRQgoB0/KdPdMpZUCAWb/yBNoPU/W94fEBFBvDaTb8L+86n8L/TtUa1BR9f/8asn7LXvkVQfa6ikd9iT09ciVD+Mk217sgMgeSi5dEAR8ABxKYkA+ztqgAAK2sAAAAAAAACawtSguaD1eua0TZ1oEPYVLCeropDnBGs6lt0XUj694qCJ1AYOgENJwKZ7lKAszCABZ6oAo6OBBi8AhgBAkpwASgEAA4An0X6OGAAAAAAABGwn9YBsLArtmKOfgQaDAIYAQJKcAEbBAAGAIAAAAAAABGwn9YBsLArtmKOfgQbWAIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmKOfgQcpAIYAQJKcAEhhAAGAIAAAAAAABGwn9YBsLArtmKOfgQd9AIYAQJKcAEoBAAGAIAAAAAAABGwn9YBsLArtmBxTu2uku4+zgQC3iveBAfGCAdXwgQO7kbOCBdy3i/eBAfGCAdXwggRu" type="video/webm"></video>
+        <div class="reel__bar">
+          <span>芯片 → 机柜 → 数据中心 → 电网</span>
+          <button class="reel__btn" id="reel-btn" type="button">暂停</button>
+        </div>
+      </div>
+      <div>
+        <p class="stage__line">数据中心自建燃气电厂成了绕开电网的路径——因为接入电网的审批等待可能长达十年。AI 算力扩张已经伸到能源许可、环境监管与电价分配这些公共政策议题上。</p>
+        <div class="power__facts">
+          <div class="fact"><b>逾 100 座</b><span>截至 2026 年 10 月美国已宣布的此类燃气电厂计划（MIT 科技评论 · TodayAI 日报 11-25）</span></div>
+          <div class="fact"><b>十年</b><span>接入电网的审批等待可能长达十年，成为主要障碍（MIT 科技评论 · TodayAI 日报 11-25）</span></div>
+          <div class="fact"><b>60% - 70%</b><span>领先内存厂商目前仅能满足的需求比例（华尔街见闻 11-25）</span></div>
+        </div>
+      </div>
+    </div>
+
+    <blockquote class="pull rv">
+      <p>三星 2027 至 2029 年内存产能大部分已通过合同锁定，部分客户寻求把长约延至 2031 年，领先厂商目前仅能满足约 60% 至 70% 的需求。</p>
+      <p class="src">每日 AI 技术动态简报 2026-11-25 · 华尔街见闻 11-25</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ 供应链地图 ============ -->
+<section class="chapter" id="ch-map">
+  <div class="wrap">
+    <div class="chapter__head">
+      <h2>谁在供货</h2>
+      <span class="chapter__tag">点击展开</span>
+    </div>
+    <p class="lede rv">六个环节，一根链。点任意一环，看它手里攥着什么。</p>
+
+    <div class="mapgrid">
+      <div class="mapwrap rv">
+        <svg viewBox="0 0 360 748" role="group" aria-label="供应链地图" xmlns="http://www.w3.org/2000/svg"><text x="180" y="28" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="3" fill="#A9A395">粮草线 · 从纸到度电</text><path class="maproute" d="M180 134 C 180 152 180 152 180 170"/><path class="maproute" d="M180 254 C 180 272 180 272 180 290"/><path class="maproute" d="M180 374 C 180 392 180 392 180 410"/><path class="maproute" d="M180 494 C 180 512 180 512 180 530"/><path class="maproute" d="M180 614 C 180 632 180 632 180 650"/><g class="mapnode" data-node="permit" tabindex="0" role="button" aria-label="许可"><rect class="mapnode__box" x="52" y="50.0" width="256" height="84" rx="10"/><use class="mapnode__icon" href="#i-doc" x="70" y="77.0" width="30" height="30"/><text class="mapnode__name" x="114" y="88.0">许可</text><text class="mapnode__cap" x="114" y="110.0">BIS 逐案 · 87.9 万块</text></g><g class="mapnode" data-node="fab" tabindex="0" role="button" aria-label="设计代工"><rect class="mapnode__box" x="52" y="170.0" width="256" height="84" rx="10"/><use class="mapnode__icon" href="#i-wafer" x="70" y="197.0" width="30" height="30"/><text class="mapnode__name" x="114" y="208.0">设计代工</text><text class="mapnode__cap" x="114" y="230.0">国产替代 · 2028 覆盖</text></g><g class="mapnode" data-node="memory" tabindex="0" role="button" aria-label="存储"><rect class="mapnode__box" x="52" y="290.0" width="256" height="84" rx="10"/><use class="mapnode__icon" href="#i-dimm" x="70" y="317.0" width="30" height="30"/><text class="mapnode__name" x="114" y="328.0">存储</text><text class="mapnode__cap" x="114" y="350.0">长约锁定 · 2031 诉求</text></g><g class="mapnode" data-node="rig" tabindex="0" role="button" aria-label="整机"><rect class="mapnode__box" x="52" y="410.0" width="256" height="84" rx="10"/><use class="mapnode__icon" href="#i-rack" x="70" y="437.0" width="30" height="30"/><text class="mapnode__name" x="114" y="448.0">整机</text><text class="mapnode__cap" x="114" y="470.0">超节点 · Mac mini</text></g><g class="mapnode" data-node="ops" tabindex="0" role="button" aria-label="算力运营"><rect class="mapnode__box" x="52" y="530.0" width="256" height="84" rx="10"/><use class="mapnode__icon" href="#i-ops" x="70" y="557.0" width="30" height="30"/><text class="mapnode__name" x="114" y="568.0">算力运营</text><text class="mapnode__cap" x="114" y="590.0">优化栈 · TPU</text></g><g class="mapnode" data-node="grid" tabindex="0" role="button" aria-label="电网"><rect class="mapnode__box" x="52" y="650.0" width="256" height="84" rx="10"/><use class="mapnode__icon" href="#i-pylon" x="70" y="677.0" width="30" height="30"/><text class="mapnode__name" x="114" y="688.0">电网</text><text class="mapnode__cap" x="114" y="710.0">自建电厂 · 十年等待</text></g></svg>
+      </div>
+
+      <div class="panels rv">
+      <div class="panel map__panel is-on" data-node="permit">
+        <div class="panel__head"><h3>许可</h3><span class="src">VOA 中文 11-20 · 11-19 众议院外委会披露</span></div>
+        <div class="panel__rows">
+          <div class="metric">
+            <span class="metric-value">87.9 万块</span>
+            <span class="metric-label">美国对华 AI 芯片许可批准量（截至 2026-05，11-19 众议院外委会披露）</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">五国</span>
+            <span class="metric-label">纳入先进半导体出口许可范围的国家数（马来西亚、新加坡、印尼、泰国、巴西）</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">1200 万 TPP</span>
+            <span class="metric-label">BIS 逐案许可算力门槛（1200 万 TPP 聚合算力）</span>
+          </div>
+          <div class="fact">
+            <b>340 万枚</b>
+            <span>2025-12 至 2026-05 的对华申请总量（VOA 中文 11-20）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel map__panel" data-node="fab">
+        <div class="panel__head"><h3>设计代工</h3><span class="src">证券之星 11-24 · 国家统计局口径 11-19</span></div>
+        <div class="panel__rows">
+          <div class="metric">
+            <span class="metric-value">532 亿块</span>
+            <span class="metric-label">10 月集成电路产量（11-19 国家统计局口径）</span>
+          </div>
+          <div class="fact">
+            <b>50%</b>
+            <span>2026 年国产 AI 芯片市占率预测首次超过（Bernstein Research · 证券之星 11-24）</span>
+          </div>
+          <div class="fact">
+            <b>2028</b>
+            <span>中国本土 AI 芯片产量覆盖国内需求的时点（Bernstein Research · 证券之星 11-24）</span>
+          </div>
+          <div class="fact">
+            <b>华为昇腾</b>
+            <span>预测里点名的国产主力（证券之星 11-24）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel map__panel" data-node="memory">
+        <div class="panel__head"><h3>存储</h3><span class="src">华尔街见闻 11-25</span></div>
+        <div class="panel__rows">
+          <div class="fact">
+            <b>2027 - 2029</b>
+            <span>三星内存产能大部分已通过合同锁定的区间</span>
+          </div>
+          <div class="fact">
+            <b>2031</b>
+            <span>部分客户寻求把长约延到的年份</span>
+          </div>
+          <div class="fact">
+            <b>60% - 70%</b>
+            <span>领先厂商目前仅能满足的需求比例</span>
+          </div>
+          <div class="fact">
+            <b>紧</b>
+            <span>内存供给紧张已外溢到整机厂</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel map__panel" data-node="rig">
+        <div class="panel__head"><h3>整机</h3><span class="src">11-13 报道口径 · AIbase 11-25</span></div>
+        <div class="panel__rows">
+          <div class="metric">
+            <span class="metric-value">50 万卡</span>
+            <span class="metric-label">阿里云 AI 超节点单集群最大扩展卡数（50 万卡口径）</span>
+          </div>
+          <div class="fact">
+            <b>216GB</b>
+            <span>平头哥真武 V900 单卡显存容量</span>
+          </div>
+          <div class="fact">
+            <b>3 倍</b>
+            <span>平头哥真武 V900 算力相对前代倍数</span>
+          </div>
+          <div class="fact">
+            <b>64GB</b>
+            <span>Mac mini 内存，可塞下 224B 混元 Hy4 flash</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel map__panel" data-node="ops">
+        <div class="panel__head"><h3>算力运营</h3><span class="src">AI News 11-25 / 金十数据 11-24</span></div>
+        <div class="panel__rows">
+          <div class="fact">
+            <b>75 亿美元</b>
+            <span>亚马逊收购 Decart Optimization Stack 的对价</span>
+          </div>
+          <div class="fact">
+            <b>非英伟达</b>
+            <span>这块栈的目标平台：在别人的芯片上榨取性能</span>
+          </div>
+          <div class="fact">
+            <b>TPU 8tx / 8i Max</b>
+            <span>谷歌 11-9 推出的两款自研 AI 芯片</span>
+          </div>
+          <div class="fact">
+            <b>竞购</b>
+            <span>Anthropic 与英伟达据报也曾竞购该标的</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel map__panel" data-node="grid">
+        <div class="panel__head"><h3>电网</h3><span class="src">MIT 科技评论 · TodayAI 日报 11-25</span></div>
+        <div class="panel__rows">
+          <div class="fact">
+            <b>逾 100 座</b>
+            <span>截至 2026 年 10 月美国已宣布的自建燃气电厂计划</span>
+          </div>
+          <div class="fact">
+            <b>十年</b>
+            <span>接入电网的审批等待可能长达十年</span>
+          </div>
+          <div class="fact">
+            <b>电价</b>
+            <span>绕开电网会带来排放恶化与其他用户电费被推高</span>
+          </div>
+          <div class="fact">
+            <b>公共政策</b>
+            <span>算力扩张已延伸到能源许可、环境监管与电价分配</span>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 交割单 ============ -->
+<section class="chapter" id="ch-close">
+  <div class="wrap">
+    <div class="chapter__head">
+      <h2>交割单</h2>
+      <span class="chapter__tag">台账结转</span>
+    </div>
+
+    <div class="slip rv">
+      <div class="slip__head">
+        <span>算力粮草台账 · 2026-11-26</span>
+        <span>一纸许可 → 一颗芯片 → 一台机器 → 一度电</span>
+      </div>
+      <div class="slip__body">
+        <div class="slip__row">
+          <span class="slip__beat">一纸许可</span>
+          <span class="slip__what">340 万枚申请，87.9 万块获批，逐案放行，单案算力封顶 1200 万 TPP</span>
+          <span class="slip__v">87.9 万块</span>
+        </div>
+        <div class="slip__row">
+          <span class="slip__beat">一颗芯片</span>
+          <span class="slip__what">国产市占预测首破 50%，自研 AI 芯片累计出货 56 万颗</span>
+          <span class="slip__v">50%</span>
+        </div>
+        <div class="slip__row">
+          <span class="slip__beat">一台机器</span>
+          <span class="slip__what">单卡 216GB 显存，超节点单集群最大 50 万卡，笔记本塞得下 224B</span>
+          <span class="slip__v">216GB</span>
+        </div>
+        <div class="slip__row">
+          <span class="slip__beat">一度电</span>
+          <span class="slip__what">逾 100 座自建燃气电厂，电网审批等待可能长达十年</span>
+          <span class="slip__v">逾 100 座</span>
+        </div>
+      </div>
+      <div class="slip__foot">预测与事实要分清：50%（2026）与 2028 年覆盖国内需求，都是 Bernstein Research 的预测；87.9 万块、56 万颗、216GB、50 万卡是既有标签值；25.9%、36.6 倍、份数与电费为本篇换算。</div>
+    </div>
+
+    <div class="scale rv">
+      <h3 style="margin-bottom:.4rem">对照既有标签值</h3>
+      <div class="scale__row">
+        <span class="scale__new">340 万枚</span>
+        <span class="scale__op">÷ 87.9 万块 = 25.9%</span>
+        <span class="scale__old">申请量 ÷ 既有标签「美国对华 AI 芯片许可批准量」</span>
+      </div>
+      <div class="scale__row">
+        <span class="scale__new">5.9GB</span>
+        <span class="scale__op">× 36.6 = 216GB</span>
+        <span class="scale__old">三值 27B 的体积，对照既有标签「平头哥真武 V900 单卡显存容量」</span>
+      </div>
+      <div class="scale__row">
+        <span class="scale__new">224B</span>
+        <span class="scale__op">→ 64GB Mac mini</span>
+        <span class="scale__old">混元 Hy4 flash 的量化权重，对照既有标签「平头哥真武 V900 单卡显存容量」</span>
+      </div>
+      <div class="scale__row">
+        <span class="scale__new">2800 亿 ÷ 140 亿</span>
+        <span class="scale__op">= 20 倍激活比</span>
+        <span class="scale__old">文心 5.5 Flash 的稀疏 MoE，对照既有标签「BIS 逐案许可算力门槛」</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="claims">
+[
+  {"value":"87.9 万块","label":"美国对华 AI 芯片许可批准量（截至 2026-05，11-19 众议院外委会披露）","quote":"87.9 万块 美国对华 AI 芯片许可批准量（截至 2026-05，11-19 众议院外委会披露）"},
+  {"value":"五国","label":"纳入先进半导体出口许可范围的国家数（马来西亚、新加坡、印尼、泰国、巴西）","quote":"五国 纳入先进半导体出口许可范围的国家数（马来西亚、新加坡、印尼、泰国、巴西）"},
+  {"value":"1200 万 TPP","label":"BIS 逐案许可算力门槛（1200 万 TPP 聚合算力）","quote":"1200 万 TPP BIS 逐案许可算力门槛（1200 万 TPP 聚合算力）"},
+  {"value":"532 亿块","label":"10 月集成电路产量（11-19 国家统计局口径）","quote":"532 亿块 10 月集成电路产量（11-19 国家统计局口径）"},
+  {"value":"56 万颗","label":"平头哥自研AI芯片累计出货量（11-13报道口径）","quote":"56 万颗 平头哥自研AI芯片累计出货量（11-13报道口径）"},
+  {"value":"3 倍","label":"平头哥真武 V900 算力相对前代倍数（3 倍口径）","quote":"3 倍 平头哥真武 V900 算力相对前代倍数（3 倍口径）"},
+  {"value":"216GB","label":"平头哥真武 V900 单卡显存容量（216GB 口径）","quote":"216GB 平头哥真武 V900 单卡显存容量（216GB 口径）"},
+  {"value":"50 万卡","label":"阿里云 AI 超节点单集群最大扩展卡数（50 万卡口径）","quote":"50 万卡 阿里云 AI 超节点单集群最大扩展卡数（50 万卡口径）"}
+]
+</script>
+
+<footer>
+  <div class="wrap">
+    <h3>素材与出处</h3>
+    <ul class="srcs">
+      <li>每日热点新闻简报 2026-11-25（周三晨）「🔬 科技动态」第 3、4、5 条：证券之星 11-24 / VOA 中文 11-20 / 经济日报-国际经济网转上海证券报 11-25 07:44</li>
+      <li>每日 AI 技术动态简报 2026-11-25「🔥 今日焦点」第 5、8 条：SegmentFault / AIbase 11-25；AI News 11-25 / 金十数据 11-24</li>
+      <li>每日 AI 技术动态简报 2026-11-25「🧬 技术趋势」第 2、3 条：稀土掘金 / AIbase 11-25；AI 技术进展早报 / AIbase 11-25</li>
+      <li>每日 AI 技术动态简报 2026-11-25「🌍 行业影响」第 4、5 条：华尔街见闻 11-25；MIT 科技评论 · TodayAI 日报 11-25</li>
+      <li>每日股市简报 2026-11-25：美股 11-24 收盘、A 股与港股 11-25 午盘口径</li>
+    </ul>
+    <p class="src" style="margin-top:1.2rem;max-width:56em">口径说明：标「本篇换算」的数字由素材数字相除或相乘得到，素材本身未给出该值。2026 年国产市占率首破 50% 与 2028 年本土产量覆盖国内需求，均为 Bernstein Research 的预测，不是已发生的事实。</p>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   算力粮草台账 · 交互
+   无框架、无远程依赖。所有数据都在静态 HTML 里，JS 只做切换与计算。
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- 1. 总闸：一次性的"上电"时刻 ---------------- */
+  var sw = $('#switch-btn');
+  var chainNodes = $$('.chain__node');
+
+  function lightChain() {
+    chainNodes.forEach(function (n, i) {
+      var d = reduce.matches ? 0 : 160 * i + 220;
+      window.setTimeout(function () { n.classList.add('is-lit'); }, d);
+    });
+  }
+
+  if (sw) {
+    sw.addEventListener('click', function () {
+      var on = document.body.classList.toggle('live');
+      sw.setAttribute('aria-pressed', on ? 'true' : 'false');
+      $('#switch-state').textContent = on ? '已上电' : '待上电';
+      if (on) { lightChain(); }
+      else { chainNodes.forEach(function (n) { n.classList.remove('is-lit'); }); }
+    });
+  }
+
+  /* ---------------- 2. 时间轴：拖动即调拨 ---------------- */
+  var ruler = $('#ruler');
+  if (ruler) {
+    var marks  = $$('.ruler__mark', ruler);
+    var blocks = $$('.readout__block');
+    var pos    = marks.map(function (m) { return parseFloat(m.dataset.pos); });
+    var tl     = $('#tl-range');
+    var last   = -1;
+
+    function nearest(v) {
+      var bi = 0, bd = Infinity;
+      pos.forEach(function (p, i) {
+        var d = Math.abs(p - v);
+        if (d < bd) { bd = d; bi = i; }
+      });
+      return bi;
+    }
+
+    function setStop(i, moveHandle) {
+      if (i === last) { return; }
+      last = i;
+      marks.forEach(function (m, k) { m.classList.toggle('is-on', k === i); });
+      blocks.forEach(function (b, k) { b.classList.toggle('is-on', k === i); });
+      if (moveHandle && tl) { tl.value = String(pos[i]); }
+    }
+
+    marks.forEach(function (m, i) {
+      m.addEventListener('click', function () {
+        setStop(i, true);
+        if (tl) { tl.value = String(pos[i]); }
+      });
+    });
+
+    if (tl) {
+      tl.addEventListener('input', function () {
+        setStop(nearest(parseFloat(tl.value)), false);
+      });
+      tl.addEventListener('change', function () {
+        var i = nearest(parseFloat(tl.value));
+        setStop(i, false);
+        var target = pos[i];
+        if (reduce.matches) { tl.value = String(target); return; }
+        var from = parseFloat(tl.value), t0 = performance.now(), dur = 320;
+        (function step(now) {
+          var k = Math.min(1, (now - t0) / dur);
+          var e = 1 - Math.pow(1 - k, 3);
+          tl.value = String(from + (target - from) * e);
+          if (k < 1) { requestAnimationFrame(step); }
+        })(t0);
+      });
+    }
+    setStop(0, true);
+  }
+
+  /* ---------------- 3. 六方对比：换一款电，舞台重画 ---------------- */
+  var tabs = $$('.tab');
+  if (tabs.length) {
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.dataset.vendor;
+        tabs.forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+        $$('.stage__panel').forEach(function (s) {
+          s.classList.toggle('is-on', s.dataset.vendor === v);
+        });
+      });
+    });
+  }
+
+  /* ---------------- 4. 显存 / Token 滑块 ---------------- */
+  var vramSlider = $('#vram-range');
+  if (vramSlider) {
+    var VRAM_MODELS = [
+      { id: 'ternary', gb: 5.9,  label: 'Ternary Bonsai 2.5', note: '27B 三值权重 · 262K 上下文 · 笔记本 / 单卡 GPU' },
+      { id: 'hy4',     gb: 64,   label: '混元 Hy4 flash（GGUF）', note: '224B 模型可塞进 64GB Mac mini' },
+      { id: 'v900',    gb: 216,  label: '平头哥真武 V900', note: '单卡 216GB 显存' }
+    ];
+    var LO = 4, HI = 1024;
+    var span = Math.log(HI / LO);
+
+    var modeBtns   = $$('.mode button');
+    var shelfLocal = $('#shelf-local');
+    var shelfApi   = $('#shelf-api');
+    var nowEl      = $('#vram-now');
+    var qEl        = $('#vram-question');
+    var costK      = $('#cost-k');
+    var costV      = $('#cost-v');
+    var fillEl     = $('#shelf-fill');
+    var cursorEl   = $('#shelf-cursor');
+    var fitRows    = $$('.fit__row');
+    var copiesEl   = $('#copies');
+    var tokenMoney = $('#token-money');
+    var apiFill    = $('#api-fill');
+
+    VRAM_MODELS.forEach(function (m) {
+      var el = document.getElementById('mark-' + m.id);
+      if (el) {
+        el.style.left = (100 * Math.log(m.gb / LO) / span) + '%';
+      }
+    });
+
+    function toGB(v) { return LO * Math.pow(HI / LO, v / 1000); }
+    function toTok(v) { return Math.pow(10000, v / 1000); }
+
+    function renderLocal(v) {
+      var gb = toGB(v);
+      nowEl.textContent = (gb >= 100 ? gb.toFixed(0) : gb.toFixed(gb < 10 ? 1 : 0)) + ' GB';
+      qEl.textContent = '你的显存能装下谁？';
+      var pct = 1000 * Math.log(Math.max(gb, LO) / LO) / span;
+      fillEl.style.width = Math.max(2, Math.min(100, pct / 10)) + '%';
+      cursorEl.style.left = Math.max(0, Math.min(100, pct / 10)) + '%';
+
+      fitRows.forEach(function (row) {
+        var need = parseFloat(row.dataset.gb);
+        var ok = gb + 0.001 >= need;
+        row.classList.toggle('is-in', ok);
+        row.classList.toggle('is-out', !ok);
+        var flag = row.querySelector('.fit__flag');
+        if (flag) { flag.textContent = ok ? '装得下' : '装不下'; }
+      });
+
+      var copies = Math.floor((gb + 0.001) / 5.9);
+      copiesEl.textContent = copies > 0 ? copies + ' 份' : '0 份';
+      costK.textContent = '本地代价';
+      costV.innerHTML = '显存 ' + (gb >= 100 ? gb.toFixed(0) : gb.toFixed(1)) +
+        ' GB <em>＋</em> 电费（见「一度电」）';
+    }
+
+    function renderApi(v) {
+      var n = toTok(v);
+      nowEl.textContent = (n >= 100 ? n.toFixed(0) : n.toFixed(n < 10 ? 1 : 0)) + ' 百万 Token';
+      qEl.textContent = '同一个月的活，云端要多少钱？';
+      var outTxt = (n >= 100 ? n.toFixed(0) : n.toFixed(n < 10 ? 1 : 0)) + ' 百万 Token';
+      var busy = n * 8, idle = n * 4;
+      tokenMoney.innerHTML = '每月输出 ' + outTxt + '：忙时 <b>' +
+        busy.toFixed(busy >= 100 ? 0 : 1) + ' 元</b> · 闲时 <b>' +
+        idle.toFixed(idle >= 100 ? 0 : 1) + ' 元</b>' +
+        '<span class="dim">（输出价；输入另计，忙时 2 元、闲时 1 元每百万 Token）</span>';
+      if (apiFill) { apiFill.style.width = Math.max(2, v / 10) + '%'; }
+      costK.textContent = '云端代价';
+      costV.innerHTML = '输出 <em>' + busy.toFixed(busy >= 100 ? 0 : 1) + ' 元</em> / 月（忙时）';
+    }
+
+    function render() {
+      var v = parseFloat(vramSlider.value);
+      if (vramSlider.dataset.mode === 'api') { renderApi(v); }
+      else { renderLocal(v); }
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var m = btn.dataset.mode;
+        vramSlider.dataset.mode = m;
+        modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        shelfLocal.classList.toggle('is-on', m === 'local');
+        shelfApi.classList.toggle('is-on', m === 'api');
+        render();
+      });
+    });
+
+    vramSlider.addEventListener('input', render);
+    render();
+  }
+
+  /* ---------------- 5. 供应链地图：点节点展开 ---------------- */
+  var mapNodes = $$('.mapnode');
+  if (mapNodes.length) {
+    var panels = $$('.map__panel');
+    function pick(key) {
+      mapNodes.forEach(function (n) { n.classList.toggle('is-on', n.dataset.node === key); });
+      panels.forEach(function (p) { p.classList.toggle('is-on', p.dataset.node === key); });
+    }
+    mapNodes.forEach(function (n) {
+      n.addEventListener('click', function () { pick(n.dataset.node); });
+      n.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(n.dataset.node); }
+      });
+    });
+    pick('permit');
+  }
+
+  /* ---------------- 6. 入场：每节一种手法 ---------------- */
+  var rvs = $$('.rv');
+  if (rvs.length && 'IntersectionObserver' in window && !reduce.matches) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    rvs.forEach(function (el) { io.observe(el); });
+  } else {
+    rvs.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------------- 7. 三维片段：降级与播放控制 ---------------- */
+  var vid = $('#reel-video');
+  if (vid) {
+    var btn = $('#reel-btn');
+    if (reduce.matches) {
+      vid.removeAttribute('autoplay');
+      vid.pause();
+      if (btn) { btn.textContent = '播放片段'; }
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        if (vid.paused) { vid.play(); btn.textContent = '暂停'; }
+        else { vid.pause(); btn.textContent = '播放片段'; }
+      });
+      vid.addEventListener('play', function () { btn.textContent = '暂停'; });
+      vid.addEventListener('pause', function () { btn.textContent = '播放片段'; });
+    }
+  }
+})();
+
+</script>
+</body>
+</html>

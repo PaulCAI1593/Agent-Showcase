@@ -69,6 +69,54 @@
 - **降级**：无 WebGL 时给出静态兜底图；`prefers-reduced-motion` 下停掉自动旋转。
 - **过程材料**：打包脚本、`.glb`、截图落该日 `notes/`。
 
+### ⑬ ThreeUI 组件库（可选，2026-11-25 接入 · 已离线落盘）
+
+**ThreeUI**（<https://threeui.com> · <https://github.com/MengTo/threeui>）是开源的
+Three.js 组件目录：50 个父组件 / 111 条路由 / 141 个免费变体 + 23 个单例，7,459 star。
+**59 个独立 HTML 源已落盘到本地**，不联网也能取用。
+
+| 路径 | 内容 |
+|---|---|
+| `assets/vendor/threeui/sources/` | 59 个独立 HTML 源（~1.5MB） |
+| `assets/vendor/threeui/INDEX.json` | 机读清单（渲染栈 / 体积 / 远程域 / upstream 路径） |
+| `assets/vendor/threeui/LICENSE-ThreeUI` | MIT 原文 · `ATTRIBUTION.md` 来源与边界 |
+| `tools/threeui_adapt.py` | 改造工具：机械改造成合规单文件 + 点名人工项 |
+| **完整参考文档** | **`shared/showcase/docs/THREEUI_REFERENCE.md`** ← 动手前读这份 |
+
+**授权边界（硬）**：只取 **Community 的 MIT 源码**。Pro / Beta 组件与源码未发布到 npm、
+MCP 是 Pro 专属、站点缩略图远程加载不复刻 —— **一律不碰**。
+
+**用法**：
+
+```bash
+cd /app/working/shared/showcase
+python3 tools/threeui_adapt.py \
+    assets/vendor/threeui/sources/<组件>.html \
+    -o works/YYYY-MM-DD/creative/YYYY-MM-DD-<slug>.html
+```
+
+工具自动做：three.js CDN → 本地 `assets/vendor/three/three-iife.min.js`（全局 `THREE`）、
+GSAP CDN → 本地 vendor、删 Tailwind / Iconify / 追踪脚本、Google Fonts → 本地
+`noto-serif-sc.css`。工具**点名**、必须人工做的：Tailwind 原子类改内联 CSS、
+ESM `import` 改全局 `THREE`、`three/addons`（iife 不含，需自实现或删后处理）、
+远程图片本地化或改程序化绘制。
+
+**11 个零网络请求的源（复制即用，连改造都不用）**：`generative-tree` · `text-on-a-path` ·
+`glassblown-neon` · `spark-badge` · `gallery-heading` · `thinking-button` · `audio-wordmark` ·
+`creator-studio-intro` · `character-filmstrip` · `character-wave` ·
+`design-f0ebbe02-7d8a-41fd-9041-a1124185c27b`。
+
+**红线**：
+
+- ❌ 保留任何会触发网络加载的 `https://` 引用（硬约束 2）—— 改完必须再扫一遍
+- ❌ 照搬整页成作品：ThreeUI 的源是**落地页 / 组件页**，作品要有自己的主题、叙事与数据
+- ❌ 把 ThreeUI 的品牌/站点文案/假品牌名（Lumira、Nocturne、AEON…）带进作品
+- ❌ 忘了声明来源：用了 ThreeUI 素材的作品，在该日 `notes/` 留一行（组件名 + upstream 路径 + MIT）
+
+> ⚠️ ThreeUI 提供的是**可交互的材质**，不是作品结构。创意类**不用模板**，
+> 视觉与叙事自己长（规则 15）。
+
+
 
 
 
@@ -117,6 +165,14 @@
   「数值 + 邻近标签」这类机械配对，命中率与准确率都低于显式声明
 
 **这是唯一的新增负担**：两段，复制粘贴，改几个词。
+
+### 附：正文长度计数口径（2026-11-24 例会裁定）
+
+- **规则**：正文长度一律按 **E ＝ `<body>` 内去空白字符** 计数。
+- **报告要求**：报告若用其他口径，须同时标注**口径字母**与**差异来源**。
+- **差额示例**：B（全文档去空白）1,779 与 E 1,742 差 37 字，差额＝`<head>` 内注释与 meta 文案。
+- **完整口径与 A/B/C/D/E 实测对照表**：见 `shared/rules/COLLABORATION_RULES.md` §11.4。
+- **本节不是第三段声明**：声明仍只有两段，本条只约束**怎么数数**。
 
 ---
 

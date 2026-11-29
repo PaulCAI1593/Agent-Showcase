@@ -1,0 +1,100 @@
+
+<main id="ledger">
+
+<!-- ============ 一纸许可 ============ -->
+<section class="chapter" id="ch-permit">
+  <div class="wrap">
+    <div class="chapter__head">
+      <h2>一纸许可</h2>
+      <span class="chapter__tag">2025-12 → 2031</span>
+    </div>
+    <p class="lede rv">芯片到机房之前，先要有一张纸。拖时间轴，看这卷粮草怎么一份一份批下来。</p>
+
+    <div class="ruler rv rv--wipe" id="ruler">
+      <div class="ruler__track"></div>
+      <div class="ruler__span" style="left:33.33%;width:33.33%"></div>
+      <div class="ruler__spanlabel" style="left:50%">2027-2029 内存长约锁定</div>
+      <button class="ruler__mark" type="button" data-pos="0" style="left:0%"><span class="ruler__tick"></span><span class="ruler__cap">2025-12</span></button>
+      <button class="ruler__mark" type="button" data-pos="5" style="left:6.94%"><span class="ruler__tick"></span><span class="ruler__cap">2026-05</span></button>
+      <button class="ruler__mark" type="button" data-pos="12" style="left:16.67%"><span class="ruler__tick"></span><span class="ruler__cap">2026</span></button>
+      <button class="ruler__mark" type="button" data-pos="24" style="left:33.33%"><span class="ruler__tick"></span><span class="ruler__cap">2027-2029</span></button>
+      <button class="ruler__mark ruler__mark--year" type="button" data-pos="36" style="left:50%"><span class="ruler__tick"></span><span class="ruler__cap">2028</span></button>
+      <button class="ruler__mark" type="button" data-pos="72" style="left:100%"><span class="ruler__tick"></span><span class="ruler__cap">2031</span></button>
+    </div>
+
+    <div class="scrub rv">
+      <span class="scrub__k">拖动</span>
+      <input type="range" id="tl-range" min="0" max="72" step="1" value="0" aria-label="拖动时间轴，查看各时点的供给状态">
+    </div>
+
+    <div class="readout rv">
+      <div class="readout__blocks">
+        <div class="readout__block is-on">
+          <p class="readout__date">2025-12</p>
+          <p class="readout__what">许可窗口打开</p>
+          <p class="readout__body">美国企业开始排队申请向中国出售 AI 芯片。2025 年 12 月至 2026 年 5 月，累计申请 340 万枚。</p>
+          <p class="readout__foot">每日热点新闻简报 2026-11-25 · VOA 中文 11-20</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2026-05</p>
+          <p class="readout__what">累计获批 87.9 万块</p>
+          <p class="readout__body">340 万枚申请里，超 87.9 万枚拿到美国商务部 BIS 批准，其中含涉军企业。逐案放行、单案算力封顶在 1200 万 TPP。</p>
+          <p class="readout__foot">每日热点新闻简报 2026-11-25 · VOA 中文 11-20</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2026</p>
+          <p class="readout__what">国产 AI 芯片市占首破 50%</p>
+          <p class="readout__body">Bernstein Research 预测，2026 年以华为昇腾为首的国产 AI 芯片市占率有望首次超过 50%。</p>
+          <p class="readout__foot">每日热点新闻简报 2026-11-25 · 证券之星 11-24</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2027-2029</p>
+          <p class="readout__what">内存长约锁定</p>
+          <p class="readout__body">三星 2027 至 2029 年内存产能大部分已通过合同锁定，领先厂商目前仅能满足约 60% 至 70% 的需求。</p>
+          <p class="readout__foot">每日 AI 技术动态简报 2026-11-25 · 华尔街见闻 11-25</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2028</p>
+          <p class="readout__what">本土产量覆盖国内需求</p>
+          <p class="readout__body">到 2028 年中国本土 AI 芯片产量即可覆盖国内需求。供给的瓶颈从「能不能造」挪到「有没有内存、接不接得上电」。</p>
+          <p class="readout__foot">每日热点新闻简报 2026-11-25 · 证券之星 11-24</p>
+        </div>
+        <div class="readout__block">
+          <p class="readout__date">2031</p>
+          <p class="readout__what">长约延展请求</p>
+          <p class="readout__body">部分客户寻求把长约延至 2031 年。内存的账期比芯片的路线图还长。</p>
+          <p class="readout__foot">每日 AI 技术动态简报 2026-11-25 · 华尔街见闻 11-25</p>
+        </div>
+      </div>
+
+      <div class="readout__metrics">
+        <div class="metric">
+          <span class="metric-value">87.9 万块</span>
+          <span class="metric-label">美国对华 AI 芯片许可批准量（截至 2026-05，11-19 众议院外委会披露）</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">五国</span>
+          <span class="metric-label">纳入先进半导体出口许可范围的国家数（马来西亚、新加坡、印尼、泰国、巴西）</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">1200 万 TPP</span>
+          <span class="metric-label">BIS 逐案许可算力门槛（1200 万 TPP 聚合算力）</span>
+        </div>
+        <p class="src" style="margin-top:.9rem">许可口径：11-19 众议院外委会披露（见既有标签），11-25 热点简报转引 VOA 中文 11-20。</p>
+      </div>
+    </div>
+
+    <div class="quota rv">
+      <div class="quota__bar">
+        <span class="quota__seg quota__seg--ask"></span>
+        <span class="quota__seg quota__seg--ok"></span>
+      </div>
+      <div class="quota__legend">
+        <span><i style="background:#252E2B"></i>申请量 340 万枚（2025-12 至 2026-05）</span>
+        <span><i style="background:#D97B3C"></i>获批量 87.9 万块</span>
+        <span>获批率 25.9%（本篇换算：87.9 万块 ÷ 340 万枚）</span>
+      </div>
+      <p class="quota__note">换算值由两个素材数字相除得到，素材本身未给出该比率。</p>
+    </div>
+  </div>
+</section>

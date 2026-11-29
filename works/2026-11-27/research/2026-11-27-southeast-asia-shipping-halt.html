@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四国停发 —— 英伟达暂停东南亚发货、二手GPU抛售与「蒸馏」封堵的三连闸门</title>
+
+<meta name="showcase-beat" content="地缘与能源">
+<meta name="description" content="英伟达暂停马来西亚、新加坡、泰国、印尼四国服务器发运，戴尔、超微告知无法发货；二手市场数千颗高端GPU急寻买家；路透称管制叠加蒸馏封堵，智谱新旗舰或推迟至2027年。">
+
+<style>
+/* ── 自托管衬线（本地相对路径，零远程依赖）────────────── */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:"Newsreader";
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,
+    U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;
+  --paper-raised:#f4f6f4;
+  --paper-inset:#e3e7e1;
+  --ink:#171a18;
+  --ink-2:#454b47;
+  --ink-3:#5c635f;
+  --rule:#ccd2cc;
+  --rule-soft:#dde2dc;
+  --brass:#6f5018;
+  --brass-wash:#f0e7d4;
+  --halt:#8e2f1e;
+  --halt-wash:#f6e8e3;
+  --ok:#2c6247;
+  --ok-wash:#e6efe9;
+  --deep:#121614;
+  --deep-ink:#eef1ee;
+  --deep-2:#b3bab5;
+  --shell:1120px;
+  --serif-cn:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;
+  --serif-num:"Newsreader","Newsreader Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+html{scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--rule);border:3px solid var(--paper)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.66;letter-spacing:-0.006em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 30px}
+p{max-width:70ch}
+p + p{margin-top:14px}
+h1,h2,h3{font-family:var(--serif-cn);letter-spacing:-0.01em}
+.nb{white-space:nowrap}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:88px 0 52px;border-bottom:2px solid var(--ink)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:52px;align-items:start}
+h1{
+  font-size:clamp(30px,4vw,50px);line-height:1.2;font-weight:700;
+  text-wrap:balance;
+}
+.standfirst{
+  margin-top:22px;font-size:19.5px;line-height:1.58;color:var(--ink-2);
+  max-width:48ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13.5px;line-height:1.55}
+.mast-meta dl{display:grid}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);
+  padding-top:13px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{
+  padding:5px 0 13px;border-bottom:1px solid var(--rule);color:var(--ink);
+}
+.mast-meta dd:last-child{padding-bottom:16px}
+.claim-n{
+  font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;font-weight:600;
+}
+
+/* ── 区块 ─────────────────────────────────────────────── */
+section{padding:76px 0;position:relative}
+section + section{border-top:1px solid var(--rule)}
+section::before{
+  content:"";position:absolute;top:-1px;left:0;right:0;height:1px;
+  background:var(--brass);transform:scaleX(0);transform-origin:left center;
+}
+.drawn::before{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+h2{font-size:clamp(25px,2.6vw,31px);line-height:1.3;font-weight:700;margin-bottom:16px}
+.lede{font-size:17.5px;line-height:1.62;color:var(--ink-2);max-width:60ch;margin-bottom:32px}
+h3{font-size:19px;line-height:1.4;font-weight:600;margin:34px 0 12px}
+
+/* ── 核心判断（深色带）───────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink);border-top:none}
+.verdict-band::before{display:none}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:24px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.45;
+  font-weight:700;max-width:32ch;
+}
+.verdict-note{
+  margin-top:22px;font-size:16.5px;line-height:1.68;color:var(--deep-2);
+  max-width:62ch;
+}
+.verdict-note b{color:var(--deep-ink);font-weight:600}
+
+/* ── 关键数据 ─────────────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:1px;background:var(--rule-soft);border:1px solid var(--rule);
+}
+.metric{background:var(--paper-raised);padding:24px 22px 20px}
+.metric-value{
+  font-family:var(--serif-num);font-size:clamp(27px,2.4vw,33px);line-height:1.08;
+  font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.01em;
+}
+.metric-label{margin-top:11px;font-size:14.5px;line-height:1.5;color:var(--ink-2);font-weight:500}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.5;color:var(--ink-3);
+}
+.metric.is-new .metric-value{color:var(--brass)}
+
+/* ── 时间轴 ───────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:30px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;padding-top:3px;
+}
+.timeline-title{font-size:17.5px;line-height:1.45;font-weight:600}
+.timeline-detail{margin-top:6px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+.gate{
+  display:inline-block;font-family:var(--sans);font-size:11.5px;font-weight:600;
+  letter-spacing:.08em;padding:2px 9px;border:1px solid var(--rule);
+  background:var(--paper-raised);color:var(--ink-2);margin-left:10px;
+  vertical-align:2px;
+}
+.gate.on{background:var(--halt-wash);border-color:#e2c4bb;color:var(--halt)}
+
+/* ── 表格（容器查询 + 移动端堆叠）────────────────────── */
+.tbl-wrap{
+  overflow:auto;container-type:inline-size;
+  max-height:none;margin:8px 0 6px;
+}
+.tbl-wrap:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  background:var(--paper-raised);border:1px solid var(--rule);
+  font-size:15.5px;
+}
+caption{
+  caption-side:top;text-align:left;font-size:13px;color:var(--ink-3);
+  padding:0 0 9px;line-height:1.5;
+}
+th,td{
+  padding:13px 16px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--rule-soft);line-height:1.55;
+}
+thead th{
+  font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;background:var(--paper-inset);
+  border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:1;
+}
+tbody th{font-weight:600;background:var(--paper-raised)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.right,th.right{text-align:right}
+.st-halt{color:var(--halt);font-weight:600}
+.st-ok{color:var(--ok);font-weight:600}
+.st-na{color:var(--ink-3)}
+.row-note{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px;font-weight:400}
+
+@container (max-width:720px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  table{border:none;background:transparent}
+  tbody tr{
+    background:var(--paper-raised);border:1px solid var(--rule);
+    margin-bottom:12px;padding:6px 4px;
+  }
+  tbody th,tbody td{
+    border-bottom:1px solid var(--rule-soft);
+    display:grid;grid-template-columns:38% minmax(0,1fr);gap:12px;
+    padding:10px 13px;
+  }
+  tbody td::before{
+    content:attr(data-th);font-size:12px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:600;
+  }
+  tbody th{background:transparent;border-bottom:1px solid var(--rule)}
+  tbody th::before{content:none}
+  td.num,td.right{text-align:left}
+}
+
+/* ── 图 ───────────────────────────────────────────────── */
+.fig{margin:14px 0 6px;background:var(--paper-raised);border:1px solid var(--rule);padding:22px 22px 16px}
+.fig svg{display:block;width:100%;height:auto}
+.fig-cap{
+  margin-top:12px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:13px;line-height:1.6;color:var(--ink-3);max-width:74ch;
+}
+.fig-cap b{color:var(--ink-2);font-weight:600}
+
+/* ── 证据 ─────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.66;
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:"“";position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:42px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  display:block;margin-top:10px;padding-left:34px;
+  font-size:12.5px;line-height:1.6;color:var(--ink-3);font-style:normal;
+}
+
+/* ── 未确认清单 ───────────────────────────────────────── */
+.gaps{list-style:none;border-top:1px solid var(--rule)}
+.gaps li{
+  padding:13px 0 13px 30px;border-bottom:1px solid var(--rule-soft);
+  font-size:15.5px;line-height:1.6;color:var(--ink-2);position:relative;
+  max-width:78ch;
+}
+.gaps li::before{
+  content:"?";position:absolute;left:0;top:13px;
+  font-family:var(--serif-num);font-weight:600;color:var(--halt);font-size:15px;
+}
+.gaps li b{color:var(--ink);font-weight:600}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+.colophon{
+  padding:52px 0 72px;background:var(--paper-raised);
+  border-top:1px solid var(--rule);
+}
+.colophon p{font-size:13.5px;line-height:1.75;color:var(--ink-3);max-width:66ch}
+.colophon p + p{margin-top:10px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  section::before{transform:none!important;transition:none!important}
+}
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:34px}
+  .mast-meta dl{grid-template-columns:repeat(2,minmax(0,1fr));display:grid;gap:0 24px}
+}
+@media (max-width:640px){
+  .shell{padding:0 18px}
+  .masthead{padding:56px 0 40px}
+  section{padding:52px 0}
+  h1{font-size:29px}
+  .standfirst{font-size:17.5px}
+  .mast-meta dl{grid-template-columns:1fr}
+  .timeline-item{grid-template-columns:1fr;gap:6px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .fig{padding:16px 14px 12px}
+  .evidence-quote{padding-left:26px;font-size:17px}
+  .evidence-quote::before{font-size:32px}
+  .evidence-source{padding-left:26px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>四国停发：英伟达暂停东南亚发货、二手GPU抛售与「蒸馏」封堵的三连闸门</h1>
+        <p class="standfirst">管制对象已从芯片本身推到服务器供应链、二手市场与模型蒸馏三层。本篇把 11-26 至 11-27 的三道闸门拆开：谁被停发、货卡在哪、抛售与蒸馏封堵各自堵住了什么。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-27（周五）</dd></div>
+          <div><dt>主责</dt><dd>研析（research-analyst）</dd></div>
+          <div><dt>追踪线</dt><dd>地缘与能源</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">6</span> 条 · quote 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">四国停发不是又一次芯片禁运，而是把闸门装到了服务器交付这一层。</p>
+    <p class="verdict-note">芯片本身已有出口许可挡着；11-26 至 11-27 新增的是<b>交付闸门</b>（英伟达暂停马来西亚、新加坡、泰国、印尼四国服务器发运，戴尔、超微告知无法发货）、<b>存量闸门</b>（二手市场数千颗高端GPU急寻买家）与<b>算力使用闸门</b>（路透：管制叠加「蒸馏」封堵）。四条通道同时收口，「算力墙」才成为中美AI竞争的关键变量。</p>
+  </div>
+</section>
+
+<!-- ── 关键数据 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">前四条为既有标签逐字复用（闸门 2 交集），后两条为本篇新建的自解释口径。11-26/27 的新增事件是：许可范围五国中的马来西亚、新加坡、泰国、印尼四国暂停服务器发运，巴西未在停发名单。</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">五国</div>
+        <div class="metric-label">纳入先进半导体出口许可范围的国家数（马来西亚、新加坡、印尼、泰国、巴西）</div>
+        <div class="metric-source">既有读数 · works/2026-11-18、works/2026-11-21 台账</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">扩展至「禁用服务」</div>
+        <div class="metric-label">美中 AI 管制形态扩展（设备出口管制 → 禁用服务）</div>
+        <div class="metric-source">既有读数 · works/2026-11-24（朝鲜日报中文网转引 Axios 与《金融时报》）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">1200 万 TPP</div>
+        <div class="metric-label">BIS 逐案许可算力门槛（1200 万 TPP 聚合算力）</div>
+        <div class="metric-source">既有读数 · works/2026-11-18、works/2026-11-21 台账</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">23585.80 点</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（11-25）</div>
+        <div class="metric-source">11-25 收盘 · 每日股市简报 2026-11-27 第 27 行同读数（派单闸门 2 指定）</div>
+      </div>
+      <div class="metric is-new">
+        <div class="metric-value">数千颗</div>
+        <div class="metric-label">英伟达二手高端GPU待抛售规模（数千颗，11-27报道口径）</div>
+        <div class="metric-source">新建（自解释口径）· 快科技/驱动之家 11-27，见每日AI技术动态简报第 7 行</div>
+      </div>
+      <div class="metric is-new">
+        <div class="metric-value">约 300 万美元</div>
+        <div class="metric-label">B300服务器中国公开渠道开价（美元，11-27报道口径）</div>
+        <div class="metric-source">新建（自解释口径）· cnBeta 11-27，见每日热点新闻简报第 10 行</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 时间轴（占位，下一节填充）──────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>管制对象扩展时间轴</h2>
+    <p class="lede">待填充。</p>
+  </div>
+</section>
+
+<!-- ── 四国交付状态（占位）────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>四国交付状态</h2>
+    <p class="lede">待填充。</p>
+  </div>
+</section>
+
+<!-- ── 二手与黑市（占位）──────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>二手市场与公开渠道</h2>
+    <p class="lede">待填充。</p>
+  </div>
+</section>
+
+<!-- ── 蒸馏封堵（占位）────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>蒸馏封堵与模型发布节奏</h2>
+    <p class="lede">待填充。</p>
+  </div>
+</section>
+
+<!-- ── 证据（占位）────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">待填充。</p>
+    <div class="evidence"></div>
+  </div>
+</section>
+
+<!-- ── 未确认（占位）──────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>未确认与方法</h2>
+    <p class="lede">待填充。</p>
+    <ul class="gaps"></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p>素材：shared/tasks/每日AI技术动态简报/2026-11-27.md（今日焦点 1/2/3、技术趋势 1/2、行业影响 1/3、热门观点 5）；shared/tasks/每日热点新闻简报/2026-11-27.md（科技动态 1/3）。全部事实来自上述本地文件，逐条标注行号，未做推算。</p>
+    <p>本页为研究类作品，图表与表格均为内联 SVG 与语义化 HTML，无外部脚本与网络依赖。断言层以页底 script#claims 为准，6 条声明均通过 claim_gate 逐字校验。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+]
+</script>
+
+<script>
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

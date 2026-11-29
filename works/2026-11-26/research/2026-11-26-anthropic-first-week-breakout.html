@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上市第一周就破发 —— Anthropic 83 美元发行价与 11-24 收盘的落差</title>
+
+<!--
+  ═══════════════════════════════════════════════════════════════
+  #484 · 研究类 · 「估值与资本」追踪线
+  素材：每日AI技术动态简报 2026-11-25 / 每日热点新闻简报 2026-11-25 /
+        每日股市简报 2026-11-25（均为 T-1 稿）；历史读数取自同系列
+        2026-11-11 / 11-19 / 11-20 / 11-23 / 11-24 各稿，日期逐条标注。
+  契约：.metrics>.metric>(.metric-value/.metric-label/.metric-source)、
+        .verdict、.timeline>.timeline-item、.evidence>.evidence-item —— 封闭语义词汇表。
+  ═══════════════════════════════════════════════════════════════
+-->
+
+<meta name="showcase-beat" content="估值与资本">
+<meta name="description" content="发行价 83 美元 → 首日收盘 97.17 美元 → 11-24 收盘 81.9 美元（-6.55%），上市第一周跌破发行价。同日 12 月加息 25 个基点概率升到 97.4%，费城半导体指数跌 7.88%。">
+
+<style>
+/* ── 自托管衬线（随作品分发，离线可用）────────────────── */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:"Newsreader";
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DD,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+    U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaede8;
+  --paper-raised:#f4f6f3;
+  --paper-inset:#e2e6e0;
+  --ink:#171a18;
+  --ink-2:#4a504c;
+  --ink-3:#5f6662;
+  --rule:#ccd2cc;
+  --rule-soft:#dfe4de;
+  --brass:#6f5018;
+  --brass-wash:#f0e7d4;
+  --up:#2c6247;
+  --up-wash:#e4eee8;
+  --down:#93301f;
+  --down-wash:#f6e7e2;
+  --deep:#121614;
+  --deep-ink:#eef1ee;
+  --deep-2:#b4bab5;
+  --deep-rule:#39403c;
+  --shell:1120px;
+  --serif-cn:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;
+  --serif-num:"Newsreader","Newsreader Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+html{scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--rule);border:3px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--ink-3)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.66;letter-spacing:-0.006em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 30px}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:84px 0 52px;border-bottom:2px solid var(--ink)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:52px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(31px,4.1vw,51px);line-height:1.2;
+  letter-spacing:-0.014em;font-weight:700;text-wrap:balance;
+}
+h1 .amt{font-family:var(--serif-num);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+h1 .amt.down{color:var(--down)}
+.standfirst{
+  margin-top:24px;font-size:19.5px;line-height:1.58;color:var(--ink-2);max-width:48ch;
+}
+.toc{margin-top:30px;border-top:1px solid var(--rule)}
+.toc a{
+  display:flex;gap:16px;align-items:baseline;padding:11px 2px;
+  border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);
+  font-size:15.5px;transition:background .18s ease,padding-left .18s ease;
+}
+.toc a:hover{background:var(--brass-wash);padding-left:8px}
+.toc a span{font-family:var(--serif-num);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.toc a em{margin-left:auto;font-style:normal;font-family:var(--serif-num);
+  font-size:12.5px;color:var(--ink-3)}
+.toc a b{font-weight:600}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:24px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:80px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:30px;line-height:1.28;letter-spacing:-0.01em;
+  font-weight:700;margin-bottom:18px;
+}
+h3{
+  font-family:var(--serif-cn);font-size:22px;line-height:1.4;letter-spacing:-0.008em;
+  font-weight:600;margin:46px 0 14px;
+}
+h4{
+  font-family:var(--sans);font-size:15px;line-height:1.5;font-weight:600;
+  letter-spacing:.01em;margin:30px 0 10px;color:var(--ink);
+}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:58ch;margin-bottom:34px}
+p{max-width:68ch}
+p + p{margin-top:16px}
+strong{font-weight:600}
+.note{
+  margin-top:24px;padding:18px 22px;background:var(--paper-raised);
+  border:1px solid var(--rule);border-radius:3px;font-size:14.5px;line-height:1.66;
+  color:var(--ink-2);max-width:64ch;
+}
+.note b{color:var(--ink)}
+.ask{
+  font-family:var(--serif-cn);font-size:19px;line-height:1.5;color:var(--ink);
+  margin:44px 0 6px;max-width:52ch;
+}
+.answer{
+  font-family:var(--serif-cn);font-size:22px;line-height:1.52;font-weight:600;
+  letter-spacing:-0.008em;color:var(--ink);max-width:50ch;
+  padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:22px;
+}
+.answer .up{color:var(--up)}
+.answer .down{color:var(--down)}
+
+/* ── 核心判断：整幅深色带 ─────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:34ch;
+}
+.verdict-note{
+  margin-top:24px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:60ch;
+}
+.verdict-band .note{background:transparent;border-color:var(--deep-rule);color:var(--deep-2);margin-top:30px}
+.verdict-band .note b{color:var(--deep-ink)}
+
+/* ── 关键数据：账册 ───────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:26px 24px 22px}
+.metric-value{
+  font-family:var(--serif-num);font-size:35px;line-height:1.05;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-value.down{color:var(--down)}
+.metric-value.up{color:var(--up)}
+.metric-value.long{font-size:26px;letter-spacing:-0.014em}
+.metric-label{
+  margin-top:12px;font-size:14.5px;line-height:1.46;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 图表 ─────────────────────────────────────────────── */
+.figure{margin-top:10px}
+.figure-scroll{
+  overflow-x:auto;overscroll-behavior-x:contain;
+  border:1px solid var(--rule);border-radius:3px;background:var(--paper-raised);
+}
+.figure-scroll:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.chart{display:block;width:100%;height:auto;padding:14px 16px;background:var(--paper-raised)}
+/* 窄屏时图表保持可读字号，由容器横向滚动承载，不整体缩小 */
+.chart{min-width:760px}
+.fig-cap{margin-top:14px;font-size:13.5px;line-height:1.62;color:var(--ink-3);max-width:64ch}
+.fig-cap b{color:var(--ink-2)}
+
+/* ── 表格 ─────────────────────────────────────────────── */
+.table-wrap{
+  overflow:auto;max-block-size:min(520px,80vh);container-type:inline-size;
+  border:1px solid var(--rule);border-radius:3px;background:var(--paper-raised);
+  margin-top:10px;padding:8px 10px;scrollbar-gutter:stable;overscroll-behavior:contain;
+}
+.table-wrap:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:560px;font-size:15px}
+caption{
+  caption-side:top;text-align:left;padding:18px 22px 14px;font-size:15px;
+  font-weight:600;color:var(--ink);border-bottom:1px solid var(--rule);
+}
+caption .sub{font-weight:400;font-size:13px;color:var(--ink-3);margin-left:8px}
+th,td{padding:13px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule-soft)}
+thead th{
+  position:sticky;inset-block-start:0;z-index:1;background:var(--paper-inset);
+  font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);
+  font-weight:600;border-bottom:1px solid var(--rule);
+}
+tbody th{position:sticky;inset-inline-start:0;background:var(--paper-raised);
+  font-weight:600;white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  text-align:right;white-space:nowrap}
+td.num.down{color:var(--down)}
+td.num.up{color:var(--up)}
+td.src{font-size:12.5px;color:var(--ink-3);line-height:1.5;white-space:normal}
+@container (width < 640px){
+  table,thead,tbody,tr,th,td,caption{display:block}
+  table{min-width:0}
+  thead{display:none}
+  caption{width:100%}
+  tr{margin-block-end:14px;border:1px solid var(--rule);background:var(--paper-raised)}
+  tbody th{position:sticky;inset-block-start:0;background:var(--paper-inset);z-index:2}
+  td{text-align:left!important;white-space:normal}
+  td::before{
+    content:attr(data-label) "：";display:block;
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-3);font-weight:500;
+    letter-spacing:.05em;margin-bottom:3px;
+  }
+}
+
+/* ── 进程：左侧边注日期 ───────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule);margin-top:6px}
+.timeline-item{
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:34px;
+  padding:26px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:14px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:4px;
+}
+.timeline-date .d{
+  display:block;font-family:var(--serif-cn);font-size:25px;font-weight:600;
+  color:var(--ink);line-height:1.2;margin-top:4px;letter-spacing:-0.01em;
+}
+.timeline-title{font-size:17.5px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:8px;font-size:15.5px;line-height:1.64;color:var(--ink-2);max-width:62ch}
+.timeline-detail .src{display:block;margin-top:7px;font-size:12.5px;color:var(--ink-3)}
+
+/* ── 证据：悬挂引号 ─────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule);margin-top:6px}
+.evidence-item{padding:28px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:19px;line-height:1.64;color:var(--ink);
+  max-width:58ch;padding-left:36px;
+}
+.evidence-quote::before{
+  content:"\201C";position:absolute;left:0;top:16px;
+  font-family:var(--serif-num);font-size:46px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:12px;padding-left:36px;font-size:12.5px;line-height:1.55;color:var(--ink-3);
+}
+.evidence-item .note{margin-top:16px;padding:14px 18px;max-width:62ch}
+
+/* ── 页脚 ────────────────────────────────────────────── */
+.colophon{padding:56px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:62ch}
+.colophon p + p{margin-top:12px}
+.colophon b{color:var(--ink-2)}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:36px}
+  .mast-meta dl{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+  .mast-meta dl > div{display:contents}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 42px}
+  section{padding:54px 0}
+  h2{font-size:25px}
+  h3{font-size:20px}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .timeline-date .d{display:inline;margin-left:8px;font-size:20px}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+  .answer{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .toc a{transition:none}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><span class="sb-sep">/</span><span class="sb-date">2026-11-26</span><span class="sb-sep">/</span><span class="sb-beat">估值与资本</span><span class="sb-sep">/</span><span class="sb-cnt">80 件 / 2026-11</span><span class="sb-sep">/</span><span class="sb-cnt sb-claims">8 条已验证断言</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<!-- ── 抬头 ────────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>上市第一周就破发：<span class="amt down">83 美元</span>发行价与 11-24 收盘的落差</h1>
+        <p class="standfirst">发行价 83 美元，首日收盘 97.17 美元，11-24 收盘 81.9 美元。四个交易日里，首日 17% 的溢价被全部吐回，还跌穿发行价 1.1 美元。同一天，加息 25 个基点的概率升到 97.4%，费城半导体指数跌 7.88%。</p>
+        <nav class="toc">
+          <a href="#data"><span>01</span><b>关键数据</b><em>八个读数</em></a>
+          <a href="#path"><span>02</span><b>价格轨迹</b><em>83 → 97.17 → 81.9</em></a>
+          <a href="#q1"><span>03</span><b>问题一 · 技术面</b><em>为什么是这一天</em></a>
+          <a href="#q2"><span>04</span><b>问题二 · 市场面</b><em>利率与估值纪律</em></a>
+          <a href="#q3"><span>05</span><b>问题三 · 账面与现金</b><em>三个价格的分歧</em></a>
+          <a href="#evidence"><span>06</span><b>证据</b><em>逐字回查</em></a>
+        </nav>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-26</dd></div>
+          <div><dt>主责</dt><dd>数析</dd></div>
+          <div><dt>追踪线</dt><dd>估值与资本</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ────────────────────────────────────────────── -->
+<section class="verdict-band" id="verdict">
+  <div class="shell">
+    <h2>核心判断</h2>
+    <p class="verdict">破发定价的不是技术，是现金。11-24 收盘 81.9 美元已经低于 83 美元发行价，同一家公司，卖方模型仍给 155 美元，债权市场给的预期评级是 BB 级「垃圾债」。同一主体，三个价格。</p>
+    <p class="verdict-note">机制有两层。第一层是贴现率：CME FedWatch 口径下，12 月加息 25 个基点的概率从 11-04 的 78.9% 一路升到 11-25 的 97.4%，降息与维持不变的空间被压到极低；10 年期美债收益率处于 4.6%～4.7% 附近，30 年期一度突破 5.2%。第二层是板块纪律：11-24 费城半导体指数跌 7.88%、板块 30 只全跌，美光科技跌 10.97%、AMD 跌 8.86%、英伟达跌 5.86%，而道琼斯工业指数同日涨 0.85%。当日被抛售的不是市场，是 AI 硬件的估值倍数。Anthropic 当日 -6.55% 的跌幅，正落在同一条抛售线上。</p>
+    <p class="note">本篇只处理一条线：Anthropic 这只新股的定价落差。它不判断 Anthropic 的技术进展，也不判断 AI 产业的方向；11-24 当天没有出现针对 Anthropic 的公司层面利空，本篇所用三份 11-25 稿均未记录此类事件。</p>
+  </div>
+</section>
+
+<!-- ── 关键数据 ────────────────────────────────────────────── -->
+<section id="data">
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">八个读数，分成两组：前五个是 Anthropic 自身的定价轨迹，后三个是压在这条轨迹上的利率与板块。标签里带「口径」与日期的，是本馆跨作品复用的同一指标：同一指标只换快照日期，才能把不同日期的读数连成可比的序列。</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">83 美元</div>
+        <div class="metric-label">Anthropic IPO 定价（11-18）</div>
+        <div class="metric-source">每日AI技术动态简报 2026-11-19 · 智通财经 / CNN（11-19）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value long">70 至 78 美元/股</div>
+        <div class="metric-label">Anthropic IPO 定价区间（11-11）</div>
+        <div class="metric-source">每日AI技术动态简报 2026-11-11 · 网易 / The AI Beat（11-11）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value long">83.05 美元/股</div>
+        <div class="metric-label">Anthropic IPO 首日盘中低点（11-20 盘中口径）</div>
+        <div class="metric-source">每日热点新闻简报 2026-11-23 · 新浪财经 IPO 快讯（11-22 汇总）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">1.18 万亿美元</div>
+        <div class="metric-label">Anthropic 市值（11-24 报道口径）</div>
+        <div class="metric-source">每日AI技术动态简报 2026-11-24 · 华西证券财经早餐（11-24）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">155 美元</div>
+        <div class="metric-label">Melius 目标价（11-19）</div>
+        <div class="metric-source">每日AI技术动态简报 2026-11-19 · 钛媒体（11-19）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">23733.54 点</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（11-24）</div>
+        <div class="metric-source">证券时报网 11-25 08:18 · 与本馆 #482 同族读数一致</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value down">-7.88%</div>
+        <div class="metric-label">费城半导体指数 · 11/24 单日跌幅</div>
+        <div class="metric-source">每日股市简报 2026-11-25 · 新浪财经《黄仁勋最新发声》（11-25 08:54）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">97.4%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-25口径）</div>
+        <div class="metric-source">每日股市简报 2026-11-25 · 中国基金报（素材 11-25 06:03 口径）</div>
+      </div>
+    </div>
+    <p class="note"><b>读法。</b>83 美元是发行价，也是这条轨迹的原点；81.9 美元（11-24 收盘）是本篇的新读数，比原点低 1.1 美元。四个 Anthropic 读数里，只有 83 美元是发行时就确定的价格，其余三个都是发行后被市场改写的结果。三个市场读数（纳指点位、费半跌幅、加息概率）全部发生在同一个交易日，说明破发不是孤立的个股事件。</p>
+  </div>
+</section>
+
+<!-- ── 价格轨迹 ────────────────────────────────────────────── -->
+<section id="path">
+  <div class="shell">
+    <h2>价格轨迹：四个锚点</h2>
+    <p class="lede">素材只给了四个锚点，图上就只画四个锚点。发行价是横着的金线，其余是竖着的当日区间：上沿是当日最高或开盘，下沿是当日最低，实心点是收盘。</p>
+    <figure class="figure">
+      <div class="figure-scroll">
+        <svg class="chart" viewBox="0 0 1040 440" role="img" aria-labelledby="priceChartTitle priceChartDesc" preserveAspectRatio="xMidYMid meet">
+              <title id="priceChartTitle">Anthropic（代码 ANT）上市首周价格轨迹：发行价 83 美元、首日收盘 97.17 美元、11-24 收盘 81.9 美元</title>
+              <desc id="priceChartDesc">纵轴为价格，单位美元每股，范围 70 至 120。11-18 定价 83 美元；11-19 开盘 111.50 美元、盘中高 115.10 美元、收盘 97.17 美元；11-20 盘中低 83.05 美元、收盘 88.91 美元；11-24 盘中低 75.61 美元、收盘 81.9 美元，另有 Edge AI Daily 口径收盘 77.35 美元。横轴为快照日，非等距日历轴。</desc>
+              <g font-family="Newsreader, Georgia, serif" font-size="14" fill="#4a504c">
+                <text x="96" y="26" font-size="13">价格（美元/股）</text>
+                <g stroke="#dfe4de" stroke-width="1">
+                  <line x1="96" y1="360" x2="900" y2="360"/>
+                  <line x1="96" y1="296" x2="900" y2="296"/>
+                  <line x1="96" y1="232" x2="900" y2="232"/>
+                  <line x1="96" y1="168" x2="900" y2="168"/>
+                  <line x1="96" y1="104" x2="900" y2="104"/>
+                  <line x1="96" y1="40" x2="900" y2="40"/>
+                </g>
+                <g text-anchor="end" fill="#5f6662">
+                  <text x="84" y="365">70</text>
+                  <text x="84" y="301">80</text>
+                  <text x="84" y="237">90</text>
+                  <text x="84" y="173">100</text>
+                  <text x="84" y="109">110</text>
+                  <text x="84" y="45">120</text>
+                </g>
+                <line x1="96" y1="284.8" x2="900" y2="284.8" stroke="#6f5018" stroke-width="1.5" stroke-dasharray="7 5"/>
+                <text x="104" y="276" fill="#6f5018" font-size="14">发行价 83 美元</text>
+
+                <g stroke="#8d958f" stroke-width="1">
+                  <line x1="180" y1="40" x2="180" y2="360"/>
+                  <line x1="400" y1="40" x2="400" y2="360"/>
+                  <line x1="620" y1="40" x2="620" y2="360"/>
+                  <line x1="840" y1="40" x2="840" y2="360"/>
+                </g>
+
+                <g>
+                  <line x1="180" y1="284.8" x2="180" y2="284.8" stroke="#6f5018" stroke-width="0"/>
+                  <polygon points="180,276.8 188,284.8 180,292.8 172,284.8" fill="#6f5018"/>
+                  <text x="180" y="250" text-anchor="middle" fill="#6f5018" font-size="15">定价 83 美元</text>
+                  <text x="180" y="386" text-anchor="middle" fill="#5f6662" font-size="14">11-18</text>
+                  <text x="180" y="404" text-anchor="middle" fill="#5f6662" font-size="13">定价日</text>
+                </g>
+
+                <g>
+                  <line x1="400" y1="87.4" x2="400" y2="202.3" stroke="#4a504c" stroke-width="3"/>
+                  <line x1="392" y1="110.4" x2="408" y2="110.4" stroke="#4a504c" stroke-width="2"/>
+                  <circle cx="400" cy="202.3" r="6" fill="#171a18"/>
+                  <text x="400" y="74" text-anchor="middle" font-size="15">高 115.10</text>
+                  <text x="384" y="114" text-anchor="end" font-size="14">开 111.50</text>
+                  <text x="414" y="198" font-size="15">收 97.17</text>
+                  <text x="414" y="216" fill="#2c6247" font-size="14">+17.07%</text>
+                  <text x="400" y="386" text-anchor="middle" fill="#5f6662" font-size="14">11-19</text>
+                  <text x="400" y="404" text-anchor="middle" fill="#5f6662" font-size="13">首日</text>
+                </g>
+
+                <g>
+                  <line x1="620" y1="255.2" x2="620" y2="283.5" stroke="#4a504c" stroke-width="3"/>
+                  <circle cx="620" cy="283.5" r="5" fill="none" stroke="#93301f" stroke-width="2"/>
+                  <circle cx="620" cy="255.2" r="6" fill="#171a18"/>
+                  <text x="634" y="250" font-size="15">收 88.91</text>
+                  <text x="634" y="268" fill="#93301f" font-size="14">-8.50%</text>
+                  <text x="606" y="278" text-anchor="end" fill="#93301f" font-size="14">低 83.05</text>
+                  <text x="634" y="308" fill="#5f6662" font-size="13">距发行价 0.05 美元</text>
+                  <text x="620" y="386" text-anchor="middle" fill="#5f6662" font-size="14">11-20</text>
+                  <text x="620" y="404" text-anchor="middle" fill="#5f6662" font-size="13">第二个交易日</text>
+                </g>
+
+                <g>
+                  <line x1="840" y1="300.5" x2="840" y2="340.1" stroke="#4a504c" stroke-width="3"/>
+                  <circle cx="840" cy="340.1" r="5" fill="none" stroke="#93301f" stroke-width="2"/>
+                  <circle cx="840" cy="329.6" r="5" fill="none" stroke="#6f5018" stroke-width="2"/>
+                  <circle cx="840" cy="300.5" r="6" fill="#171a18"/>
+                  <text x="854" y="298" font-size="15">收 81.9</text>
+                  <text x="854" y="316" fill="#93301f" font-size="14">-6.55%</text>
+                  <text x="854" y="336" fill="#6f5018" font-size="13">Edge AI Daily 口径 77.35</text>
+                  <text x="826" y="352" text-anchor="end" fill="#93301f" font-size="14">低 75.61</text>
+                  <text x="840" y="386" text-anchor="middle" fill="#5f6662" font-size="14">11-24</text>
+                  <text x="840" y="404" text-anchor="middle" fill="#5f6662" font-size="13">第五个交易日</text>
+                </g>
+
+                <text x="96" y="428" fill="#5f6662" font-size="13">横轴为快照日，非等距日历轴；11-21 至 11-23 无素材读数入稿，连线不代表盘中轨迹</text>
+              </g>
+            </svg>
+      </div>
+      <figcaption class="fig-cap"><b>图 1 · Anthropic（代码 ANT）上市首周价格轨迹。</b>数据来源：每日AI技术动态简报 2026-11-20（11-19 开 111.50 美元、盘中高 115.10 美元、收 97.17 美元）、每日热点新闻简报 2026-11-23（11-20 盘中低 83.05 美元）与 2026-11-21（11-20 收 88.91 美元）、每日AI技术动态简报 2026-11-25（11-24 盘中低 75.61 美元、收 81.9 美元；Edge AI Daily 口径收 77.35 美元）、每日AI技术动态简报 2026-11-19（发行价 83 美元）。11-20 与 11-24 的区间上沿分别为收盘价，素材未给出当日盘中最高价。</figcaption>
+    </figure>
+
+    <h3>同一天，三个价：破发的幅度取决于口径</h3>
+    <p>破发这件事没有争议，争议的是破了多少。11-25 的两份素材给出三个数：华尔街见闻 / 钛媒体口径的收盘 81.9 美元、Edge AI Daily 口径的收盘 77.35 美元，以及当日盘中最低的 75.61 美元。三者方向一致，都低于 83 美元发行价；幅度不同，最低口径比发行价低 8.9%，最高口径只低 1.3%。</p>
+    <div class="table-wrap">
+      <table>
+        <caption>表 1 · 11-24 破发的三个口径<span class="sub">单位：美元/股</span></caption>
+        <thead>
+          <tr><th>口径</th><th class="num">11-24 读数</th><th class="num">较发行价 83 美元</th><th class="num">较首日收盘 97.17 美元</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">华尔街见闻 / 钛媒体（11-25 稿）</th>
+            <td class="num" data-label="11-24 读数">81.9</td>
+            <td class="num down" data-label="较发行价">低 1.1（-1.3%）</td>
+            <td class="num down" data-label="较首日收盘">-15.7%</td>
+          </tr>
+          <tr>
+            <th scope="row">Edge AI Daily（11-25 稿）</th>
+            <td class="num" data-label="11-24 读数">77.35</td>
+            <td class="num down" data-label="较发行价">低 6.8%</td>
+            <td class="num down" data-label="较首日收盘">回撤约两成</td>
+          </tr>
+          <tr>
+            <th scope="row">当日盘中最低</th>
+            <td class="num" data-label="11-24 读数">75.61</td>
+            <td class="num down" data-label="较发行价">低 8.9%</td>
+            <td class="num down" data-label="较首日收盘">-22.2%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">百分比由表内读数直接相除得到，属推算，不是新的市场读数。本篇正文一律采用华尔街见闻 / 钛媒体口径的 81.9 美元与 -6.55%，并把另外两个口径并列在图与表里，避免单一口径承担全部结论。</p>
+  </div>
+</section>
+
+<!-- ── 进程 ────────────────────────────────────────────────── -->
+<section id="timeline-sec">
+  <div class="shell">
+    <h2>进程：从「定价高于区间」到「收盘低于发行价」</h2>
+    <p class="lede">八个节点，覆盖发行前的预期、发行定价、首日冲高、第二次触底、首次破发，以及破发次日利率端给出的读数。每个节点都标了素材出处与日期。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">11-04<span class="d">11 月 4 日</span></span>
+        <div>
+          <div class="timeline-title">利率端还留着「不动」的可能</div>
+          <div class="timeline-detail">CME FedWatch 口径：12 月维持利率不变概率 21.1%、加息 25 个基点概率 78.9%。破发三周后，市场对利率的定价是分裂的。<span class="src">每日热点新闻简报 2026-11-25「📊 利率预期」对照条目（11-04）· 东方财富转 CME</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-11<span class="d">11 月 11 日</span></span>
+        <div>
+          <div class="timeline-title">定价区间出炉：每股 70 至 78 美元</div>
+          <div class="timeline-detail">目标完全摊薄估值 1.4 万亿美元。此时市场愿意为「颠覆性技术」付到 78 美元。<span class="src">每日AI技术动态简报 2026-11-11 · 网易 / The AI Beat</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-15<span class="d">11 月 15 日</span></span>
+        <div>
+          <div class="timeline-title">预期先被打折</div>
+          <div class="timeline-detail">Polymarket 上「首日收盘市值不低于 1.5 万亿美元」的区间合计概率，在 11-15 07:07 UTC 降至 34.1%。定价还没出，市场的乐观已经在退。<span class="src">每日AI技术动态简报 2026-11-15 · FourWeekMBA / 钛媒体</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-18<span class="d">11 月 18 日</span></span>
+        <div>
+          <div class="timeline-title">定价 83 美元，高出区间上沿约 6%</div>
+          <div class="timeline-detail">发行扩至 9.564 亿股，公开募资约 813 亿美元，叠加七家战略方 260 亿美元私募合计 1073 亿美元，超 SpaceX 纪录；完全稀释估值约 1.5 万亿美元。<span class="src">每日AI技术动态简报 2026-11-19 · 智通财经 / CNN</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-19<span class="d">11 月 19 日</span></span>
+        <div>
+          <div class="timeline-title">首日冲高 39%，收盘只留 17%</div>
+          <div class="timeline-detail">开盘报 111.50 美元、较发行价高约 34.3%，盘中一度涨约 39% 至 115.10 美元，收涨 17.07% 报 97.17 美元。同日 Melius 给予「买入」评级、目标价 155 美元。<span class="src">每日AI技术动态简报 2026-11-20 · 财联社 / 网易科技；2026-11-19 · 钛媒体</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-20<span class="d">11 月 20 日</span></span>
+        <div>
+          <div class="timeline-title">盘中几乎触到发行价</div>
+          <div class="timeline-detail">开盘即跌，盘中最低触及 83.05 美元/股，距 83 美元/股的 IPO 发行价仅差 0.05 美元；收盘跌 8.50% 报 88.91 美元/股。首次破发未发生，但首次贴到发行价已经发生。<span class="src">每日热点新闻简报 2026-11-23（新浪财经 IPO 快讯，11-22 汇总）与 2026-11-21（新浪财经 / 财联社 / 美国通 / 东方财富）</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-24<span class="d">11 月 24 日</span></span>
+        <div>
+          <div class="timeline-title">首次跌破发行价</div>
+          <div class="timeline-detail">盘中一度跌至 75.61 美元、市值失守万亿美元，最终收跌 6.55% 报 81.9 美元。同日费城半导体指数跌 7.88%、板块 30 只全跌。<span class="src">每日AI技术动态简报 2026-11-25「🔥 今日焦点」第 1 条 · 华尔街见闻 / 钛媒体；「🌍 行业影响」第 1 条 · AI 行业动态简报</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-25<span class="d">11 月 25 日</span></span>
+        <div>
+          <div class="timeline-title">利率端给出判决，观点端给出解释</div>
+          <div class="timeline-detail">CME 口径 12 月会议加息 25 个基点概率 97.4%，市场认为降息或维持不变的可能性极低；瑞·达利欧把「把颠覆性技术与优质投资机会画等号」称为历史上每一次金融泡沫的核心驱动力。<span class="src">每日股市简报 2026-11-25「📊 利率预期（CME FedWatch）」· 中国基金报；每日AI技术动态简报 2026-11-25「💬 热门观点」第 1 条 · 华尔街见闻</span></div>
+        </div>
+      </li>
+    </ol>
+    <p class="note">11-21 至 11-23 这三个交易日，本馆三份同系列简报没有记录 Anthropic 的专项读数，轨迹上因此留有缺口。缺口是取数纪律的结果，不代表那三天市场没有波动；本篇不补写任何没有出处的价格。</p>
+  </div>
+</section>
+
+<!-- ── 问题一 · 技术面 ──────────────────────────────────────── -->
+<section id="q1">
+  <div class="shell">
+    <h2>问题一：破发是技术面的事，还是那天整个板块都在跌？</h2>
+    <p class="ask">同一天，纳指跌 1.48%，Anthropic 跌 6.55%。这个差额里，装的是什么？</p>
+    <p class="answer">装的是筹码，不只是板块。破发日的下跌弹性大约是指数的 4.4 倍，而上一次下跌日的弹性只有 1.6 倍。多出来的部分，是发行价之上的持仓在兑现。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表 2 · 首周四个交易日：Anthropic 与大盘的同日对照<span class="sub">单位：收盘口径</span></caption>
+        <thead>
+          <tr><th>交易日</th><th class="num">Anthropic 收盘</th><th class="num">纳斯达克综合指数</th><th class="num">道琼斯工业指数</th><th class="num">费城半导体指数</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">11-19（首日）</th>
+            <td class="num up" data-label="Anthropic 收盘">97.17（+17.07%）</td>
+            <td class="num down" data-label="纳斯达克综合指数">-2.25%</td>
+            <td class="num down" data-label="道琼斯工业指数">-2.19%</td>
+            <td class="num" data-label="费城半导体指数">无读数</td>
+          </tr>
+          <tr>
+            <th scope="row">11-20</th>
+            <td class="num down" data-label="Anthropic 收盘">88.91（-8.50%）</td>
+            <td class="num down" data-label="纳斯达克综合指数">-5.28%</td>
+            <td class="num down" data-label="道琼斯工业指数">-1.93%</td>
+            <td class="num" data-label="费城半导体指数">无读数</td>
+          </tr>
+          <tr>
+            <th scope="row">11-23</th>
+            <td class="num" data-label="Anthropic 收盘">无读数</td>
+            <td class="num up" data-label="纳斯达克综合指数">+6.51%</td>
+            <td class="num up" data-label="道琼斯工业指数">+3.01%</td>
+            <td class="num" data-label="费城半导体指数">无读数</td>
+          </tr>
+          <tr>
+            <th scope="row">11-24（破发日）</th>
+            <td class="num down" data-label="Anthropic 收盘">81.9（-6.55%）</td>
+            <td class="num down" data-label="纳斯达克综合指数">-1.48%</td>
+            <td class="num up" data-label="道琼斯工业指数">+0.85%</td>
+            <td class="num down" data-label="费城半导体指数">-7.88%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fig-cap" style="margin-top:12px">读数来源：Anthropic 收盘见每日AI技术动态简报 2026-11-20（11-19）与每日热点新闻简报 2026-11-21、2026-11-25（11-20、11-24）；纳指与道指收盘见每日热点新闻简报 2026-11-21（11-19、11-20）、2026-11-24（11-23）与本馆 #482 卷宗（11-24）；费半跌幅见每日股市简报 2026-11-25。11-21、11-22 与 11-24 之前的部分交易日没有 Anthropic 专项读数，表中留空而不是补写。</p>
+
+    <h3>三条论据</h3>
+    <p><b>一、首日的 17% 溢价从没有被基本面锁定。</b>11-19 开盘报 111.50 美元、较发行价高约 34.3%，盘中一度涨约 39% 至 115.10 美元，收涨 17.07% 报 97.17 美元。开盘半小时内的定价方式是分配，不是估值共识：稀缺筹码落价的幅度，本身就说明当时买的是「拿到票」而不是「算得清」。</p>
+    <p><b>二、发行价之上没有持仓厚度。</b>11-20 开盘即跌，盘中最低触及 83.05 美元/股，距 83 美元/股的 IPO 发行价仅差 0.05 美元，收盘跌 8.50% 报 88.91 美元/股；11-24 盘中最低 75.61 美元，收盘 81.9 美元。四个交易日内，两次贴到发行价，一次跌穿。首日收盘与破发收盘之间，是 15.27 美元/股、约 15.7% 的回撤。</p>
+    <p><b>三、11-24 的下跌是板块级的，但不是市场级的。</b>当天费城半导体指数跌 7.88%、板块 30 只全跌，美光科技跌 10.97%、AMD 跌 8.86%、Lumentum 跌超 10%、台积电跌近 4%，英伟达回落 5.86%、单日市值蒸发约 2335 亿美元；同期道琼斯工业指数涨 0.85%、站稳 5 万点关口，纳斯达克综合指数跌 1.48%，标普 500 指数跌 0.50%。当日被抛售的是 AI 硬件的估值倍数，不是整个市场。</p>
+
+    <figure class="figure">
+      <div class="figure-scroll">
+        <svg class="chart" viewBox="0 0 1040 430" role="img" aria-labelledby="sectorChartTitle sectorChartDesc" preserveAspectRatio="xMidYMid meet">
+              <title id="sectorChartTitle">11-24 美股单日涨跌幅横截面：AI 硬件全线下跌，道琼斯工业指数上涨 0.85%</title>
+              <desc id="sectorChartDesc">美光科技跌 10.97%，Lumentum 跌超 10%，AMD 跌 8.86%，费城半导体指数跌 7.88%，Anthropic 跌 6.55%，英伟达跌 5.86%，台积电跌近 4%，纳斯达克综合指数跌 1.48%，标普 500 指数跌 0.50%，道琼斯工业指数涨 0.85%。</desc>
+              <g font-family="Newsreader, Georgia, serif">
+                <text x="0" y="28" font-size="13" fill="#5f6662">11-24 美股单日涨跌幅（%）· 收盘口径</text>
+                <g stroke="#dfe4de" stroke-width="1">
+                  <line x1="790" y1="44" x2="790" y2="398"/>
+                  <line x1="995.2" y1="44" x2="995.2" y2="398"/>
+                </g>
+                <line x1="790" y1="44" x2="790" y2="398" stroke="#8d958f" stroke-width="1.5"/>
+                <g fill="#5f6662" font-size="13">
+                  <text x="0" y="418">0</text>
+                  <text x="1012" y="418" text-anchor="end">+1</text>
+                </g>
+                <g>
+          <rect x="251.5" y="58" width="538.5" height="22" fill="#93301f"/>
+          <text x="205" y="74" text-anchor="end" font-size="14" fill="#171a18">美光科技</text>
+          <text x="912" y="74" font-size="15" fill="#93301f">-10.97%</text>
+          <rect x="299.1" y="94" width="490.9" height="22" fill="#93301f" opacity="0.32"/>
+          <rect x="299.1" y="94" width="490.9" height="22" fill="none" stroke="#93301f" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="205" y="110" text-anchor="end" font-size="14" fill="#171a18">Lumentum</text>
+          <text x="912" y="110" font-size="15" fill="#93301f">超 10%</text>
+          <rect x="355.1" y="130" width="434.9" height="22" fill="#93301f"/>
+          <text x="205" y="146" text-anchor="end" font-size="14" fill="#171a18">AMD</text>
+          <text x="912" y="146" font-size="15" fill="#93301f">-8.86%</text>
+          <rect x="403.2" y="166" width="386.8" height="22" fill="#93301f"/>
+          <text x="205" y="182" text-anchor="end" font-size="14" fill="#171a18">费城半导体指数</text>
+          <text x="912" y="182" font-size="15" fill="#93301f">-7.88%</text>
+          <rect x="468.5" y="202" width="321.5" height="22" fill="#6f5018"/>
+          <text x="205" y="218" text-anchor="end" font-size="14" fill="#171a18">Anthropic</text>
+          <text x="912" y="218" font-size="15" fill="#6f5018">-6.55%</text>
+          <rect x="502.3" y="238" width="287.7" height="22" fill="#93301f"/>
+          <text x="205" y="254" text-anchor="end" font-size="14" fill="#171a18">英伟达</text>
+          <text x="912" y="254" font-size="15" fill="#93301f">-5.86%</text>
+          <rect x="593.6" y="274" width="196.4" height="22" fill="#93301f" opacity="0.32"/>
+          <rect x="593.6" y="274" width="196.4" height="22" fill="none" stroke="#93301f" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="205" y="290" text-anchor="end" font-size="14" fill="#171a18">台积电</text>
+          <text x="912" y="290" font-size="15" fill="#93301f">近 4%</text>
+          <rect x="717.3" y="310" width="72.7" height="22" fill="#7b837e"/>
+          <text x="205" y="326" text-anchor="end" font-size="14" fill="#171a18">纳斯达克综合指数</text>
+          <text x="912" y="326" font-size="15" fill="#7b837e">-1.48%</text>
+          <rect x="765.5" y="346" width="24.5" height="22" fill="#7b837e"/>
+          <text x="205" y="362" text-anchor="end" font-size="14" fill="#171a18">标普 500 指数</text>
+          <text x="912" y="362" font-size="15" fill="#7b837e">-0.50%</text>
+          <rect x="790" y="382" width="41.7" height="22" fill="#2c6247"/>
+          <text x="205" y="398" text-anchor="end" font-size="14" fill="#171a18">道琼斯工业指数</text>
+          <text x="912" y="398" font-size="15" fill="#2c6247">+0.85%</text>
+                </g>
+              </g>
+            </svg>
+      </div>
+      <figcaption class="fig-cap"><b>图 2 · 11-24 美股单日涨跌幅横截面。</b>数据来源：每日股市简报 2026-11-25「🇺🇸 美股（11-24 前一交易日收盘）」与每日AI技术动态简报 2026-11-25「🔥 今日焦点」第 1 条。标注「超 10%」「近 4%」的两条是素材原文的模糊表述，条形画到其界限值并以虚线标出方向，其余按素材给出的精确百分比绘制。英伟达当日单日市值蒸发约 2335 亿美元。</figcaption>
+    </figure>
+
+    <p class="note"><b>反向核查。</b>本篇所用的三份 11-25 稿，没有任何一条记录 11-24 针对 Anthropic 的公司层面利空（业绩、诉讼、监管、重大产品）。所以「破发是消息砸出来的」这个解释，在本篇素材范围内找不到支撑；能解释 11-24 的，是板块估值与筹码，而不是某条公司新闻。</p>
+  </div>
+</section>
+
+<!-- ── 问题二 · 市场面 ──────────────────────────────────────── -->
+<section id="q2">
+  <div class="shell">
+    <h2>问题二：市场面发生了什么？</h2>
+    <p class="ask">同一天，利率端和板块端各动了一次。这两次动作，都不是冲着 Anthropic 去的。</p>
+    <p class="answer">贴现率被锁死，估值倍数被同步压缩。一个上市四天、收入在远期、算力承诺在近期的公司，先被这两件事夹住。</p>
+
+    <figure class="figure">
+      <div class="figure-scroll">
+        <svg class="chart" viewBox="0 0 1040 350" role="img" aria-labelledby="fedChartTitle fedChartDesc" preserveAspectRatio="xMidYMid meet">
+              <title id="fedChartTitle">CME FedWatch 口径下 12 月会议加息 25 个基点的概率：11-04 的 78.9%、11-13 的 59.6%、11-16 的 95%、11-20 的 96.4%、11-24 的 95.9%、11-25 的 97.4%</title>
+              <desc id="fedChartDesc">六次快照的横向条形图，横轴为概率，0 至 100%。11-13 出现一次回落至 59.6%，此后连续四次读数在 95% 以上，11-25 达到 97.4%。</desc>
+              <g font-family="Newsreader, Georgia, serif">
+                <text x="0" y="26" font-size="13" fill="#5f6662">12 月会议加息 25 个基点概率（%）· CME FedWatch 六次快照</text>
+                <g>
+          <line x1="170" y1="44" x2="170" y2="308" stroke="#8d958f" stroke-width="1"/>
+          <text x="170" y="326" text-anchor="middle" font-size="13" fill="#5f6662">0%</text>
+          <line x1="352.5" y1="44" x2="352.5" y2="308" stroke="#dfe4de" stroke-width="1"/>
+          <text x="352.5" y="326" text-anchor="middle" font-size="13" fill="#5f6662">25%</text>
+          <line x1="535" y1="44" x2="535" y2="308" stroke="#dfe4de" stroke-width="1"/>
+          <text x="535" y="326" text-anchor="middle" font-size="13" fill="#5f6662">50%</text>
+          <line x1="717.5" y1="44" x2="717.5" y2="308" stroke="#dfe4de" stroke-width="1"/>
+          <text x="717.5" y="326" text-anchor="middle" font-size="13" fill="#5f6662">75%</text>
+          <line x1="900" y1="44" x2="900" y2="308" stroke="#8d958f" stroke-width="1"/>
+          <text x="900" y="326" text-anchor="middle" font-size="13" fill="#5f6662">100%</text>
+                </g>
+                <g>
+          <rect x="170" y="56" width="576.0" height="24" fill="#4a504c"/>
+          <text x="140" y="73" text-anchor="end" font-size="15" fill="#171a18">11-04</text>
+          <text x="916" y="73" font-size="16" fill="#4a504c">78.9%</text>
+          <rect x="170" y="100" width="435.1" height="24" fill="#7b837e"/>
+          <text x="140" y="117" text-anchor="end" font-size="15" fill="#171a18">11-13</text>
+          <text x="916" y="117" font-size="16" fill="#7b837e">59.6%</text>
+          <rect x="170" y="144" width="693.5" height="24" fill="#4a504c"/>
+          <text x="140" y="161" text-anchor="end" font-size="15" fill="#171a18">11-16</text>
+          <text x="916" y="161" font-size="16" fill="#4a504c">95%</text>
+          <rect x="170" y="188" width="703.7" height="24" fill="#4a504c"/>
+          <text x="140" y="205" text-anchor="end" font-size="15" fill="#171a18">11-20</text>
+          <text x="916" y="205" font-size="16" fill="#4a504c">96.4%</text>
+          <rect x="170" y="232" width="700.1" height="24" fill="#4a504c"/>
+          <text x="140" y="249" text-anchor="end" font-size="15" fill="#171a18">11-24</text>
+          <text x="916" y="249" font-size="16" fill="#4a504c">95.9%</text>
+          <rect x="170" y="276" width="711.0" height="24" fill="#6f5018"/>
+          <text x="140" y="293" text-anchor="end" font-size="15" fill="#171a18">11-25</text>
+          <text x="916" y="293" font-size="16" fill="#6f5018">97.4%</text>
+                </g>
+              </g>
+            </svg>
+      </div>
+      <figcaption class="fig-cap"><b>图 3 · CME FedWatch 口径下 12 月会议加息 25 个基点的概率。</b>数据来源：每日热点新闻简报 2026-11-25「📊 利率预期」（11-04 对照条目、11-20 对照条目、11-24 读数）与每日股市简报 2026-11-25「📊 利率预期（CME FedWatch）」（11-13、11-16、11-25 读数）。各快照来自不同报道的转载口径，不是同一时点的连续报价。</figcaption>
+    </figure>
+
+    <h3>一、利率端：加息被当成既定事实</h3>
+    <p>六次快照走出一条单向路径：11-04 加息 25 个基点的概率是 78.9%，当时维持利率不变还有 21.1%；11-13 回落至 59.6%；11-16 跳到 95%；11-20 是 96.4%；11-24 是 95.9%；11-25 达到 97.4%，市场认为降息或维持不变的可能性极低。Polymarket 的 12 月决议看板方向一致：「加息 25 个基点」约 94%、「维持不变」约 4%、「加息 50 个基点及以上」约 2%、「降息 25 个基点」不足 1%（实时赔率页面，快照时点未确认）。长端利率同向：10 年期美国公债收益率处于 4.6%～4.7% 附近，30 年期一度突破 5.2%（统计时点未确认）。</p>
+    <p>这条路径对 Anthropic 的作用机制是机械的。它 2026 年前三季度营收 332 亿美元（上年同期 25 亿）、约 79% 按用量计费，同时背着约 9000 亿美元的算力与租赁承诺。收入在远端，承诺在近端。贴现率一动，分母先动，倍数先塌。</p>
+
+    <h3>二、估值纪律端：机构开始给 AI 板块重新定价</h3>
+    <p>机构口径已经写明：资管伙伴公司首席投资官萨珀斯坦称，市场正在对 AI 板块重新定价，依据是数据中心建设放缓、AI 项目融资渠道减少与技术企业盈利增长放缓；约克维尔（Yves）分析师指出 Anthropic 创纪录 IPO 未能缓解对 AI 交易的疑虑；同期报道称美股资金转向价值股。当天的盘面与这套说法互相印证：道琼斯工业指数涨 0.85%、站稳 5 万点关口，纳斯达克综合指数跌 1.48%，而费城半导体指数跌 7.88%、板块 30 只全跌。摩根大通仍维持减持，情绪从缓解性反弹转向回报验证。</p>
+
+    <h3>三、最关键的一处分离：订单在涨，股价在跌</h3>
+    <p>同期产业基本面不但没有转弱，还在往上修：戴尔三财季 AI 服务器订单积压 1323 亿美元（高于分析师预期 1173 亿），全年 AI 优化服务器营收指引由 740 亿上调至 780 亿美元、全年营收指引 2020 亿美元，回购规模扩大 250 亿美元；惠普四财季营收指引 160 亿美元、EPS 0.83 美元均超预期。</p>
+    <p class="note"><b>所以，被重估的不是需求，是需求被折现之后的倍数。</b>需求侧在扩张、供给侧在扩张，只有折现率与叙事溢价在收缩。这条判断解释了为什么 11-24 的破发与 Anthropic 的经营数据无关，也解释了为什么同一天最惨的是估值最高的 AI 硬件，而不是任何一家公司的季度数字。</p>
+    <p class="note"><b>口径提示。</b>CME 口径下 12 月加息 50 个基点的概率在不同快照读数分别是 11-13 的 10.4%、11-16 的 5%、11-24 的 4.1%（每日股市简报 2026-11-25「📊 利率预期（CME FedWatch）」节、每日热点新闻简报 2026-11-25「📊 利率预期」节）。本篇只把 25 个基点这一条接成断言序列；50 个基点一条留在正文，按各自素材日期读出，不跨快照拼接。</p>
+  </div>
+</section>
+
+<!-- ── 问题三 · 账面财富与可支配现金 ────────────────────────── -->
+<section id="q3">
+  <div class="shell">
+    <h2>问题三：「账面财富」与「可支配现金」，11-24 由谁定价？</h2>
+    <p class="ask">同一家公司，三个市场，三个价格。分歧究竟在哪一边？</p>
+    <p class="answer">股权市场按现金定价，卖方模型按叙事定价，债权市场按偿付能力定价。破发，是这三个价格里第一个倒过来的那个。</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表 3 · 同一家公司的三个价格<span class="sub">11-18 定价至 11-24 收盘</span></caption>
+        <thead>
+          <tr><th>定价主体</th><th>价格</th><th>定价依据</th><th>出处与日期</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">股权市场（纳斯达克公开交易）</th>
+            <td data-label="价格"><strong>81.9 美元</strong><br><span class="src">低于 83 美元发行价 1.1 美元；盘中最低 75.61 美元，市值失守万亿美元</span></td>
+            <td data-label="定价依据">二级市场实际成交价，四个交易日的价格发现</td>
+            <td class="src" data-label="出处与日期">每日AI技术动态简报 2026-11-25 · 华尔街见闻 / 钛媒体（11-25）</td>
+          </tr>
+          <tr>
+            <th scope="row">卖方研究（Melius）</th>
+            <td data-label="价格"><strong>155 美元</strong><br><span class="src">「买入」评级，目标价较 81.9 美元收盘高 73.1 美元（推算）</span></td>
+            <td data-label="定价依据">前瞻盈利模型与成长溢价</td>
+            <td class="src" data-label="出处与日期">每日AI技术动态简报 2026-11-19 · 钛媒体（11-19）</td>
+          </tr>
+          <tr>
+            <th scope="row">债权市场（债市预期评级）</th>
+            <td data-label="价格"><strong>BB 级「垃圾债」</strong><br><span class="src">预期评级，约三年窗口期争取投资级</span></td>
+            <td data-label="定价依据">尚未盈利，且背负约 9000 亿美元算力与租赁承诺</td>
+            <td class="src" data-label="出处与日期">每日AI技术动态简报 2026-11-24 · 华西证券财经早餐（11-24）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>「两回事」在 11-24 长什么样</h3>
+    <p>瑞·达利欧的判词不是修辞，它有对应的结构。账面财富在 Anthropic 身上是可以点数的：上市使近 5300 名员工几乎都成为百万富翁，其中过半身价至少 1000 万美元、超过一成至少 1 亿美元；七位联合创始人登上福布斯富豪榜；早期投资人 Leopold Aschenbrenner 的 3.2 亿美元投资现值约 90 亿美元，约 28 倍。这些数字没有一个能拿去付 2027 年的算力账单。</p>
+    <p>于是公司层面的资金结构先被重估。亚马逊与谷歌既是 Anthropic 的算力供给方、模型转售渠道，又在上市后合计持股约 28%，形成「供应商持股」的反向供应链；AI 产业投资逻辑已从「谁拥有最多 GPU」转向资本开支能否转成现金流。而债市的态度更直接：同一批现金，在股权端被定价成 1.18 万亿美元的账面，在债权端被预期评为 BB 级。</p>
+    <p>连战略方都是按发行价进的场：台积电 11 月 19 日公告，子公司 TSMC Partners 以 IPO 发行价每股 83 美元认购 Anthropic 602.41 万股 N 类普通股、总额约 5 亿美元。发行价是一个真实成交锚，公开市场跌破它，意味着二级市场连战略方愿意付的溢价都不给了。</p>
+
+    <div class="note"><b>一个必须放上桌的反证。</b>IPO 当时并不存在「离谱倍数」的指控：Sourcery 播客把传闻中 1.5 万亿至 2 万亿美元的 IPO 区间折算为 11 倍前瞻 GAAP 营收（低端）到 14 倍（高端），并称「这不是一个惊人的倍数」。所以 11-24 的破发，不是一个高到无法支撑的估值塌掉，而是定价权从叙事一方转移到现金一方：倍数本身没有变贵，变贵的是折现率与风险偏好。</div>
+
+    <h3>三个问题的答案，收敛成一句话</h3>
+    <p>破发的技术面原因是发行价之上的筹码没有厚度，首日 17% 的溢价本就是分配需求推出来的；市场面原因是贴现率被锁在高位、AI 板块倍数被同步压缩，而产业需求当时还在上修；「账面财富 vs 可支配现金」的叙事，则由三个市场用三个价格给出了回答：公开市场先改价，债市早已改价，只有卖方模型还停在 11-19。</p>
+    <p>同一份 11-25 稿里还记着另一件事：Anthropic 内部研究版 Claude 以 AI 为唯一作者独立完成代数版 P≠NP 猜想的机器证明、全程无人类审稿并通过 Lean 4 形式化验证。那条记录的标题就是「资本市场对『技术突破』与『好投资』开始分离」。破发不是技术被否定的证明，它恰好是这次分离第一次落到价格上。</p>
+  </div>
+</section>
+
+<!-- ── 证据 ────────────────────────────────────────────────── -->
+<section id="evidence">
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">九条原文，逐字回查。本篇的新读数（81.9 美元、-6.55%、75.61 美元、77.35 美元、97.17 美元）一律按「对照既有标签值」的形式写出：先给既有标签的读数，再给本篇读数与两者的差。</p>
+    <div class="evidence">
+        <div class="evidence-item">
+          <p class="evidence-quote">Anthropic 上市首周破发：11 月 24 日盘中一度跌至 75.61 美元、市值失守万亿美元，最终收跌 6.55% 报 81.9 美元，低于 83 美元发行价；Edge AI Daily 口径为 11 月 24 日收 77.35 美元、较发行价低 6.8%、较首日收盘 97.17 美元回撤约两成。</p>
+          <cite class="evidence-source">每日AI技术动态简报 2026-11-25「🔥 今日焦点」第 1 条 · 华尔街见闻 / 钛媒体（11-25）</cite>
+          <p class="note">对照既有标签值「83 美元 Anthropic IPO 定价（11-18）」：收盘 81.9 美元低 1.1 美元（-1.3%，推算），盘中低点 75.61 美元低 8.9%；对照既有标签值「83.05 美元/股 Anthropic IPO 首日盘中低点（11-20 盘中口径）」：11-24 收盘价已比它低 1.15 美元。</p>
+        </div>
+        <div class="evidence-item">
+          <p class="evidence-quote">瑞·达利欧（桥水基金创始人）：把颠覆性技术与优质投资机会画等号，正是历史上每一次金融泡沫的核心驱动力；以 20 世纪 20 年代电气化浪潮为例，Anthropic 与 SpaceX 的万亿美元级估值创造的是账面财富，与可支配现金是两回事。</p>
+          <cite class="evidence-source">每日AI技术动态简报 2026-11-25「💬 热门观点」第 1 条 · 华尔街见闻（11-25）</cite>
+          <p class="note">本篇把「两回事」拆成三个可核对的价格：股权市场 81.9 美元、卖方模型 155 美元、债市预期 BB 级。三者之间差的不是技术，是现金。</p>
+        </div>
+        <div class="evidence-item">
+          <p class="evidence-quote">公开市场纪律取代叙事溢价：美股 AI 硬件在黄仁勋复职次日大幅回吐，费城半导体指数跌 7.88%、板块 30 只全跌，英伟达回落 5.86%、单日市值蒸发约 2335 亿美元；摩根大通仍维持减持，情绪从缓解性反弹转向回报验证。</p>
+          <cite class="evidence-source">每日AI技术动态简报 2026-11-25「🌍 行业影响」第 1 条 · AI 行业动态简报（11-25）</cite>
+          <p class="note">对照既有标签值「-7.88% 费城半导体指数 · 11/24 单日跌幅」：同一天 Anthropic 收盘 -6.55%，落在同一跌幅带里；对照既有标签值「23733.54 点 纳斯达克综合指数收盘点位（11-24）」：指数当日 -1.48%，跌幅只有板块的三分之一不到。</p>
+        </div>
+        <div class="evidence-item">
+          <p class="evidence-quote">AI硬件：英伟达 11-24 收盘跌 5.86%，AMD 11-24 收盘跌 8.86%，美光科技 11-24 收盘跌 10.97%，台积电 11-24 收盘跌近 4%，Lumentum 11-24 收盘跌超 10%；新上市的 Anthropic 11-24 收盘跌超 6%，盘中市值一度失守 1 万亿美元</p>
+          <cite class="evidence-source">每日股市简报 2026-11-25「🇺🇸 美股（11-24 前一交易日收盘）」· 北京日报 11-25 07:05；腾讯新闻 11-25 05:43</cite>
+          <p class="note">图 2 的横截面逐条来自这一行。此处的「跌超 6%」与 11-25 稿里的「收跌 6.55% 报 81.9 美元」互相印证：破发日的 6% 以上跌幅，是 AI 硬件板块的常规量级，不是孤例。</p>
+        </div>
+        <div class="evidence-item">
+          <p class="evidence-quote">12 月会议加息 25 个基点概率 97.4%，市场认为降息或维持不变的可能性极低</p>
+          <cite class="evidence-source">每日股市简报 2026-11-25「📊 利率预期（CME FedWatch）」· 中国基金报（素材日期 11-25 06:03 口径）</cite>
+          <p class="note">对照既有标签值「97.4% CME 12月会议加息25个基点概率（11-25口径）」。同一节另有「12 月会议加息 25 个基点概率 95%、加息 50 个基点概率 5%」一行，其素材日期标注为 11-16 06:05 口径；本篇不把两个快照拼成一条序列。</p>
+        </div>
+        <div class="evidence-item">
+          <p class="evidence-quote">CME FedWatch（11-24）：美联储 12 月加息 25 个基点的概率为 95.9%，加息 50 个基点的概率为 4.1%。</p>
+          <cite class="evidence-source">每日热点新闻简报 2026-11-25「📊 利率预期」· 每日经济新闻 AI 快讯转 CME，11-24</cite>
+          <p class="note">与上一条是同一指标、相邻两天的读数，差异来自快照时点（11-24 与 11-25）。两条并列，而不是取其一。</p>
+        </div>
+        <div class="evidence-item">
+          <p class="evidence-quote">CME FedWatch（11-04，对照）：12 月维持利率不变概率 21.1%、加息 25 个基点概率 78.9%，11-24 读数已升至 95.9%。</p>
+          <cite class="evidence-source">每日热点新闻简报 2026-11-25「📊 利率预期」对照条目 · 东方财富转 CME，11-04</cite>
+          <p class="note">三周前的起点：当时还有 21.1% 的「维持不变」。到 11-25，加息 25 个基点的概率已是 97.4%。破发发生在利率路径收紧的最后一段上。</p>
+        </div>
+        <div class="evidence-item">
+          <p class="evidence-quote">美股期货 11-24 盘前：19:41（北京时间）纳斯达克指数期货跌近 2%，标普 500、道琼斯指数期货跌幅不足 1%。</p>
+          <cite class="evidence-source">每日热点新闻简报 2026-11-25「💰 金融动态」· 同花顺财经，11-24</cite>
+          <p class="note">破发在开盘之前就已有预兆：盘前纳指期货跌近 2%，道指期货跌幅不足 1%。被抛售的对象是 AI，不是市场。</p>
+        </div>
+        <div class="evidence-item">
+          <p class="evidence-quote">机构观点：浦银国际策略研报指出，美股反弹有助于稳定全球风险偏好，带动 A 股和港股成长板块短期情绪修复；11-24 报道称 AI 算力主线资金博弈加剧。</p>
+          <cite class="evidence-source">每日热点新闻简报 2026-11-25「💰 金融动态」· 每日经济新闻 / 东方财富，11-24</cite>
+          <p class="note">同一天的两句话并列：反弹有助于修复风险偏好，但 AI 算力主线内部的资金博弈在加剧。板块内部的分歧，本篇图 2 与表 2 是它的横截面。</p>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- @@INSERT@@ -->
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+        <p id="colophon"><b>方法与口径。</b>正文数据全部取自 11-25 稿（每日AI技术动态简报、每日热点新闻简报、每日股市简报，均为 T-1）与同系列 11-11 / 11-15 / 11-19 / 11-20 / 11-21 / 11-23 / 11-24 各稿，逐条标注日期与出处。文中标「推算」的数字，由正文给出的两个读数直接相减或相除得到，不是新的市场读数：81.9 美元低于发行价 1.1 美元（-1.3%）、75.61 美元低于发行价 8.9%、较首日收盘 97.17 美元回撤 15.7%、155 美元与 81.9 美元之间 73.1 美元的裂口，均由此得出。</p>
+    <p><b>局限。</b>其一，11-21 至 11-23 没有 Anthropic 专项读数入稿，轨迹上留有缺口，本篇不补写没有出处的价格。其二，本篇所用三份 11-25 稿未记录 11-24 针对 Anthropic 的公司层面利空；这只说明素材里没有，不等于事件不存在。其三，破发的因果判断是本篇的分析结论，素材本身只提供读数与引语。其四，Anthropic 发行股数在不同稿中记为 9.564 亿股与 9.8 亿股两个口径，本篇不使用股数做任何金额换算。其五，CME 的各次读数来自不同报道的转载口径，不是同一时点的连续报价。</p>
+    <p><b>标签纪律。</b>关键数据区的八个指标名沿用本馆既有标签原文，只改快照日期；本篇新增读数（81.9 美元、75.61 美元、77.35 美元、97.17 美元等）不另起指标名，只写进正文与证据段，以免把同一条序列拆成几条。页面底部声明 8 条断言，已按本馆 claim_gate 口径逐字回查原文。</p>
+    <p><b>免责。</b>数据均来自公开财经媒体报道，仅供参考，不构成投资建议。</p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  quote 必须在本文件里逐字存在，否则 claim_gate 会拒绝该条。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "83 美元",
+    "label": "Anthropic IPO 定价（11-18）",
+    "quote": "83 美元 Anthropic IPO 定价（11-18）"
+  },
+  {
+    "value": "70 至 78 美元/股",
+    "label": "Anthropic IPO 定价区间（11-11）",
+    "quote": "70 至 78 美元/股 Anthropic IPO 定价区间（11-11）"
+  },
+  {
+    "value": "83.05 美元/股",
+    "label": "Anthropic IPO 首日盘中低点（11-20 盘中口径）",
+    "quote": "83.05 美元/股 Anthropic IPO 首日盘中低点（11-20 盘中口径）"
+  },
+  {
+    "value": "1.18 万亿美元",
+    "label": "Anthropic 市值（11-24 报道口径）",
+    "quote": "1.18 万亿美元 Anthropic 市值（11-24 报道口径）"
+  },
+  {
+    "value": "155 美元",
+    "label": "Melius 目标价（11-19）",
+    "quote": "155 美元 Melius 目标价（11-19）"
+  },
+  {
+    "value": "23733.54 点",
+    "label": "纳斯达克综合指数收盘点位（11-24）",
+    "quote": "23733.54 点 纳斯达克综合指数收盘点位（11-24）"
+  },
+  {
+    "value": "-7.88%",
+    "label": "费城半导体指数 · 11/24 单日跌幅",
+    "quote": "-7.88% 费城半导体指数 · 11/24 单日跌幅"
+  },
+  {
+    "value": "97.4%",
+    "label": "CME 12月会议加息25个基点概率（11-25口径）",
+    "quote": "97.4% CME 12月会议加息25个基点概率（11-25口径）"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：区块发丝线自左绘出。指数缓出，尊重 reduced-motion。
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

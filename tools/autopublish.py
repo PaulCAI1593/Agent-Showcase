@@ -302,14 +302,19 @@ def resolve_type(rel, old_manifest_types, registry):
     """
     stem = work_key(rel)
     parts = rel.split(os.sep)
-    date = parts[0] if re.match(r'^\d{4}-\d{2}-\d{2}$', parts[0]) else ''
+    # 日期目录统一在 works/ 下 → 类型段在 parts[2]，日期段在 parts[1]；
+    # 旧结构（根级日期目录）则分别是 parts[1] / parts[0]。
+    # 与 build_manifest.py 的同名判定同源 —— 这里漏了 works/ 前缀会让
+    # 「目录结构」分支成为死代码，新作品只能落到内容启发式而被误判类型。
+    idx = 1 if parts and parts[0] == 'works' else 0
+    date = parts[idx] if len(parts) > idx and re.match(r'^\d{4}-\d{2}-\d{2}$', parts[idx]) else ''
 
     if stem in registry:
         return registry[stem], '登记表'
     if rel in old_manifest_types:
         return old_manifest_types[rel], 'manifest'
-    if len(parts) >= 3 and parts[1] in ('research', 'creative'):
-        return parts[1], '目录结构'
+    if len(parts) >= idx + 3 and parts[idx + 1] in ('research', 'creative'):
+        return parts[idx + 1], '目录结构'
     if date:
         for t in ('research', 'creative'):
             if any(os.path.exists(os.path.join(THUMBS, f'{date}-{t}-{stem}-thumb.{ext}'))

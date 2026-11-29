@@ -502,7 +502,13 @@ def check_runtime(pages=None):
         ok = (bad == '0')
         log(f'运行时巡检: {"✓" if ok else "✗"} {note}')
         return ok, note
-    note = (out.strip().splitlines()[-1][:110] if out.strip() else '巡检未产出结果')
+    # rc / stderr 必须带进 note：超时(124)、chromium 崩溃、异常(1) 是三种
+    # 完全不同的原因，压成同一句「未产出结果」就永远查不下去。
+    if out.strip():
+        note = f'rc={rc} 末行={out.strip().splitlines()[-1][:110]}'
+    else:
+        ev = (err or '').strip().splitlines()
+        note = f'rc={rc} 无stdout' + (f' stderr={ev[-1][:120]}' if ev else '')
     log(f'运行时巡检: ✗ {note}')
     return False, note
 
@@ -584,6 +590,56 @@ def check_briefs():
     log(f'素材侧: {"✓" if ok else "✗"} ' + ('；'.join(stale) if stale else '；'.join(rows)))
     return ok, ('；'.join(stale) if stale else '；'.join(rows))
 
+
+
+def check_brief_volume():
+    """素材侧质量闸：今日简报正文较近 7 日中位数骤降即报警。
+
+    为什么加（2026-11-27 实测）：AI 技术动态简报被 1200s 超时砍断后只落了
+    4,295 B，而前三日是 10,035 / 9,685 / 12,848 B —— **体量掉到 1/3**。
+    `check_briefs` 只看新鲜度（有没有当天文件），看不出「有文件但是半篇」，
+    于是断料以「正常」的形态混过去，选题识别背着残缺素材继续跑。
+    本闸只在守护里跑，零 token。
+    """
+    import glob as _g
+    import statistics as _st
+    today = bj_now().strftime('%Y-%m-%d')
+    rows = []
+    bad = []
+    for d in BRIEF_DIRS:
+        name = os.path.basename(d)
+        try:
+            files = _g.glob(os.path.join(d, '*.md'))
+            cur = os.path.join(d, f'{today}.md')
+            if not os.path.exists(cur):
+                rows.append(f'{name}：今日无正文')
+                continue
+            cur_size = os.path.getsize(cur)
+            hist = []
+            for f in files:
+                base = os.path.basename(f)[:-3]
+                if base == today or len(base) != 10:
+                    continue
+                try:
+                    datetime.datetime.strptime(base, '%Y-%m-%d')
+                except ValueError:
+                    continue
+                if (bj_now().date() - datetime.datetime.strptime(base, '%Y-%m-%d').date()).days > 7:
+                    continue
+                hist.append(os.path.getsize(f))
+            if len(hist) < 3:
+                rows.append(f'{name}：今日 {cur_size:,}B（样本 {len(hist)} 天，不足判定）')
+                continue
+            med = _st.median(hist)
+            ratio = cur_size / med if med else 1.0
+            rows.append(f'{name}：今日 {cur_size:,}B / 7日中位 {med:,.0f}B = {ratio*100:.0f}%')
+            if ratio < 0.6:
+                bad.append(f'{name} 正文仅 {cur_size:,}B，较 7 日中位数 {med:,.0f}B 降到 {ratio*100:.0f}%（阈值 60%）疑被截断或素材不足')
+        except Exception as e:
+            bad.append(f'{name}：体量判定失败 {e}')
+    ok = not bad
+    log(f'素材体量: {"✓" if ok else "✗"} ' + ('；'.join(bad) if bad else '；'.join(rows)))
+    return ok, ('；'.join(bad) if bad else '；'.join(rows))
 
 def write_heartbeat(crons, showcase_ok, showcase_detail, extra=None):
     if not os.path.exists(HEARTBEAT_STATUS):
@@ -800,6 +856,8 @@ def _run(args):
         extra.append(('断言层巡检', claim_ok, claim_note or '引用全部有效'))
         backup_ok, backup_note = check_monthly_backup()
         extra.append(('月度频道备份', backup_ok, backup_note))
+        vol_ok, vol_note = check_brief_volume()
+        extra.append(('素材体量退化检查', vol_ok, vol_note))
         if args.audit:
             audit_ok, audit_note = check_runtime(args.pages)
             extra.append(('作品页运行时巡检', audit_ok, audit_note))
@@ -829,6 +887,8 @@ def _run(args):
             extra.append(('断言层巡检', claim_ok, claim_note or '引用全部有效'))
             backup_ok, backup_note = check_monthly_backup()
             extra.append(('月度频道备份', backup_ok, backup_note))
+            vol_ok, vol_note = check_brief_volume()
+            extra.append(('素材体量退化检查', vol_ok, vol_note))
             if do_audit:
                 audit_ok, audit_note = check_runtime()
                 extra.append(('作品页运行时巡检（每3小时全量）', audit_ok, audit_note))

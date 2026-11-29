@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9000 亿美元算力承诺的债市账——Anthropic 的融资结构台账</title>
+
+<!--
+  ═════════════════════════════════════════════════════════════════
+  智囊团 · 研究类作品 · 2026-11-25（追踪线：估值与资本）
+  ═════════════════════════════════════════════════════════════════
+
+  视觉身份：冷调档案纸 + 墨色 + 陈铜 + 朱砂（沿用 templates/work.html
+  档案卷宗世界，按本篇内容重排版式）。朱砂只用于大号数值与图形，
+  不作正文色（纸底上 4.2:1，仅够大字与图形）。
+
+  主结构：一页结论 → 关键数据（三组台账）→ 表 1 融资结构台账 →
+  图 1/图 2 量级对照 → 评级窗口 → 表 2 CrowdStrike 对照 →
+  图 3 → 证据 → 未确认。说明文字让给图与表。
+
+  契约：封闭语义词汇表（只用这些，不自创承载语义的 class 名）
+      .metrics > .metric > (.metric-value / .metric-label / .metric-source)
+      .verdict-band > .verdict / .verdict-note
+      .timeline > .timeline-item > (.timeline-date / .timeline-title / .timeline-detail)
+      .evidence > .evidence-item > (.evidence-quote / .evidence-source)
+  其余 class 为版式，不承载语义断言。
+
+  断言声明在文件底部 script#claims（8 条），quote 逐字取自本文件正文。
+  「返回展厅」链接由 autopublish 阶段 5.5 自动注入，不手写。
+
+  素材依据（本地，未联网检索）：
+    每日AI技术动态简报 2026-11-24  第 8 / 9 / 36 / 37 行
+    既有作品 works/2026-11-20/research/2026-11-20-anthropic-listing-ledger.html
+    既有作品 works/2026-11-18/research/2026-11-18-ai-infra-credit-review.html
+  缺项一律写「未确认」，不补估算值。
+
+  跨作品沿用标签（原文逐字复用，不改名不加后缀）：
+    Anthropic 算力与基础设施承诺总额
+    Anthropic 合计募资额（11-18）
+    AI 相关金融义务合计额（美联储《金融稳定报告》11-13 口径）
+    先进计算基础设施相关债务发行额（截至 2026 年 10 月口径）
+  本篇新增标签：
+    Anthropic 市值（11-24 报道口径）
+    Anthropic 债市评级看法（11-24 报道口径）
+    Anthropic 争取投资级评级窗口（11-24 报道口径）
+    CrowdStrike 收购 Zscaler 对价
+    CrowdStrike 收购 Zscaler 2029 年潜在市场规模扩大额
+-->
+
+<meta name="showcase-beat" content="估值与资本">
+<meta name="description" content="约 9000 亿美元算力承诺对 1073 亿美元募资、1.18 万亿美元市值：债市预期 BB 级，约三年窗口争取投资级。">
+
+<style>
+/* ── 自托管衬线（路径按 works/YYYY-MM-DD/research/ 深度）────────── */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                 U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,
+                 U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  /* 档案纸：冷调账簿灰绿 */
+  --paper:#eaedea;
+  --paper-raised:#f4f6f4;
+  --ink:#171a18;
+  --ink-2:#4f5551;          /* 7.0:1 on paper */
+  --ink-3:#646b67;          /* 5.1:1 on paper */
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;          /* 陈铜 6.1:1 on paper */
+  --brass-wash:#efe4cc;
+  --vermilion:#c44536;      /* 4.2:1 → 只用于 ≥24px 大字与图形 */
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;         /* 9.4:1 on deep */
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+html{font-size:100%;scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+  scrollbar-width:thin;scrollbar-color:var(--rule) var(--paper)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:1.0625rem;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;caret-color:var(--brass);
+}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--rule);border-radius:5px;border:2px solid var(--paper)}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px;
+  text-decoration-color:var(--rule);transition:text-decoration-color .12s ease}
+a:hover{text-decoration-color:var(--brass)}
+svg{overflow:visible}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--ink);color:var(--paper-raised);
+  padding:.7em 1.2em;font-size:.875rem;text-decoration:none;border-radius:0 0 4px 0;
+}
+.skip-link:focus{left:0}
+
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头：标题 + 边注档案卡（不对称双栏）─────────────────── */
+.masthead{padding:96px 0 56px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(1.875rem,1rem+3vw,3.125rem);
+  line-height:1.24;letter-spacing:-0.012em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:24px;font-size:1.1875rem;line-height:1.6;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:46ch;text-wrap:pretty;
+}
+.mast-meta{font-family:var(--serif-num);font-size:.8125rem;line-height:1.5}
+.mast-meta dt{
+  font-family:var(--sans);font-size:.6875rem;letter-spacing:.13em;
+  color:var(--ink-3);padding-top:13px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:13px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta .claim-n{
+  font-family:var(--serif-num);font-size:1.375rem;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px;
+}
+
+/* ── 卷宗目录条 ─────────────────────────────────────────── */
+.index-strip{border-bottom:1px solid var(--rule);background:var(--paper-raised)}
+.index-strip ul{list-style:none;display:flex;flex-wrap:wrap}
+.index-strip li + li{border-left:1px solid var(--rule)}
+.index-strip a{
+  display:block;padding:13px 20px;font-size:.8125rem;letter-spacing:.04em;
+  color:var(--ink-2);text-decoration:none;
+}
+.index-strip a:hover{color:var(--ink);background:var(--brass-wash)}
+
+/* ── 区块骨架 ───────────────────────────────────────────── */
+section{padding:80px 0;position:relative}
+section + section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:var(--rule);transform:scaleX(0);transform-origin:left center;
+  will-change:transform;
+}
+section + section.drawn::before{transform:scaleX(1);
+  transition:transform .9s cubic-bezier(.16,1,.3,1)}
+h2{
+  font-family:var(--serif-cn);font-size:1.875rem;line-height:1.3;
+  letter-spacing:-0.01em;font-weight:600;margin-bottom:18px;text-wrap:balance;
+}
+h3{
+  font-family:var(--serif-cn);font-size:1.375rem;line-height:1.4;
+  font-weight:600;letter-spacing:-0.008em;margin-bottom:14px;
+}
+.lede{font-size:1.125rem;line-height:1.6;color:var(--ink-2);max-width:58ch;
+  margin-bottom:34px;text-wrap:pretty}
+p{max-width:68ch;text-wrap:pretty}
+p + p{margin-top:16px}
+.sec-note{
+  margin-top:22px;font-size:.84375rem;line-height:1.7;color:var(--ink-3);
+  max-width:74ch;border-top:1px solid var(--rule-soft);padding-top:14px;
+}
+.sec-note b{color:var(--ink-2);font-weight:600}
+
+/* ── 结论带（页面唯一的高对比时刻）───────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink);padding:76px 0}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(1.5rem,2.6vw,1.9375rem);
+  line-height:1.44;letter-spacing:-0.008em;font-weight:600;max-width:34ch;
+  text-wrap:balance;
+}
+.verdict-note{
+  margin-top:24px;font-size:1rem;line-height:1.7;color:var(--deep-2);
+  max-width:60ch;text-wrap:pretty;
+}
+.verdict-note b{color:var(--deep-ink);font-weight:600}
+
+/* ── 关键数据：账册格 ───────────────────────────────────── */
+.metric-group + .metric-group{margin-top:44px}
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:24px 20px 18px;display:flex;flex-direction:column}
+.metric-value{
+  font-family:var(--serif-num);font-size:2rem;line-height:1.1;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+  text-wrap:balance;word-break:keep-all;
+}
+.metric-value.hot{color:var(--vermilion)}
+.metric-label{
+  margin-top:11px;font-size:.90625rem;line-height:1.45;color:var(--ink-2);
+  font-weight:500;word-break:keep-all;
+}
+.metric-source{
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:.75rem;line-height:1.5;color:var(--ink-3);
+}
+/* 单卡占满一行的横条式变体（版式修饰，不承载语义）：
+   五卡一组时第 5 张卡横排铺满，避免末行留下空网格格 */
+.metric.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap}
+.metric.wide .metric-value{flex:0 0 auto}
+.metric.wide .metric-label{margin-top:0;flex:0 1 auto}
+.metric.wide .metric-source{
+  margin-top:0;margin-left:auto;padding-top:0;border-top:0;flex:0 0 auto;
+}
+
+/* ── 账册表（容器查询响应式：窄屏堆叠 + data-label 注入）────── */
+.tbl-wrap{
+  overflow-x:auto;container-type:inline-size;
+  border:1px solid var(--rule);border-radius:4px;background:var(--paper-raised);
+  padding:12px;
+}
+.tbl-wrap:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+table.ledger{width:100%;border-collapse:collapse;min-width:720px;font-size:.9375rem}
+table.ledger caption{
+  caption-side:top;text-align:left;font-size:.78125rem;color:var(--ink-3);
+  padding:14px 18px 12px;letter-spacing:.02em;border-bottom:1px solid var(--rule);
+}
+table.ledger th{
+  font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--ink-3);
+  text-align:left;padding:14px 18px;background:var(--paper);
+  border-bottom:1px solid var(--rule);white-space:nowrap;
+}
+table.ledger td{
+  padding:15px 18px;border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;line-height:1.55;
+}
+table.ledger tbody tr:last-child td{border-bottom:0}
+table.ledger tbody tr:hover{background:#eef1ee}
+table.ledger .acct{font-weight:600;white-space:nowrap}
+table.ledger .num{
+  font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  font-weight:500;white-space:nowrap;font-size:1rem;
+}
+table.ledger .num.hot{color:var(--vermilion)}
+table.ledger .calc{color:var(--brass);font-weight:600}
+table.ledger .src{font-size:.78125rem;color:var(--ink-3)}
+table.ledger .plain{color:var(--ink-2);font-size:.875rem}
+
+@container (max-width:700px){
+  table.ledger{min-width:0}
+  table.ledger caption{padding:12px 14px 10px}
+  table.ledger thead{
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
+  table.ledger tbody tr{display:block;border-bottom:1px solid var(--rule);padding:6px 0}
+  table.ledger tbody tr:last-child{border-bottom:0}
+  table.ledger tbody tr:hover{background:transparent}
+  table.ledger td{
+    display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;
+    border-bottom:0;padding:7px 16px;
+  }
+  table.ledger td::before{
+    content:attr(data-label);font-size:.6875rem;letter-spacing:.08em;
+    color:var(--ink-3);font-weight:600;padding-top:.28em;
+  }
+}
+
+/* ── 两条定价线（股权 / 债市 对置）────────────────────────── */
+.two-ledger{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  position:relative;
+}
+.two-ledger::after{
+  content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;
+  background:var(--rule);transform:translateX(-.5px);
+}
+.tl-col{padding:30px 38px 26px;min-width:0}
+.tl-col:last-child{padding-right:0}
+.tl-col:first-child{padding-left:0}
+.tl-head{
+  font-size:.75rem;letter-spacing:.14em;color:var(--ink-3);
+  padding-bottom:14px;border-bottom:1px solid var(--rule-soft);
+}
+.tl-num{
+  font-family:var(--serif-num);font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.05;
+  font-weight:500;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;
+  margin-top:20px;
+}
+.tl-num.hot{color:var(--vermilion)}
+.tl-unit{font-family:var(--sans);font-size:.9375rem;color:var(--ink-2);
+  font-weight:400;letter-spacing:0;margin-left:.4em}
+.tl-sub{margin-top:8px;font-size:.875rem;color:var(--ink-3)}
+.tl-list{list-style:none;margin-top:20px}
+.tl-list li{
+  padding:9px 0 9px 18px;position:relative;font-size:.9375rem;
+  line-height:1.6;color:var(--ink-2);border-top:1px solid var(--rule-soft);
+}
+.tl-list li::before{
+  content:'';position:absolute;left:0;top:17px;width:8px;height:1px;background:var(--brass);
+}
+.tl-list li b{color:var(--ink);font-weight:600}
+
+/* ── 图 ─────────────────────────────────────────────────── */
+.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fig{
+  margin:0;border:1px solid var(--rule);border-radius:4px;
+  background:var(--paper-raised);padding:22px 22px 16px;min-width:0;
+}
+.fig.wide{grid-column:1/-1}
+.fig figcaption{
+  margin-top:16px;padding-top:13px;border-top:1px solid var(--rule-soft);
+  font-size:.84375rem;line-height:1.65;color:var(--ink-3);max-width:92ch;
+}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig .fig-src{display:block;margin-top:6px;font-size:.78125rem;color:var(--ink-3)}
+.svgwrap svg{display:block;width:100%;height:auto}
+.svgwrap text{font-family:var(--sans);letter-spacing:0}
+.svgwrap .lbl{font-size:13px;fill:#4f5551}
+.svgwrap .val{font-family:var(--serif-num);font-size:15px;font-weight:600;
+  font-variant-numeric:tabular-nums;fill:#171a18}
+.svgwrap .val.hot{fill:#c44536}
+.svgwrap .axis{stroke:#d2d8d4;stroke-width:1}
+
+/* 图内条形：入场自左展开（与区块发丝线同一套 .drawn 时机） */
+.bar{transform:scaleX(0);transform-origin:left center;transform-box:fill-box;
+  will-change:transform}
+.drawn .bar{transform:scaleX(1);transition:transform .85s cubic-bezier(.16,1,.3,1)}
+.barlab{opacity:0}
+.drawn .barlab{opacity:1;transition:opacity .5s ease .55s}
+
+/* ── 评级窗口（投机级 → 投资级）───────────────────────────── */
+.window{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);
+  align-items:stretch;gap:0;border:1px solid var(--rule);border-radius:4px;
+  background:var(--paper-raised);overflow:hidden;
+}
+.window-pole{padding:24px 26px;min-width:190px}
+.window-pole .wp-k{font-size:.75rem;letter-spacing:.12em;color:var(--ink-3)}
+.window-pole .wp-v{
+  font-family:var(--serif-num);font-size:2.25rem;line-height:1.1;font-weight:600;
+  letter-spacing:-0.018em;margin-top:8px;font-variant-numeric:tabular-nums;
+}
+.window-pole .wp-v.hot{color:var(--vermilion)}
+.window-pole .wp-d{margin-top:8px;font-size:.84375rem;line-height:1.55;color:var(--ink-2)}
+.window-span{
+  padding:24px 26px;background:var(--brass-wash);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.window-span .ws-k{font-size:.75rem;letter-spacing:.12em;color:#6b4d17}
+.window-span .ws-v{
+  font-family:var(--serif-num);font-size:2rem;font-weight:600;color:#5c4214;
+  margin-top:6px;font-variant-numeric:tabular-nums;
+}
+.window-span .ws-d{margin-top:8px;font-size:.875rem;line-height:1.6;color:#5c4214}
+.window-note{
+  margin-top:14px;font-size:.84375rem;line-height:1.65;color:var(--ink-3);max-width:74ch;
+}
+
+/* ── 时间线 ─────────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:34px;row-gap:4px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:.84375rem;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:1.09375rem;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:.96875rem;line-height:1.64;color:var(--ink-2);max-width:64ch;grid-column:2}
+.timeline-detail b{color:var(--ink);font-weight:600}
+
+/* ── 证据 ───────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:1.15625rem;line-height:1.66;color:var(--ink);
+  max-width:58ch;padding-left:34px;text-wrap:pretty;
+}
+.evidence-quote::before{
+  content:'\201C';position:absolute;left:0;top:14px;
+  font-family:var(--serif-num);font-size:2.75rem;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:12px;padding-left:34px;font-size:.78125rem;line-height:1.5;
+  color:var(--ink-3);font-style:normal;display:block;
+}
+
+/* ── 未确认 ─────────────────────────────────────────────── */
+.tbd-list{list-style:none;border-top:1px solid var(--rule);max-width:78ch}
+.tbd-list li{
+  padding:15px 0 15px 26px;border-bottom:1px solid var(--rule-soft);
+  font-size:.96875rem;line-height:1.66;color:var(--ink-2);position:relative;
+}
+.tbd-list li::before{
+  content:'';position:absolute;left:0;top:24px;width:10px;height:2px;background:var(--vermilion);
+}
+.tbd-list b{color:var(--ink);font-weight:600}
+.tbd-list .how{display:block;margin-top:4px;font-size:.84375rem;color:var(--ink-3)}
+
+/* ── 页脚 ───────────────────────────────────────────────── */
+.colophon{padding:52px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon p{font-size:.84375rem;line-height:1.75;color:var(--ink-3);max-width:66ch}
+.colophon p + p{margin-top:12px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+/* ── 响应式 ─────────────────────────────────────────────── */
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:34px}
+  .mast-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mast-meta dl > div{display:contents}
+  .fig-grid{grid-template-columns:1fr}
+  .two-ledger{grid-template-columns:1fr}
+  .two-ledger::after{display:none}
+  .tl-col:first-child{padding-right:0;padding-bottom:26px;border-bottom:1px solid var(--rule)}
+  .tl-col:last-child{padding-left:0;padding-top:26px}
+  .window{grid-template-columns:1fr}
+  .window-span{border-left:0;border-right:0;border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule)}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 44px}
+  section{padding:54px 0}
+  h2{font-size:1.5625rem}
+  .standfirst{font-size:1.0625rem}
+  .metric-value{font-size:1.75rem}
+  .metrics{grid-template-columns:1fr}
+  .metric.wide{flex-direction:column;align-items:flex-start;gap:0}
+  .metric.wide .metric-source{
+    margin-left:0;padding-top:12px;border-top:1px solid var(--rule-soft);
+  }
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-detail{grid-column:1}
+  .timeline-date{padding-top:0}
+  .evidence-quote{padding-left:26px;font-size:1.0625rem}
+  .evidence-quote::before{font-size:2.125rem;top:10px}
+  .evidence-source{padding-left:26px}
+  .tl-num{font-size:2rem}
+  .window-pole,.window-span{padding:20px 18px}
+}
+
+/* ── 动效：区块发丝线自左绘出（页面唯一的一次性动作）──────── */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  section + section::before{transform:none!important;transition:none!important}
+  .bar{transform:none!important;transition:none!important}
+  .barlab{opacity:1!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<!-- ── 抬头 ────────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>9000 亿美元算力承诺的债市账——Anthropic 的融资结构台账</h1>
+        <p class="standfirst">2026 年 11 月 24 日，债市普遍预期 Anthropic 将被评为 BB 级「垃圾债」。同一时点，它的市值是 1.18 万亿美元、累计募资 1073 亿美元，而算力与基础设施承诺约 9000 亿美元。本篇把这笔账分成两本：股权市场按增长定价，债市按履约定价。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-25</dd></div>
+          <div><dt>主责</dt><dd>数析</dd></div>
+          <div><dt>追踪线</dt><dd>估值与资本</dd></div>
+          <div><dt>素材</dt><dd>3 份本地简报 6 行 · 两件既有作品 · 未联网</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<!-- ── 卷宗目录 ────────────────────────────────────────────── -->
+<nav class="index-strip" aria-label="卷宗目录">
+  <div class="shell">
+    <ul>
+      <li><a href="#verdict">一页结论</a></li>
+      <li><a href="#keydata">关键数据</a></li>
+      <li><a href="#lines">两条定价线</a></li>
+      <li><a href="#table1">融资结构台账</a></li>
+      <li><a href="#figs">量级对照</a></li>
+      <li><a href="#window">评级窗口</a></li>
+      <li><a href="#compare">同周对照</a></li>
+      <li><a href="#evidence">证据</a></li>
+      <li><a href="#tbd">未确认</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ── 一页结论 ────────────────────────────────────────────── -->
+<section class="verdict-band" id="verdict">
+  <div class="shell">
+    <h2>一页结论</h2>
+    <p class="verdict">债市给的 BB 级，不是对 1.18 万亿美元市值的否定，而是对约 9000 亿美元算力承诺履约能力的定价。</p>
+    <p class="verdict-note">股权市场为增长定价，债市为履约定价。Anthropic 尚未盈利，1073 亿美元募资对约 9000 亿美元承诺的覆盖率约 <b>11.9%</b>（本篇按 1073÷9000 直除），缺口在约三年窗口期内由结构化融资与未来收入填。债市普遍预期 BB 级 —— 窗口期内的每一笔融资，都按这个风险等级计价。</p>
+  </div>
+</section>
+
+<!-- ── 关键数据：三组台账 ─────────────────────────────────── -->
+<section id="keydata">
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">三组台账分属三个口径，不合并成同一序列。第一组是 Anthropic 自身的承诺与募资；第二组是 AI 相关金融义务的规模基准，沿用 2026-11-18 作品同一标签同一数值；第三组是同周另一笔交易的对照数据。</p>
+
+    <div class="metric-group">
+      <h3>一 · Anthropic 台账（11-24 报道口径）</h3>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value hot">约 9000 亿美元</div>
+          <div class="metric-label">Anthropic 算力与基础设施承诺总额</div>
+          <div class="metric-source">算力与租赁承诺 · 华西证券财经早餐 · 11-24</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">1073 亿美元</div>
+          <div class="metric-label">Anthropic 合计募资额（11-18）</div>
+          <div class="metric-source">公开 813 + 私募 260 · 11-19 简报 · 沿用 11-20 作品</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">1.18 万亿美元</div>
+          <div class="metric-label">Anthropic 市值（11-24 报道口径）</div>
+          <div class="metric-source">市值口径 · 华西证券财经早餐 · 11-24</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value hot">BB 级</div>
+          <div class="metric-label">Anthropic 债市评级看法（11-24 报道口径）</div>
+          <div class="metric-source">债市普遍预期 · 非评级机构结果 · 11-24</div>
+        </div>
+        <div class="metric wide">
+          <div class="metric-value">约三年</div>
+          <div class="metric-label">Anthropic 争取投资级评级窗口（11-24 报道口径）</div>
+          <div class="metric-source">争取投资级评级的窗口期 · 11-24</div>
+        </div>
+      </div>
+      <p class="sec-note"><b>口径。</b>「约 9000 亿美元」为素材原文写法，与 2026-11-20 作品同一标签同一数值。素材写「募资逾千亿美元」，本篇沿用 <b>Anthropic 合计募资额（11-18）</b> 的 1073 亿美元，两者为同一数字的取整与精确表述，正文以 1073 亿美元为准。评级一栏是<b>债市普遍预期</b>，不是评级机构已作出的评级结果。</p>
+    </div>
+
+    <div class="metric-group">
+      <h3>二 · AI 相关金融义务的规模基准（沿用 11-18 作品标签）</h3>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value">3 万亿美元</div>
+          <div class="metric-label">AI 相关金融义务合计额（美联储《金融稳定报告》11-13 口径）</div>
+          <div class="metric-source">美联储《金融稳定报告》 · 2026-11-13</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value hot">6800 亿美元</div>
+          <div class="metric-label">先进计算基础设施相关债务发行额（截至 2026 年 10 月口径）</div>
+          <div class="metric-source">美联储《金融稳定报告》 · 2026-11-13</div>
+        </div>
+      </div>
+      <p class="sec-note"><b>为什么放进来。</b>Anthropic 一家的 9000 亿美元承诺要放进债市坐标系才有意义：它对应的是一池已经形成的 AI 相关金融义务。两个数值来自美联储 11-13《金融稳定报告》，经 2026-11-18 作品逐字核验后沿用；两者口径不同（义务存量合计 与 期间发行额），本篇只作量级对照，不据此推算占比。</p>
+    </div>
+
+    <div class="metric-group">
+      <h3>三 · 同周对照（安全厂商并购口径）</h3>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value">约 439 亿美元</div>
+          <div class="metric-label">CrowdStrike 收购 Zscaler 对价</div>
+          <div class="metric-source">全股票交易 · 证券时报 / VentureBeat · 11-24</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">超 1850 亿美元</div>
+          <div class="metric-label">CrowdStrike 收购 Zscaler 2029 年潜在市场规模扩大额</div>
+          <div class="metric-source">公司预计 · UdreamJob / VentureBeat · 11-24</div>
+        </div>
+      </div>
+      <p class="sec-note"><b>对照口径。</b>这一组与前两组不合并成同一序列：它是股权市场的并购口径，与 Anthropic 的债市口径分属两个市场。对照的用处在于看「同一周里两种市场各给什么定价」，不在于把两组数字并进同一条序列。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 两条定价线 ─────────────────────────────────────────── -->
+<section id="lines">
+  <div class="shell">
+    <h2>两条定价线</h2>
+    <p class="lede">同一时点，两个市场给同一家公司两个价格。股权市场买的是增长，债市买的是履约。</p>
+    <div class="two-ledger">
+      <div class="tl-col">
+        <div class="tl-head">股权市场 · 按增长定价</div>
+        <div class="tl-num">1.18<span class="tl-unit">万亿美元</span></div>
+        <div class="tl-sub">Anthropic 市值 · 11-24 报道口径</div>
+        <ul class="tl-list">
+          <li>定价对象是<b>增长</b>：1.18 万亿美元市值对的是模型调用与 Agent 产品的收入预期。</li>
+          <li>「尚未盈利」这一条，股权市场用<b>估值倍数</b>吸收，债市用<b>评级</b>吸收。</li>
+          <li>同周风险偏好回升：11-23 道琼斯指数收于 49595.31 点、涨 3.01%，标普500指数收于 7237.17 点、涨 4.73%，纳斯达克综合指数收于 24089.56 点、涨 6.51%（11-23 收盘口径）。本篇作背景叙述，<b>不另立指标标签</b>：同一组读数由同轮另一件作品按同族标签立档，避免同族标签双写。</li>
+        </ul>
+      </div>
+      <div class="tl-col">
+        <div class="tl-head">债市 · 按履约定价</div>
+        <div class="tl-num hot">BB 级</div>
+        <div class="tl-sub">债市普遍预期评级 · 11-24 报道口径</div>
+        <ul class="tl-list">
+          <li>定价对象是<b>承诺的履约</b>：约 9000 亿美元算力与基础设施承诺要在约三年窗口期内兑现。</li>
+          <li>覆盖不了的缺口只能靠<b>结构化融资</b>填，而每一笔结构化融资都按 BB 级风险计价。这就是「债市给 BB 级」的全部含义。</li>
+          <li>债市的记法是认承诺、认票息、认现金流，<b>不认</b>下一轮模型能力跃迁的想象空间。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sec-note"><b>读法。</b>左栏是股权市场在 11-24 给的价，右栏是债市在 11-24 给的价。两者不冲突：一个按增长率定价，一个按覆盖率定价。本篇的台账、图表与评级窗口，全部沿用右栏的记法。</p>
+  </div>
+</section>
+
+<!-- ── 表 1：融资结构台账 ─────────────────────────────────── -->
+<section id="table1">
+  <div class="shell">
+    <h2>表 1 · 融资结构台账</h2>
+    <p class="lede">把「承诺、募资、缺口」写成一张可核对的账表。标注「本篇推算」的行，是本篇按素材两数直除或相减得出，素材原文没有这些数。</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="表 1 融资结构台账">
+      <table class="ledger">
+        <caption>表 1 · Anthropic 融资结构台账（金额单位：亿美元；除注明外均为 11-24 报道口径）</caption>
+        <thead>
+          <tr>
+            <th scope="col">科目</th>
+            <th scope="col">金额</th>
+            <th scope="col">口径与算法</th>
+            <th scope="col">出处</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="acct" data-label="科目">算力与基础设施承诺</td>
+            <td class="num hot" data-label="金额">约 9000 亿美元</td>
+            <td class="plain" data-label="口径与算法">累计承诺额，不是年度支出</td>
+            <td class="src" data-label="出处">华西证券财经早餐 · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="科目">累计募资</td>
+            <td class="num" data-label="金额">1073 亿美元</td>
+            <td class="plain" data-label="口径与算法">公开 813 + 私募 260</td>
+            <td class="src" data-label="出处">11-19 简报 · 沿用 11-20 作品</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="科目">承诺覆盖率</td>
+            <td class="num" data-label="金额">11.9%</td>
+            <td class="plain calc" data-label="口径与算法">本篇推算：1073 ÷ 9000 直除</td>
+            <td class="src" data-label="出处">本篇推算</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="科目">未覆盖缺口</td>
+            <td class="num hot" data-label="金额">约 7927 亿美元</td>
+            <td class="plain calc" data-label="口径与算法">本篇推算：9000 − 1073</td>
+            <td class="src" data-label="出处">本篇推算</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="科目">市值</td>
+            <td class="num" data-label="金额">1.18 万亿美元</td>
+            <td class="plain" data-label="口径与算法">市值口径，不是融资所得</td>
+            <td class="src" data-label="出处">华西证券财经早餐 · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="科目">募资 / 市值</td>
+            <td class="num" data-label="金额">约 9.1%</td>
+            <td class="plain calc" data-label="口径与算法">本篇推算：1073 ÷ 11800 直除</td>
+            <td class="src" data-label="出处">本篇推算</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="科目">债市预期评级</td>
+            <td class="num hot" data-label="金额">BB 级</td>
+            <td class="plain" data-label="口径与算法">债市普遍预期，不是评级机构结果</td>
+            <td class="src" data-label="出处">华西证券财经早餐 · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="科目">争取投资级窗口</td>
+            <td class="num" data-label="金额">约三年</td>
+            <td class="plain" data-label="口径与算法">窗口期长度</td>
+            <td class="src" data-label="出处">华西证券财经早餐 · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="科目">短期融资依赖</td>
+            <td class="num" data-label="金额">结构化融资</td>
+            <td class="plain" data-label="口径与算法">素材只写工具类别，未给规模、票息与期限</td>
+            <td class="src" data-label="出处">华西证券财经早餐 · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="科目">承诺到期结构</td>
+            <td class="num" data-label="金额">未确认</td>
+            <td class="plain" data-label="口径与算法">素材未给时间分布与可撤销条款</td>
+            <td class="src" data-label="出处">素材未给</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-note"><b>读法。</b>第 1、2、5 行是素材数，第 3、4、6 行是本篇推算，第 7 至 9 行是素材的定性描述，第 10 行是素材缺项。第 4 行是债市真正盯的那一格。它不是「还差多少钱」，是「接下来每一笔融资都要按这个风险等级计价」。</p>
+  </div>
+</section>
+
+<!-- ── 图 1 / 图 2：量级对照 ─────────────────────────────── -->
+<section id="figs">
+  <div class="shell">
+    <h2>量级对照</h2>
+    <p class="lede">两张图各说一件事：图 1 是 Anthropic 自己的账，图 2 是这池账在债市坐标系里的位置。</p>
+    <div class="fig-grid">
+
+      <figure class="fig">
+        <div class="svgwrap">
+          <svg viewBox="0 0 560 210" role="img" aria-labelledby="fig1-t fig1-d">
+            <title id="fig1-t">图 1 · Anthropic 承诺账：承诺约 9000 亿美元、未覆盖缺口约 7927 亿美元、累计募资 1073 亿美元</title>
+            <desc id="fig1-d">三条横条，自上而下为算力与基础设施承诺约 9000 亿美元、未覆盖缺口约 7927 亿美元、累计募资 1073 亿美元。</desc>
+            <line class="axis" x1="150" y1="22" x2="150" y2="188"></line>
+            <rect class="bar" x="150" y="30" width="280" height="28" fill="#171a18"></rect>
+            <rect class="bar" x="150" y="90" width="247" height="28" fill="#c44536"></rect>
+            <rect class="bar" x="150" y="150" width="33" height="28" fill="#171a18"></rect>
+            <g class="barlab">
+              <text class="lbl" x="138" y="49" text-anchor="end">算力与基础设施承诺</text>
+              <text class="val" x="440" y="49">约 9000 亿美元</text>
+              <text class="lbl" x="138" y="109" text-anchor="end">未覆盖缺口</text>
+              <text class="val" x="407" y="109">约 7927 亿美元</text>
+              <text class="lbl" x="138" y="169" text-anchor="end">累计募资</text>
+              <text class="val" x="193" y="169">1073 亿美元</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><b>图 1 · Anthropic 承诺账（同口径，单位：亿美元）。</b>三条柱都从素材的同两个数推出：承诺约 9000 亿（11-24 报道口径），募资 1073 亿（11-18 口径），缺口 7927 亿为本篇相减所得。柱长按承诺额等比缩放。<span class="fig-src">来源：每日AI技术动态简报 2026-11-24 第 37 行；2026-11-20 作品募资口径。缺口为本篇推算。</span></figcaption>
+      </figure>
+
+      <figure class="fig">
+        <div class="svgwrap">
+          <svg viewBox="0 0 560 210" role="img" aria-labelledby="fig2-t fig2-d">
+            <title id="fig2-t">图 2 · AI 相关金融义务与先进计算相关债务发行额：3 万亿美元、6800 亿美元、1300 亿美元</title>
+            <desc id="fig2-d">三条横条：相关金融义务合计 3 万亿美元，先进计算基础设施相关债务发行额 6800 亿美元，2023 年全年同类债务发行额 1300 亿美元。</desc>
+            <line class="axis" x1="150" y1="22" x2="150" y2="188"></line>
+            <rect class="bar" x="150" y="30" width="280" height="28" fill="#171a18"></rect>
+            <rect class="bar" x="150" y="90" width="63" height="28" fill="#c44536"></rect>
+            <rect class="bar" x="150" y="150" width="12" height="28" fill="#171a18"></rect>
+            <g class="barlab">
+              <text class="lbl" x="138" y="49" text-anchor="end">相关金融义务合计</text>
+              <text class="val" x="440" y="49">3 万亿美元</text>
+              <text class="lbl" x="138" y="109" text-anchor="end">先进计算债务发行额</text>
+              <text class="val" x="223" y="109">6800 亿美元</text>
+              <text class="lbl" x="138" y="169" text-anchor="end">2023 全年同类发行额</text>
+              <text class="val" x="172" y="169">1300 亿美元</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><b>图 2 · 债市坐标系里的 AI 金融义务（美联储 11-13 口径）。</b>三柱<b>不是同一条序列</b>：第 1 柱是义务存量合计，第 2、3 柱是发行额且分属两个期间。第 2 柱约为第 3 柱的五倍（原文口径）；第 1 柱与第 2 柱口径不同，本篇不作比值。<span class="fig-src">来源：每日AI技术动态简报 2026-11-17 第 35 行（美联储 11-13《金融稳定报告》），经 2026-11-18 作品逐字核验后沿用。</span></figcaption>
+      </figure>
+
+    </div>
+    <p class="sec-note"><b>为什么 Anthropic 的 9000 亿没有进图 2。</b>承诺额是未来支出的合同承诺，发行额是已经发生的债务，两者不在一个时点上，不放进同一条序列比较。图 1 与图 2 各在自己的口径内成立。</p>
+  </div>
+</section>
+
+<!-- ── 评级窗口 ───────────────────────────────────────────── -->
+<section id="window">
+  <div class="shell">
+    <h2>评级窗口</h2>
+    <p class="lede">债市给的不是终点，是起点条件。窗口期内的每一笔融资，都按投机级的风险溢价定价。</p>
+    <div class="window">
+      <div class="window-pole">
+        <div class="wp-k">起点条件 · 11-24</div>
+        <div class="wp-v hot">BB 级</div>
+        <div class="wp-d">尚未盈利 + 约 9000 亿美元算力承诺；债市普遍预期，不是评级机构结果。</div>
+      </div>
+      <div class="window-span">
+        <div class="ws-k">窗口</div>
+        <div class="ws-v">约三年</div>
+        <div class="ws-d">争取投资级评级。窗口期内，每一笔结构化融资都按 BB 级风险计价。</div>
+      </div>
+      <div class="window-pole">
+        <div class="wp-k">终点</div>
+        <div class="wp-v">投资级</div>
+        <div class="wp-d">未确认：素材未给出评级路径、起算点与所用工具。</div>
+      </div>
+    </div>
+    <p class="window-note">「约三年」是素材原话「约三年窗口期」，不是本篇推算。窗口起算点、评级路径与工具，素材均未给出，本篇不补估算值，处理见「未确认」。</p>
+
+    <h3>窗口内的三个时点</h3>
+    <ul class="timeline">
+      <li class="timeline-item">
+        <div class="timeline-date">2026-11-24</div>
+        <div class="timeline-title">债市普遍预期 BB 级</div>
+        <div class="timeline-detail">素材日。报道写的是「债市普遍预期其将被评为 BB 级『垃圾债』」。是市场预期，不是评级机构已作出的评级结果。</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-date">短期</div>
+        <div class="timeline-title">依赖结构化融资</div>
+        <div class="timeline-detail">素材写「短期仍需依赖结构化融资」。工具类型、规模、票息与期限，素材均未给出。</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-date">约三年窗口</div>
+        <div class="timeline-title">争取投资级评级</div>
+        <div class="timeline-detail">素材写「面临约三年窗口期争取投资级评级」。窗口的起算点未确认。</div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-date">未确认</div>
+        <div class="timeline-title">评级路径与工具</div>
+        <div class="timeline-detail">素材没有给出路径，本篇不补估算值。确认方法见「未确认」一节。</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 同周对照 ───────────────────────────────────────────── -->
+<section id="compare">
+  <div class="shell">
+    <h2>同周对照</h2>
+    <p class="lede">同一周里，另一个市场为 AI 资产付了多少钱。这一组与 Anthropic 的债市口径分开陈述，各用各的标签，不并进同一条序列。</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="表 2 同周对照">
+      <table class="ledger">
+        <caption>表 2 · 同周对照：CrowdStrike 收购 Zscaler 与亚马逊拟收购 Decart（口径与 Anthropic 台账分开）</caption>
+        <thead>
+          <tr>
+            <th scope="col">交易 / 条款</th>
+            <th scope="col">金额</th>
+            <th scope="col">口径</th>
+            <th scope="col">出处</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="acct" data-label="交易 / 条款">CrowdStrike 收购 Zscaler</td>
+            <td class="num" data-label="金额">约 439 亿美元</td>
+            <td class="plain" data-label="口径">全股票交易</td>
+            <td class="src" data-label="出处">证券时报 / VentureBeat · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="交易 / 条款">换股比例</td>
+            <td class="num" data-label="金额">1.135 股</td>
+            <td class="plain" data-label="口径">Zscaler 股东每股换 1.135 股 CrowdStrike 普通股</td>
+            <td class="src" data-label="出处">证券时报 / VentureBeat · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="交易 / 条款">折合每股对价</td>
+            <td class="num" data-label="金额">约 260.41 美元</td>
+            <td class="plain" data-label="口径">较 11 月 20 日收盘价溢价约 34%</td>
+            <td class="src" data-label="出处">证券时报 / VentureBeat · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="交易 / 条款">合并后 CrowdStrike 股东持股</td>
+            <td class="num" data-label="金额">约 84.1%</td>
+            <td class="plain" data-label="口径">合并后股权结构</td>
+            <td class="src" data-label="出处">证券时报 / VentureBeat · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="交易 / 条款">2029 年潜在市场规模扩大额</td>
+            <td class="num hot" data-label="金额">超 1850 亿美元</td>
+            <td class="plain" data-label="口径">公司预计，不是已实现收入</td>
+            <td class="src" data-label="出处">UdreamJob / VentureBeat · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="交易 / 条款">交割时 ARR</td>
+            <td class="num" data-label="金额">超 100 亿美元</td>
+            <td class="plain" data-label="口径">经常性收入口径</td>
+            <td class="src" data-label="出处">证券时报 / VentureBeat · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="交易 / 条款">成本协同目标</td>
+            <td class="num" data-label="金额">5 亿美元</td>
+            <td class="plain" data-label="口径">年化，设定在 18 至 24 个月内</td>
+            <td class="src" data-label="出处">UdreamJob / VentureBeat · 11-24</td>
+          </tr>
+          <tr>
+            <td class="acct" data-label="交易 / 条款">亚马逊拟收购 Decart 技术与团队</td>
+            <td class="num" data-label="金额">约 75 亿美元</td>
+            <td class="plain" data-label="口径">公告描述为购买技术并聘用联合创始人与团队，而非整体收购</td>
+            <td class="src" data-label="出处">UdreamJob 每日简报 / CNBC · 11-24</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fig-grid">
+      <figure class="fig wide">
+        <div class="svgwrap">
+          <svg viewBox="0 0 1000 170" role="img" aria-labelledby="fig3-t fig3-d">
+            <title id="fig3-t">图 3 · 同周两笔并购对价：CrowdStrike 收购 Zscaler 约 439 亿美元，亚马逊拟收购 Decart 技术与团队约 75 亿美元</title>
+            <desc id="fig3-d">两条横条：CrowdStrike 收购 Zscaler 对价约 439 亿美元，亚马逊拟收购 Decart 技术与团队约 75 亿美元。</desc>
+            <line class="axis" x1="196" y1="24" x2="196" y2="140"></line>
+            <rect class="bar" x="196" y="34" width="620" height="30" fill="#171a18"></rect>
+            <rect class="bar" x="196" y="100" width="85" height="30" fill="#c44536"></rect>
+            <g class="barlab">
+              <text class="lbl" x="182" y="55" text-anchor="end">CrowdStrike 收购 Zscaler</text>
+              <text class="val" x="828" y="55">约 439 亿美元</text>
+              <text class="lbl" x="182" y="121" text-anchor="end">亚马逊拟收购 Decart 技术与团队</text>
+              <text class="val" x="293" y="121">约 75 亿美元</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><b>图 3 · 同一周，两笔并购的两种买法。</b>两笔都是股权市场的并购对价，口径可比；但标的性质不同：一笔买走一整家公司（交割时 ARR 超 100 亿美元），一笔按公告只买技术与团队，不作倍数或效率比较。本篇不比倍数，只作市场取向的对照。<span class="fig-src">来源：每日AI技术动态简报 2026-11-24 第 8、9 行。</span></figcaption>
+      </figure>
+    </div>
+    <p class="sec-note"><b>对照的用处。</b>Anthropic 这边，股权市场给的是 1.18 万亿美元市值，债市给的是 BB 级；同一周，另一家公司用约 439 亿美元买下一整家公司，另一家用约 75 亿美元买下一支技术团队。两种市场都在为「AI 资产」付钱，付的却不是同一种钱：一个付的是履约能力，一个付的是并购协同。</p>
+  </div>
+</section>
+
+<!-- ── 证据 ───────────────────────────────────────────────── -->
+<section id="evidence">
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">以下四段是本篇全部数值的来源原文。页尾断言层的每一条 quote，都能在本文件中逐字命中。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">Anthropic 虽募资逾千亿美元、市值达 1.18 万亿美元，但因尚未盈利且背负约 9000 亿美元算力承诺，债市普遍预期其将被评为 BB 级"垃圾债"，短期仍需依赖结构化融资并面临约三年窗口期争取投资级评级。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-11-24 · 第 37 行 · 华西证券财经早餐（11-24）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">CrowdStrike 以约 439 亿美元收购 Zscaler：全股票交易，Zscaler 股东每股换 1.135 股 CrowdStrike 普通股，折合每股约 260.41 美元、较 11 月 20 日收盘价溢价约 34%，合并后 CrowdStrike 股东持约 84.1%；预计 2029 年潜在市场规模扩大超 1850 亿美元、交割时 ARR 超 100 亿美元。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-11-24 · 第 8 行 · 证券时报 / VentureBeat（11-24）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">安全厂商并购进入 AI Agent 时代定价：CrowdStrike 预计该交易使其 2029 年潜在市场规模扩大超 1850 亿美元，CEO George Kurtz 称"看到一条成为全球最大 AI 安全与安全公司的路径"，并设定 18 至 24 个月内 5 亿美元年化成本协同目标；Zscaler 创始人 Jay Chaudhry 将继续执掌业务并进入董事会。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-11-24 · 第 36 行 · UdreamJob / VentureBeat（11-24）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">AI 基建进入信用审查期：美联储 11 月 13 日《金融稳定报告》点名"循环融资"，截至 2026 年 10 月先进计算基础设施相关债务发行超 6800 亿美元、约为 2023 年全年 1300 亿美元的五倍，相关金融义务合计超 3 万亿美元；IMF 估计 AI 企业间循环融资略超 1 万亿美元，约三分之二靠借债。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-11-17 · 第 35 行 · 钛媒体（11-17 早报）/ 茉莉花（11-17）</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 未确认 ─────────────────────────────────────────────── -->
+<section id="tbd">
+  <div class="shell">
+    <h2>未确认</h2>
+    <p class="lede">以下六项素材没有给出，本篇不补估算值。每项写明确认方法。</p>
+    <ul class="tbd-list">
+      <li><b>债市正式评级结果。</b>素材只写「债市普遍预期」为 BB 级，评级机构未作出评级结果。<span class="how">确认方法：查评级机构对该主体的评级公告。</span></li>
+      <li><b>约三年窗口期的起算点。</b>素材未说明从哪一天起算。<span class="how">确认方法：查发行文件或公司融资披露里的评级时间表。</span></li>
+      <li><b>约 9000 亿美元承诺的到期结构。</b>素材未给时间分布、对手方与可撤销条款。<span class="how">确认方法：查公司算力采购协议披露或相关发行文件。</span></li>
+      <li><b>结构化融资的具体工具与条款。</b>素材只写「短期仍需依赖结构化融资」，未给工具类型、规模、票息与期限。<span class="how">确认方法：查该主体的发行公告与定价文件。</span></li>
+      <li><b>11.9% 覆盖率的算法边界。</b>本篇按 1073 ÷ 9000 直除，未考虑承诺是否可撤销、是否分期，以及是否已有非股权资金覆盖。<span class="how">确认方法：以公司披露的承诺余额与融资明细重算。</span></li>
+      <li><b>亚马逊 Decart 交易是否交割。</b>素材写「拟约 75 亿美元」，未给交割时点与结构。<span class="how">确认方法：查亚马逊公告与后续交割披露。</span></li>
+    </ul>
+  </div>
+</section>
+
+
+</main>
+
+<!-- ── 页脚：方法与局限 ────────────────────────────────────── -->
+<footer class="colophon">
+  <div class="shell">
+    <p><b>方法。</b>素材为本地文件，未联网检索：每日AI技术动态简报 2026-11-24 第 8、9、36、37 行；每日热点新闻简报 2026-11-24 第 21 行；每日AI技术动态简报 2026-11-17 第 35 行；既有作品 2026-11-20-anthropic-listing-ledger.html 与 2026-11-18-ai-infra-credit-review.html。表中 11.9%、约 7927 亿美元与约 9.1% 为本篇按素材两数直除或相减，素材未给出这些数，已逐处标注「本篇推算」；图 2 的「约为五倍」是素材原文口径。</p>
+    <p><b>口径。</b>「约 9000 亿美元」为素材原文口径，与 2026-11-20 作品同一标签同一写法同一数值。素材写「募资逾千亿美元」，本篇沿用标签 <b>Anthropic 合计募资额（11-18）</b> 的 1073 亿美元，两者是同一数字的取整与精确表述，正文以 1073 亿美元为准。图 1、图 2 与表 2 各有自己的口径，不互作比值：承诺额是未来支出的合同承诺，发行额是已发生债务；图 2 第 1 柱是义务存量合计，第 2、3 柱是发行额且分属两个期间。表 2 属股权市场并购口径，CrowdStrike／Zscaler 与 Anthropic 各自成表、各用各的标签，两个口径不合并成同一序列。亚马逊 Decart 一行只作叙述对照，本篇不立标签。</p>
+    <p><b>验证边界。</b>已验证：8 条断言的 quote 在本文件正文逐字命中。标签沿用 4 条既有标签同一数值（<b>Anthropic 算力与基础设施承诺总额</b>、<b>Anthropic 合计募资额（11-18）</b>、<b>AI 相关金融义务合计额（美联储《金融稳定报告》11-13 口径）</b>、<b>先进计算基础设施相关债务发行额（截至 2026 年 10 月口径）</b>），新建 4 条（<b>Anthropic 市值（11-24 报道口径）</b>、<b>Anthropic 债市评级看法（11-24 报道口径）</b>、<b>Anthropic 争取投资级评级窗口（11-24 报道口径）</b>、<b>CrowdStrike 收购 Zscaler 对价</b>），均无既有标签交集。未验证：债市评级为「普遍预期」而非正式评级结果；承诺的到期结构、约三年窗口的起算点、结构化融资的具体工具均未在素材中给出，处理见「未确认」。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "约 9000 亿美元",
+    "label": "Anthropic 算力与基础设施承诺总额",
+    "quote": "约 9000 亿美元 Anthropic 算力与基础设施承诺总额"
+  },
+  {
+    "value": "1073 亿美元",
+    "label": "Anthropic 合计募资额（11-18）",
+    "quote": "1073 亿美元 Anthropic 合计募资额（11-18）"
+  },
+  {
+    "value": "3 万亿美元",
+    "label": "AI 相关金融义务合计额（美联储《金融稳定报告》11-13 口径）",
+    "quote": "3 万亿美元 AI 相关金融义务合计额（美联储《金融稳定报告》11-13 口径）"
+  },
+  {
+    "value": "6800 亿美元",
+    "label": "先进计算基础设施相关债务发行额（截至 2026 年 10 月口径）",
+    "quote": "6800 亿美元 先进计算基础设施相关债务发行额（截至 2026 年 10 月口径）"
+  },
+  {
+    "value": "1.18 万亿美元",
+    "label": "Anthropic 市值（11-24 报道口径）",
+    "quote": "1.18 万亿美元 Anthropic 市值（11-24 报道口径）"
+  },
+  {
+    "value": "BB 级",
+    "label": "Anthropic 债市评级看法（11-24 报道口径）",
+    "quote": "BB 级 Anthropic 债市评级看法（11-24 报道口径）"
+  },
+  {
+    "value": "约三年",
+    "label": "Anthropic 争取投资级评级窗口（11-24 报道口径）",
+    "quote": "约三年 Anthropic 争取投资级评级窗口（11-24 报道口径）"
+  },
+  {
+    "value": "约 439 亿美元",
+    "label": "CrowdStrike 收购 Zscaler 对价",
+    "quote": "约 439 亿美元 CrowdStrike 收购 Zscaler 对价"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：区块发丝线自左绘出，图内条形随所在区块一并展开。
+// 指数缓出，尊重 prefers-reduced-motion。
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.05});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

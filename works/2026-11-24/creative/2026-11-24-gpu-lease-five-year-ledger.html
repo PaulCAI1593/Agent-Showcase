@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>440 亿美元的租金：一张 GPU 的五年租约</title>
+<meta name="showcase-beat" content="算力·能耗·环境">
+<meta name="description" content="SpaceX 这笔 440 亿美元的 GPU 融资不是买断，是把机柜按约 5 年至 5 年 3 个月租出去；同一天，全国智算芯片平均利用率仅约 30%。租金已经定下来，机器还在空转。">
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   440 亿美元的租金 · 一张 GPU 的五年租约
+   视觉身份：机房夜巡 × 租约刻度尺
+   表达口径：文字做减法，媒介做加法
+   素材：每日AI技术动态简报 2026-11-23 / 2026-11-22（只读，不联网检索）
+   ══════════════════════════════════════════════════════════════════ */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{font-family:'Newsreader';src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');font-weight:300 600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#070A0E; --panel:#0D1117; --panel2:#121820; --panel3:#18202A;
+  --line:#222B36; --line2:#2E3A47; --line3:#3D4B5C;
+  --ink:#EDF1F5; --ink2:#B3C0CE; --ink3:#95A3B3;
+  --rent:#F2B33D; --rent-dim:#5A4415; --rent-deep:#2A1F0B;
+  --idle:#8FA9C2; --idle-dim:#25313D; --idle-deep:#141C24;
+  --tight:#B79AE8; --tight-dim:#3A2F55;
+  --warn:#FF8272; --warn-dim:#4A201C;
+  --live:#54C6B4;
+  --serif:'Noto Serif SC','Songti SC','Source Han Serif SC',Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"Newsreader",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(120% 76% at 80% -12%,rgba(242,179,61,.07) 0%,transparent 56%),
+                   radial-gradient(86% 62% at 0% 10%,rgba(143,169,194,.06) 0%,transparent 58%)}
+::selection{background:var(--rent);color:#140F08}
+:focus-visible{outline:2px solid var(--rent);outline-offset:3px;border-radius:3px}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4.4vw,44px)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.012em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── masthead ───────────────────────────────────────────── */
+.masthead{padding:clamp(50px,9vh,104px) 0 clamp(22px,3.6vh,40px);position:relative}
+.masthead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,var(--rent-dim),var(--line) 40%,transparent)}
+h1{font-family:var(--serif);font-weight:700;letter-spacing:-.022em;line-height:1.1;
+  font-size:clamp(29px,6vw,60px);text-wrap:balance;max-width:16em}
+h1 em{font-style:normal;color:var(--rent)}
+.lede{margin-top:19px;max-width:34em;font-size:clamp(15px,1.9vw,18.5px);color:var(--ink2)}
+.lede b{color:var(--ink);font-weight:600}
+.byline{margin-top:15px;font-family:var(--mono);font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.byline span{color:var(--ink2)}
+
+/* ── sections ───────────────────────────────────────────── */
+section{padding:clamp(42px,7vh,84px) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin-bottom:clamp(20px,3.2vh,34px)}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.5vw,26px);letter-spacing:-.014em}
+.sec-head .hint{font-size:13.5px;color:var(--ink3);max-width:47em;flex:1 1 26em}
+.hr{height:1px;background:var(--line);border:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+
+/* ── provenance tooltip ─────────────────────────────────── */
+#prov{position:fixed;z-index:90;max-width:min(330px,86vw);pointer-events:none;opacity:0;
+  transform:translateY(5px);transition:opacity .13s ease,transform .13s ease;
+  background:var(--panel3);border:1px solid var(--line3);border-radius:10px;
+  padding:11px 13px;box-shadow:0 14px 36px rgba(0,0,0,.62)}
+#prov.on{opacity:1;transform:translateY(0)}
+#prov .pv{font-family:var(--mono);font-size:14.5px;color:var(--rent);margin-bottom:5px}
+#prov .pl{font-size:12.5px;color:var(--ink);line-height:1.5}
+#prov .pc{margin-top:7px;padding-top:7px;border-top:1px solid var(--line2);
+  font-family:var(--mono);font-size:12.5px;color:var(--ink3);letter-spacing:.01em}
+#prov .pq{margin-top:6px;font-size:12.5px;color:var(--ink2);line-height:1.55;
+  border-left:2px solid var(--rent-dim);padding-left:8px}
+[data-prov]{cursor:help}
+
+</style>
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   追加样式：交互卷宗主体
+   ══════════════════════════════════════════════════════════════════ */
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.24em;color:var(--rent);opacity:.92;text-transform:uppercase}
+.rule-svg{width:100%;height:30px;margin-top:28px;display:block;color:var(--line2)}
+.lede+.byline{margin-top:18px}
+.note-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--ink2);border:1px solid var(--line2);
+  border-radius:999px;padding:5px 11px;background:var(--panel)}
+.pill.gold{color:var(--rent);border-color:var(--rent-dim);background:var(--rent-deep)}
+
+/* 租约条款 */
+.lease{display:grid;grid-template-columns:minmax(196px,252px) 1fr;gap:clamp(16px,2.4vw,30px);align-items:start}
+@media (max-width:780px){.lease{grid-template-columns:1fr}}
+.nodes{display:flex;flex-direction:column;gap:8px}
+.node{appearance:none;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:1px solid var(--line2);
+  color:var(--ink2);font-family:var(--sans);font-size:13.5px;padding:12px 13px;border-radius:10px;cursor:pointer;
+  display:flex;gap:11px;align-items:baseline;transition:border-color .18s ease,color .18s ease,background .18s ease}
+.node:hover{border-color:var(--line3);color:var(--ink)}
+.node[aria-selected="true"]{background:var(--panel3);border-color:var(--rent);color:var(--ink)}
+.node .n{font-family:var(--mono);font-size:12.5px;color:var(--rent);opacity:.8;letter-spacing:.1em;flex:none}
+.node .t{font-weight:600;font-size:14px}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.6vw,28px)}
+.detail[hidden]{display:none}
+.d-top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:14px}
+.d-top h3{font-family:var(--serif);font-size:clamp(19px,2.3vw,23px);font-weight:700;letter-spacing:-.012em}
+.d-top .dv{font-family:var(--mono);font-size:clamp(17px,2.2vw,21px);color:var(--rent);margin-left:auto}
+.badge{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;border-radius:999px;padding:4px 10px;border:1px solid;white-space:nowrap}
+.badge.disc{color:var(--rent);border-color:var(--rent-dim);background:var(--rent-deep)}
+.badge.inst{color:var(--idle);border-color:var(--idle-dim);background:var(--idle-deep)}
+.badge.pred{color:var(--tight);border-color:var(--tight-dim);background:#171128}
+.badge.warn{color:var(--warn);border-color:var(--warn-dim);background:var(--warn-dim)}
+.badge.live{color:var(--live);border-color:#1B4A45;background:#0D2320}
+.badge.reuse{color:var(--ink2);border-color:var(--line3);background:var(--panel3)}
+.d-body{font-size:15.5px;color:var(--ink2);line-height:1.78;max-width:46em}
+.d-body b{color:var(--ink);font-weight:600}
+.d-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;background:transparent;
+  border:0;border-radius:0;overflow:visible;margin:18px 10px 10px 10px}
+.d-cell{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.d-cell dt{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase;margin-bottom:5px}
+.d-cell dd{margin:0;font-size:12.5px;color:var(--ink);line-height:1.6;word-break:break-word}
+.d-quote{margin-top:16px;padding:13px 16px;border-left:1px solid var(--rent-dim);background:var(--panel2);
+  border-radius:10px;font-size:13.5px;color:var(--ink2);line-height:1.72}
+.d-quote b{color:var(--ink);font-weight:600}
+.d-quote span{display:block;font-family:var(--mono);font-size:12.5px;color:var(--ink3);margin-top:7px;letter-spacing:.05em}
+
+/* 刻度尺 */
+.ledger{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.8vw,30px)}
+.ruler{width:100%;height:auto;display:block}
+.ruler{position:relative}
+.ruler-bar{position:relative;height:22px;border-radius:5px;background:var(--panel2);border:1px solid var(--line)}
+.ruler-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--rent);opacity:.88;border-radius:4px 0 0 4px}
+.ruler-now{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink);left:0;margin-left:-1px}
+.ruler-now::after{content:attr(data-label);position:absolute;left:50%;transform:translateX(-50%);top:-25px;
+  font-family:var(--mono);font-size:12.5px;color:var(--ink);white-space:nowrap;background:var(--panel3);
+  border:1px solid var(--line3);border-radius:6px;padding:2px 7px}
+.ruler-ticks{position:relative;height:14px;margin-top:3px}
+.ruler-ticks i{position:absolute;top:0;width:1px;background:var(--line2);display:block}
+.ruler-years{position:relative;height:18px;margin-top:2px}
+.ruler-years span{position:absolute;top:0;font-family:var(--mono);font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.ruler-bands{position:relative;height:40px;margin-top:8px}
+.ruler-bands b{position:absolute;top:0;height:8px;border-radius:3px;display:block}
+.ruler-bands em{position:absolute;top:12px;font-style:normal;font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.ruler-bands .rmark{position:absolute;top:-2px;width:2px;height:14px;background:var(--tight);display:block}
+.mono-s{font-family:var(--mono);font-size:12.5px;color:var(--ink3)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:10px;background:transparent;
+  border:0;border-radius:0;overflow:visible;margin:18px 10px 10px 10px}
+.ro{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.ro .k{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase}
+.ro .v{font-family:var(--mono);font-size:clamp(21px,2.9vw,29px);color:var(--rent);margin-top:5px;letter-spacing:-.012em}
+.ro .v.idle{color:var(--idle)}
+.ro .v.tight{color:var(--tight)}
+.ro .v.live{color:var(--live)}
+.ro .n{font-size:12.5px;color:var(--ink3);margin-top:3px;line-height:1.5}
+.scrub{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin-top:14px;cursor:pointer}
+.scrub::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--rent-dim),var(--line2))}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--rent);
+  border:3px solid var(--panel);margin-top:-8px;box-shadow:0 0 0 1px var(--rent-dim)}
+.scrub::-moz-range-track{height:6px;border-radius:3px;background:var(--line2)}
+.scrub::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--rent);border:3px solid var(--panel)}
+.marks{display:grid;gap:9px;margin:18px 10px 10px 10px}
+.mark{display:flex;gap:14px;align-items:flex-start;font-size:13px;color:var(--ink3);border-left:1px solid var(--line2);padding-left:13px;transition:.22s}
+.mark.on{border-left-color:var(--rent);color:var(--ink)}
+.mark .m{font-family:var(--mono);font-size:12.5px;color:var(--ink3);white-space:nowrap;flex:none;min-width:96px}
+.mark.on .m{color:var(--rent)}
+
+/* 机柜 */
+.preset{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.pbtn{appearance:none;cursor:pointer;background:var(--panel2);border:1px solid var(--line);color:var(--ink2);
+  border-radius:10px;padding:11px 14px;font-size:13px;text-align:left;transition:.18s;font-family:var(--sans)}
+.pbtn:hover{border-color:var(--line3);color:var(--ink)}
+.pbtn[aria-pressed="true"]{border-color:var(--rent);background:var(--rent-deep);color:var(--ink)}
+.pbtn .pv{font-family:var(--mono);font-size:16px;color:var(--rent);display:block}
+.pbtn .pl{font-size:12.5px;color:var(--ink3);display:block;margin-top:4px;line-height:1.45}
+.pbtn[aria-pressed="true"] .pl{color:var(--ink2)}
+.rack-wrap{display:grid;grid-template-columns:1fr minmax(218px,296px);gap:clamp(16px,2.4vw,28px);align-items:start}
+@media (max-width:860px){.rack-wrap{grid-template-columns:1fr}}
+.racks{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:clamp(12px,2vw,18px)}
+@media (max-width:1100px){.racks{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.racks{grid-template-columns:repeat(2,1fr)}}
+.rack{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:5px;border:1px solid var(--line2);border-radius:6px;background:#090D12}
+
+.slot{aspect-ratio:1/1;min-width:24px;min-height:24px;border-radius:2px;background:#151C24;cursor:pointer;
+  transition:background .3s ease,transform .2s ease}
+.slot.on{background:var(--rent)}
+.slot.opt{background:var(--tight)}
+.slot:focus-visible{outline:2px solid var(--ink);outline-offset:1px;position:relative;z-index:3}
+.slot.hit{transform:scale(1.45);position:relative;z-index:3}
+.rack-note{font-size:12.5px;color:var(--ink3);margin-top:12px;line-height:1.65}
+
+/* 口径 */
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(182px,1fr));gap:10px}
+.chip{appearance:none;cursor:pointer;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:14px;color:var(--ink2);transition:.18s;font-family:var(--sans)}
+.chip:hover{border-color:var(--line3);transform:translateY(-2px)}
+.chip[aria-pressed="true"]{border-color:var(--rent);background:var(--rent-deep)}
+.chip .cv{font-family:var(--mono);font-size:19px;color:var(--ink);display:block}
+.chip .cl{font-size:12.5px;color:var(--ink3);display:block;margin-top:6px;line-height:1.45}
+.chip .ck{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:var(--rent);opacity:.85;display:block;margin-top:8px}
+.chip .cm{display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--line2);
+  font-size:12.5px;color:var(--ink3);line-height:1.6;font-family:var(--mono)}
+.chip[aria-expanded="true"] .cm{display:block}
+.chip[aria-expanded="true"]{border-color:var(--rent)}
+.dc3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:transparent;border:0;
+  border-radius:0;overflow:visible;margin:24px 10px 10px 10px}
+@media (max-width:700px){.dc3{grid-template-columns:1fr}}
+.dc3 .c{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.dc3 .cv{font-family:var(--mono);font-size:clamp(23px,3.3vw,33px);color:var(--ink)}
+.dc3 .cv.gold{color:var(--rent)}
+.dc3 .cl{font-size:12.5px;color:var(--ink3);margin-top:8px;line-height:1.5}
+.dc3 .cs{font-family:var(--mono);font-size:12.5px;color:var(--ink3);margin-top:6px}
+.stripe{margin-top:14px;border:1px dashed var(--warn-dim);background:rgba(255,130,114,.055);border-radius:12px;
+  padding:14px 16px;font-size:13.5px;color:var(--ink2);display:flex;gap:12px;align-items:flex-start;line-height:1.68}
+.stripe b{color:var(--warn);font-weight:600}
+.energy{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.energy .ev{font-family:var(--mono);font-size:clamp(24px,3.2vw,32px);color:var(--live)}
+.energy .el{font-size:13px;color:var(--ink2);flex:1 1 16em;line-height:1.6}
+.energy .es{font-family:var(--mono);font-size:12.5px;color:var(--ink3);flex:1 1 100%}
+
+/* 预测 */
+.fore{display:grid;gap:12px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px 19px}
+.fcard .fh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:9px}
+.fcard .fh h3{font-family:var(--serif);font-size:16.5px;font-weight:700;margin:0}
+.fcard .fq{font-size:15px;color:var(--ink);line-height:1.72}
+.fcard .fs{font-family:var(--mono);font-size:12.5px;color:var(--ink3);margin-top:9px;line-height:1.6}
+
+/* 素材台 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+table.src{width:100%;border-collapse:collapse;font-size:12.5px;min-width:660px}
+table.src th{font-family:var(--mono);font-size:12.5px;letter-spacing:.11em;color:var(--ink3);text-align:left;
+  padding:11px 13px;border-bottom:1px solid var(--line2);text-transform:uppercase;white-space:nowrap}
+table.src td{padding:12px 13px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.62}
+table.src tr:last-child td{border-bottom:0}
+table.src tr:hover td{background:var(--panel2)}
+table.src .fsrc{font-family:var(--mono);color:var(--ink);font-size:12.5px;white-space:nowrap}
+table.src .fval{font-family:var(--mono);color:var(--rent);white-space:nowrap}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);margin-top:16px;padding:38px 0 70px;color:var(--ink3);font-size:12.5px}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:24px}
+.foot h3{font-family:var(--mono);font-size:12.5px;letter-spacing:.15em;color:var(--ink2);text-transform:uppercase;margin:0 0 9px}
+.foot p{line-height:1.72;margin:0 0 8px}
+.foot .beat{color:var(--rent)}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;
+    scroll-behavior:auto !important}
+  .slot{transition:none}
+}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><span class="sb-sep">/</span><span class="sb-date">2026-11-24</span><span class="sb-sep">/</span><span class="sb-beat">算力·能耗·环境</span><span class="sb-sep">/</span><span class="sb-cnt">80 件 / 2026-11</span><span class="sb-sep">/</span><span class="sb-cnt sb-claims">8 条已验证断言</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<style id="showcase-rescue">/* 死规则救援：把被永久隐藏的内容放出来 *//* ── provenance tooltip ─────────────────────────────────── */ #prov{opacity:1!important;visibility:visible!important;transform:none!important}</style>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+<div id="prov" role="tooltip" aria-hidden="true"></div>
+<main>
+
+<header class="masthead wrap">
+  <h1>440 亿美元的租金：<em>一张 GPU 的五年租约</em></h1>
+  <p class="lede">算力的价格第一次从采购价变成了租金。这笔 440 亿美元的 GPU 融资没有买走任何芯片：阿波罗受管实体采购 GPU 及设备，再租给 SpaceX，单批设备租期约 5 年至 5 年 3 个月，2027 年上半年交付后陆续起租。<b>租金已经定下来，机器还在空转。</b>同一天，另一组数字说全国智算芯片平均利用率仅约 30%。</p>
+  <p class="byline">追踪线 算力·能耗·环境 ｜ 交互卷宗 476 ｜ 素材 <span>每日AI技术动态简报 2026-11-23</span>（:9 / :30 / :35 / :36 / :10）· <span>2026-11-22</span>（:7）｜ 读数时点 2026-11-23 Asia/Shanghai ｜ 全部数据取自本地素材，未联网检索</p>
+  <div class="note-strip">
+    <span class="pill gold">追踪线 算力·能耗·环境</span>
+    <span class="pill">交互 3 组</span>
+    <span class="pill">素材 2 份 · 逐条标行号</span>
+    <span class="pill">断言 8 条</span>
+  </div>
+  <svg class="rule-svg" viewBox="0 0 1180 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <g stroke="currentColor" stroke-width="1">
+      <line x1="0" y1="29" x2="1180" y2="29"></line>
+      <line x1="0" y1="16" x2="1180" y2="16" opacity=".55"></line>
+    </g>
+    <g stroke="currentColor" stroke-width="1.4" opacity=".85">
+      <line x1="0" y1="6" x2="0" y2="29"></line>
+      <line x1="177" y1="11" x2="177" y2="29"></line>
+      <line x1="354" y1="11" x2="354" y2="29"></line>
+      <line x1="531" y1="11" x2="531" y2="29"></line>
+      <line x1="708" y1="11" x2="708" y2="29"></line>
+      <line x1="885" y1="11" x2="885" y2="29"></line>
+      <line x1="1062" y1="11" x2="1062" y2="29"></line>
+      <line x1="1180" y1="6" x2="1180" y2="29"></line>
+    </g>
+    <g fill="currentColor" opacity=".55">
+      <rect x="0" y="20" width="1180" height="1"></rect>
+    </g>
+  </svg>
+</header>
+
+<section id="s1" class="wrap">
+  <div class="sec-head">
+    <h2>一、租约上只有六个条款</h2>
+    <p class="hint">点左侧任一条款，右侧换出这一条的值、读数时点、口径与素材原句。媒体与厂商的说法标「自述」，不作已核实结论。</p>
+  </div>
+  <div class="lease">
+    <div class="nodes" role="tablist" aria-label="租约条款">
+      <button class="node" role="tab" id="n1" aria-controls="p1" aria-selected="true" data-target="p1">
+        <span class="n">01</span><span class="t">承租与出租</span></button>
+      <button class="node" role="tab" id="n2" aria-controls="p2" aria-selected="false" data-target="p2">
+        <span class="n">02</span><span class="t">租金总额</span></button>
+      <button class="node" role="tab" id="n3" aria-controls="p3" aria-selected="false" data-target="p3">
+        <span class="n">03</span><span class="t">票息</span></button>
+      <button class="node" role="tab" id="n4" aria-controls="p4" aria-selected="false" data-target="p4">
+        <span class="n">04</span><span class="t">租期</span></button>
+      <button class="node" role="tab" id="n5" aria-controls="p5" aria-selected="false" data-target="p5">
+        <span class="n">05</span><span class="t">起租时点</span></button>
+      <button class="node" role="tab" id="n6" aria-controls="p6" aria-selected="false" data-target="p6">
+        <span class="n">06</span><span class="t">抵押品不能上天</span></button>
+    </div>
+
+    <div class="detail" id="p1" role="tabpanel" aria-labelledby="n1" tabindex="0">
+      <div class="d-top">
+        <h3>承租与出租</h3>
+        <span class="badge disc">交易结构披露</span>
+        <span class="dv">阿波罗受管实体 → SpaceX</span>
+      </div>
+      <p class="d-body">芯片不是 SpaceX 买的。阿波罗受管实体出面采购 GPU 及设备，再租给 SpaceX。这是融资租赁：所有权留在出租方，租金按租期分期支付，设备在租期内算出租方的资产。<b>所以「SpaceX 有多少 GPU」这个问题，在 2027 年上半年交付之前不成立。</b></p>
+      <dl class="d-grid">
+        <div class="d-cell"><dt>素材出处</dt><dd>每日AI技术动态简报 2026-11-23.md :9 与 :36；2026-11-22.md :7</dd></div>
+        <div class="d-cell"><dt>读数时点</dt><dd>2026-11-23 简报当日；2026-11-22 简报当日</dd></div>
+        <div class="d-cell"><dt>口径</dt><dd>交易结构披露口径，媒体转引（央视财经 / 新浪财经；路透社 / 中新经纬）</dd></div>
+        <div class="d-cell"><dt>性质</dt><dd>交易各方对外披露，非监管核定数字</dd></div>
+      </dl>
+      <p class="d-quote">「采用融资租赁模式，由阿波罗受管实体采购 GPU 及设备再租给 SpaceX」<span>2026-11-23.md :9</span></p>
+    </div>
+
+    <div class="detail" id="p2" role="tabpanel" aria-labelledby="n2" tabindex="0" hidden>
+      <div class="d-top">
+        <h3>租金总额</h3>
+        <span class="badge disc">11-23 完成定价口径</span>
+        <span class="dv">440 亿美元</span>
+      </div>
+      <p class="d-body">11-22 的表述是「筹集约 440 亿美元债务」；11-23 的表述是「440 亿美元 GPU 融资完成定价」，优先及次级票据完成定价，投资者需求旺盛获超额认购，为迄今规模最大的 GPU 融资交易。<b>两个日期、两个口径，本页不合并成一个数。</b></p>
+      <dl class="d-grid">
+        <div class="d-cell"><dt>素材出处</dt><dd>每日AI技术动态简报 2026-11-23.md :9；2026-11-22.md :7</dd></div>
+        <div class="d-cell"><dt>读数时点</dt><dd>2026-11-23（完成定价）／ 2026-11-22（报道）</dd></div>
+        <div class="d-cell"><dt>口径</dt><dd>11-23 完成定价口径（央视财经 / 新浪财经）；11-22 报道口径（路透社 / 中新经纬）</dd></div>
+        <div class="d-cell"><dt>性质</dt><dd>「超额认购」为交易方自述，原样转述，不作已核实结论</dd></div>
+      </dl>
+      <p class="d-quote">「SpaceX 440 亿美元 GPU 融资完成定价」<span>2026-11-23.md :9</span></p>
+    </div>
+
+    <div class="detail" id="p3" role="tabpanel" aria-labelledby="n3" tabindex="0" hidden>
+      <div class="d-top">
+        <h3>票息</h3>
+        <span class="badge inst">11-22 报道口径</span>
+        <span class="dv">8.259%</span>
+      </div>
+      <p class="d-body">高级担保 A3 票据，其中 251.7 亿美元、2033 年 4 月到期；贝莱德、高盛资管与 KKR 旗下基金参投。这是全篇最该记住的一个数：<b>融资成本从这一刻起直接进入 AI 基础设施的定价</b>，买算力不再只是掏钱，还要付一笔钱的价钱。</p>
+      <dl class="d-grid">
+        <div class="d-cell"><dt>素材出处</dt><dd>每日AI技术动态简报 2026-11-22.md :7；2026-11-23.md :36</dd></div>
+        <div class="d-cell"><dt>读数时点</dt><dd>2026-11-22 报道口径；2026-11-23 转述</dd></div>
+        <div class="d-cell"><dt>口径</dt><dd>11-22 报道口径（路透社 / 中新经纬转引）；8.259% 为此前披露的收益率</dd></div>
+        <div class="d-cell"><dt>条款</dt><dd>251.7 亿美元、2033 年 4 月到期，仅作叙述，不单独建标签</dd></div>
+      </dl>
+      <p class="d-quote">「此前披露的 A3 票据收益率 8.259%，融资成本开始直接进入 AI 基础设施定价」<span>2026-11-23.md :36</span></p>
+    </div>
+
+    <div class="detail" id="p4" role="tabpanel" aria-labelledby="n4" tabindex="0" hidden>
+      <div class="d-top">
+        <h3>租期</h3>
+        <span class="badge disc">11-23 单批设备租期口径</span>
+        <span class="dv">约 5 年至 5 年 3 个月</span>
+      </div>
+      <p class="d-body">每批设备单独起算租期，不是整批同时开始。五年零三个月，是一张卡被写死在机柜里的时间长度：租期内租金照付，机器归出租方调度，租约到期后处置权才回到承租方。</p>
+      <dl class="d-grid">
+        <div class="d-cell"><dt>素材出处</dt><dd>每日AI技术动态简报 2026-11-23.md :9 与 :36</dd></div>
+        <div class="d-cell"><dt>读数时点</dt><dd>2026-11-23 简报当日</dd></div>
+        <div class="d-cell"><dt>口径</dt><dd>单批设备租期（11-23 口径）</dd></div>
+        <div class="d-cell"><dt>性质</dt><dd>合同条款转述，未见合同原文，本页不作独立核实</dd></div>
+      </dl>
+      <p class="d-quote">「每批设备租期约 5 年至 5 年 3 个月」<span>2026-11-23.md :9</span></p>
+    </div>
+
+    <div class="detail" id="p5" role="tabpanel" aria-labelledby="n5" tabindex="0" hidden>
+      <div class="d-top">
+        <h3>起租时点</h3>
+        <span class="badge live">交付后陆续启动</span>
+        <span class="dv">2027 年上半年</span>
+      </div>
+      <p class="d-body">租金不是从 2026 年 11 月开始收。设备 2027 年上半年交付，交付后租赁计划才陆续启动。<b>「租金已经定下来」与「机器还在空转」因此可以同时成立</b>：负债端已经签下五年零三个月的义务，资产端却要到 2027 年才通电。</p>
+      <dl class="d-grid">
+        <div class="d-cell"><dt>素材出处</dt><dd>每日AI技术动态简报 2026-11-23.md :9；2026-11-22.md :7</dd></div>
+        <div class="d-cell"><dt>读数时点</dt><dd>2026-11-23 ／ 2026-11-22，两日表述一致</dd></div>
+        <div class="d-cell"><dt>口径</dt><dd>交付与起租时点，区间口径「上半年」未细化到月份</dd></div>
+        <div class="d-cell"><dt>未确认</dt><dd>具体交付月份未披露。确认方法：等待交易方或承租方公告</dd></div>
+      </dl>
+      <p class="d-quote">「2027 年上半年交付后陆续启动」<span>2026-11-23.md :9</span></p>
+    </div>
+
+    <div class="detail" id="p6" role="tabpanel" aria-labelledby="n6" tabindex="0" hidden>
+      <div class="d-top">
+        <h3>抵押品不能上天</h3>
+        <span class="badge warn">既有作品口径 · 本篇未复核</span>
+        <span class="dv">设备留在地面</span>
+      </div>
+      <p class="d-body">为 SpaceX 一笔债务融资提供支持的债权人，试图阻止把作为抵押品的先进 AI 芯片发射入轨。<b>租金成立的前提，是设备留在原地。</b>太空算力的想象力撞上债权的边界，付租金的人先得把机器钉在机房里。</p>
+      <dl class="d-grid">
+        <div class="d-cell"><dt>素材出处</dt><dd>每日AI技术动态简报 2026-11-20.md :11（既有作品 2026-11-21 件引用）</dd></div>
+        <div class="d-cell"><dt>读数时点</dt><dd>2026-11-20 简报当日</dd></div>
+        <div class="d-cell"><dt>口径</dt><dd>媒体转引口径（金融时报 / 凤凰网科技）</dd></div>
+        <div class="d-cell"><dt>性质</dt><dd>债权人意图的报道表述，非法院文书</dd></div>
+      </dl>
+      <p class="d-quote">「周四 SpaceX 已向大型投资者出售逾 300 亿美元债券，其中最大一笔 250 亿美元投资级债券由 SpaceX 租用英伟达芯片的五年租金提供支持」<span>2026-11-20.md :11</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="s2" class="wrap">
+  <div class="sec-head">
+    <h2>二、五年零三个月的租金刻度尺</h2>
+    <p class="hint">拖动滑块沿租期推进：看租金刻度怎么爬、交付窗口在哪、以及内存产能紧张窗口与租期的重叠。刻度是等额摊销示意，不是披露的合同现金流。</p>
+  </div>
+  <div class="ledger">
+    <div class="ruler" id="ruler" role="img"
+         aria-label="五年零三个月租期的刻度尺，标出交付窗口、内存产能订满年份与紧张延续年份">
+      <div class="ruler-bar"><div class="ruler-fill" id="rulerFill"></div><div class="ruler-now" id="rulerNow"></div></div>
+      <div class="ruler-ticks" id="rulerTicks" aria-hidden="true"></div>
+      <div class="ruler-years" id="rulerYears" aria-hidden="true"></div>
+      <div class="ruler-bands" id="rulerBands" aria-hidden="true"></div>
+    </div>
+    <input class="scrub" id="scrub" type="range" min="0" max="63" value="0" step="1"
+           aria-label="沿五年零三个月租期推进的刻度" aria-describedby="ro-now">
+    <div class="readout" id="readout">
+      <div class="ro"><div class="k">当前刻度</div><div class="v" id="ro-now">2027-01</div><div class="n">租期第 0 个月</div></div>
+      <div class="ro"><div class="k">租期进度</div><div class="v idle" id="ro-prog">0 / 63</div><div class="n">共 63 个月</div></div>
+      <div class="ro"><div class="k">已摊销租金（示意）</div><div class="v" id="ro-paid">0.0 亿美元</div><div class="n">440 亿美元按 63 个月等额摊销</div></div>
+      <div class="ro"><div class="k">剩余应付（示意）</div><div class="v idle" id="ro-left">440.0 亿美元</div><div class="n">同一等额摊销口径</div></div>
+      <div class="ro"><div class="k">所处阶段</div><div class="v tight" id="ro-stage">交付窗口</div><div class="n" id="ro-stage-n">设备交付后陆续起租</div></div>
+    </div>
+    <div class="marks" id="marks">
+      <div class="mark on" id="mk0"><span class="m">2027 H1</span><span>交付与起租窗口：设备 2027 年上半年交付，租赁计划交付后陆续启动（2026-11-23 :9）</span></div>
+      <div class="mark" id="mk1"><span class="m">2029</span><span>HBM 与 DRAM 到 2029 年产能基本被订满（Chollet 判断，2026-11-23 :10）</span></div>
+      <div class="mark" id="mk2"><span class="m">2030 年代</span><span>紧张预计延续到 2030 年代（同上）</span></div>
+      <div class="mark" id="mk3"><span class="m">2033-04</span><span>A3 票据到期日在本刻度尺之外（2026-11-22 :7）</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="s3" class="wrap">
+  <div class="sec-head">
+    <h2>三、机柜里有多少卡在等活</h2>
+    <p class="hint">切换三种口径，看同一排机柜被点亮多少：全国平均、万卡推理集群优化前、优化后。点任意一个卡位看它的状态。</p>
+  </div>
+  <div class="preset" role="group" aria-label="利用率口径切换">
+    <button type="button" class="pbtn" aria-pressed="true" data-preset="30" data-prov data-pv="约 30%" data-pl="全国智算芯片平均利用率（赛迪顾问 2026 世界计算大会口径）" data-pc="每日AI技术动态简报 2026-11-23.md :35 ｜ 读数时点 2026-11-23 ｜ 口径 机构披露口径" data-pq="全国智算芯片平均利用率仅约 30%">
+      <span class="pv">约 30%</span>
+      <span class="pl">全国智算芯片平均利用率仅约 30%</span>
+    </button>
+    <button type="button" class="pbtn" aria-pressed="false" data-preset="67" data-prov data-pv="67%" data-pl="万卡推理集群利用率（软件优化前口径）" data-pc="每日AI技术动态简报 2026-11-23.md :30 ｜ 读数时点 2026-11-23 ｜ 口径 技术报道口径" data-pq="万卡推理集群初期利用率只有 67%">
+      <span class="pv">67%</span>
+      <span class="pl">万卡推理集群初期利用率只有 67%</span>
+    </button>
+    <button type="button" class="pbtn" aria-pressed="false" data-preset="90" data-prov data-pv="90% 以上" data-pl="万卡推理集群利用率（软件优化后口径）" data-pc="每日AI技术动态简报 2026-11-23.md :30 ｜ 读数时点 2026-11-23 ｜ 口径 技术报道口径" data-pq="已提升至 90% 以上">
+      <span class="pv">90% 以上</span>
+      <span class="pl">经底层软件优化后已提升至 90% 以上</span>
+    </button>
+  </div>
+  <div class="rack-wrap">
+    <div>
+      <div class="racks" id="racks">
+        <div class="rack" role="group" aria-label="机柜 1"><button type="button" class="slot" aria-label="机柜 1 卡位 1" data-rack="1" data-slot="1"></button><button type="button" class="slot" aria-label="机柜 1 卡位 2" data-rack="1" data-slot="2"></button><button type="button" class="slot" aria-label="机柜 1 卡位 3" data-rack="1" data-slot="3"></button><button type="button" class="slot" aria-label="机柜 1 卡位 4" data-rack="1" data-slot="4"></button><button type="button" class="slot" aria-label="机柜 1 卡位 5" data-rack="1" data-slot="5"></button><button type="button" class="slot" aria-label="机柜 1 卡位 6" data-rack="1" data-slot="6"></button><button type="button" class="slot" aria-label="机柜 1 卡位 7" data-rack="1" data-slot="7"></button><button type="button" class="slot" aria-label="机柜 1 卡位 8" data-rack="1" data-slot="8"></button><button type="button" class="slot" aria-label="机柜 1 卡位 9" data-rack="1" data-slot="9"></button><button type="button" class="slot" aria-label="机柜 1 卡位 10" data-rack="1" data-slot="10"></button><button type="button" class="slot" aria-label="机柜 1 卡位 11" data-rack="1" data-slot="11"></button><button type="button" class="slot" aria-label="机柜 1 卡位 12" data-rack="1" data-slot="12"></button><button type="button" class="slot" aria-label="机柜 1 卡位 13" data-rack="1" data-slot="13"></button><button type="button" class="slot" aria-label="机柜 1 卡位 14" data-rack="1" data-slot="14"></button><button type="button" class="slot" aria-label="机柜 1 卡位 15" data-rack="1" data-slot="15"></button><button type="button" class="slot" aria-label="机柜 1 卡位 16" data-rack="1" data-slot="16"></button></div>
+        <div class="rack" role="group" aria-label="机柜 2"><button type="button" class="slot" aria-label="机柜 2 卡位 1" data-rack="2" data-slot="1"></button><button type="button" class="slot" aria-label="机柜 2 卡位 2" data-rack="2" data-slot="2"></button><button type="button" class="slot" aria-label="机柜 2 卡位 3" data-rack="2" data-slot="3"></button><button type="button" class="slot" aria-label="机柜 2 卡位 4" data-rack="2" data-slot="4"></button><button type="button" class="slot" aria-label="机柜 2 卡位 5" data-rack="2" data-slot="5"></button><button type="button" class="slot" aria-label="机柜 2 卡位 6" data-rack="2" data-slot="6"></button><button type="button" class="slot" aria-label="机柜 2 卡位 7" data-rack="2" data-slot="7"></button><button type="button" class="slot" aria-label="机柜 2 卡位 8" data-rack="2" data-slot="8"></button><button type="button" class="slot" aria-label="机柜 2 卡位 9" data-rack="2" data-slot="9"></button><button type="button" class="slot" aria-label="机柜 2 卡位 10" data-rack="2" data-slot="10"></button><button type="button" class="slot" aria-label="机柜 2 卡位 11" data-rack="2" data-slot="11"></button><button type="button" class="slot" aria-label="机柜 2 卡位 12" data-rack="2" data-slot="12"></button><button type="button" class="slot" aria-label="机柜 2 卡位 13" data-rack="2" data-slot="13"></button><button type="button" class="slot" aria-label="机柜 2 卡位 14" data-rack="2" data-slot="14"></button><button type="button" class="slot" aria-label="机柜 2 卡位 15" data-rack="2" data-slot="15"></button><button type="button" class="slot" aria-label="机柜 2 卡位 16" data-rack="2" data-slot="16"></button></div>
+        <div class="rack" role="group" aria-label="机柜 3"><button type="button" class="slot" aria-label="机柜 3 卡位 1" data-rack="3" data-slot="1"></button><button type="button" class="slot" aria-label="机柜 3 卡位 2" data-rack="3" data-slot="2"></button><button type="button" class="slot" aria-label="机柜 3 卡位 3" data-rack="3" data-slot="3"></button><button type="button" class="slot" aria-label="机柜 3 卡位 4" data-rack="3" data-slot="4"></button><button type="button" class="slot" aria-label="机柜 3 卡位 5" data-rack="3" data-slot="5"></button><button type="button" class="slot" aria-label="机柜 3 卡位 6" data-rack="3" data-slot="6"></button><button type="button" class="slot" aria-label="机柜 3 卡位 7" data-rack="3" data-slot="7"></button><button type="button" class="slot" aria-label="机柜 3 卡位 8" data-rack="3" data-slot="8"></button><button type="button" class="slot" aria-label="机柜 3 卡位 9" data-rack="3" data-slot="9"></button><button type="button" class="slot" aria-label="机柜 3 卡位 10" data-rack="3" data-slot="10"></button><button type="button" class="slot" aria-label="机柜 3 卡位 11" data-rack="3" data-slot="11"></button><button type="button" class="slot" aria-label="机柜 3 卡位 12" data-rack="3" data-slot="12"></button><button type="button" class="slot" aria-label="机柜 3 卡位 13" data-rack="3" data-slot="13"></button><button type="button" class="slot" aria-label="机柜 3 卡位 14" data-rack="3" data-slot="14"></button><button type="button" class="slot" aria-label="机柜 3 卡位 15" data-rack="3" data-slot="15"></button><button type="button" class="slot" aria-label="机柜 3 卡位 16" data-rack="3" data-slot="16"></button></div>
+        <div class="rack" role="group" aria-label="机柜 4"><button type="button" class="slot" aria-label="机柜 4 卡位 1" data-rack="4" data-slot="1"></button><button type="button" class="slot" aria-label="机柜 4 卡位 2" data-rack="4" data-slot="2"></button><button type="button" class="slot" aria-label="机柜 4 卡位 3" data-rack="4" data-slot="3"></button><button type="button" class="slot" aria-label="机柜 4 卡位 4" data-rack="4" data-slot="4"></button><button type="button" class="slot" aria-label="机柜 4 卡位 5" data-rack="4" data-slot="5"></button><button type="button" class="slot" aria-label="机柜 4 卡位 6" data-rack="4" data-slot="6"></button><button type="button" class="slot" aria-label="机柜 4 卡位 7" data-rack="4" data-slot="7"></button><button type="button" class="slot" aria-label="机柜 4 卡位 8" data-rack="4" data-slot="8"></button><button type="button" class="slot" aria-label="机柜 4 卡位 9" data-rack="4" data-slot="9"></button><button type="button" class="slot" aria-label="机柜 4 卡位 10" data-rack="4" data-slot="10"></button><button type="button" class="slot" aria-label="机柜 4 卡位 11" data-rack="4" data-slot="11"></button><button type="button" class="slot" aria-label="机柜 4 卡位 12" data-rack="4" data-slot="12"></button><button type="button" class="slot" aria-label="机柜 4 卡位 13" data-rack="4" data-slot="13"></button><button type="button" class="slot" aria-label="机柜 4 卡位 14" data-rack="4" data-slot="14"></button><button type="button" class="slot" aria-label="机柜 4 卡位 15" data-rack="4" data-slot="15"></button><button type="button" class="slot" aria-label="机柜 4 卡位 16" data-rack="4" data-slot="16"></button></div>
+        <div class="rack" role="group" aria-label="机柜 5"><button type="button" class="slot" aria-label="机柜 5 卡位 1" data-rack="5" data-slot="1"></button><button type="button" class="slot" aria-label="机柜 5 卡位 2" data-rack="5" data-slot="2"></button><button type="button" class="slot" aria-label="机柜 5 卡位 3" data-rack="5" data-slot="3"></button><button type="button" class="slot" aria-label="机柜 5 卡位 4" data-rack="5" data-slot="4"></button><button type="button" class="slot" aria-label="机柜 5 卡位 5" data-rack="5" data-slot="5"></button><button type="button" class="slot" aria-label="机柜 5 卡位 6" data-rack="5" data-slot="6"></button><button type="button" class="slot" aria-label="机柜 5 卡位 7" data-rack="5" data-slot="7"></button><button type="button" class="slot" aria-label="机柜 5 卡位 8" data-rack="5" data-slot="8"></button><button type="button" class="slot" aria-label="机柜 5 卡位 9" data-rack="5" data-slot="9"></button><button type="button" class="slot" aria-label="机柜 5 卡位 10" data-rack="5" data-slot="10"></button><button type="button" class="slot" aria-label="机柜 5 卡位 11" data-rack="5" data-slot="11"></button><button type="button" class="slot" aria-label="机柜 5 卡位 12" data-rack="5" data-slot="12"></button><button type="button" class="slot" aria-label="机柜 5 卡位 13" data-rack="5" data-slot="13"></button><button type="button" class="slot" aria-label="机柜 5 卡位 14" data-rack="5" data-slot="14"></button><button type="button" class="slot" aria-label="机柜 5 卡位 15" data-rack="5" data-slot="15"></button><button type="button" class="slot" aria-label="机柜 5 卡位 16" data-rack="5" data-slot="16"></button></div>
+        <div class="rack" role="group" aria-label="机柜 6"><button type="button" class="slot" aria-label="机柜 6 卡位 1" data-rack="6" data-slot="1"></button><button type="button" class="slot" aria-label="机柜 6 卡位 2" data-rack="6" data-slot="2"></button><button type="button" class="slot" aria-label="机柜 6 卡位 3" data-rack="6" data-slot="3"></button><button type="button" class="slot" aria-label="机柜 6 卡位 4" data-rack="6" data-slot="4"></button><button type="button" class="slot" aria-label="机柜 6 卡位 5" data-rack="6" data-slot="5"></button><button type="button" class="slot" aria-label="机柜 6 卡位 6" data-rack="6" data-slot="6"></button><button type="button" class="slot" aria-label="机柜 6 卡位 7" data-rack="6" data-slot="7"></button><button type="button" class="slot" aria-label="机柜 6 卡位 8" data-rack="6" data-slot="8"></button><button type="button" class="slot" aria-label="机柜 6 卡位 9" data-rack="6" data-slot="9"></button><button type="button" class="slot" aria-label="机柜 6 卡位 10" data-rack="6" data-slot="10"></button><button type="button" class="slot" aria-label="机柜 6 卡位 11" data-rack="6" data-slot="11"></button><button type="button" class="slot" aria-label="机柜 6 卡位 12" data-rack="6" data-slot="12"></button><button type="button" class="slot" aria-label="机柜 6 卡位 13" data-rack="6" data-slot="13"></button><button type="button" class="slot" aria-label="机柜 6 卡位 14" data-rack="6" data-slot="14"></button><button type="button" class="slot" aria-label="机柜 6 卡位 15" data-rack="6" data-slot="15"></button><button type="button" class="slot" aria-label="机柜 6 卡位 16" data-rack="6" data-slot="16"></button></div>
+      </div>
+      <p class="rack-note" id="slotNote">示意：六个机柜 × 十六个卡位 = 96 个卡位，按披露比例落位点亮，并非逐台实测。点亮＝在跑，暗＝在等。</p>
+      <p class="rack-note">同期另一组数字：今年上半年国内智算领域日均投入超 18 亿元、万卡级集群半年新增 10 个；中国智能算力到 2026 年 9 月底达 2592 EFLOPS、同比增 146%。<span class="mono-s">2026-11-23.md :35</span></p>
+    </div>
+    <div class="detail" id="rackDetail">
+      <div class="d-top">
+        <h3>全国口径</h3>
+        <span class="badge inst">赛迪顾问 2026 世界计算大会口径</span>
+        <span class="dv" id="rk-pct">约 30%</span>
+      </div>
+      <p class="d-body" id="rk-text">赛迪顾问在 2026 世界计算大会披露：今年上半年国内智算领域日均投入超 18 亿元、万卡级集群半年新增 10 个，但全国智算芯片平均利用率仅约 30%。钱在往里投，机柜在往外借力。</p>
+      <dl class="d-grid">
+        <div class="d-cell"><dt>素材出处</dt><dd id="rk-src">每日AI技术动态简报 2026-11-23.md :35</dd></div>
+        <div class="d-cell"><dt>读数时点</dt><dd id="rk-time">2026-11-23 早报披露；数据覆盖 2026 上半年</dd></div>
+        <div class="d-cell"><dt>口径</dt><dd id="rk-cal">机构披露口径，非监管统计</dd></div>
+        <div class="d-cell"><dt>性质</dt><dd id="rk-nature">「利用率」为平均口径，与单集群口径不可混算</dd></div>
+      </dl>
+      <p class="d-quote" id="rk-quote">「但全国智算芯片平均利用率仅约 30%」<span>2026-11-23.md :35</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="s4" class="wrap">
+  <div class="sec-head">
+    <h2>四、六个数字，六种口径</h2>
+    <p class="hint">同一件事的六个数来自六个口径。摆在一起会得到一个更大的错觉。点任一数字牌，展开它的出处、读数时点与不可混用提示。</p>
+  </div>
+  <div class="cal-grid" role="group" aria-label="口径数字牌">
+    <button type="button" class="chip" aria-expanded="false">
+      <span class="cv">440 亿美元</span>
+      <span class="cl">SpaceX GPU 融资规模（11-23 完成定价口径）</span>
+      <span class="ck">本篇新建</span>
+      <span class="cm">素材 每日AI技术动态简报 2026-11-23.md :9 ｜ 读数时点 2026-11-23 ｜ 口径 完成定价（央视财经 / 新浪财经）。不可与 11-22 报道口径合并成一个数。</span>
+    </button>
+    <button type="button" class="chip" aria-expanded="false">
+      <span class="cv">430 亿美元</span>
+      <span class="cl">SpaceX 债务融资规模（11-20 金融时报口径）</span>
+      <span class="ck">既有标签 · 逐字复用</span>
+      <span class="cm">素材 既有作品 works/2026-11-21 件引用的 每日AI技术动态简报 2026-11-20.md :11 ｜ 读数时点 2026-11-20 ｜ 口径 金融时报转引。与 440 亿美元不是同一笔、同一时点、同一口径。</span>
+    </button>
+    <button type="button" class="chip" aria-expanded="false">
+      <span class="cv">逾 300 亿美元</span>
+      <span class="cl">SpaceX 已向大型投资者出售债券额（周四交易口径）</span>
+      <span class="ck">既有标签 · 逐字复用</span>
+      <span class="cm">素材 同上 2026-11-20.md :11 ｜ 读数时点 2026-11-20 周四交易 ｜ 口径 金融时报转引。是「已售出」规模，不是本次 440 亿美元融资的定价口径。</span>
+    </button>
+    <button type="button" class="chip" aria-expanded="false">
+      <span class="cv">250 亿美元</span>
+      <span class="cl">SpaceX GPU 租金支持债券额度（五年租金支持口径）</span>
+      <span class="ck">既有标签 · 逐字复用</span>
+      <span class="cm">素材 同上 2026-11-20.md :11 ｜ 读数时点 2026-11-20 ｜ 口径 最大一笔投资级债券，由 SpaceX 租用英伟达芯片的五年租金提供支持。是单笔债券，不是全部 GPU 融资。</span>
+    </button>
+    <button type="button" class="chip" aria-expanded="false">
+      <span class="cv">6800 亿美元</span>
+      <span class="cl">先进计算基础设施相关债务发行额（截至 2026 年 10 月口径）</span>
+      <span class="ck">既有标签 · 逐字复用</span>
+      <span class="cm">素材 既有作品 works/2026-11-21 件引用的 每日AI技术动态简报 2026-11-17.md :35（美联储《金融稳定报告》11-13）｜ 读数时点 截至 2026 年 10 月 ｜ 口径 全市场累计发行额，不能与单笔交易相加。</span>
+    </button>
+    <button type="button" class="chip" aria-expanded="false">
+      <span class="cv">1300 亿美元</span>
+      <span class="cl">2023 年全年同类债务发行额（同一出处对比值）</span>
+      <span class="ck">既有标签 · 逐字复用</span>
+      <span class="cm">素材 同上 2026-11-17.md :35 ｜ 读数时点 2023 全年 ｜ 口径 同一出处对比值。用来说明「五年多了多少」，不是当年余额。</span>
+    </button>
+    <button type="button" class="chip" aria-expanded="false">
+      <span class="cv">2960 亿美元</span>
+      <span class="cl">超大规模数据中心运营商年内发债额（11-08来源口径）</span>
+      <span class="ck">既有标签 · 逐字复用</span>
+      <span class="cm">素材 既有作品 works/2026-11-21 件引用的 每日热点新闻简报 2026-11-10.md :19（金融界 11-08）｜ 读数时点 2026 年内 ｜ 口径 主体与 SpaceX 不同，只作趋势参照。</span>
+    </button>
+  </div>
+
+  <div class="dc3">
+    <div class="c" data-prov data-pv="400 座" data-pl="美国数据中心数量（哈佛测算口径）" data-pc="既有作品 works/2026-11-18 件 ｜ 2026-11-17 报道口径 ｜ 统计期 2024-05 至 2025-04 ｜ 本篇未复核" data-pq="仅约 400 座美国数据中心">
+      <div class="cv">400 座</div>
+      <div class="cl">美国数据中心数量（哈佛测算口径）</div>
+      <div class="cs">既有作品 2026-11-18 件 ｜ 2026-11-17 报道口径 ｜ 本篇未复核</div>
+    </div>
+    <div class="c" data-prov data-pv="约 450 个" data-pl="中国数据中心数量（赛迪顾问 2026 世界计算大会口径）" data-pc="每日AI技术动态简报 2026-11-23.md :35 ｜ 读数时点 2026 上半年 ｜ 口径 机构披露口径" data-pq="数据中心数量中国约 450 个">
+      <div class="cv gold">约 450 个</div>
+      <div class="cl">中国数据中心数量（赛迪顾问 2026 世界计算大会口径）</div>
+      <div class="cs">2026-11-23.md :35 ｜ 2026 上半年</div>
+    </div>
+    <div class="c" data-prov data-pv="超 5000 个" data-pl="美国数据中心数量（赛迪顾问 2026 世界计算大会口径）" data-pc="每日AI技术动态简报 2026-11-23.md :35 ｜ 读数时点 2026 上半年 ｜ 口径 机构披露口径" data-pq="美国超 5000 个">
+      <div class="cv gold">超 5000 个</div>
+      <div class="cl">美国数据中心数量（赛迪顾问 2026 世界计算大会口径）</div>
+      <div class="cs">2026-11-23.md :35 ｜ 2026 上半年</div>
+    </div>
+  </div>
+  <div class="stripe">
+    <span class="badge warn">不可换算</span>
+    <span>「400 座」与「超 5000 个」不能写成「从 400 座涨到 5000 个」。前者是既有作品引用的哈佛测算口径（超大规模数据中心，统计期 2024-05 至 2025-04，同出处的统计期超大规模数据中心数量为 675 处），后者是赛迪顾问口径（全部数据中心，2026 上半年）。统计对象不同、读数时点不同，差值不是增量。</span>
+  </div>
+
+  <div class="energy">
+    <div class="ev">2%</div>
+    <div class="el">超大规模数据中心用电占全美比例（2024-05 至 2025-04 口径）。租约把租金写死了五年零三个月，电力却没有写死：算力一旦从采购变成租赁，电费仍要按实际开机小时付。</div>
+    <div class="es">素材 既有作品 works/2026-11-18 件引用的 Ars Technica / WIRED 2026-11-17 ｜ 统计期 2024-05 至 2025-04 ｜ 原文表述为「用电约占全美 2%」 ｜ 本篇未复核</div>
+  </div>
+</section>
+
+<section id="s5" class="wrap">
+  <div class="sec-head">
+    <h2>五、写在合同之外的三句话</h2>
+    <p class="hint">这三句来自专家与交易方，都是判断或自述。本页把它们原样摆出来并标明性质，不写成已核实结论，也不进断言声明块。</p>
+  </div>
+  <div class="fore">
+    <div class="fcard">
+      <div class="fh">
+        <h3>硬件什么时候会真的不够</h3>
+        <span class="badge pred">专家判断 · 非已核实结论</span>
+      </div>
+      <p class="fq">Keras 创始人 Chollet 称 GPU 现货价仍在涨、HBM 与 DRAM 到 2029 年产能基本被订满、紧张预计延续到 2030 年代，前沿模型训练算力约每 5 个月翻一番，AI 推理业务利润率可达 70% 至 85%。</p>
+      <p class="fs">素材 每日AI技术动态简报 2026-11-23.md :10 ｜ 读数时点 2026-11-23 ｜ 口径 个人判断与预测（快科技 / 新浪科技转引）</p>
+    </div>
+    <div class="fcard">
+      <div class="fh">
+        <h3>明年会不会缺钱</h3>
+        <span class="badge pred">个人自述与预测</span>
+      </div>
+      <p class="fq">马斯克称若从付费到稳定创收累计推迟数月，仅营运资金就需额外数千亿美元。同日简报把这一条记为「马斯克警告 AI 行业明年或严重缺钱」。</p>
+      <p class="fs">素材 每日AI技术动态简报 2026-11-23.md :10 ｜ 读数时点 2026-11-23 ｜ 口径 当事人口头表述，非财务披露</p>
+    </div>
+    <div class="fcard">
+      <div class="fh">
+        <h3>这笔债卖得怎么样</h3>
+        <span class="badge warn">交易方自述</span>
+      </div>
+      <p class="fq">投资者需求旺盛获超额认购，为迄今规模最大的 GPU 融资交易。这句「迄今最大」出自交易安排方一侧的表述，本页按自述处理，不作独立核实结论。</p>
+      <p class="fs">素材 每日AI技术动态简报 2026-11-23.md :9 ｜ 读数时点 2026-11-23 ｜ 口径 交易方表述（央视财经 / 新浪财经转引）</p>
+    </div>
+  </div>
+</section>
+
+<section id="s6" class="wrap">
+  <div class="sec-head">
+    <h2>六、素材台</h2>
+    <p class="hint">本页每一个数字的出处。文件与行号、读数时点、口径性质逐条对应；媒体或厂商的说法标自述或判断。</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="src">
+      <thead>
+        <tr><th>素材文件 : 行号</th><th>读数时点</th><th>口径与性质</th><th>本页用它说了什么</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fsrc">每日AI技术动态简报/2026-11-23.md :9</td>
+          <td>2026-11-23 简报当日</td>
+          <td>交易完成定价口径（央视财经 / 新浪财经转引）</td>
+          <td>440 亿美元、约 5 年至 5 年 3 个月、2027 年上半年交付后陆续启动</td>
+        </tr>
+        <tr>
+          <td class="fsrc">每日AI技术动态简报/2026-11-23.md :36</td>
+          <td>2026-11-23 简报当日</td>
+          <td>交易结构转述（新浪财经 / 中新经纬）</td>
+          <td>融资租赁结构、8.259%、融资成本进入基础设施定价</td>
+        </tr>
+        <tr>
+          <td class="fsrc">每日AI技术动态简报/2026-11-23.md :35</td>
+          <td>2026-11-23 早报，数据覆盖 2026 上半年与 2026 年 9 月底</td>
+          <td>机构披露口径（赛迪顾问 2026 世界计算大会）</td>
+          <td>平均利用率仅约 30%、日均投入超 18 亿元、10 个、2592 EFLOPS、约 450 个与超 5000 个</td>
+        </tr>
+        <tr>
+          <td class="fsrc">每日AI技术动态简报/2026-11-23.md :30</td>
+          <td>2026-11-23 简报当日</td>
+          <td>技术报道口径（网易科技）</td>
+          <td>万卡推理集群初期利用率只有 67%，已提升至 90% 以上</td>
+        </tr>
+        <tr>
+          <td class="fsrc">每日AI技术动态简报/2026-11-23.md :10</td>
+          <td>2026-11-23 简报当日</td>
+          <td>专家判断与个人自述（快科技 / 新浪科技）</td>
+          <td>HBM 与 DRAM 2029 年产能订满、训练算力每 5 个月翻一番、营运资金缺口</td>
+        </tr>
+        <tr>
+          <td class="fsrc">每日AI技术动态简报/2026-11-22.md :7</td>
+          <td>2026-11-22 简报当日</td>
+          <td>交易报道口径（路透社 / 中新经纬转引）</td>
+          <td>8.259%、251.7 亿美元、2033 年 4 月到期、参投方、起租随交付启动</td>
+        </tr>
+        <tr>
+          <td class="fsrc">每日AI技术动态简报/2026-11-20.md :11</td>
+          <td>2026-11-20 简报当日</td>
+          <td>媒体转引口径（金融时报 / 凤凰网科技）</td>
+          <td>既有标签的原始出处核对：430 亿美元、逾 300 亿美元、250 亿美元、抵押品不得入轨</td>
+        </tr>
+        <tr>
+          <td class="fsrc">既有作品 works/2026-11-21/research/2026-11-21-gpu-collateral-bonds.html</td>
+          <td>2026-11-20 与 2026-11-17 简报口径</td>
+          <td>既有作品正文口径，标签原文与数值逐字照抄</td>
+          <td>430 亿美元、逾 300 亿美元、250 亿美元、6800 亿美元、1300 亿美元、2960 亿美元</td>
+        </tr>
+        <tr>
+          <td class="fsrc">既有作品 works/2026-11-18/research/2026-11-18-datacenter-power-ledger.html</td>
+          <td>2026-11-17 报道口径，统计期 2024-05 至 2025-04</td>
+          <td>既有作品正文口径，标签原文与数值逐字照抄</td>
+          <td>400 座、675 处、2%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var TOTAL = 63, LEASE = 440;
+
+  /* ── 交互 A：租约条款节点 ─────────────────────────────── */
+  var nodes = $$('#s1 .node'), panels = $$('#s1 .detail');
+  function pick(i){
+    nodes.forEach(function(n,k){
+      n.setAttribute('aria-selected', k===i ? 'true' : 'false');
+      n.tabIndex = k===i ? 0 : -1;
+    });
+    panels.forEach(function(p,k){ p.hidden = (k!==i); });
+  }
+  nodes.forEach(function(n,k){
+    n.addEventListener('click', function(){ pick(k); });
+    n.addEventListener('keydown', function(e){
+      var d = 0;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight') d = 1;
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft') d = -1;
+      if(!d) return;
+      e.preventDefault();
+      var j = (k+d+nodes.length) % nodes.length;
+      nodes[j].focus(); pick(j);
+    });
+  });
+  pick(0);
+
+  /* ── 交互 B：五年零三个月租金刻度尺 ───────────────────── */
+  var scrub = $('#scrub'), fill = $('#rulerFill'), now = $('#rulerNow');
+  var tickHtml = '', i;
+  for(i=0;i<=TOTAL;i++){
+    var h = (i%12===0) ? 14 : (i%6===0 ? 10 : 6);
+    tickHtml += '<i style="left:'+(i/TOTAL*100)+'%;height:'+h+'px"></i>';
+  }
+  $('#rulerTicks').innerHTML = tickHtml;
+  var yearHtml = '';
+  for(var y=2027;y<=2032;y++){
+    var idx = (y-2027)*12, pos = idx/TOTAL*100, lx = pos+'%', tr = 'translateX(-50%)';
+    if(idx===0){ lx='0%'; tr='translateX(0)'; }
+    if(idx===60){ lx='100%'; tr='translateX(-100%)'; }
+    yearHtml += '<span style="left:'+lx+';transform:'+tr+'">'+y+'</span>';
+  }
+  $('#rulerYears').innerHTML = yearHtml;
+  $('#rulerBands').innerHTML =
+    '<b style="left:0;width:'+(5/TOTAL*100)+'%;background:var(--idle);opacity:.55"></b>'+
+    '<em style="left:0">交付窗口 2027 上半年</em>'+
+    '<span class="rmark" style="left:'+(24/TOTAL*100)+'%"></span>'+
+    '<em style="left:'+(24/TOTAL*100)+'%;transform:translateX(-50%)">2029 内存产能订满（判断）</em>'+
+    '<b style="left:'+(36/TOTAL*100)+'%;width:'+(27/TOTAL*100)+'%;background:var(--tight);opacity:.45"></b>'+
+    '<em style="left:'+(36/TOTAL*100)+'%;transform:translateX(-50%)">紧张延续到 2030 年代（判断）</em>';
+
+  function two(n){ return (n<10 ? '0'+n : ''+n); }
+  function updateRuler(){
+    var v = parseInt(scrub.value,10);
+    var pct = v/TOTAL*100;
+    var yy = 2027 + Math.floor(v/12), mm = (v%12)+1;
+    var stamp = yy+'-'+two(mm);
+    fill.style.width = pct+'%';
+    now.style.left = pct+'%';
+    now.setAttribute('data-label', stamp);
+    $('#ro-now').textContent = stamp;
+    $('#ro-prog').textContent = v+' / '+TOTAL;
+    $('#ro-paid').textContent = (LEASE*v/TOTAL).toFixed(1)+' 亿美元';
+    $('#ro-left').textContent = (LEASE*(TOTAL-v)/TOTAL).toFixed(1)+' 亿美元';
+    var stage, sn, cls;
+    if(v<6){ stage='交付窗口'; sn='设备 2027 上半年交付，租金尚未起算'; cls='tight'; }
+    else if(v<24){ stage='租金爬坡期'; sn='批次陆续起租，租金按批计入'; cls='idle'; }
+    else if(v<36){ stage='内存订满窗口'; sn='HBM 与 DRAM 到 2029 年产能基本被订满'; cls='tight'; }
+    else { stage='紧张延续期'; sn='紧张预计延续到 2030 年代'; cls='tight'; }
+    var sv = $('#ro-stage');
+    sv.textContent = stage; sv.className = 'v '+cls;
+    $('#ro-stage-n').textContent = sn;
+    $('#mk0').className = 'mark' + (v<6 ? ' on' : '');
+    $('#mk1').className = 'mark' + (v>=24 ? ' on' : '');
+    $('#mk2').className = 'mark' + (v>=36 ? ' on' : '');
+  }
+  scrub.addEventListener('input', updateRuler);
+  updateRuler();
+
+  /* ── 交互 C：机柜占用率 ─────────────────────────────── */
+  var PRESETS = {
+    '30': { pct:'约 30%', lit:29, note:'29 / 96 个卡位',
+      text:'赛迪顾问在 2026 世界计算大会披露：今年上半年国内智算领域日均投入超 18 亿元、万卡级集群半年新增 10 个，但全国智算芯片平均利用率仅约 30%。钱在往里投，机柜在往外借力。',
+      quote:'但全国智算芯片平均利用率仅约 30%', src:'2026-11-23.md :35',
+      time:'2026-11-23 早报披露；数据覆盖 2026 上半年',
+      cal:'机构披露口径，非监管统计',
+      nature:'「利用率」为平均口径，与单集群口径不可混算' },
+    '67': { pct:'67%', lit:64, note:'64 / 96 个卡位',
+      text:'万卡推理集群初期利用率只有 67%。同样一批卡，初期只有三分之二在跑，剩下的三分之一是资本开支在空转。',
+      quote:'万卡推理集群初期利用率只有 67%', src:'2026-11-23.md :30',
+      time:'2026-11-23 简报当日',
+      cal:'技术报道口径（网易科技）',
+      nature:'单集群口径，不能代表全国平均' },
+    '90': { pct:'90% 以上', lit:87, note:'87 / 96 个卡位（示意落位后为 90.6%）',
+      text:'万卡推理集群初期利用率只有 67%，经底层软件优化、通信方式重构与主流软件框架适配后已提升至 90% 以上。同样一堆卡，差别不在卡，在软件。',
+      quote:'已提升至 90% 以上', src:'2026-11-23.md :30',
+      time:'2026-11-23 简报当日',
+      cal:'技术报道口径（网易科技）',
+      nature:'单集群优化后口径；「90% 以上」是下限，不是精确值' }
+  };
+  var slots = $$('#racks .slot'), cur = PRESETS['30'];
+  var rank = [];
+  for(i=0;i<slots.length;i++) rank.push((i*37+11)%slots.length);
+  function light(n){
+    slots.forEach(function(s,k){ s.classList.toggle('on', rank[k] < n); });
+  }
+  function setPreset(key){
+    cur = PRESETS[key];
+    light(cur.lit);
+    $('#rk-pct').textContent = cur.pct;
+    $('#rk-text').textContent = cur.text;
+    $('#rk-quote').innerHTML = '「'+cur.quote+'」<span>'+cur.src+'</span>';
+    $('#rk-src').textContent = cur.src;
+    $('#rk-time').textContent = cur.time;
+    $('#rk-cal').textContent = cur.cal;
+    $('#rk-nature').textContent = cur.nature;
+    $('#slotNote').textContent = '示意：六个机柜 × 十六个卡位 = 96 个卡位，按披露比例落位点亮，并非逐台实测。当前口径 '+cur.pct+'，点亮 '+cur.lit+' 个（'+cur.note+'）。点亮＝在跑，暗＝在等。点卡位看单个状态。';
+  }
+  $$('#s3 .pbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#s3 .pbtn').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      setPreset(b.getAttribute('data-preset'));
+    });
+  });
+  slots.forEach(function(s){
+    s.addEventListener('click', function(){
+      slots.forEach(function(x){ x.classList.remove('hit'); });
+      s.classList.add('hit');
+      var on = s.classList.contains('on');
+      $('#slotNote').textContent = '机柜 '+s.getAttribute('data-rack')+' · 卡位 '+s.getAttribute('data-slot')+' ｜ '+(on?'在跑':'在等')+' ｜ 当前口径 '+cur.pct+'，96 个卡位里点亮 '+cur.lit+' 个。点预设按钮可切换口径。';
+    });
+  });
+  setPreset('30');
+
+  /* ── 口径牌展开 ───────────────────────────────────────── */
+  $$('#s4 .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      var open = c.getAttribute('aria-expanded')==='true';
+      $$('#s4 .chip').forEach(function(o){ o.setAttribute('aria-expanded','false'); });
+      c.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+
+  /* ── 悬停出处提示 ───────────────────────────────────────── */
+  var prov = $('#prov');
+  function showProv(el){
+    prov.innerHTML = '<div class="pv">'+el.getAttribute('data-pv')+'</div>'+
+      '<div class="pl">'+el.getAttribute('data-pl')+'</div>'+
+      '<div class="pc">'+el.getAttribute('data-pc')+'</div>'+
+      '<div class="pq">'+el.getAttribute('data-pq')+'</div>';
+    prov.classList.add('on');
+    var r = el.getBoundingClientRect();
+    var w = prov.offsetWidth, h = prov.offsetHeight;
+    var top = r.top - h - 12;
+    if(top < 8) top = Math.min(r.bottom + 12, window.innerHeight - h - 8);
+    var left = r.left + r.width/2 - w/2;
+    if(left < 8) left = 8;
+    if(left + w > window.innerWidth - 8) left = window.innerWidth - w - 8;
+    prov.style.top = Math.max(8, top) + 'px';
+    prov.style.left = left + 'px';
+  }
+  var lastProv = null;
+  function placeProv(el){
+    var r = el.getBoundingClientRect();
+    var w = prov.offsetWidth, h = prov.offsetHeight;
+    var top = r.top - h - 12;
+    if(top < 8) top = Math.min(r.bottom + 12, window.innerHeight - h - 8);
+    var left = r.left + r.width/2 - w/2;
+    if(left < 8) left = 8;
+    if(left + w > window.innerWidth - 8) left = window.innerWidth - w - 8;
+    prov.style.top = Math.max(8, top) + 'px';
+    prov.style.left = left + 'px';
+  }
+  function hideProv(){ prov.classList.remove('on'); lastProv = null; }
+  $$('[data-prov]').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ lastProv = el; showProv(el); });
+    el.addEventListener('mouseleave', hideProv);
+    el.addEventListener('focus', function(){ lastProv = el; showProv(el); });
+    el.addEventListener('blur', hideProv);
+  });
+  window.addEventListener('scroll', function(){
+    if(lastProv && prov.classList.contains('on')) placeProv(lastProv);
+  }, true);
+})();
+</script>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot">
+        <h3>追踪线</h3>
+        <p>算力·能耗·环境</p>
+        <p>一条作品只归一条线，取值取自 13 条封闭集。</p>
+      </div>
+      <div class="foot">
+        <h3>口径纪律</h3>
+        <p>每个数字都带素材文件行号、读数时点与口径。媒体与厂商说法标「自述」或「判断」，不写成已核实结论。</p>
+        <p>不同口径的数字不合并、不相加、不换算。</p>
+      </div>
+      <div class="foot">
+        <h3>素材</h3>
+        <p>每日AI技术动态简报 2026-11-23.md（:9 / :30 / :35 / :36 / :10）、2026-11-22.md（:7）</p>
+        <p>口径复用自既有作品 2026-11-21 件与 2026-11-18 件，标签原文与数值逐字照抄。</p>
+      </div>
+      <div class="foot">
+        <h3>本件怎么玩</h3>
+        <p>点租约条款换出条款细节；拖刻度尺推进 63 个月租金刻度；点机柜卡位看占用状态。</p>
+        <p class="beat">租金已经定下来，机器还在空转。</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "440 亿美元",
+    "label": "SpaceX GPU 融资规模（11-23 完成定价口径）",
+    "quote": "440 亿美元"
+  },
+  {
+    "value": "8.259%",
+    "label": "SpaceX GPU 融资 A3 票据收益率（11-22 报道口径）",
+    "quote": "8.259%"
+  },
+  {
+    "value": "约 5 年至 5 年 3 个月",
+    "label": "SpaceX GPU 单批设备租期（11-23 口径）",
+    "quote": "约 5 年至 5 年 3 个月"
+  },
+  {
+    "value": "约 30%",
+    "label": "全国智算芯片平均利用率（赛迪顾问 2026 世界计算大会口径）",
+    "quote": "平均利用率仅约 30%"
+  },
+  {
+    "value": "超 18 亿元",
+    "label": "国内智算领域日均投入（2026 上半年口径）",
+    "quote": "日均投入超 18 亿元"
+  },
+  {
+    "value": "2592 EFLOPS",
+    "label": "中国智能算力规模（2026 年 9 月底口径）",
+    "quote": "2592 EFLOPS"
+  },
+  {
+    "value": "逾 300 亿美元",
+    "label": "SpaceX 已向大型投资者出售债券额（周四交易口径）",
+    "quote": "逾 300 亿美元"
+  },
+  {
+    "value": "400 座",
+    "label": "美国数据中心数量（哈佛测算口径）",
+    "quote": "400 座"
+  }
+]
+</script>
+</body>
+</html>

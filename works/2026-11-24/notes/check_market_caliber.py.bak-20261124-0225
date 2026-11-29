@@ -1,0 +1,1786 @@
+#!/usr/bin/env python3
+"""
+check_market_caliber.py — 简报行情口径校验器
+
+背景（2026-11-14 立规）：
+  `每日热点新闻简报/2026-11-11.md:23` 把 11-10 的**午盘**沪指 3662.81 写成
+  「A股11月10日收盘」；公开收评是 3663.72。同一事实两个口径，
+  下游作品引用「收盘」标签就会错配。
+  本脚本把「行情值必须带取数时点」变成机器可判的门禁。
+
+口径四类（判定见 `shared/knowledge/memory/行情口径规范-2026-11-14.md`）：
+  收盘 / 午盘 / 盘中 / 结算价
+
+检查项：
+  E1 缺口径标注  —— 指数点位或指数涨跌幅未标取数时点（不合格）
+  E2 同值异口径  —— 同一交易日·同一指标·同一数值，被标成互斥口径（硬错）
+  E3 同日两值    —— 同一交易日·同一指标，午盘与收盘值不同（正常，仅列示）
+  E4 同口径两值  —— 同一交易日·同一指标·同一口径出现两个值（跨源分歧，待裁定）
+
+作用域规则（决定精度）：
+  口径词按**子句**绑定，不按整行。一句里「美股收盘：道指 52215.16 点，苹果盘中触及 342.89 美元」
+  的两个值口径不同，不能整行归一。子句无口径词时，只继承**前一个子句**的口径；
+  再没有就用最近的上级标题口径。
+
+2026-11-16 精度修订（3 项）：
+  ① 指标归属：补齐「沪深300 / 恒生国企指数 / 红筹指数」等指标映射；
+     归属判定改为**按指标名本身**——值归到同子句里它前面最近的那个指标名，
+     不再靠邻近子句的指标名倒推（原来会把沪深300 的值记到北证50、把
+     国企/红筹的值记到恒生科技，制造假 E4）。
+  ② 点位 / 涨跌额分家：「道指跌572.25点收51770.31点」里 572.25 是**涨跌额**、
+     51770.31 才是**点位**。涨跌额单独成类，不进点位表，不参与 E2/E3/E4。
+  ③ MUTEX 删掉「午盘×盘中」这一对（裁定：午盘是盘中的一种，二者不互斥）。
+
+2026-11-17 D 类改造（门禁盲区，例会 11-17 02:00 裁定）：
+  ① 休市日参考段归集 —— 旧规则的交易日只有「行内显式日期 > 行内相对日期 >
+     小节标题日期 > 发布日」。休市日简报的参考段把取数日写在**标记行**上
+     （「上一交易日（9/18）参考：」「前一交易日10月30日收盘参考：」），
+     下面的行情行不带日期，于是回落到发布日。同一事实被拆进不同日期格，
+     E4 同值同格比对永远看不到。现新增两件事：
+       · 「交易日参考标记」`date_marker()`：形如「上一交易日（X/X）参考」
+         「X/X 收盘参考」的标题或口径行，按**行内日期**归集，并把日期与
+         口径带到标记行之后、下一个小节题之前的行情行。
+       · 「小节题」`is_section_title()`：`📈 A股（10月31日周六休市）` 这种
+         不带 `#` 的小节题也算小节标题，提供口径并重置参考标记作用域。
+     参考标记只在标记行本身**不带行情值**时跨行生效；带值的数据行只按
+     自己的行内日期归集，不污染后文（编号条目是独立事实，不是数据段）。
+  ② 非点位行情段落抽检（E5）—— 利率预期路径、个股涨跌幅百分比段这类
+     **没有指数点位**的行情段，E1–E4 全都看不见。现抽出
+     (交易日, 口径, 主体) → 精确百分比，跨源同日同格必须同值。
+     约量词（近/超/逾/约…）与周期口径（月/年/累计…）不做比对，只计数。
+
+检查项：
+  E1 缺口径标注  —— 指数点位或指数涨跌幅未标取数时点（不合格）
+  E2 同值异口径  —— 同一交易日·同一指标·同一数值，被标成互斥口径（硬错）
+  E3 同日两值    —— 同一交易日·同一指标，午盘与收盘值不同（正常，仅列示）
+  E4 同口径两值  —— 同一交易日·同一指标·同一口径出现两个值（跨源分歧，待裁定）
+  E5 非点位段落  —— 无点位行情段落里同日同主体的精确百分比不一致（待裁定）
+
+作用域规则（决定精度）：
+  口径词按**子句**绑定，不按整行。一句里「美股收盘：道指 52215.16 点，苹果盘中触及 342.89 美元」
+  的两个值口径不同，不能整行归一。子句无口径词时，只继承**前一个子句**的口径；
+  再没有就用最近的小节题口径，其次最近的「交易日参考标记」口径。
+
+2026-11-16 精度修订（3 项）：
+  ① 指标归属：补齐「沪深300 / 恒生国企指数 / 红筹指数」等指标映射；
+     归属判定改为**按指标名本身**——值归到同子句里它前面最近的那个指标名，
+     不再靠邻近子句的指标名倒推（原来会把沪深300 的值记到北证50、把
+     国企/红筹的值记到恒生科技，制造假 E4）。
+  ② 点位 / 涨跌额分家：「道指跌572.25点收51770.31点」里 572.25 是**涨跌额**、
+     51770.31 才是**点位**。涨跌额单独成类，不进点位表，不参与 E2/E3/E4。
+  ③ MUTEX 删掉「午盘×盘中」这一对（裁定：午盘是盘中的一种，二者不互斥）。
+
+用法：
+  python3 check_market_caliber.py                 # 扫全部简报
+  python3 check_market_caliber.py --since 2026-11-01
+  python3 check_market_caliber.py --json
+  python3 check_market_caliber.py --dir /path/to/briefs
+
+2026-11-19 E5 分诊裁定落地（总指挥采纳清单里的 7 条「建议规则改动」）：
+  `memory/E5存量清单-2026-11-18.md` 把 35 条 E5 分成三类：
+    A 假冲突 15 条（时点错位：不同交易日 / 同日不同时点被并进同一格）
+    B 口径分类差异 3 条（两个值本就不是同一个量）
+    C 真冲突 17 条（同一量两个值，须由总指挥裁定采信哪个）
+  裁定：7 条规则改动全部落地——目的是**让 A/B 类假冲突在门禁层自动消失**，
+  而不是靠改素材掩盖。硬约束：禁止放宽阈值、禁止静音 E5、禁止改素材凑 0。
+  落地后的 7 条（每条都挂在开关 E5_RULES 上，便于做单项消融）：
+    规则 1  条目块内共享快照时点：标题行从正文行 / 来源署名行继承
+    规则 2  周度汇总标题向下继承：条目标题写「本周」→ 段内是周度累计口径
+    规则 3  美股语境（含美股个股）取发布日**前一交易日**
+    规则 4  主体归一加市场维度：港股 / 美股中概 / A股
+    规则 5  时点细分（早盘 / 午间 …）+ 来源口径分列（另一口径 / 机构预测口径）
+    规则 6  快照键加入时分 + 小节内「昨日 / 今日」相对时点向后继承
+    规则 7  来源署名行识别放宽到括号写法（（财联社/中国基金报，11-02））
+
+退出码：0 = 无 E2 硬错；1 = 存在 E2 硬错（生成环节应判不合格）。
+        E4/E5 是待裁定项，只列示不改退出码（与改造前 E4 语义一致）。
+"""
+
+import argparse
+import collections
+import datetime
+import decimal
+import json
+import os
+import re
+import sys
+
+DEFAULT_DIRS = [
+    "/app/working/shared/tasks/每日热点新闻简报",
+    "/app/working/shared/tasks/每日股市简报",
+    "/app/working/shared/tasks/每日AI技术动态简报",
+]
+
+# ---- 指标→归属映射：按指标名本身判定 -------------------------------------
+# 合并正则：长/具体的名称在前，被包含的短名在后。
+# finditer 从左到右扫描，命中长名后不会在同位置再命中短名，
+# 因此「恒生国企指数」不会被拆成「恒生」+「国企指数」。
+METRIC_RE = re.compile(
+    r"纳斯达克中国金龙指数|纳斯达克金龙中国指数|纳斯达克金龙指数|纳斯达克100指数|纳指100|纳斯达克100"
+    r"|费城半导体指数|费城半导体"
+    r"|恒生中国企业指数|恒生国企指数|国企指数|红筹指数"
+    r"|上证综指|上证指数|上证|沪指"
+    r"|深证成指|深成指|深证"
+    r"|创业板指|创业板|科创50|科创综指|北证50|中证500|沪深300"
+    r"|恒生科技指数|恒生科技|恒生指数|恒指"
+    r"|道琼斯工业指数|道琼斯指数|道琼斯|道指"
+    r"|纳斯达克综合指数|纳斯达克指数|纳斯达克|纳指"
+    r"|标普500指数|标普500|标普指数|标普|美元指数|韩国综合指数|日经225|BDI指数"
+)
+
+# 指标名 → 规范名（归属键）
+CANON = {
+    "BDI指数": "BDI指数",
+    "科创综指": "科创综指",
+    "恒生中国企业指数": "恒生国企指数",
+    "上证综指": "上证指数",
+    "上证": "上证指数",
+    "深证": "深证成指",
+    "创业板": "创业板指",
+    "标普": "标普500",
+    "纳斯达克中国金龙指数": "纳斯达克中国金龙指数",
+    "纳斯达克金龙中国指数": "纳斯达克中国金龙指数",
+    "纳斯达克金龙指数": "纳斯达克中国金龙指数",
+    "纳斯达克100指数": "纳斯达克100",
+    "纳斯达克100": "纳斯达克100",
+    "纳指100": "纳斯达克100",
+    "费城半导体指数": "费城半导体指数",
+    "费城半导体": "费城半导体指数",
+    "恒生国企指数": "恒生国企指数",
+    "国企指数": "恒生国企指数",
+    "红筹指数": "红筹指数",
+    "上证指数": "上证指数",
+    "沪指": "上证指数",
+    "深证成指": "深证成指",
+    "深成指": "深证成指",
+    "创业板指": "创业板指",
+    "科创50": "科创50",
+    "北证50": "北证50",
+    "中证500": "中证500",
+    "沪深300": "沪深300",
+    "恒生科技指数": "恒生科技",
+    "恒生科技": "恒生科技",
+    "恒生指数": "恒生指数",
+    "恒指": "恒生指数",
+    "道琼斯工业指数": "道琼斯",
+    "道琼斯指数": "道琼斯",
+    "道琼斯": "道琼斯",
+    "道指": "道琼斯",
+    "纳斯达克综合指数": "纳斯达克",
+    "纳斯达克指数": "纳斯达克",
+    "纳斯达克": "纳斯达克",
+    "纳指": "纳斯达克",
+    "标普500指数": "标普500",
+    "标普500": "标普500",
+    "标普指数": "标普500",
+    "美元指数": "美元指数",
+    "韩国综合指数": "韩国综合指数",
+    "日经225": "日经225",
+}
+
+# 指标形状守卫：子句里出现「未知指标名」时，不许把值判给前一个子句的指标。
+# 例：「日经225涨0.85%报64621.24点」——日经225 不在词表里，就不能让它
+# 继承上一子句的「韩国综合指数」。
+GUARD_CJK_IDX_RE = re.compile(r"[一-龥A-Za-z]{2,6}指数")
+GUARD_CJK_NUM_RE = re.compile(r"[一-龥]{2,4}\d{2,4}")
+# 这些是「一组指数」的统称，不是具体指标，永远不作为归属对象
+GUARD_BLOCK = {
+    "三大指数", "主要指数", "核心指数", "宽基指数", "全球指数", "相关指数",
+    "关键指数", "行业指数", "成分指数", "主要股指", "指数板块", "概念指数",
+    "美股三大指数", "A股三大指数", "港股三大指数", "今日A股三大指数",
+    "美股主要指数", "港股主要指数", "主要指数集体", "三大指数集体",
+}
+
+# ---- 口径词识别：长词优先，「午间收报」算午盘不算收盘 --------------------
+CALIBER_WORDS = [
+    (r"午间收盘|午盘收盘|午间收报|午盘收报|午间收市|午盘收市", "午盘"),
+    (r"午间|午收|午盘", "午盘"),
+    (r"结算价|结算于|收盘结算|结算", "结算价"),
+    (r"盘前|早盘|开盘|盘后", "盘中"),
+    (r"盘中|一度", "盘中"),
+    (r"收盘|收报|收于|收市|收在", "收盘"),
+]
+
+# 互斥口径对。2026-11-16 裁定：删掉「午盘×盘中」——午盘是盘中的一种，二者不互斥。
+MUTEX = [
+    frozenset({"收盘", "午盘"}),
+    frozenset({"收盘", "盘中"}),
+    frozenset({"收盘", "结算价"}),
+    frozenset({"午盘", "结算价"}),
+    frozenset({"盘中", "结算价"}),
+]
+
+# 点位：排除「4060点关口」「点位」这类误命中
+POINT_RE = re.compile(r"([\d]{3,6}(?:,\d{3})*(?:\.\d+)?)\s*点(?![关口位])")
+# 涨跌额：涨跌动词紧邻数字（可带 约/逾/超/近/余/多/少 量词）。
+# 「涨至4000点」「跌破4000点」里的数字是点位，不是涨跌额——动词与数字之间
+# 隔着「至/到/上/下/破」，因此不匹配。
+CHANGE_RE = re.compile(r"[涨跌升降增减](?:约|逾|超|近|余|多|少)?\s*([\d][\d,]*(?:\.\d+)?)\s*点")
+# 涨跌额的带符号写法：「跌0.65%（-167.15点）」「涨0.96%（+251.32点）」
+CHANGE_SIGN_RE = re.compile(r"[+＋−\-]\s*([\d][\d,]*(?:\.\d+)?)\s*点")
+# 关口位：是阈值参照，不是当日值。「失守4100点」「跌破4000点」「低水183点」
+THRESHOLD_RE = re.compile(
+    r"(?:失守|跌破|跌穿|站上|站稳|站稳|突破|升破|涨破|收复|逼近|低水|高水"
+    r"|重回|探底|冲高至|今开|昨收|下一支撑|下一压力|盘中最高|盘中最低"
+    r"|日内最高|日内最低|当日高开|当日低开)\s*([\d][\d,]*(?:\.\d+)?)\s*点"
+)
+# 历史参考位：不是当日值，不参与同口径冲突判定。
+# 「距离历史前高7620.90点」「历史收盘高点7609.78点」——是参照位，不是当日收盘。
+# 刻意不含「新高/新低」：「创历史新高报8000点」里的 8000 是当日值。
+REF_RE = re.compile(
+    r"(?:历史前高|历史收盘高点|历史收盘高|历史高点|历史低点|历史最低|前高|前低"
+    r"|最高点|最低点|年内最高|年内最低|高点|低点)\s*(?:为|是)?\s*$"
+)
+PCT_RE = re.compile(r"[+−\-]?\s*\d+(?:\.\d+)?\s*%")
+DATE_INLINE_RE = re.compile(r"(\d{1,2})月(\d{1,2})日")  # 保留：仅供外部脚本引用，实际归集见 explicit_dates()
+HEADER_RE = re.compile(r"^#{1,4}\s")
+CLAUSE_SPLIT_RE = re.compile(r"([，,；;。]|\s—\s|\s–\s)")
+# 跨这些分隔符时，指标归属不向后传递（换了句子/换了并列项）
+HARD_SEPS = {"；", ";", "。", "—", "–", "!", "！", "?", "？"}
+
+POINT_KIND = "point"       # 指数点位（进点位表）
+CHANGE_KIND = "change"     # 涨跌额（单独成类，不进点位表）
+REF_KIND = "ref"           # 历史参考位（单独成类，不进点位表）
+THRESHOLD_KIND = "thresh"  # 关口位（单独成类，不进点位表）
+CORRECTED_KIND = "fixed"   # 更正公告里引用的旧值（单独成类，不进点位表）
+
+# ---- 交易日归集（2026-11-16 裁定一）-------------------------------------
+# 判定优先级：行内显式日期 > 行内相对日期 > 小节标题日期 > 简报发布日。
+# 根因：旧规则一律按**发布日**归集交易日，把「前一交易日」「上周」写的数据
+# 并进了发布日那一格，于是相邻两个交易日的收盘被误判成同口径两值。
+# 比较基准日（「较X日历史高点」「创X日以来新低」）是参照对象，不是数据日，
+# 一律不参与归集。
+WD_IDX = {"一": 0, "二": 1, "三": 2, "四": 3, "五": 4, "六": 5, "日": 6}
+REL_WEEK_RE = re.compile(r"(上|本)周(?!期)(?:([一二三四五六日]))?")
+REL_DAY_RE = re.compile(r"昨日|昨天|前一交易日|上一交易日")
+# 行内裸星期（「美股周四收盘」「周一三大指数集体收涨」）。
+# 2026-11-17 新增：旧规则只认「上周X」「本周X」「前一交易日」，
+# 裸星期落在兜底（发布日的前一个交易日）上。周六发布的简报里
+# 「美股周四收盘」会被兜底成周五，把周四的数据并进周五那一格，
+# 于是两个不同交易日的收盘被判成同口径两值（E4）。
+# 只认周一至周五：周末没有交易。
+WEEKDAY_RE = re.compile(r"(?:周|星期)([一二三四五])")
+# 出现在日期**前**即判定为比较基准日的标记
+BASE_PRE = ("较", "对比", "相比", "回看", "距", "低于", "高于", "回落", "创",
+            "以来", "此前", "上次", "前次", "突破", "重回", "收复", "站上",
+            "跌回", "升破")
+# 出现在日期**前**即判定该日期是「报道日」的标记（2026-11-18 E5 分诊新增）
+# 「日期 + 口径词」是取数日；「口径词/报道词 + 日期」是报道日。
+REPORT_MARK_PRE = ("来源", "据", "报道", "播报", "收评", "收播", "消息",
+                   "简讯", "统计", "发布", "转载", "综合", "整理",
+                   "收盘", "收于", "收报", "收市")
+REPORT_MARK_WINDOW = 14
+# 出现在相对日期**前**即判定该相对日期是「被引用的旧值」的标记
+REL_BASE_PRE = BASE_PRE + ("延续", "继而", "随后")
+# 出现在日期**后**即判定为比较基准日的标记
+BASE_POST = ("以来",)
+DATE_MD_RE = re.compile(r"(\d{1,2})月(\d{1,2})日")
+DATE_SL_RE = re.compile(r"(?<!\d)(\d{1,2})[-/](\d{1,2})(?!\d)")
+# 小节标题里出现这些词，才说明标题里的日期指的是「取数时点/交易日」
+SESSION_MARK_RE = re.compile(r"收盘|午盘|盘中|前一交易日|上一交易日|交易日|数据|收市")
+# 更正公告里被引用的旧值（并非/原报 + 引号）不是当日点位
+CORRECTED_RE = re.compile(r"并非|不是|而非|原报|误报|错报|原为|曾报|此前报|更正为|应为")
+
+# ---- 交易日参考标记（2026-11-17 D 类改造）--------------------------------
+# 形一「上一/前一交易日 + 日期」：上一交易日（10月30日周五）收盘：
+#                                  前一交易日10月30日收盘参考：
+#                                  上一交易日（9/18）参考：
+# 形二「日期 + 收盘类口径词 + 参考」：（9/18收盘参考）（9月18日收盘参考）
+#   形二刻意要求「参考」：普通的数据行（「A股11月10日收盘」）不建立跨行标记，
+#   否则热点简报里编号条目会被上一条的日期污染。
+REF_DAY_RE = re.compile(
+    r"(?:上一|前一)交易日[^0-9]{0,4}(\d{1,2})\s*[/月\-]\s*(\d{1,2})\s*日?")
+REF_QUAL_DATE_RE = re.compile(
+    r"(?<!\d)(\d{1,2})\s*[/月\-]\s*(\d{1,2})\s*日?"
+    r"(?:\s*周[一二三四五六日])?\s*[）)]?\s*"
+    r"(?:收盘|收市|午盘|盘中)?\s*参考")
+# 出现在标记日期**之后**即判定为比较基准（不是数据段入口）
+MARKER_BASE_POST = ("相比", "比较", "对比", "以来", "放量", "缩量", "增量",
+                    "高出", "低于", "减少", "增加", "环比", "同比")
+
+# ---- 小节题（2026-11-17 D 类改造）---------------------------------------
+# `📈 A股（10月31日周六休市）` / `📊 利率预期（CME FedWatch）` / `📌 后市关注`
+# 这类不带 `#` 的小节题，旧规则当普通正文，于是段内行情行拿不到口径。
+_EMOJI_RANGES = ((0x1F000, 0x1FAFF), (0x2600, 0x27BF), (0x2300, 0x23FF),
+                 (0x2B00, 0x2BFF), (0x25A0, 0x25FF), (0x2190, 0x21FF))
+TITLE_PAREN_RE = re.compile(r"^[^\n（(]{0,14}[（(][^）)]*[）)]\s*$")
+TITLE_SHORT_RE = re.compile(r"^[^\n]{0,16}$")
+
+# ---- 非点位行情段落（E5，2026-11-17 D 类改造）---------------------------
+# 约量词：写近/超/逾/约…的百分比是区间，不做同值比对
+NP_APPROX = r"(约|超|逾|近|多|少|不足|不到|左右|以上|以下|前后)?"
+# 周期词：月度/年度累计口径不是当日涨跌幅，不与当日值同格比对
+NP_PERIOD_RE = re.compile(r"(月|年|周|季度|季报|累计|至今|以来|环比|同比|全年|半年)")
+NP_VERBS = (r"(?:收|盘中|逆市|逆势|大幅|强势|急剧)?"
+            r"(?:上涨|下跌|上扬|下挫|走高|走低|大涨|大跌|暴涨|暴跌|急涨|急跌"
+            r"|累计涨|累计跌|累涨|累跌|涨|跌|升|降)")
+NP_MOVE_RE = re.compile(
+    r"([一-龥A-Za-z0-9·]{2,14}?)" + NP_VERBS
+    + NP_APPROX + r"\s*(\d{1,3}(?:\.\d{1,2})?)%")
+NP_SIGN_RE = re.compile(
+    r"([一-龥A-Za-z0-9·]{2,14}?)[+＋]\s*(\d{1,3}(?:\.\d{1,2})?)%")
+NP_PROB_RE = re.compile(
+    r"([一-龥A-Za-z0-9]{1,20}(?:概率|几率))\s*(为|约|近|逾|超|：|:)?\s*(\d{1,3}(?:\.\d{1,2})?)%")
+NP_PROX_WINDOW = 16
+NP_PROB_PROX = 40
+# 显式日期要先剥掉再判周期口径：「截至10月30日，英伟达跌4.22%」是当日值
+_DATE_TOKEN_RE = re.compile(r"\d{4}年\d{1,2}月\d{1,2}日|\d{1,2}月\d{1,2}日"
+                            r"|\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-/]\d{1,2}")
+# 主体标签词：这些词不是标的名（「涨幅约+0.47%」「涨跌幅对比」）
+NP_LABEL_RE = re.compile(r"涨幅|跌幅|涨跌|幅度|振幅|涨势|跌势|换手|占比")
+# 概率项的会议期令牌：利率路径跨月不可比，拿不到会议期就不比对
+NP_PERIOD_TOKEN_RE = re.compile(r"(20\d{2}年\d{1,2}月|明年\d{1,2}月|\d{1,2}月|上月|本月)")
+
+# 美股口径的指标：美东 D 日收盘 = 北京时间 D+1 日凌晨，
+# 因此北京时间 D 日发布的简报不可能报出美股 D 日的收盘。
+US_METRICS = {"道琼斯", "纳斯达克", "标普500", "费城半导体指数",
+              "纳斯达克100", "纳斯达克中国金龙指数"}
+
+# ============ 2026-11-18：E5 分诊后新增的归集与分类规则 ==================
+# ① 概率快照时点：概率是**快照量**，同一时点只有一个值，跨时点必然不同。
+#    取数日必须落在快照时点上（行内「8月21日数据显示」「（11-03）」、
+#    「（财联社 10/8 06:07）」、条目末尾的来源署名日期），
+#    而不是简报发布日。
+SNAP_FULL_RE = re.compile(r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})")
+SNAP_MD_RE = re.compile(r"(?<!\d)(\d{1,2})\s*[/月\-]\s*(\d{1,2})\s*日?(?!\d)")
+# 条目起始行（编号条目 / 项目符号）：用于划定「来源署名行」的作用域
+ITEM_START_RE = re.compile(r"^\s*(?:\*\*|\*|_|#{1,4}\s|>|\s)*"
+                           r"(?:\d{1,3}[.、)）]|[-•]\s)")
+# bullet 条目（「- 」「• 」）：股市简报的利率预期段用 bullet，
+# 整组共用一条末尾署名，署名日期要归整组（规则 7）
+BULLET_START_RE = re.compile(r"^\s*[-•]\s")
+# 来源署名行：`（来源：CME FedWatch 8月4日）` / `🔗 来源：CME 2026-08-06`
+SOURCE_LINE_RE = re.compile(r"(?:资料来源|数据来源|来源)\s*[:：]")
+# 概率平台：不同平台的概率不是同一个量，CME 与 Polymarket 不可比
+NP_PLATFORM_RE = re.compile(r"CME\s*美联储观察|CME\s*FedWatch|FedWatch|"
+                            r"Polymarket|Kalshi|美联储观察")
+# 主体不可识别的表述：没有标的名，比对没有意义（不猜主体）
+NP_GENERIC_SUBJECT = {"股价", "股价当日", "当日股价", "当日", "盘前", "盘后",
+                      "盘中", "当日收盘价", "收盘价", "最新价"}
+# 美股语境标记：北京时间 D 日发布的简报报不出美股 D 日收盘
+US_CONTEXT_RE = re.compile(r"美股|美半导体|中概股|隔夜美股")
+# 市场语境标记：子句里最近的市场标记决定这段讲的是哪个市场
+MARKET_RE = re.compile(r"中概股|美半导体|美股|港股|A股|沪市|深市")
+US_MARKETS = ("美股", "中概股", "美半导体")
+# 主体名里混进来的日期前缀（「8月19日数据显示9月维持利率不变概率」）
+NP_SUBJ_DATE_RE = re.compile(r"^\d{1,2}月\d{1,2}日\s*(?:数据显示|数据|显示)?")
+# 概率类型：写法不同但量相同（加息25个基点 / 累计加息25个基点 / 加息25bp）
+NP_PROB_TYPE_RE = re.compile(
+    r"维持(?:利率)?不变"
+    r"|(?:加息|降息)(?P<amt_kj>\d{1,3})(?:个)?基点"
+    r"|(?:加息|降息)(?P<amt_bp>\d{1,3})bp")
+
+# ============ 2026-11-19：E5 分诊裁定落地（7 条规则改动）=====================
+# 每条规则都挂在开关上：把某一条置 False 就是**单项消融**（在 /tmp 副本上做），
+# 重跑即可得到「去掉这一条还剩几条 E5」。消融表见
+# `memory/E5存量清单-2026-11-18.md` 零节。
+E5_RULES = {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True}
+
+# 规则 3：只在美股上市、港股/A股没有同名歧义的个股。
+# 美股 D 日收盘 = 北京时间 D+1 日凌晨，北京时间 D 日发布的简报报不出它。
+US_STOCKS = {
+    "美光", "闪迪", "希捷", "西部数据", "苹果", "微软", "谷歌", "亚马逊",
+    "特斯拉", "英伟达", "英特尔", "高通", "博通", "AMD", "Arm", "ARM",
+    "台积电", "台積電", "甲骨文", "奈飞", "SpaceX", "Marvell", "Cerebras",
+    "Lumentum", "CrowdStrike", "Palantir", "Meta", "Meta Platforms",
+    "希捷科技", "西部数据公司", "SK海力士",
+}
+
+# 规则 4：同名跨市场主体（港股 + 美股中概双上市）——归一必须带市场维度。
+HK_US_DUAL = {
+    "百度", "阿里巴巴", "阿里", "网易", "京东", "拼多多", "小鹏", "蔚来",
+    "理想", "微博", "哔哩哔哩", "携程", "满帮", "滴滴", "中芯国际",
+}
+# 市场语境 → 主体后缀（规则 4）
+MARKET_TAG = {"港股": "港股", "A股": "A股", "沪市": "A股", "深市": "A股",
+              "中概股": "中概", "美股": "美股", "美半导体": "美股"}
+
+# 规则 2：周度汇总标记（本周 / 上周，后面不跟具体星期几）。
+# 「上周五」指向某一天，由既有的相对日期规则处理，不算周度汇总。
+WEEK_AGG_RE = re.compile(r"(?:本周|上周)(?![期一二三四五六日])")
+
+# 规则 5：时点细分。同一交易日里「早盘跌0.19%」与「午间涨1.34%」
+# 不是同一个量，必须分格。标签按长词优先。
+SLOT_WORDS = [
+    (r"集合竞价|竞价", "竞价"),
+    (r"早盘|开盘|低开|高开", "早盘"),
+    (r"午间|午盘|午收", "午盘"),
+    (r"午后", "午后"),
+    (r"盘前", "盘前"),
+    (r"盘后|尾盘", "盘后"),
+]
+# 时点标记行：整行只有一个时点词（「截至午间：」）——它给后面的行定时点作用域。
+SLOT_MARKER_LINE_RE = re.compile(
+    r"^(?:截至[^：:]{0,8}[：:])?\s*[（(]?\s*"
+    r"(集合竞价|竞价|早盘|开盘|午间|午盘|午收|午后|盘前|盘后|尾盘)"
+    r"\s*[）)]?\s*[：:]?\s*$")
+SLOT_MARKER_MAXLEN = 14
+
+# 规则 5：来源口径分列。素材自己声明「另一口径」或写了显式口径标注时，
+# 这一段的概率与平台快照不是同一个量，必须分格。
+OTHER_BASIS_RE = re.compile(r"另一个?口径|不同口径|另一统计口径")
+BASIS_LABEL_RE = re.compile(r"口径[：:]\s*([^，,；;）)]{2,20})")
+# 泛用的口径词不是「分列依据」，不得据此拆格
+GENERIC_BASIS = ("数据口径", "统计口径", "同一口径", "该口径", "上述口径", "口径")
+
+# 规则 6：快照时分。概率是**快照量**，同一时点只有一个值；
+# 同一日的多个时点读数必须分格。
+TIME_RE = re.compile(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)")
+
+# 规则 7：条目末尾的括号署名（「（财联社/中国基金报，11-02）」）。
+# 旧规则只认「来源：」开头的署名行，括号写法识别不到，
+# 快照时点回落到发布日，与相邻读数撞成假冲突。
+ATTR_PAREN_RE = re.compile(
+    r"[（(]\s*([^（()）]{2,60}?)\s*[，,]\s*(\d{1,2})\s*[-/月]\s*(\d{1,2})\s*日?"
+    r"(?:\s*[至到~—-]\s*(?:(\d{1,2})\s*[-/月]\s*)?(\d{1,2})\s*日?)?\s*[）)]")
+
+# 规则 6：小节内「昨日 / 今日」相对时点向后继承的标记
+REL_DAY_SCOPE_RE = re.compile(r"昨日|昨天|今日|今天|前一交易日|上一交易日")
+
+
+
+def snapshot_dates(text, pub):
+    """文本里的日期候选（取数日与报道日都算），按出现顺序返回 [(pos, date)]。
+
+    概率快照时点用它：行内「8月21日」「（11-03）」「2026-08-13」都算。
+    """
+    out = []
+    for m in SNAP_FULL_RE.finditer(text):
+        d = _mk_date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        if d and d <= pub:
+            out.append((m.start(), d))
+    for m in SNAP_MD_RE.finditer(text):
+        d = _date_near(int(m.group(1)), int(m.group(2)), pub)
+        if d and d <= pub:
+            out.append((m.start(), d))
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def block_source_dates(lines, pub):
+    """条目块内的快照时点 / 概率平台 / 周度汇总标记。
+
+    编号条目常常把快照时点写在条目末尾的来源署名行上
+    （`*来源：CME"美联储观察" 2026-08-13*`、`🔗 来源：CME FedWatch 2026-08-06`），
+    数据行本身不带日期。旧规则只看数据行，条目回落到发布日，于是同一条目的
+    两处快照被拆进不同日期格，撞成假冲突。
+
+    同时返回条目块的**概率平台**：标题行写了「CME FedWatch：…」，正文行
+    不重复写平台，同一条目的取值必须归到同一个平台，否则同一条目的
+    两个值被算成两个平台的差异（假阴性）或两个平台的差异（假冲突）。
+
+    2026-11-19（E5 分诊裁定落地）新增三件事：
+      · 规则 1：条目块内**共享快照时点**——标题行没有日期时，从正文行
+        （如「截至10月1日，…」）继承，标题行不再回落发布日；
+      · 规则 2：条目标题写「本周 / 上周」→ 块内是**周度累计口径**，
+        与单日值不同格；
+      · 规则 7：来源署名行放宽到**括号写法**（`（财联社/中国基金报，11-02）`）。
+    """
+    blocks = []
+    cur = None
+    bullet = {}
+    for i, raw in enumerate(lines, 1):
+        s = raw.strip()
+        if not s:
+            continue
+        if is_section_title(s):
+            cur = None
+            continue
+        if ITEM_START_RE.match(s):
+            cur = [i, i]
+            blocks.append(cur)
+            bullet[i] = bool(BULLET_START_RE.match(s))
+        elif cur is not None:
+            cur[1] = i
+    # 条目组：连续非空行构成一组（空行 / 小节题断开）。
+    # 股市简报把来源署名写在**整个 bullet 列表之后**的一行，
+    # 那一行不属于任何一个条目块，必须按组归属（规则 7）。
+    groups = []
+    grp = []
+    for i, raw in enumerate(lines, 1):
+        s = raw.strip()
+        if not s or is_section_title(s):
+            if grp:
+                groups.append(grp)
+                grp = []
+            continue
+        grp.append(i)
+    if grp:
+        groups.append(grp)
+    grp_attr = {}
+    for g in groups:
+        if not E5_RULES[7]:
+            break
+        last = g[-1]
+        if ITEM_START_RE.match(lines[last - 1].strip()):
+            continue                      # 末行是条目行，署名写在条目内
+        am = ATTR_PAREN_RE.search(lines[last - 1].strip())
+        if not am:
+            continue
+        dd = _date_near(int(am.group(2)), int(am.group(3)), pub)
+        if dd and dd <= pub:
+            grp_attr[tuple(g)] = dd
+    out = {}
+    plat_out = {}
+    week_lines = set()
+    for b in blocks:
+        d_src = None      # 来源署名行日期（「来源：」开头）——优先级最高
+        d_attr = None     # 规则 7：条目末尾括号署名日期
+        d_body = None     # 规则 1：块内正文行带出的快照日期
+        d_grp = None      # 规则 7：条目组末尾的括号署名日期（bullet 列表共用）
+        plat = ""
+        week = False      # 规则 2：块标题是周度汇总
+        for j in range(b[0], b[1] + 1):
+            s = lines[j - 1].strip()
+            m = SOURCE_LINE_RE.search(s)
+            if m and m.start() <= 12 and d_src is None:
+                ds = snapshot_dates(s, pub)
+                if ds:
+                    d_src = ds[0][1]
+            if d_attr is None and E5_RULES[7]:
+                am = ATTR_PAREN_RE.search(s)
+                if am:
+                    dd = _date_near(int(am.group(2)), int(am.group(3)), pub)
+                    if dd and dd <= pub:
+                        d_attr = dd
+            if d_body is None and E5_RULES[1]:
+                ds = snapshot_dates(s, pub)
+                # 只有**概率陈述**行带出的日期才算块内快照时点：
+                # 事件日期（「美联储6月18日利率决议」）不是取数时点。
+                if ds and ("概率" in s or "几率" in s):
+                    d_body = ds[0][1]
+            if not plat:
+                pm = NP_PLATFORM_RE.search(s)
+                if pm:
+                    token = pm.group(0)
+                    if "Polymarket" in token:
+                        plat = "Polymarket"
+                    elif "Kalshi" in token:
+                        plat = "Kalshi"
+                    else:
+                        plat = "CME"
+            if not week and j == b[0] and WEEK_AGG_RE.search(s):
+                week = True
+        # 规则 7：bullet 列表共用一条末尾署名 → 该署名归整组
+        if bullet.get(b[0]):
+            for g, dd in grp_attr.items():
+                if b[0] in g:
+                    d_grp = dd
+                    break
+        d = d_src or d_attr or d_body or d_grp
+        if d:
+            for j in range(b[0], b[1] + 1):
+                out[j] = d
+        if plat:
+            for j in range(b[0], b[1] + 1):
+                plat_out[j] = plat
+        if week:
+            for j in range(b[0], b[1] + 1):
+                week_lines.add(j)
+    return out, plat_out, week_lines
+
+
+
+def _mk_date(year, month, day):
+    try:
+        return datetime.date(year, month, day)
+    except ValueError:
+        return None
+
+
+def _iso(d):
+    """日期 → ISO 字符串。已经是字符串就原样返回。"""
+    if d is None:
+        return None
+    if isinstance(d, (datetime.date, datetime.datetime)):
+        return d.isoformat()
+    return str(d)
+
+
+def _json_default(o):
+    """json.dumps 的兜底：日期类转 ISO 字符串，其余类型抛错（不静默吞掉）。"""
+    if isinstance(o, (datetime.date, datetime.datetime)):
+        return o.isoformat()
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+
+
+def _date_near(month, day, pub):
+    """按发布日年份解析 M月D日；跨年（12月→1月）回退上一年。"""
+    d = _mk_date(pub.year, month, day)
+    if d is None:
+        return None
+    if d > pub + datetime.timedelta(days=7):
+        alt = _mk_date(pub.year - 1, month, day)
+        if alt is not None and alt <= pub + datetime.timedelta(days=7):
+            return alt
+    return d
+
+
+def _is_baseline_date(text, start, end):
+    """该日期是比较基准日（参照日），不是数据日。
+
+    2026-11-18（E5 分诊）修订：基准标记必须**紧邻**日期。
+    旧规则只看「日期前 14 字里有没有『此前/较/创…』」，于是小标题
+    「此前预期波动：8月18日数据显示」里的日期被当成基准日丢掉，
+    该条目回落到发布日，与同文件另一条快照撞成假冲突。
+    「较10月6日历史高点」中间无标点 → 仍是基准日；
+    「此前预期波动：8月18日」中间有冒号 → 是数据日。
+    """
+    pre = text[max(0, start - 14):start]
+    post = text[end:end + 6]
+    for mark in BASE_PRE:
+        i = pre.rfind(mark)
+        if i < 0:
+            continue
+        between = pre[i + len(mark):]
+        if not re.search(r"[，。；：、（）()\[\]【】“”\"'!！?？,.;:]", between):
+            return True
+    return any(m in post for m in BASE_POST)
+
+
+def _is_report_date(text, start, end):
+    """该日期是**报道日**（这条消息是哪天发的），不是取数日。
+
+    2026-11-18（E5 分诊）新增。日期的语义角色由它**前面**的词决定：
+      「日期 + 口径词」      → 取数日（A股11月10日收盘、美东8月13日收盘）
+      「口径词/报道词 + 日期」→ 报道日（美股收盘8月14日、来源：中新经纬，8月27日）
+    报道日的日期不参与交易日归集，取数日回落到小节标题 / 参考标记 / 发布日。
+    旧规则一律把所有「M月D日」当取数日，于是「（美股收评8月14日）」这种
+    播报日期被当成 8-14 的收盘日，与真正的 8-13 收盘撞成假冲突。
+    """
+    pre = text[max(0, start - REPORT_MARK_WINDOW):start]
+    return any(m in pre for m in REPORT_MARK_PRE)
+
+
+def explicit_dates(text, pub, allow_slash=False, skip_report=True):
+    """文本里的显式日期（已剔除比较基准日与报道日），按出现顺序返回 [(pos, date)]。
+
+    行内只认「M月D日」——「10-02」「9/11」这类写法在素材里大量用作**来源署名
+    日期**（如「[来源：中国经营报 9.12]」），当作数据日会把值归错格。
+    小节标题里才允许「M/D」「M-D」，标题不写来源日期。
+    """
+    out = []
+    for m in DATE_MD_RE.finditer(text):
+        d = _date_near(int(m.group(1)), int(m.group(2)), pub)
+        # d > pub 是**预告日期**（「美联储6月18日利率决议」写在 6-16 的简报里），
+        # 不是取数日；放进来会把数据归进未来的一格。
+        if d and d <= pub and not _is_baseline_date(text, m.start(), m.end()):
+            if skip_report and _is_report_date(text, m.start(), m.end()):
+                continue
+            out.append((m.start(), d))
+    if allow_slash:
+        for m in DATE_SL_RE.finditer(text):
+            d = _date_near(int(m.group(1)), int(m.group(2)), pub)
+            if d and d <= pub and not _is_baseline_date(text, m.start(), m.end()):
+                if skip_report and _is_report_date(text, m.start(), m.end()):
+                    continue
+                out.append((m.start(), d))
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def _prev_weekday(pub, idx):
+    """发布日之前最近的第 idx 个星期几（不含发布日当天）。"""
+    delta = (pub.weekday() - idx) % 7
+    if delta == 0:
+        delta = 7
+    return pub - datetime.timedelta(days=delta)
+
+
+def _prev_trading_day(pub):
+    """发布日之前最近的工作日。"""
+    d = pub - datetime.timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= datetime.timedelta(days=1)
+    return d
+
+
+def _weekday_trade_date(text, pub):
+    """行内裸星期（「美股周四收盘」）→ 该星期几的那一个交易日。
+
+    取**发布日之前**最近的那个星期几，且不得晚于「发布日的前一个工作日」：
+    北京时间 D 日发布的简报报不出 D 日的美股收盘，星期几也不例外。
+    「上周五」「本周三」这类带前缀的由 REL_WEEK_RE 先处理，这里不重复。
+
+    2026-11-17 修复点：周六发布的简报写「美股周四收盘」，旧兜底把它
+    并到周五那一格，与周五的真实收盘撞成 E4。本函数把周四还原成周四。
+    """
+    m = WEEKDAY_RE.search(text)
+    if not m:
+        return None
+    idx = WD_IDX[m.group(1)]
+    limit = _prev_trading_day(pub)
+    delta = (limit.weekday() - idx) % 7
+    return limit - datetime.timedelta(days=delta)
+
+
+def _in_parens(text, pos):
+    """位置 pos 之前是否处于圆括号/方括号内（括注里的日期是参照物）。"""
+    depth = 0
+    for ch in text[:pos]:
+        if ch in "（(【":
+            depth += 1
+        elif ch in "）)】":
+            depth -= 1
+    return depth > 0
+
+
+def _rel_is_reference(text, pos):
+    """该相对日期是不是「被引用的旧值」而不是本行的取数日。
+
+    2026-11-18（E5 分诊）新增。两类作用域：
+      ① 前面有比较基准词（较昨日…、延续上周五…）→ 说的是被比较的那个日子；
+      ② 落在圆括号里（延续上周五29%的跌势）→ 括注修饰的是旧值。
+    这两类相对日期不参与交易日归集，整行回落到小节标题 / 参考标记 / 发布日。
+    """
+    pre = text[max(0, pos - 12):pos]
+    if any(m in pre for m in REL_BASE_PRE):
+        return True
+    return _in_parens(text, pos)
+
+
+def resolve_relative_date(text, pub):
+    """相对日期表述 → 具体交易日。
+
+    返回 (日期, 类别)：类别 "day" = 指向某个具体交易日；
+    "week_agg" = 「上周」「本周」这类**周度汇总**，没有单一交易日（基准日），
+    按裁定一排除在交易日归集之外。
+
+    「上周X」= 上一自然周的星期 X；「上周」= 上一自然周的最后一个交易日（周五）；
+    「本周」= 本周周五，若本周尚未走完则取上周五。
+    """
+    m = REL_WEEK_RE.search(text)
+    if m and not _rel_is_reference(text, m.start()):
+        prefix, wd = m.group(1), m.group(2)
+        week_start = pub - datetime.timedelta(days=pub.weekday())
+        if wd:
+            idx = WD_IDX[wd]
+            if prefix == "上":
+                cand = _prev_weekday(pub, idx)
+                if pub.weekday() < 5 and cand >= week_start:
+                    cand -= datetime.timedelta(days=7)
+                return cand, "day"
+            cand = week_start + datetime.timedelta(days=idx)
+            if cand > pub:
+                cand -= datetime.timedelta(days=7)
+            return cand, "day"
+        if prefix == "上":
+            return week_start - datetime.timedelta(days=3), "week_agg"
+        cand = week_start + datetime.timedelta(days=4)
+        if cand > pub:
+            cand -= datetime.timedelta(days=7)
+        return cand, "week_agg"
+    m2 = REL_DAY_RE.search(text)
+    if m2 and not _rel_is_reference(text, m2.start()):
+        if "前一交易日" in text or "上一交易日" in text:
+            return _prev_trading_day(pub), "day"
+        return pub - datetime.timedelta(days=1), "day"
+    return None, None
+
+
+def resolve_trade_date(line, header, pub, marker_date=None):
+    """归集交易日。
+
+    返回 (日期, 来源)。来源取值：
+      line_date   —— 行内显式日期
+      line_rel    —— 行内相对日期（「上周五」「前一交易日」…）
+      marker      —— 所在段的「交易日参考标记」日期（2026-11-17 新增）
+      header_date —— 小节标题写明的交易日
+      week_agg    —— 行内只有「上周」「本周」这类周度汇总（基准日），
+                     没有单一交易日；按裁定一排除在交易日归集之外
+      publish     —— 简报发布日（兜底）
+
+    优先级：行内显式日期 > 行内相对日期 > 参考标记 > 小节标题 > 发布日。
+    参考标记比标题更贴近数据（它就在数据段头上），因此排在标题之前。
+    """
+    ds = explicit_dates(line, pub)
+    if ds:
+        return ds[0][1], "line_date"
+    d, kind = resolve_relative_date(line, pub)
+    if d is not None and kind == "day":
+        return d, "line_rel"
+    if marker_date is not None:
+        return marker_date, "marker"
+    if header and SESSION_MARK_RE.search(header):
+        ds = explicit_dates(header, pub, allow_slash=True)
+        if ds and ds[0][1].weekday() < 5:
+            return ds[0][1], "header_date"
+        d2, kind2 = resolve_relative_date(header, pub)
+        if d2 is not None and kind2 == "day":
+            return d2, "header_date"
+    # 行内只有「上周」「本周」这类周度汇总 → 比较基准日，排除在交易日归集之外
+    if kind == "week_agg":
+        return None, "week_agg"
+    return pub, "publish"
+
+
+def _is_emoji_start(s):
+    return bool(s) and any(lo <= ord(s[0]) <= hi for lo, hi in _EMOJI_RANGES)
+
+
+def is_section_title(s):
+    """该行是否是小节标题（`#` 标题或 emoji 小节题）。"""
+    if HEADER_RE.match(s):
+        return True
+    if not _is_emoji_start(s):
+        return False
+    return bool(TITLE_PAREN_RE.match(s) or TITLE_SHORT_RE.match(s))
+
+
+def date_marker(text, pub):
+    """识别「交易日参考标记」，返回 (日期, 口径集合)；不是标记则返回 None。
+
+    休市日简报把取数日写在标记行上（「前一交易日10月30日收盘参考：」），
+    下面的行情行不带日期。旧规则只认行内日期与小节标题日期，这些行情行
+    因此回落到发布日，同一事实被拆进不同日期格，E4 永远看不见。
+
+    口径只看**标记短语本身**（标记起点 + 后 12 字）。标记行其它位置的口径词
+    常常说的是「今天没有」——「港股午盘数据暂未搜索到…上一交易日（9/18）参考：」
+    里的「午盘」是今日午盘缺失，不是这段参考值的口径。
+
+    标记短语里没有口径词时（「上一交易日（X/X）参考」），按上一交易日收盘
+    参考处理；素材本身也是这么标的（2026-09-21.md 修复后标题写
+    「（9月18日收盘参考）」）。
+    """
+    for pat in (REF_DAY_RE, REF_QUAL_DATE_RE):
+        m = pat.search(text)
+        if not m:
+            continue
+        d = _date_near(int(m.group(1)), int(m.group(2)), pub)
+        if d is None or d > pub:
+            continue
+        if _is_baseline_date(text, m.start(), m.end()):
+            continue
+        if any(t in text[m.end():m.end() + 8] for t in MARKER_BASE_POST):
+            continue  # 「较前一交易日（10月29日）相比」是比较基准日
+        win = text[m.start():m.end() + 12]
+        cal = caliber_of(win)
+        if not cal:
+            cal = {"收盘"}
+        return d, cal
+    return None
+
+
+def _title_trade_date(title, pub):
+    """小节标题给出的取数日；拿不到返回 None。"""
+    mk = date_marker(title, pub)
+    if mk:
+        return mk[0]
+    if SESSION_MARK_RE.search(title):
+        ds = explicit_dates(title, pub, allow_slash=True)
+        if ds and ds[0][1].weekday() < 5:
+            return ds[0][1]
+        d2, kind2 = resolve_relative_date(title, pub)
+        if d2 is not None and kind2 == "day":
+            return d2
+    return None
+
+
+def _has_market_value(s):
+    """行里有没有指数点位或涨跌幅百分比——用来区分「参考标签」与「数据行」。
+
+    参考标签（无值）建立的标记跨行生效；数据行只按自己的行内日期归集，
+    不把日期带给后文（热点简报的编号条目是独立事实，不是同一数据段）。
+    """
+    return bool(POINT_RE.search(s) or PCT_RE.search(s))
+
+
+def _np_subject(clause, raw, end):
+    """非点位段落的比对主体：优先用紧邻其后的已知指标名，否则用原文。
+
+    end = 主体在 clause 中的结束位置。指标名归一化消除「上证指数+0.06%」
+    与「深成指+0.76%」这类片段主体造成的错配。
+    """
+    if NP_PERIOD_RE.search(raw):
+        return None  # 周期口径（10月上证指数累计跌…）不与当日值同格比对
+    window = clause[max(0, end - NP_PROX_WINDOW):end]
+    best = None
+    for m in METRIC_RE.finditer(window):
+        if m.end() == len(window):
+            best = CANON[m.group(0)]
+    return best or raw
+
+
+def _np_has_period(clause, start, raw):
+    """主体之前是否挂着周期口径（周/月/年/累计…）。显式日期先剥掉。"""
+    prefix = _DATE_TOKEN_RE.sub("", clause[:start])
+    return bool(NP_PERIOD_RE.search(prefix) or NP_PERIOD_RE.search(raw))
+
+
+def _np_prob_subject(line, cstart, mstart, raw):
+    """概率项主体归一：<会议期>:<概率类型>。
+
+    2026-11-18（E5 分诊）新增归一。写法不同但量相同的表述必须归到同一主体，
+    否则「9月加息25个基点概率」与「9月累计加息25个基点的概率」被当成两个量，
+    同一场会议的概率永远碰不上；主体名里混进来的日期前缀
+    （「8月19日数据显示9月维持利率不变概率」）也要剥掉。
+
+    返回 None = 拿不到会议期 → 该段不进比对（不同月份的「维持不变概率」
+    不是同一个量，硬比会造出假冲突）。
+    """
+    s = NP_SUBJ_DATE_RE.sub("", raw)
+    m = NP_PROB_TYPE_RE.search(s)
+    if not m:
+        return None
+    if m.group(0).startswith("维持"):
+        typ = "维持不变"
+    else:
+        amt = m.group("amt_kj") or m.group("amt_bp")
+        verb = "加息" if "加息" in m.group(0) else "降息"
+        typ = f"{verb}{amt}bp"
+    toks = NP_PERIOD_TOKEN_RE.findall(s)
+    if not toks:
+        tail = line[max(0, cstart + mstart - NP_PROB_PROX):cstart + mstart]
+        toks = NP_PERIOD_TOKEN_RE.findall(tail)
+    if not toks:
+        return None
+    return f"{toks[-1]}:{typ}"
+
+
+def slot_of(text):
+    """文本里的时点标签（早盘 / 午盘 / 午后 / 盘前 / 盘后）；没有则返回 ""。
+
+    规则 5 的「盘中口径按时点细分」用。同一交易日的开盘低开幅度与
+    午间涨幅不是同一个量，必须分格。取**最后出现**的时点词：
+    「早盘低开，午后拉升」以最后出现的时点为准。
+    """
+    best_name, best_pos = "", -1
+    for pat, name in SLOT_WORDS:
+        for m in re.finditer(pat, text):
+            if m.start() > best_pos:
+                best_name, best_pos = name, m.start()
+    return best_name
+
+
+def is_slot_marker_line(s):
+    """该行是不是「时点标记行」（如「截至午间：」）——给后面的行定时点作用域。"""
+    if len(s) > SLOT_MARKER_MAXLEN:
+        return False
+    return bool(SLOT_MARKER_LINE_RE.match(s))
+
+
+def basis_of(text, platform):
+    """来源口径分列标签（规则 5）。
+
+    · 素材自己写「另一口径 / 不同口径」且没有平台标记 → 「其他口径」；
+    · 素材写了显式口径标注（「口径：机构预测」）→ 取该标注。
+    有平台标记（CME / Polymarket / Kalshi）时不按「另一口径」拆格——
+    那是同一平台的另一个时点，交给规则 6 的时分键处理。
+    """
+    if not E5_RULES[5]:
+        return ""
+    if not platform and OTHER_BASIS_RE.search(text):
+        return "其他口径"
+    m = BASIS_LABEL_RE.search(text)
+    if m:
+        label = m.group(1).strip()
+        if label and not any(g in label for g in GENERIC_BASIS):
+            return label
+    return ""
+
+
+def time_token(text):
+    """行内第一个「HH:MM」时分（规则 6 的快照键）。没有则返回 ""。"""
+    m = TIME_RE.search(text)
+    return f"{int(m.group(1)):02d}:{m.group(2)}" if m else ""
+
+
+def market_tag(mkt):
+    """市场语境 → 主体后缀（规则 4）。未知市场返回 ""。"""
+    return MARKET_TAG.get(mkt or "", "")
+
+
+def nonpoint_segments(clause, cstart, line, cal, dates, short, lineno, text, ctx):
+    """抽出非点位行情段落的 (主体, 精确百分比) 项。
+
+    本调用只在**子句里没有指数点位**时进行——有点位的子句归 E1/E2/E3/E4 管。
+    以下几类不做同值比对：
+      · 约量词（近/超/逾/约…）——写的是区间
+      · 周期口径（本周道指跌0.85%、10月纳指跌5.3%、标普累涨1.76%）
+      · 主体是口径词或标签词（「午盘涨1.35%」「涨幅约+0.47%」）
+      · 主体不可识别（「股价当日涨13.3%」——没有标的名，不猜主体）
+      · 概率项拿不到会议期（不同月份不可比）
+
+    2026-11-18（E5 分诊）新增：
+      · 概率项按**快照时点**归集（dates["snap"]），不按发布日；
+      · 美股语境下，回落到发布日的段落改取发布日**前一交易日**
+        （北京时间 D 日发布的简报报不出美股 D 日收盘）；
+      · 同一简报内，同一主体的口径向后继承（先出现的口径为准）；
+      · 概率项记录**平台**（CME / Polymarket / Kalshi），不同平台不是同一个量。
+
+    2026-11-19（E5 分诊裁定落地）新增：
+      · 规则 3：美股语境扩到**美股个股**（美光 / 闪迪 / Meta…），
+        且取数日等于发布日时也改取前一交易日；
+      · 规则 4：同名跨市场主体带市场维度（港股百度 / 中概百度分开）；
+      · 规则 5：时点细分（早盘 / 午盘…）与来源口径分列（basis）；
+      · 规则 6：概率项记录快照时分（time），同一日不同时点分开比对。
+    """
+    out = []
+    seen = set()
+    cal_map = ctx["cal_map"]
+    platform = ctx.get("platform") or ""
+    basis = ctx.get("basis") or ""
+    slot = ctx.get("slot") or ""
+    slot_ctx = ctx.get("slot_ctx") or ""
+    rel_cal = ctx.get("rel_cal") or []
+    mkt = ctx.get("mkt") or ""
+    time_tok = ctx.get("time") or ""
+
+    def seg_date(kind, subject):
+        """段落级取数日。"""
+        if kind == "prob" and dates.get("snap"):
+            return dates["snap"]
+        d = dates["base"]
+        if dates.get("fallback") and (subject in US_METRICS
+                                      or (E5_RULES[3] and subject in US_STOCKS)
+                                      or ctx.get("us_ctx")):
+            d = dates["us_prev"]
+        return d
+
+    def add(kind, subject, pct):
+        if not subject or (kind, subject, pct) in seen:
+            return
+        if caliber_of(subject) or NP_LABEL_RE.search(subject):
+            return          # 「午盘」「涨幅约」不是标的名
+        if subject in NP_GENERIC_SUBJECT:
+            return          # 主体不可识别，不猜主体
+        # 规则 4：同名跨市场主体（港股 / 美股中概）必须带市场维度
+        if E5_RULES[4] and subject in HK_US_DUAL:
+            tag = market_tag(mkt)
+            if tag:
+                subject = f"{subject}@{tag}"
+        c = cal
+        if E5_RULES[5] and (slot or slot_ctx):
+            # 规则 5：显式时点单独成口径（早盘 ≠ 午盘），优先于主体继承
+            c = {slot or slot_ctx}
+        elif rel_cal and kind != "prob":
+            # 规则 6：继承来的口径（「A股昨日收盘」→ 收盘）。
+            # 只作用于涨跌幅段落——概率是**快照量**，用快照时点分格，
+            # 不套用收盘口径（否则同小节的 CME 概率会被拆成两个量）。
+            c = set(rel_cal)
+        elif not c:
+            c = cal_map.get(subject) or set()   # 同简报同主体：口径向后继承
+        elif not ctx.get("week_agg"):
+            # 规则 2：周度口径不进同主体口径继承表（否则污染后面的行）
+            cal_map.setdefault(subject, set(c))
+        seen.add((kind, subject, pct))
+        # 交易日统一存 ISO 字符串：E5 的比对键要用它排序，JSON 输出也要能序列化。
+        # 2026-11-17 修复：这里原来存的是 datetime.date 对象，
+        # 导致 `--json` 直接抛「Object of type date is not JSON serializable」。
+        out.append({"kind": kind, "subject": subject, "pct": pct,
+                    "trade_date": _iso(seg_date(kind, subject)),
+                    "caliber": sorted(c),
+                    "platform": platform if kind == "prob" else "",
+                    "basis": basis,
+                    "time": time_tok if kind == "prob" else "",
+                    "short": short, "line": lineno, "text": text})
+
+    for m in NP_MOVE_RE.finditer(clause):
+        if m.group(2):          # 「跌超13%」「涨近15%」——约量，跳过
+            continue
+        if "累" in m.group(0):  # 「标普累涨1.76%」——累计口径
+            continue
+        if _np_has_period(clause, m.start(1), m.group(1)):
+            continue
+        add("move", _np_subject(clause, m.group(1), m.end(1)), m.group(3))
+    for m in NP_SIGN_RE.finditer(clause):
+        if _np_has_period(clause, m.start(1), m.group(1)):
+            continue
+        add("sign", _np_subject(clause, m.group(1), m.end(1)), m.group(2))
+    for m in NP_PROB_RE.finditer(clause):
+        if m.group(2) in ("约", "近", "逾", "超"):
+            continue          # 概率约45% 是约量
+        subj = _np_prob_subject(line, cstart, m.start(1), m.group(1))
+        if subj is None:
+            continue
+        add("prob", subj, m.group(3))
+    return out
+
+
+def caliber_of(text):
+    """文本中的口径词集合（长词优先占位，「午间收报」只算午盘）。"""
+    found = set()
+    tmp = text
+    for pat, name in CALIBER_WORDS:
+        if re.search(pat, tmp):
+            found.add(name)
+            tmp = re.sub(pat, "\x00", tmp)
+    return found
+
+
+def normalize_num(s):
+    return s.replace(",", "").strip()
+
+
+def canon_num(s):
+    """点位比较用的规范形式：53185.90 与 53185.9 是同一个数。"""
+    try:
+        return format(decimal.Decimal(s).normalize(), "f")
+    except (decimal.InvalidOperation, ValueError):
+        return s
+
+
+def split_clauses(line):
+    """按标点切子句，返回 [(start, text, sep)]，sep 是本子句后面的分隔符。"""
+    out = []
+    start = 0
+    sep = ""
+    for m in CLAUSE_SPLIT_RE.finditer(line):
+        out.append((start, line[start:m.start()], sep))
+        start = m.end()
+        sep = m.group(1)
+    out.append((start, line[start:], sep))
+    return [(s, t, sp) for s, t, sp in out if t.strip()]
+
+
+def metric_marks(clause):
+    """子句里的指标名命中：[(start, end, 规范名)]，按出现位置排序。"""
+    return [(m.start(), m.end(), CANON[m.group(0)]) for m in METRIC_RE.finditer(clause)]
+
+
+def unknown_metric_spans(clause):
+    """子句里「未知指标名」的位置：[(start, end, 文本)]。
+
+    已知指标名不算；「三大指数」这类统称不算。
+    判定两种形状：
+      ① 2~6 个汉字/字母 + 「指数」      —— 如「黄金指数」「芯片指数」
+      ② 2~4 个汉字 + 2~4 位数字        —— 如「日经225」（日经225 不在词表里）
+    ② 里的汉字串若含「指数」，说明它是「指数收报7575」这种「指标名+动词+数字」，
+    不是另一个指标名，不作守卫用。
+    """
+    out = []
+    for m in GUARD_CJK_IDX_RE.finditer(clause):
+        text = m.group(0)
+        if text in CANON or text in GUARD_BLOCK:
+            continue
+        out.append((m.start(), m.end(), text))
+    if POINT_RE.search(clause):
+        for m in GUARD_CJK_NUM_RE.finditer(clause):
+            text = m.group(0)
+            if text in CANON or text in GUARD_BLOCK:
+                continue
+            if "指数" in text:
+                continue  # 「指数收报7575」这类不是另一个指标名
+            out.append((m.start(), m.end(), text))
+    out.sort()
+    return out
+
+
+def _in_quotes(text, pos):
+    """位置 pos 之前的不配对引号数是否为奇数（在引号内）。"""
+    return (text[:pos].count('"') + text[:pos].count("“")
+            - text[:pos].count("”")) % 2 == 1
+
+
+def classify_values(clause):
+    """把子句里的数值分成两类。
+
+    返回 [(规范名或 None, 数值, 类别)]，类别取 POINT_KIND / CHANGE_KIND。
+    归属规则：**按指标名本身**——值归到同子句内它前面最近的那个指标名；
+    同子句没有指标名时，继承前一个子句的指标名（分隔符为硬分隔则不继承）。
+    """
+    marks = metric_marks(clause)
+
+    def span_of(pattern, idx=1):
+        """命中区间：涨跌额 / 带符号涨跌额 / 关口位"""
+        return [(m.start(), m.end(), normalize_num(m.group(idx)))
+                for m in pattern.finditer(clause)]
+
+    change_spans = span_of(CHANGE_RE) + span_of(CHANGE_SIGN_RE)
+    thresh_spans = span_of(THRESHOLD_RE)
+
+    def hit(spans, span):
+        for s, e, num in spans:
+            if s <= span[0] and span[1] <= e:
+                return num
+        return None
+
+    out = []
+    for pm in POINT_RE.finditer(clause):
+        num = normalize_num(pm.group(1))
+        cn = hit(change_spans, pm.span())
+        if cn is not None:
+            out.append((None, cn, CHANGE_KIND, pm.start()))
+            continue
+        tn = hit(thresh_spans, pm.span())
+        if tn is not None:
+            out.append((None, tn, THRESHOLD_KIND, pm.start()))
+            continue
+        if REF_RE.search(clause[:pm.start()]):
+            out.append((None, num, REF_KIND, pm.start()))
+            continue
+        # 更正公告里被引用的旧值（并非"27287.12点、+1.61%"）不是当日点位
+        if _in_quotes(clause, pm.start()) or CORRECTED_RE.search(
+                clause[max(0, pm.start() - 12):pm.start()]):
+            out.append((None, num, CORRECTED_KIND, pm.start()))
+            continue
+        name = None
+        for s, e, nm in marks:
+            if e <= pm.start():
+                name = nm
+            else:
+                break
+        out.append((name, num, POINT_KIND, pm.start()))
+    # 涨跌额里数字位数不足 3 位时 POINT_RE 不匹配（如「较周二涨27点」），
+    # 这里补齐，使涨跌额分类完整。
+    covered = {v[3] for v in out}
+    for s, e, num in change_spans:
+        if s in covered:
+            continue
+        out.append((None, num, CHANGE_KIND, s))
+    for s, e, num in thresh_spans:
+        if s in covered:
+            continue
+        out.append((None, num, THRESHOLD_KIND, s))
+    out.sort(key=lambda x: x[3])
+    return out
+
+
+def scan_file(path, since):
+    """扫描一份简报，返回 (行情记录列表, 非点位段落列表)。
+
+    单趟遍历，同时维护三件事：
+      · 小节题上下文（口径 + 取数日）
+      · 交易日参考标记（口径 + 取数日，作用域到下一个小节题/标记）
+      · E1（整行缺取数时点）
+    """
+    try:
+        raw = open(path, encoding="utf-8").read()
+    except Exception as exc:  # pragma: no cover
+        return [{"file": path, "line": 0, "error": str(exc)}], []
+    fname = os.path.basename(path)
+    fam = os.path.basename(os.path.dirname(path))
+    short = f"{fam}/{fname}"
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", fname)
+    if not m:
+        return [], []
+    pub = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    if since and pub < since:
+        return [], []
+
+    lines = raw.splitlines()
+    # 条目块内的来源署名日期（概率快照时点用）与条目块的概率平台
+    src_dates, blk_plat, week_lines = block_source_dates(lines, pub)
+
+    out = []
+    np_out = []
+    title_cal = set()
+    title_text = ""
+    marker_date = None
+    marker_cal = set()
+    sib_date = None        # 兄弟条目继承的交易日（E5 专用）
+    cal_map = {}           # 同简报同主体的口径继承表（E5 专用）
+    slot_ctx = ""          # 时点作用域（规则 5）：「截至午间：」给后面的行定时点
+    rel_ctx = None         # 规则 6：小节内「昨日/今日」相对时点向后继承
+    rel_cal = set()        # 规则 6：继承来的口径（「昨日收盘」→ 收盘）
+
+    def e1_rec(lineno, td, text):
+        return {
+            "file": path, "short": short, "line": lineno,
+            "indices": [], "pairs": [], "chg_pairs": [], "ref_pairs": [],
+            "thrs_pairs": [], "fixed_pairs": [], "unassigned": [],
+            "pcts": 0,
+            "caliber": [], "caliber_src": "none",
+            "trade_date": td.isoformat(), "text": text, "e1": True,
+        }
+
+    for lineno, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if not stripped:
+            continue
+
+        # ---- 小节题：换口径作用域，重置参考标记与兄弟条目日期 ----
+        if is_section_title(stripped):
+            title_cal = caliber_of(stripped)
+            title_text = stripped
+            mk = date_marker(stripped, pub)
+            if mk and not _has_market_value(stripped):
+                marker_date, marker_cal = mk
+            else:
+                marker_date, marker_cal = None, set()
+            sib_date = None
+            slot_ctx = ""       # 规则 5：小节题重置时点作用域
+            rel_ctx = None      # 规则 6：小节题重置相对时点继承
+            rel_cal = set()
+            continue
+
+        # ---- 规则 5：时点标记行（「截至午间：」）给后面的行定时点作用域 ----
+        if E5_RULES[5] and is_slot_marker_line(stripped):
+            slot_ctx = slot_of(stripped)
+
+        # ---- 规则 2：条目标题写「本周 / 上周」→ 块内是周度累计口径 ----
+        # 条目标题本身重置时点作用域；相对时点继承是**小节级**的，不在此重置。
+        if ITEM_START_RE.match(stripped):
+            slot_ctx = ""
+
+        # ---- 交易日参考标记 ----
+        mk = date_marker(stripped, pub)
+        if mk and not _has_market_value(stripped):
+            marker_date, marker_cal = mk      # 纯参考标签：跨行生效
+        eff_marker_date = mk[0] if mk else marker_date
+        eff_marker_cal = mk[1] if mk else marker_cal
+        base_cal = eff_marker_cal or title_cal
+
+        # 交易日：行内显式日期 > 行内相对日期 > 参考标记 > 小节题 > 发布日
+        trade_date, trade_src = resolve_trade_date(
+            stripped, title_text, pub, eff_marker_date)
+
+        # ---- 规则 6：小节内「昨日 / 今日」相对时点向后继承 ----
+        # 「A股昨日收盘」写在条目标题上时，同小节后面没有日期的行属于同一交易日，
+        # 口径也跟着继承（清单 E5-4 裁定：0.4% 是 7-02 **收盘**）。
+        # 比较语境（「较前一交易日缩量」）里的相对日期不是取数时点，不得继承。
+        if E5_RULES[6]:
+            rm = REL_DAY_SCOPE_RE.search(stripped)
+            if rm and not _rel_is_reference(stripped, rm.start()):
+                if "今日" in rm.group(0) or "今天" in rm.group(0):
+                    rel_ctx = pub
+                else:
+                    rel_ctx = _prev_trading_day(pub)
+                rel_cal = caliber_of(stripped)
+
+        # E1：整行缺取数时点（行内无口径词，且所属小节题/参考段也无口径词）
+        if (METRIC_RE.search(stripped)
+                and (POINT_RE.search(stripped) or PCT_RE.search(stripped))
+                and not caliber_of(stripped)
+                and not base_cal):
+            out.append(e1_rec(lineno, trade_date or pub, stripped[:170]))
+
+        if trade_date is None:
+            continue  # 周度汇总（「上周」「本周」）：无单一交易日，排除在归集之外
+
+        # ---- E5 专用归集（2026-11-18 新增）--------------------------------
+        # ① 概率快照时点：行内日期优先，否则用条目末尾的来源署名日期
+        sd = snapshot_dates(stripped, pub)
+        snap_date = sd[0][1] if sd else src_dates.get(lineno)
+        # ② 概率平台：CME / Polymarket / Kalshi 不是同一个量
+        #    平台写在条目标题行时，整个条目（标题行 + 正文行）同属一个平台
+        pm = NP_PLATFORM_RE.search(stripped)
+        platform = blk_plat.get(lineno, "")
+        if not platform and pm:
+            token = pm.group(0)
+            if "Polymarket" in token:
+                platform = "Polymarket"
+            elif "Kalshi" in token:
+                platform = "Kalshi"
+            else:
+                platform = "CME"
+        # ③ 美股语境：北京时间 D 日发布的简报报不出美股 D 日收盘。
+        #    取数日在发布日兜底、且该段讲的是美股时，改取发布日前一交易日。
+        title_mkt = ""
+        for mm in MARKET_RE.finditer(title_text):
+            title_mkt = mm.group(0)
+        # 规则 3：美股语境扩到**美股个股**（美光 / 闪迪 / Meta…），
+        # 且「取数日 == 发布日」同样改取前一交易日——
+        # 北京时间 D 日发布的简报报不出美东 D 日收盘（美东 D 日收盘 =
+        # 北京时间 D+1 日凌晨），行内写了 D 日也不改变这一点。
+        e5_fallback = (trade_src == "publish") or (E5_RULES[3] and trade_date == pub)
+        # 规则 6：小节内「昨日 / 今日」相对时点向后继承
+        e5_base = trade_date
+        inherited_rel = False
+        if E5_RULES[6] and rel_ctx is not None and trade_src == "publish":
+            e5_base = rel_ctx
+            inherited_rel = True
+        dates = {"base": e5_base, "snap": snap_date,
+                 "us_prev": _prev_trading_day(pub), "fallback": e5_fallback}
+        # 规则 5：来源口径分列；规则 6：快照时分
+        basis = basis_of(stripped, platform)
+        time_tok = time_token(stripped)
+        ctx = {"cal_map": cal_map, "platform": platform,
+               "title_mkt": title_mkt, "us_ctx": False,
+               "basis": basis, "time": time_tok, "slot_ctx": slot_ctx,
+               "rel_cal": sorted(rel_cal) if inherited_rel else [],
+               "week_agg": bool(E5_RULES[2] and lineno in week_lines)}
+
+        # 美股口径兜底修正：北京时间 D 日发布的简报不可能报出**美股 D 日收盘**
+        # （美东 D 日收盘 = 北京时间 D+1 日凌晨）。行内、标题都没有交易日，
+        # 且整行只谈美股指标时，兜底改用发布日的前一个交易日。
+        # 2026-11-17 修复：行内**点名了星期几**时（「美股周四收盘」），
+        # 以行内星期几为准。周六发布的简报写「周四收盘」，旧兜底把它并到
+        # 周五那一格，与周五的真实收盘撞成 E4（2026-10-02 那组三对）。
+        if trade_src == "publish":
+            line_metrics = {CANON[m.group(0)] for m in METRIC_RE.finditer(stripped)}
+            if line_metrics and line_metrics <= US_METRICS:
+                if caliber_of(stripped) & {"收盘"}:
+                    wd = _weekday_trade_date(stripped, pub)
+                    if wd is not None:
+                        trade_date = wd
+                        trade_src = "us_weekday"
+                    else:
+                        trade_date = _prev_trading_day(pub)
+                        trade_src = "us_prev"
+
+        prev_cal = set(base_cal)
+        prev_slot = slot_ctx    # 规则 5：子句间的时点继承
+        carry_metric = None      # 前一个子句的指标名（可继承）
+        for cstart, clause, sep in split_clauses(stripped):
+            cal = caliber_of(clause)
+            if not cal:
+                cal = prev_cal  # 只继承前一个子句，其次继承小节题/参考段
+            prev_cal = cal if cal else prev_cal
+            # 规则 5：显式时点（早盘 / 午间 / 午后…）单独成格
+            if E5_RULES[5]:
+                slot = slot_of(clause)
+                if not slot:
+                    # 时点词写在同句前面的子句里（「**早盘…**：沪指跌0.25%」）也算
+                    slot = slot_of(stripped[:cstart])
+                if slot:
+                    prev_slot = slot
+                else:
+                    slot = prev_slot
+            else:
+                slot = ""
+            # 规则 2：周度汇总条目里的值是周度累计口径，与单日值不同格
+            e5_cal = {"周度"} if ctx["week_agg"] else cal
+
+            marks = metric_marks(clause)
+            unknowns = unknown_metric_spans(clause)
+            own_metric = marks[-1][2] if marks else None
+            # 同子句出现指标名 → 归属只认它自己；否则按需继承前一个子句的指标名
+            subject = own_metric if own_metric else carry_metric
+
+            values = classify_values(clause)
+            pairs = []       # 点位表：(指标, 数值)
+            chgs = []        # 涨跌额（单独成类，不进点位表）
+            refs = []        # 历史参考位（单独成类，不进点位表）
+            thrs = []        # 关口位（单独成类，不进点位表）
+            fixed = []       # 更正公告引用的旧值（单独成类，不进点位表）
+            unassigned = []
+            has_point = False
+            for name, num, kind, pos in values:
+                if kind == POINT_KIND:
+                    has_point = True
+                if kind == CHANGE_KIND:
+                    chgs.append((name, num))
+                    continue
+                if kind == REF_KIND:
+                    refs.append((name, num))
+                    continue
+                if kind == THRESHOLD_KIND:
+                    thrs.append((name, num))
+                    continue
+                if kind == CORRECTED_KIND:
+                    fixed.append((name, num))
+                    continue
+                if name is None:
+                    # 本子句没有已知指标名：只有当这个值前面没有「未知指标名」
+                    # 时，才允许继承前一个子句的指标名；否则不猜归属。
+                    blocked = any(s < pos for s, _e, _t in unknowns)
+                    name = None if blocked else subject
+                if name is None:
+                    unassigned.append(num)
+                else:
+                    pairs.append((name, num))
+
+            # 本子句结束后更新可继承的指标名
+            if own_metric:
+                carry_metric = own_metric
+            if unknowns:
+                carry_metric = None   # 出现未知指标名 → 不再往后传递归属
+            if sep in HARD_SEPS:
+                carry_metric = None
+
+            pcts = PCT_RE.findall(clause)
+
+            # E5：非点位行情段落抽检——子句里没有指数点位的涨跌幅/概率
+            if not has_point:
+                # ③ 市场语境：子句里最近的市场标记（港股/美股/A股…）
+                mkt = ctx["title_mkt"]
+                for mm in MARKET_RE.finditer(clause):
+                    mkt = mm.group(0)
+                if not mkt:
+                    for mm in MARKET_RE.finditer(stripped, 0, cstart):
+                        mkt = mm.group(0)
+                cctx = dict(ctx)
+                cctx["us_ctx"] = mkt in US_MARKETS
+                cctx["mkt"] = mkt
+                cctx["slot"] = slot
+                np_out.extend(nonpoint_segments(
+                    clause, cstart, stripped, e5_cal, dates, short, lineno,
+                    stripped[:170], cctx))
+
+            if not pairs and not pcts and not chgs:
+                continue
+            if not marks and not unknowns:
+                continue  # 本子句没有任何指标名 → 不猜归属
+            if not cal:
+                continue  # 无口径词的条目不进 E2/E3/E4，但单独统计进 E1
+
+            out.append({
+                "file": path, "short": short, "line": lineno,
+                "indices": sorted({n for n, _ in pairs}) or sorted({n for _, n, _ in marks}),
+                "pairs": sorted(set(pairs)),
+                "chg_pairs": sorted(set(chgs)),
+                "ref_pairs": sorted(set(refs)),
+                "thrs_pairs": sorted(set(thrs)),
+                "fixed_pairs": sorted(set(fixed)),
+                "unassigned": unassigned,
+                "pcts": len(pcts),
+                "caliber": sorted(cal),
+                "caliber_src": ("line" if caliber_of(stripped)
+                                else ("marker" if eff_marker_cal
+                                      else ("header" if title_cal else "none"))),
+                "trade_date": trade_date.isoformat(), "text": stripped[:170],
+            })
+    return out, np_out
+
+
+def conflicts(records):
+    """E2 / E3 / E4 判定。"""
+    by_val = collections.defaultdict(list)   # (trade, index, value) -> recs
+    by_tri = collections.defaultdict(list)   # (trade, index) -> recs
+    for r in records:
+        if r.get("e1"):
+            continue
+        for idx in {n for n, _ in r["pairs"]}:
+            by_tri[(r["trade_date"], idx)].append(r)
+            for n, v in r["pairs"]:
+                if n == idx:
+                    by_val[(r["trade_date"], idx, canon_num(v))].append(r)
+
+    e2, e3, e4 = [], [], []
+    for key, recs in by_val.items():
+        cal_set = set()
+        for r in recs:
+            cal_set |= set(r["caliber"])
+        for a in cal_set:
+            for b in cal_set:
+                if a < b and frozenset({a, b}) in MUTEX:
+                    e2.append({
+                        "type": "E2 同值异口径", "trade_date": key[0], "index": key[1],
+                        "value": key[2], "calibers": sorted([a, b]),
+                        "hits": sorted({f"{r['short']}:{r['line']}" for r in recs}),
+                        "texts": sorted({r["text"] for r in recs}),
+                    })
+                    break
+
+    for key, recs in by_tri.items():
+        buckets = collections.defaultdict(set)
+        for r in recs:
+            idx = key[1]
+            vals = [canon_num(v) for n, v in r["pairs"] if n == idx]
+            for c in r["caliber"]:
+                buckets[c].update(vals)
+        for a in buckets:
+            for b in buckets:
+                if a < b and frozenset({a, b}) in MUTEX:
+                    if buckets[a] & buckets[b]:
+                        continue
+                    if buckets[a] and buckets[b]:
+                        e3.append({
+                            "type": "E3 同日两值", "trade_date": key[0], "index": key[1],
+                            "calibers": sorted([a, b]),
+                            "values": {a: sorted(buckets[a]), b: sorted(buckets[b])},
+                            "hits": sorted({f"{r['short']}:{r['line']}" for r in recs}),
+                        })
+        for c, vals in buckets.items():
+            if len(vals) > 1:
+                e4.append({
+                    "type": "E4 同口径两值", "trade_date": key[0], "index": key[1],
+                    "caliber": c, "values": sorted(vals),
+                    "hits": sorted({f"{r['short']}:{r['line']}" for r in recs
+                                    if c in r["caliber"]}),
+                })
+    e2.sort(key=lambda x: (x["trade_date"], x["index"]))
+    e3.sort(key=lambda x: (x["trade_date"], x["index"]))
+    e4.sort(key=lambda x: (x["trade_date"], x["index"]))
+    return e2, e3, e4
+
+
+def _numkey(v):
+    try:
+        return float(v)
+    except ValueError:  # pragma: no cover
+        return 0.0
+
+
+def _pct_equiv(a, b):
+    """两个百分比是否同一个数的不同写法（按有效位数对齐后相等）。
+
+    2026-11-18（E5 分诊）新增。「跌3.4%」与「跌3.36%」是同一事实的两种
+    精度写法，不是两个值。这不是放宽阈值：只有把长写法四舍五入到短写法的
+    位数后**恰好相等**才算同一个数（3.4 vs 3.36 相等；1.91 vs 3 不等）。
+    """
+    if a == b:
+        return True
+    try:
+        da, db = decimal.Decimal(a), decimal.Decimal(b)
+    except decimal.InvalidOperation:
+        return False
+    dp_a = max(0, -da.normalize().as_tuple().exponent)
+    dp_b = max(0, -db.normalize().as_tuple().exponent)
+    dp = min(dp_a, dp_b)
+    q = decimal.Decimal(1).scaleb(-dp)
+    return da.quantize(q) == db.quantize(q)
+
+
+def _pct_classes(values):
+    """把一组百分比值分成「等值类」：[[代表值, 成员集合], ...]（按首次出现排序）。"""
+    classes = []
+    for v in values:
+        for cls in classes:
+            if _pct_equiv(cls[0], v):
+                cls[1].add(v)
+                break
+        else:
+            classes.append([v, {v}])
+    return classes
+
+
+def nonpoint_conflicts(segs):
+    """E5 判定：非点位行情段落抽检。
+
+    返回 (冲突列表, 比对格数, 段落数)。
+    比对键 = (交易日, 口径, 主体, 来源口径, 快照时分)。
+    同一键下出现两个不同的精确百分比即冲突。
+    2026-11-18 修订两项：
+      · 概率项按**平台**分区（CME 与 Polymarket 不是同一个量，不算冲突）；
+      · 数值按**有效位数**对齐后相等即同一数值（3.4 与 3.36）。
+    2026-11-19（E5 分诊裁定落地）再加两维：
+      · **来源口径**（规则 5）：素材自己声明「另一口径」或写了口径标注时，
+        这一段的概率与平台快照不是同一个量，不同口径分开比对；
+      · **快照时分**（规则 6）：概率是快照量，同一时点只有一个值，
+        同一日的多个时点读数分开比对。
+    """
+    by_key = collections.defaultdict(list)
+    locs = collections.defaultdict(set)
+    for s in segs:
+        key = (s["trade_date"], tuple(s["caliber"]), s["subject"],
+               s.get("basis") or "", s.get("time") or "")
+        by_key[key].append(s)
+        locs[key].add(f"{s['short']}:{s['line']}")
+
+    out = []
+    for key, items in by_key.items():
+        parts = collections.defaultdict(list)
+        for s in items:
+            parts[s.get("platform") or ""].append(s)
+        classes_by_part = {}
+        for plat, group in parts.items():
+            classes_by_part[plat] = _pct_classes(
+                [canon_num(s["pct"]) for s in group])
+        conflict = False
+        for plat, classes in classes_by_part.items():
+            if len(classes) > 1:
+                conflict = True          # 同一平台内两个值 → 冲突
+        unknown = [c[0] for c in classes_by_part.get("", [])]
+        known_parts = {p: c for p, c in classes_by_part.items() if p != ""}
+        if unknown and known_parts:
+            known_vals = set()
+            for plat, classes in known_parts.items():
+                for cls in classes:
+                    known_vals.update(cls[1])
+            for u in unknown:
+                if not any(_pct_equiv(u, k) for k in known_vals):
+                    conflict = True      # 平台未标注且值不在任何已知平台里 → 冲突
+        if not conflict:
+            continue
+        vals = []
+        for classes in classes_by_part.values():
+            for cls in classes:
+                for v in sorted(cls[1], key=_numkey):
+                    if v not in vals:
+                        vals.append(v)
+        vals.sort(key=_numkey)
+        out.append({
+            "type": "E5 非点位段落同日同主体不一致",
+            "trade_date": key[0], "caliber": list(key[1]),
+            "subject": key[2], "values": vals,
+            "hits": sorted(locs[key]),
+        })
+    out.sort(key=lambda x: (x["trade_date"], x["subject"]))
+    return out, len(by_key), len(segs)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="简报行情口径校验器")
+    ap.add_argument("--dir", action="append", dest="dirs", help="简报目录，可多次指定")
+    ap.add_argument("--since", help="只看该日期之后的简报（YYYY-MM-DD）")
+    ap.add_argument("--json", action="store_true", help="输出 JSON")
+    ap.add_argument("--quiet", action="store_true", help="只打印结论行")
+    args = ap.parse_args()
+
+    dirs = args.dirs or DEFAULT_DIRS
+    since = datetime.date.fromisoformat(args.since) if args.since else None
+
+    records = []
+    np_segs = []
+    for d in dirs:
+        if not os.path.isdir(d):
+            print(f"[跳过] 目录不存在: {d}", file=sys.stderr)
+            continue
+        for name in sorted(os.listdir(d)):
+            if name.endswith(".md"):
+                rs, ns = scan_file(os.path.join(d, name), since)
+                records.extend(rs)
+                np_segs.extend(ns)
+
+    e1 = [r for r in records if r.get("e1")]
+    e2, e3, e4 = conflicts(records)
+    e5, np_cells, np_count = nonpoint_conflicts(np_segs)
+    n_chg = sum(len(r.get("chg_pairs", [])) for r in records if not r.get("e1"))
+    n_ref = sum(len(r.get("ref_pairs", [])) for r in records if not r.get("e1"))
+    n_thr = sum(len(r.get("thrs_pairs", [])) for r in records if not r.get("e1"))
+    n_unassigned = sum(len(r.get("unassigned", [])) for r in records if not r.get("e1"))
+
+    if args.json:
+        print(json.dumps({
+            "scanned_files": len({r["file"] for r in records}),
+            "records": len(records),
+            "E1_missing_caliber": e1, "E2_same_value_conflicting_caliber": e2,
+            "E3_same_day_two_values": e3, "E4_same_caliber_two_values": e4,
+            "E5_nonpoint_mismatch": e5,
+            "nonpoint_segments": np_count, "nonpoint_cells": np_cells,
+            "change_amounts": n_chg, "reference_levels": n_ref, "threshold_levels": n_thr,
+            "unassigned_values": n_unassigned,
+        }, ensure_ascii=False, indent=2, default=_json_default))
+        return 1 if e2 else 0
+
+    print(f"扫描：{len({r['file'] for r in records})} 份简报 / {len(records)} 条行情条目")
+    print(f"E1 缺取数时点标注：{len(e1)} 条")
+    print(f"E2 同值异口径（硬错）：{len(e2)} 条")
+    print(f"E3 同日两值（午盘 vs 收盘，正常）：{len(e3)} 条")
+    print(f"E4 同口径两值（跨源分歧，待裁定）：{len(e4)} 条")
+    print(f"E5 非点位段落同日同主体不一致（待裁定）：{len(e5)} 条")
+    print(f"· 非点位行情段落纳入抽检：{np_count} 段 / {np_cells} 个比对格")
+    print(f"· 涨跌额（点）单列不入点位表：{n_chg} 处")
+    print(f"· 历史参考位单列不入点位表：{n_ref} 处")
+    print(f"· 关口位单列不入点位表：{n_thr} 处")
+    if n_unassigned:
+        print(f"· 无指标名可归属（不猜归属）：{n_unassigned} 处")
+
+    if e1 and not args.quiet:
+        by_file = collections.Counter(r["short"] for r in e1)
+        print("\n---- E1 按文件分布（缺取数时点标注的存量欠账）----")
+        for name, cnt in by_file.most_common():
+            print(f"  {cnt:>3}  {name}")
+
+    if not args.quiet:
+        for tag, items in (("E2 同值异口径", e2), ("E3 同日两值", e3),
+                           ("E4 同口径两值", e4),
+                           ("E5 非点位段落同日同主体不一致", e5)):
+            if not items:
+                continue
+            print(f"\n===== {tag} =====")
+            for it in items:
+                if it["type"].startswith("E2"):
+                    print(f"[{it['trade_date']}] {it['index']} = {it['value']}｜口径冲突 {it['calibers']}")
+                    print(f"    出现位置: {', '.join(it['hits'])}")
+                    for t in it["texts"]:
+                        print(f"    · {t}")
+                elif it["type"].startswith("E3"):
+                    print(f"[{it['trade_date']}] {it['index']}｜口径 {it['calibers']} 值不同")
+                    print(f"    {it['values']}")
+                    print(f"    出现位置: {', '.join(it['hits'])}")
+                elif it["type"].startswith("E4"):
+                    print(f"[{it['trade_date']}] {it['index']}｜口径 {it['caliber']} 值分歧 {it['values']}")
+                    print(f"    出现位置: {', '.join(it['hits'])}")
+                else:
+                    print(f"[{it['trade_date']}] {it['subject']}｜口径 {it['caliber'] or '（无）'} "
+                          f"百分比不一致 {it['values']}")
+                    print(f"    出现位置: {', '.join(it['hits'])}")
+
+    return 1 if e2 else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

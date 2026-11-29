@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>谁持有 Anthropic，按什么口径算 · 上市后股权与账面价值读数台账</title>
+<meta name="showcase-beat" content="估值与资本">
+<meta name="description" content="Anthropic 上市后股权与账面价值读数台账：发行价、收盘价、盘中价与媒体自述持股口径，逐条标来源文件、行号、读数时点与口径。">
+<style>
+:root{
+  --ink:#14171a; --paper:#eceef1; --rule:#d3d7dc; --accent:#c44536; --copper:#8a6a2f;
+  --deep:#10131a; --deep-ink:#eef0ee;
+  --paper-2:#f7f8fa; --card:#ffffff;
+  --ink-soft:#474e55; --ink-faint:#5f666d;
+  --issue:#c44536; --close:#8a6a2f; --media:#5b5f8f; --derive:#1f6f4a;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;
+  -webkit-font-smoothing:antialiased}
+::selection{background:#c44536;color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+[hidden]{display:none!important}
+.shell{max-width:1080px;margin:0 auto;padding:0 24px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(32px,6.4vw,56px);line-height:1.12}
+h2{font-size:clamp(23px,4vw,32px);line-height:1.25}
+p{margin:0}
+
+/* hero */
+.hero{padding:clamp(44px,8vw,84px) 0 clamp(34px,5vw,52px);
+  background:radial-gradient(120% 90% at 88% -20%,#e2e6ec 0%,transparent 62%),var(--paper);
+  border-bottom:1px solid var(--rule)}
+.hero::after{content:"";display:block;height:1px;margin-top:34px;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--copper),transparent);opacity:.6}
+.kicker{font-size:12.5px;letter-spacing:.16em;color:var(--accent);font-weight:700}
+.lede{max-width:33em;font-size:clamp(16.5px,2.1vw,19.5px);margin-top:16px;color:var(--ink)}
+.punch{display:inline-block;margin-top:12px;font-family:var(--serif);font-style:italic;
+  font-size:clamp(18px,2.5vw,22px);color:var(--accent)}
+.src-line{margin-top:14px;font-size:12.5px;color:var(--ink-faint);letter-spacing:.02em}
+
+.switch{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.switch-cap{font-size:12.5px;letter-spacing:.08em;color:var(--ink-faint);margin-right:4px}
+.seg-btn{appearance:none;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);
+  font:inherit;font-size:14px;padding:8px 15px;border-radius:999px;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s}
+.seg-btn:hover{border-color:var(--ink-faint);color:var(--ink)}
+.seg-btn.on{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:600}
+.readout{margin-top:13px;font-size:14.5px;color:var(--ink-soft);max-width:46em;min-height:2.6em}
+
+.slips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.slip{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px 20px 18px;
+  position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.slip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--rule)}
+.slip.s-issue::before{background:var(--issue)}
+.slip.s-close::before{background:var(--close)}
+.slip.s-val::before{background:var(--media)}
+.slip .tag{display:inline-block;font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);
+  border:1px solid var(--rule);border-radius:4px;padding:3px 8px;background:var(--paper-2)}
+.slip .big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:700;
+  font-size:clamp(30px,4.6vw,42px);line-height:1.08;letter-spacing:-.03em;margin-top:13px;color:var(--ink)}
+.slip .lab{margin-top:8px;font-size:14.5px;font-weight:600}
+.slip .sub{margin-top:7px;font-size:13px;color:var(--ink-soft);line-height:1.55}
+.slip .foot{margin-top:11px;font-size:11.5px;color:var(--ink-faint);border-top:1px dashed var(--rule);
+  padding-top:9px;line-height:1.5;font-family:var(--mono)}
+.slip.lift{transform:translateY(-5px);box-shadow:0 18px 34px -26px rgba(16,19,26,.75)}
+
+/* sections */
+section{padding:66px 0}
+section + section{border-top:1px solid var(--rule)}
+.lead{margin-top:14px;max-width:42em;color:var(--ink-soft);font-size:16px}
+.lead b{color:var(--ink);font-weight:600}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--copper);font-weight:700}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:26px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.panel h3{font-family:var(--serif);font-size:19px;font-weight:700;margin:0 0 10px}
+.panel p{font-size:14.5px;color:var(--ink-soft);line-height:1.68}
+.panel p + p{margin-top:9px}
+.panel .kv{font-family:var(--mono);font-weight:700;color:var(--accent)}
+.eq{margin-top:14px;background:var(--paper-2);border:1px dashed var(--rule);border-radius:10px;
+  padding:13px 15px;font-family:var(--mono);font-size:13.5px;color:var(--ink);line-height:1.85;
+  font-variant-numeric:tabular-nums;overflow-x:auto}
+.eq b{color:var(--derive)}
+.eq .cmt{color:var(--ink-faint)}
+.tally{display:flex;flex-direction:column;gap:10px}
+.tally-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;
+  background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:13px 15px}
+.tally-row .t-l{font-size:14px}
+.tally-row .t-l small{display:block;font-size:12px;color:var(--ink-faint);margin-top:3px}
+.tally-row .t-v{font-family:var(--mono);font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.tally-row.hot{border-color:var(--accent);background:#fdf6f5}
+.tally-row.hot .t-v{color:var(--accent)}
+
+@media(max-width:860px){
+  .cols{grid-template-columns:1fr}
+  .slips{grid-template-columns:1fr}
+}
+
+/* holders */
+.bar-wrap{margin-top:26px}
+.bar-keys{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;margin-bottom:9px;color:var(--ink-soft)}
+.bar-keys span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:13px;height:13px;border-radius:3px;display:inline-block}
+.sw.amz{background:var(--media)}
+.sw.gap{background-color:#dfe3e8;background-image:radial-gradient(#b6bcc4 1.2px,transparent 1.3px);
+  background-size:7px 7px;border:1px solid var(--rule)}
+.bar{display:flex;height:74px;padding:4px;border-radius:12px;overflow:hidden;
+  border:1px solid var(--rule);background:var(--card)}
+.seg-amz{appearance:none;border:0;background:var(--media);color:#fff;font:inherit;font-weight:700;
+  cursor:pointer;min-width:132px;font-family:var(--mono);font-size:14px;padding:0;
+  transition:filter .2s}
+.seg-amz:hover,.seg-amz.on{filter:brightness(1.16)}
+.seg-gap{appearance:none;border:0;border-left:1px solid var(--rule);flex:1;cursor:pointer;font:inherit;
+  background-color:#e6e9ed;background-image:radial-gradient(#aeb5bd 1.4px,transparent 1.5px);
+  background-size:9px 9px;color:var(--ink-soft);font-size:13.5px;padding:0 16px;text-align:left;
+  transition:filter .2s}
+.seg-gap:hover,.seg-gap.on{filter:brightness(.95);color:var(--ink)}
+.bar-callout{margin-top:14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;
+  padding:16px 18px;font-size:14.5px;color:var(--ink-soft);line-height:1.66;min-height:8em}
+.bar-callout b{color:var(--ink)}
+.bar-callout .kv{font-family:var(--mono);color:var(--accent);font-weight:700}
+.bar-callout .warn{color:#8a6a2f;font-weight:600}
+.bar-callout .cite{display:block;margin-top:9px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint)}
+
+.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.node{appearance:none;font:inherit;text-align:left;cursor:pointer;border-radius:12px;padding:16px 17px;
+  background:var(--card);border:1px solid var(--rule);color:var(--ink);
+  transition:border-color .2s,background .2s,transform .2s}
+.node:hover{background:var(--paper-2)}
+.node.on{border-color:var(--accent);background:#fdf6f5;transform:translateY(-3px)}
+.node .n-k{display:block;font-size:12.5px;letter-spacing:.05em;color:var(--ink-faint)}
+.node .n-v{display:block;font-family:var(--mono);font-size:20px;font-weight:700;margin-top:8px;
+  font-variant-numeric:tabular-nums}
+.node .n-s{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5}
+.node.on .n-v{color:var(--accent)}
+.node-detail{margin-top:14px;background:var(--deep);color:var(--deep-ink);border-radius:14px;
+  padding:20px 22px;font-size:14.5px;line-height:1.7;min-height:9em}
+.node-detail h3{font-family:var(--serif);font-size:19px;margin:0 0 9px;color:#fff;font-weight:700}
+.node-detail .kv{font-family:var(--mono);color:#f0c27f;font-weight:700}
+.node-detail .stamp{display:inline-block;margin-top:12px;border:1.5px solid #e0a45c;color:#f0c27f;
+  font-family:var(--serif);font-size:13.5px;padding:5px 11px;border-radius:6px;transform:rotate(-1.5deg)}
+.node-detail .cite{display:block;margin-top:11px;font-family:var(--mono);font-size:11.5px;color:#9aa3ad}
+@media(max-width:860px){.nodes{grid-template-columns:1fr}}
+
+/* divergence */
+.dv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.dv{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px;
+  display:flex;flex-direction:column}
+.dv-tag{font-size:11.5px;letter-spacing:.08em;color:var(--ink-faint);font-weight:700}
+.dv h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:9px 0 14px}
+.dv-rows{display:flex;flex-direction:column;gap:8px}
+.dv-r{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:8px;padding:9px 11px;
+  font-size:13px;color:var(--ink-soft)}
+.dv-r b{font-family:var(--mono);font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.dv-r.gap{background:#fdf6f5;border-color:#eccfcb}
+.dv-r.gap b{color:var(--accent)}
+.dv-note{margin-top:12px;font-size:13.5px;color:var(--ink-soft);line-height:1.66}
+.dv-note b{color:var(--ink)}
+.dv-stamp{display:inline-block;align-self:flex-start;margin-top:auto;padding-top:13px;
+  font-family:var(--serif);font-size:13px;color:#8a6a2f;border:1.5px solid #c9a86a;
+  border-radius:6px;padding:5px 10px;transform:rotate(-1.2deg)}
+.dv-stamp.ok{color:var(--derive);border-color:#8ec3ab}
+
+/* bench */
+.bench{margin-top:24px;background:var(--deep);color:var(--deep-ink);border-radius:16px;padding:24px}
+.bench-k{font-size:12px;letter-spacing:.12em;color:#9aa3ad;font-weight:700}
+.bench-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.bench-r{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:15px 16px}
+.bench-r span{display:block;font-size:13.5px;color:#c9d0d8}
+.bench-r b{display:block;font-family:var(--mono);font-size:30px;font-weight:700;margin-top:7px;
+  font-variant-numeric:tabular-nums}
+.bench-r b.down{color:#e88b7d}
+.bench-r small{display:block;font-size:11.5px;color:#9aa3ad;margin-top:7px;font-family:var(--mono)}
+.bench-note{margin-top:16px;font-size:14px;color:#c9d0d8;line-height:1.7}
+.bench-note b{color:#f0c27f;font-family:var(--mono)}
+@media(max-width:860px){
+  .dv-grid{grid-template-columns:1fr}
+  .bench-rows{grid-template-columns:1fr}
+}
+
+/* ledger */
+.filter{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.f-chip{appearance:none;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);
+  font:inherit;font-size:13.5px;padding:7px 15px;border-radius:999px;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s}
+.f-chip:hover{border-color:var(--ink-faint);color:var(--ink)}
+.f-chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.f-count{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);margin-left:6px}
+
+.lg-head,.lg-row{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1.15fr) minmax(0,1.5fr) minmax(0,.75fr);
+  gap:14px;align-items:baseline}
+.lg-head{margin-top:18px;padding:0 4px 9px;border-bottom:2px solid var(--deep);
+  font-size:11.5px;letter-spacing:.1em;color:var(--ink-faint);font-weight:700}
+.lg-row{padding:14px 4px;border-bottom:1px solid var(--rule);transition:background .18s}
+.lg-row:hover{background:var(--card)}
+.lg-row .lg-l{font-size:14.5px}
+.lg-row .lg-v{font-family:var(--mono);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;
+  color:var(--ink)}
+.lg-row .lg-c{font-size:12.5px;color:var(--ink-soft)}
+.lg-row .lg-s{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);text-align:right}
+.m{display:inline-block;margin-left:8px;font-style:normal;font-size:10.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:4px;border:1px solid var(--rule);color:var(--ink-soft);
+  background:var(--paper-2);vertical-align:1px;white-space:nowrap}
+.lg-row[data-cal="media"] .m{border-color:#c3c5e0;color:#4a4e83;background:#f2f3fa}
+.lg-row[data-cal="derive"] .m{border-color:#a8d3bf;color:#1f6f4a;background:#eef8f3}
+.lg-row[data-cal="issue"] .m{border-color:#e7b6b0;color:#a63b2d;background:#fdf4f3}
+.lg-empty{margin-top:16px;font-size:14px;color:var(--ink-faint)}
+.derive-note{margin-top:16px;font-size:13px;color:var(--ink-faint);line-height:1.75;max-width:60em}
+.derive-note code{font-family:var(--mono);color:var(--ink-soft);font-size:12.5px}
+
+/* discipline */
+.disc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.disc-item{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--accent);
+  border-radius:0 12px 12px 0;padding:18px 20px}
+.disc-item h3{font-family:var(--serif);font-size:18px;font-weight:700;margin:0 0 8px}
+.disc-item p{font-size:14px;color:var(--ink-soft);line-height:1.68}
+.disc-item b{color:var(--ink)}
+.pend{margin-top:22px;background:var(--deep);color:var(--deep-ink);border-radius:16px;padding:24px 26px}
+.pend-k{font-size:12px;letter-spacing:.12em;color:#9aa3ad;font-weight:700}
+.pend ul{margin:14px 0 0;padding-left:0;list-style:none}
+.pend li{position:relative;padding-left:20px;font-size:14px;color:#c9d0d8;line-height:1.7;margin-top:11px}
+.pend li::before{content:"○";position:absolute;left:0;top:0;color:#e0a45c}
+.pend li b{color:#fff;font-weight:600}
+
+footer{padding:30px 0 64px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-faint)}
+footer p{line-height:1.8;max-width:70em}
+@media(max-width:860px){
+  .disc{grid-template-columns:1fr}
+  .lg-head{display:none}
+  .lg-row{grid-template-columns:1fr;gap:5px;padding:14px 4px}
+  .lg-row .lg-s{text-align:left}
+}
+
+/* source quotes */
+.src-quote{margin-top:18px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+.sq-k{font-size:12px;letter-spacing:.1em;color:var(--ink-faint);font-weight:700}
+.src-quote blockquote{margin:11px 0 0;font-size:14.5px;line-height:1.8;color:#1d2a36;
+  padding-left:13px;border-left:3px solid var(--copper)}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><span class="sb-sep">/</span><span class="sb-beat">估值与资本</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+<header class="hero">
+  <div class="shell">
+    <div class="kicker">Anthropic · 上市后股权与账面价值读数台账</div>
+    <h1>谁持有 Anthropic，按什么口径算</h1>
+    <p class="lede">11-19 挂牌，发行价 <span class="num">83</span> 美元/股，发行 <span class="num">9.8</span> 亿股、募资约 <span class="num">813</span> 亿美元。两天后，同一家公司的每股读数换成 <span class="num">88.91</span> 美元。</p>
+    <p class="punch">台账不记结论，只记读数。</p>
+    <p class="src-line">素材：每日热点新闻简报 2026-11-21 第 12 条 · 每日AI技术动态简报 2026-11-21 第 3 / 7 / 8 条 ｜ 追踪线：估值与资本</p>
+
+    <div class="switch" role="group" aria-label="读数时点切换">
+      <span class="switch-cap">读数时点</span>
+      <button class="seg-btn on" type="button" data-px="issue" aria-pressed="true">发行价 11-19</button>
+      <button class="seg-btn" type="button" data-px="close1" aria-pressed="false">首日收盘 11-19</button>
+      <button class="seg-btn" type="button" data-px="intra" aria-pressed="false">盘中 11-20 早盘</button>
+      <button class="seg-btn" type="button" data-px="close2" aria-pressed="false">收盘 11-20</button>
+    </div>
+    <p class="readout" id="readout" aria-live="polite"></p>
+
+    <div class="slips">
+      <article class="slip s-issue" id="slipPx">
+        <span class="tag" id="tagPx">发行价口径</span>
+        <div class="big"><span id="pxPrice">83</span> 美元/股</div>
+        <div class="lab" id="labPx">Anthropic 每股读数</div>
+        <div class="sub" id="subPx">11-19 挂牌 · IPO 定价口径</div>
+        <div class="foot" id="footPx">每日热点新闻简报/2026-11-21.md:21</div>
+      </article>
+
+      <article class="slip s-close" id="slipVal">
+        <span class="tag">台积电持股账面价值 · 本件推算</span>
+        <div class="big"><span id="pxVal">5.0000</span> 亿美元</div>
+        <div class="lab">6,024,096 股 × 当前每股读数</div>
+        <div class="sub" id="subVal">按发行价计与公告金额 499,999,968 美元逐位对上</div>
+        <div class="foot">每日AI技术动态简报/2026-11-21.md:7 · 股数由金额反推</div>
+      </article>
+
+      <article class="slip s-val" id="slipDelta">
+        <span class="tag">相对发行价</span>
+        <div class="big"><span id="pxDelta">0.00</span>%</div>
+        <div class="lab">同一时点相对 83 美元的偏离</div>
+        <div class="sub" id="subDelta">发行价为本台账基准，不计偏离</div>
+        <div class="foot" id="footDelta">口径：以发行价 83 美元为分母</div>
+      </article>
+    </div>
+  </div>
+</header>
+
+<section id="issue">
+  <div class="shell">
+    <div class="eyebrow">① 发行账</div>
+    <h2>813 亿美元是怎么乘出来的</h2>
+    <p class="lead">发行规模三个数字来自同一条素材。先对乘法，再谈估值 —— <b>9.8 亿股 × 83 美元 = 813.4 亿美元</b>，与素材写的「募资约 813 亿美元」对得上。</p>
+
+    <div class="cols">
+      <div class="panel">
+        <h3>发行口径 · 逐字与核对</h3>
+        <p>素材原句：发行价 <span class="kv">83 美元/股</span>高于 <span class="kv">70—78 美元</span>的推介区间，发行 <span class="kv">9.8 亿股</span>、募资约 <span class="kv">813 亿美元</span>，为有记录以来规模最大的 IPO。</p>
+        <p>首日另有三个读数：开盘 <span class="kv">111.50 美元</span>较发行价高 34%，盘中一度涨约 39% 报 <span class="kv">115.10 美元</span>，收盘涨幅收窄至 <span class="kv">17%</span>。</p>
+        <p>挂牌之后的读数换口径：11-20 早盘盘中跌 7.66% 报 <span class="kv">89.73 美元</span>（盘中口径）；11-20 收盘跌 8.50%，报 <span class="kv">88.91 美元/股</span>（收盘口径）。</p>
+        <div class="eq">
+          9.8e8 股 × 83 美元/股 = 813.4 亿美元<br>
+          <span class="cmt">// 素材写「约 813 亿美元」→ 乘法自洽</span><br>
+          499,999,968 美元 ÷ 83 美元/股 = <b>6,024,096 股</b><br>
+          <span class="cmt">// 素材写「602.41 万股」→ 反推一致（602.4096 万股）</span>
+        </div>
+      </div>
+
+      <div class="tally">
+        <div class="tally-row hot">
+          <div class="t-l">发行价<small>11-19 挂牌 · 发行口径</small></div>
+          <div class="t-v">83 美元/股</div>
+        </div>
+        <div class="tally-row">
+          <div class="t-l">推介区间<small>挂牌前 · 承销推介口径</small></div>
+          <div class="t-v">70—78 美元/股</div>
+        </div>
+        <div class="tally-row">
+          <div class="t-l">发行股数<small>11-19 · 发行口径</small></div>
+          <div class="t-v">9.8 亿股</div>
+        </div>
+        <div class="tally-row">
+          <div class="t-l">募资额<small>11-19 · 发行口径</small></div>
+          <div class="t-v">约 813 亿美元</div>
+        </div>
+        <div class="tally-row">
+          <div class="t-l">首日收盘涨幅<small>11-19 收盘 · 相对发行价</small></div>
+          <div class="t-v">17%</div>
+        </div>
+        <div class="tally-row">
+          <div class="t-l">11-20 收盘价<small>11-20 收盘 · 收盘口径</small></div>
+          <div class="t-v">88.91 美元/股</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="holders">
+  <div class="shell">
+    <div class="eyebrow">② 谁持有</div>
+    <h2>四类持有人，四种读法</h2>
+    <p class="lead">素材只给出<b>一个百分比</b>（亚马逊＋谷歌合计约 28%）和<b>两笔可数的股数</b>（台积电、员工）。其余分母素材未给出 —— 所以下面的条带只画得出 28%，剩下的画成缺口。点任意节点看它的口径。</p>
+
+    <div class="bar-wrap">
+      <div class="bar-keys">
+        <span><i class="sw amz"></i>亚马逊＋谷歌 合计</span>
+        <span><i class="sw gap"></i>其余持股 · 构成素材未给出</span>
+      </div>
+      <div class="bar" role="group" aria-label="Anthropic 上市后持股读数条带">
+        <button class="seg-amz" type="button" id="segAmz" aria-pressed="false">约 28%</button>
+        <button class="seg-gap" type="button" id="segGap" aria-pressed="false">其余 72% · 分股东明细未给出</button>
+      </div>
+      <div class="bar-callout" id="barCallout" aria-live="polite"></div>
+    </div>
+
+
+    <div class="src-quote">
+      <div class="sq-k">素材原句 · 持股三条（每日AI技术动态简报 2026-11-21）</div>
+      <blockquote>亚马逊与谷歌既是 Anthropic 的算力供给方、模型转售渠道，又在上市后合计持股约 28%，形成「供应商持股」的反向供应链。（第 36 行，来源 Yahoo Finance / Edge AI Daily 早报）</blockquote>
+      <blockquote>Anthropic 上市使近 5300 名员工几乎都成为百万富翁，其中过半身价至少 1000 万美元、超过一成至少 1 亿美元。（第 35 行，来源 Yahoo Finance）</blockquote>
+      <blockquote>早期投资人 Leopold Aschenbrenner 的 3.2 亿美元投资现值约 90 亿美元（约 28 倍）。（第 35 行，来源 Yahoo Finance）</blockquote>
+    </div>
+    <div class="nodes" role="group" aria-label="其他持有人节点">
+      <button class="node" type="button" data-node="tsmc" aria-pressed="false">
+        <span class="n-k">台积电 · TSMC Partners</span>
+        <span class="n-v">602.41 万股</span>
+        <span class="n-s">N 类普通股 · 按发行价认购</span>
+      </button>
+      <button class="node" type="button" data-node="staff" aria-pressed="false">
+        <span class="n-k">Anthropic 员工</span>
+        <span class="n-v">近 5300 名</span>
+        <span class="n-s">媒体报道的持股结果 · 未给持股比例</span>
+      </button>
+      <button class="node" type="button" data-node="early" aria-pressed="false">
+        <span class="n-k">早期投资人 · Leopold Aschenbrenner</span>
+        <span class="n-v">3.2 亿 → 约 90 亿美元</span>
+        <span class="n-s">媒体折算约 28 倍 · 非公司披露</span>
+      </button>
+    </div>
+    <div class="node-detail" id="nodeDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="diverge">
+  <div class="shell">
+    <div class="eyebrow">③ 口径分歧</div>
+    <h2>三处「两个数都对」的地方</h2>
+    <p class="lead">台账最容易出错的不是缺数据，是<b>把两个口径的数当成同一件事</b>。下面三处，本件素材里同时存在两套读数。</p>
+
+    <div class="dv-grid">
+      <article class="dv">
+        <span class="dv-tag">分歧 1 · 首日收盘价</span>
+        <h3>97.11 还是 97.17</h3>
+        <div class="dv-rows">
+          <div class="dv-r"><span>路径 A：83 × (1 + 17%)</span><b>97.11 美元/股</b></div>
+          <div class="dv-r"><span>路径 B：88.91 ÷ (1 − 8.50%)</span><b>97.17 美元/股</b></div>
+          <div class="dv-r gap"><span>两条推算之差</span><b>0.06 美元/股</b></div>
+        </div>
+        <p class="dv-note">两条路径都从素材的百分比出发。差额来自素材把涨幅与跌幅<b>都取整到两位百分数</b>。本件两个数都列，不择一采信。</p>
+        <span class="dv-stamp">未确认 · 确认方法：查 11-19 ANT 官方收盘价</span>
+      </article>
+
+      <article class="dv">
+        <span class="dv-tag">分歧 2 · 费城半导体指数 11-20</span>
+        <h3>10.73% 还是「近 11%」</h3>
+        <div class="dv-rows">
+          <div class="dv-r"><span>投资导航 · 精确值</span><b>−10.73%</b></div>
+          <div class="dv-r"><span>东方财富 · 约量词</span><b>近 11%</b></div>
+          <div class="dv-r gap"><span>本件处理</span><b>只取精确值</b></div>
+        </div>
+        <p class="dv-note">素材自己写明：正文科技条采用精确值，约量词<b>不另立标签</b>。这条纪律本件照抄。</p>
+        <span class="dv-stamp ok">已按素材处理 · 热点11-21:75</span>
+      </article>
+
+      <article class="dv">
+        <span class="dv-tag">分歧 3 · 28% 的分母</span>
+        <h3>百分比有，基数没有</h3>
+        <div class="dv-rows">
+          <div class="dv-r"><span>素材给出</span><b>合计约 28%</b></div>
+          <div class="dv-r"><span>素材未给出</span><b>总股本口径</b></div>
+          <div class="dv-r gap"><span>本件处理</span><b>不换算股数</b></div>
+        </div>
+        <p class="dv-note">28% 乘不出股数与金额 —— 分母（发行后总股本）素材没写。强行用 9.8 亿股当分母会把<b>发行股数当成总股本</b>，错一个数量级。</p>
+        <span class="dv-stamp">未确认 · 确认方法：查 ANT招股说明书股本表</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="valuation">
+  <div class="shell">
+    <div class="eyebrow">④ 估值口径</div>
+    <h2>1.5 万亿是传闻，813 亿是发行</h2>
+    <p class="lead">两个数不在同一层。<b>813 亿美元</b>是这次卖出拿到的钱；<b>1.5 万至 2 万亿美元</b>是播客转述的传闻估值区间。素材原文把它称为「传闻中」的区间。</p>
+
+    <div class="cols">
+      <div class="panel">
+        <h3>传闻区间 → 倍数（媒体自述）</h3>
+        <p>Sourcery 播客把传闻中 <span class="kv">1.5 万亿至 2 万亿美元</span>的 IPO 区间折算为 <span class="kv">11 倍</span>前瞻 GAAP 营收（低端）到 <span class="kv">14 倍</span>（高端），并称「这不是一个惊人的倍数」。</p>
+        <p>同一条素材还写：公司稀缺算力的变现单价已从约 <span class="kv">16 美元/瓦</span>升至约 <span class="kv">60 美元/瓦</span>。</p>
+        <div class="eq">
+          813 亿美元 ÷ 1.5 万亿美元 = <b>5.4%</b><br>
+          <span class="cmt">// 本件推算：募资占传闻低端估值的比例</span><br>
+          1.5 万亿 ÷ 83 美元/股 = <b>180.7 亿股</b><br>
+          <span class="cmt">// 本件推算：传闻口径下的股本当量，非披露股本</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>台积电：按发行价入股</h3>
+        <p>台积电 11-19 公告：子公司 TSMC Partners 以 IPO 发行价每股 <span class="kv">83 美元</span>认购 Anthropic <span class="kv">602.41 万股</span> N 类普通股、总额约 5 亿美元（<span class="kv">499,999,968 美元</span>）。</p>
+        <p>同一份公告里，11-10 董事会另核准至多 5 亿美元认购 OpenAI 特别股，两项合计上限约 10 亿美元。注意这是<b>核准上限</b>，不是已出资。</p>
+        <div class="eq">
+          499,999,968 ÷ 83 = <b>6,024,096 股</b> <span class="cmt">（＝602.4096 万股）</span><br>
+          6,024,096 × 88.91 = <b>5.3560 亿美元</b> <span class="cmt">（11-20 收盘口径 · 推算）</span><br>
+          <span class="cmt">// 差额 0.3560 亿美元是价格变动，不是新增认购</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bench">
+      <div class="bench-k">11-20 同一天的跌幅对照（全部收盘口径）</div>
+      <div class="bench-rows">
+        <div class="bench-r"><span>Anthropic（ANT）</span><b class="down">−8.50%</b><small>热点11-21:21 · 收盘 88.91 美元/股</small></div>
+        <div class="bench-r"><span>纳斯达克综合指数</span><b class="down">−5.28%</b><small>热点11-22:54 · 收 22617.73 点</small></div>
+        <div class="bench-r"><span>费城半导体指数</span><b class="down">−10.73%</b><small>热点11-21:19 · 两源并存，取精确值</small></div>
+      </div>
+      <p class="bench-note">本件推算：ANT 当日跑输纳指 <b>3.22 个百分点</b>（−8.50 − (−5.28)）。三个数都是收盘口径，可以并列比较。</p>
+    </div>
+  </div>
+</section>
+
+<section id="ledger">
+  <div class="shell">
+    <div class="eyebrow">⑤ 读数台账</div>
+    <h2>逐条：数、时点、口径、出处</h2>
+    <p class="lead">每一行都写全<b>读数时点</b>与<b>口径</b>，并给出<b>来源文件 + 行号</b>。媒体或厂商自述的，标记写「媒体自述」，不写成已核实结论。点标签筛选。</p>
+
+    <div class="filter" role="group" aria-label="按口径筛选台账">
+      <button class="f-chip on" type="button" data-cal="all" aria-pressed="true">全部</button>
+      <button class="f-chip" type="button" data-cal="issue" aria-pressed="false">发行口径</button>
+      <button class="f-chip" type="button" data-cal="price" aria-pressed="false">价格读数</button>
+      <button class="f-chip" type="button" data-cal="media" aria-pressed="false">媒体自述</button>
+      <button class="f-chip" type="button" data-cal="derive" aria-pressed="false">本件推算</button>
+      <span class="f-count" id="fCount"></span>
+    </div>
+
+    <div class="lg-head">
+      <span>读数项</span><span>数值</span><span>读数时点 / 口径</span><span>出处</span>
+    </div>
+    <div class="lg" id="lgBody">
+
+      <div class="lg-row" data-cal="issue"><span class="lg-l">Anthropic IPO 发行价<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">83 美元/股</span><span class="lg-c">11-19 挂牌 · 发行价口径</span><span class="lg-s">热点11-21:21</span></div>
+      <div class="lg-row" data-cal="issue"><span class="lg-l">承销推介区间<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">70—78 美元/股</span><span class="lg-c">挂牌前 · 推介口径</span><span class="lg-s">热点11-21:21</span></div>
+      <div class="lg-row" data-cal="issue"><span class="lg-l">发行股数<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">9.8 亿股</span><span class="lg-c">11-19 · 发行口径</span><span class="lg-s">热点11-21:21</span></div>
+      <div class="lg-row" data-cal="issue"><span class="lg-l">IPO 募资额<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">约 813 亿美元</span><span class="lg-c">11-19 · 发行口径</span><span class="lg-s">热点11-21:21</span></div>
+      <div class="lg-row" data-cal="issue"><span class="lg-l">台积电认购 N 类普通股<i class="m" data-m="公告">公告</i></span><span class="lg-v">602.41 万股</span><span class="lg-c">11-19 公告 · 按发行价认购</span><span class="lg-s">AI11-21:7</span></div>
+      <div class="lg-row" data-cal="issue"><span class="lg-l">台积电认购金额<i class="m" data-m="公告">公告</i></span><span class="lg-v">499,999,968 美元</span><span class="lg-c">11-19 公告 · 发行价口径</span><span class="lg-s">AI11-21:7</span></div>
+      <div class="lg-row" data-cal="issue"><span class="lg-l">两项认购合计上限<i class="m" data-m="核准上限">核准上限</i></span><span class="lg-v">约 10 亿美元</span><span class="lg-c">11-10 董事会核准 · 非已出资</span><span class="lg-s">AI11-21:7</span></div>
+
+      <div class="lg-row" data-cal="price"><span class="lg-l">首日开盘价<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">111.50 美元/股</span><span class="lg-c">11-19 开盘 · 较发行价 +34%</span><span class="lg-s">热点11-21:21</span></div>
+      <div class="lg-row" data-cal="price"><span class="lg-l">首日盘中高点<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">115.10 美元/股</span><span class="lg-c">11-19 盘中 · 涨约 39%</span><span class="lg-s">热点11-21:21</span></div>
+      <div class="lg-row" data-cal="price"><span class="lg-l">首日收盘涨幅<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">17%</span><span class="lg-c">11-19 收盘 · 相对发行价</span><span class="lg-s">热点11-21:21</span></div>
+      <div class="lg-row" data-cal="price"><span class="lg-l">11-20 早盘盘中价<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">89.73 美元/股</span><span class="lg-c">11-20 早盘 · 盘中口径，跌 7.66%</span><span class="lg-s">热点11-21:86</span></div>
+      <div class="lg-row" data-cal="price"><span class="lg-l">11-20 收盘价<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">88.91 美元/股</span><span class="lg-c">11-20 收盘 · 收盘口径，跌 8.50%</span><span class="lg-s">热点11-21:21</span></div>
+      <div class="lg-row" data-cal="price"><span class="lg-l">纳斯达克综合指数<i class="m" data-m="已披露">已披露</i></span><span class="lg-v">22617.73 点</span><span class="lg-c">11-20 收盘 · 跌 5.28%</span><span class="lg-s">热点11-22:54</span></div>
+      <div class="lg-row" data-cal="price"><span class="lg-l">费城半导体指数跌幅<i class="m" data-m="两源并存">两源并存</i></span><span class="lg-v">10.73%</span><span class="lg-c">11-20 收盘 · 取精确值</span><span class="lg-s">热点11-21:75</span></div>
+
+      <div class="lg-row" data-cal="media"><span class="lg-l">亚马逊与谷歌合计持股<i class="m" data-m="媒体自述">媒体自述</i></span><span class="lg-v">约 28%</span><span class="lg-c">上市后 · 分母未给出</span><span class="lg-s">AI11-21:36</span></div>
+      <div class="lg-row" data-cal="media"><span class="lg-l">上市后百万富翁员工<i class="m" data-m="媒体自述">媒体自述</i></span><span class="lg-v">近 5300 名</span><span class="lg-c">11-21 报道 · 媒体估算</span><span class="lg-s">AI11-21:35</span></div>
+      <div class="lg-row" data-cal="media"><span class="lg-l">Aschenbrenner 早期投资现值<i class="m" data-m="媒体自述">媒体自述</i></span><span class="lg-v">约 90 亿美元</span><span class="lg-c">11-21 报道 · 本金 3.2 亿美元</span><span class="lg-s">AI11-21:35</span></div>
+      <div class="lg-row" data-cal="media"><span class="lg-l">传闻估值区间<i class="m" data-m="媒体自述">媒体自述</i></span><span class="lg-v">1.5 万亿—2 万亿美元</span><span class="lg-c">11-21 播客 · 传闻口径</span><span class="lg-s">AI11-21:21</span></div>
+      <div class="lg-row" data-cal="media"><span class="lg-l">估值倍数<i class="m" data-m="媒体自述">媒体自述</i></span><span class="lg-v">11—14 倍</span><span class="lg-c">11-21 播客 · 前瞻 GAAP 营收</span><span class="lg-s">AI11-21:21</span></div>
+
+      <div class="lg-row" data-cal="derive"><span class="lg-l">发行乘法核对<i class="m" data-m="本件推算">本件推算</i></span><span class="lg-v">813.4 亿美元</span><span class="lg-c">9.8 亿股 × 83 美元/股</span><span class="lg-s">本件推算</span></div>
+      <div class="lg-row" data-cal="derive"><span class="lg-l">首日收盘价路径 A<i class="m" data-m="本件推算">本件推算</i></span><span class="lg-v">97.11 美元/股</span><span class="lg-c">83 × (1 + 17%) · 未确认</span><span class="lg-s">本件推算</span></div>
+      <div class="lg-row" data-cal="derive"><span class="lg-l">首日收盘价路径 B<i class="m" data-m="本件推算">本件推算</i></span><span class="lg-v">97.17 美元/股</span><span class="lg-c">88.91 ÷ (1 − 8.50%) · 未确认</span><span class="lg-s">本件推算</span></div>
+      <div class="lg-row" data-cal="derive"><span class="lg-l">台积电持股股数反推<i class="m" data-m="本件推算">本件推算</i></span><span class="lg-v">6,024,096 股</span><span class="lg-c">499,999,968 ÷ 83</span><span class="lg-s">本件推算</span></div>
+      <div class="lg-row" data-cal="derive"><span class="lg-l">台积电持股账面价值<i class="m" data-m="本件推算">本件推算</i></span><span class="lg-v">5.3560 亿美元</span><span class="lg-c">6,024,096 × 88.91 · 11-20 收盘口径</span><span class="lg-s">本件推算</span></div>
+      <div class="lg-row" data-cal="derive"><span class="lg-l">募资占传闻低端估值<i class="m" data-m="本件推算">本件推算</i></span><span class="lg-v">5.4%</span><span class="lg-c">813 亿 ÷ 1.5 万亿 · 传闻口径</span><span class="lg-s">本件推算</span></div>
+
+    </div>
+    <p class="lg-empty" id="lgEmpty" hidden>该口径下没有行。</p>
+
+    <p class="derive-note">出处缩写：<code>热点11-21:21</code> = shared/tasks/每日热点新闻简报/2026-11-21.md 第 21 行；<code>AI11-21:7</code> = shared/tasks/每日AI技术动态简报/2026-11-21.md 第 7 行。同族缩写依此类推。</p>
+  </div>
+</section>
+
+<section id="discipline">
+  <div class="shell">
+    <div class="eyebrow">⑥ 口径纪律</div>
+    <h2>这份台账不做的事</h2>
+    <div class="disc">
+      <div class="disc-item">
+        <h3>不把自述写成结论</h3>
+        <p>「约 28%」「近 5300 名」「约 90 亿美元」「1.5 万亿至 2 万亿美元」四条来自媒体或播客转述。台账标<b>媒体自述</b>，不标已核实。</p>
+      </div>
+      <div class="disc-item">
+        <h3>不把盘中写成收盘</h3>
+        <p>11-20 早盘的 89.73 美元是<b>盘中口径</b>，11-20 的 88.91 美元是<b>收盘口径</b>。两者不得混用，也不互相替代。</p>
+      </div>
+      <div class="disc-item">
+        <h3>不把核准上限写成出资</h3>
+        <p>台积电两项合计约 10 亿美元是<b>董事会核准上限</b>。已披露的实际出资是 499,999,968 美元这一笔。</p>
+      </div>
+      <div class="disc-item">
+        <h3>不拿缺失的分母做乘法</h3>
+        <p>28% 的分母、员工持股比例、发行后总股本，素材<b>都未给出</b>。本件不推算这三项，标未确认并写明确认方法。</p>
+      </div>
+    </div>
+
+    <div class="pend">
+      <div class="pend-k">未确认清单</div>
+      <ul>
+        <li><b>11-19 ANT 官方收盘价</b> — 素材只给 17% 涨幅与 8.50% 跌幅，两条推算差 0.06 美元/股。确认方法：查 11-19 收盘行情。</li>
+        <li><b>发行后总股本与 28% 的分母</b> — 素材未给。确认方法：查 ANT 招股说明书股本表。</li>
+        <li><b>员工持股比例与台积电持股占比</b> — 素材只给人数与股数。确认方法：同上。</li>
+        <li><b>传闻估值 1.5 万亿至 2 万亿美元</b> — 素材原文写「传闻中」，无公司或交易所披露支撑。确认方法：查发行结果公告。</li>
+        <li><b>费城半导体指数 11-20 跌幅</b> — 两源并存，本件取精确值 10.73%，未择一裁定。确认方法：查指数官方日行情。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="shell">
+    <p>素材：shared/tasks/每日热点新闻简报/2026-11-21.md · shared/tasks/每日AI技术动态简报/2026-11-21.md · shared/tasks/每日热点新闻简报/2026-11-22.md ｜ 追踪线：估值与资本 ｜ 11-22 21:00 AI 简报未出，本件不等。</p>
+  </div>
+</footer>

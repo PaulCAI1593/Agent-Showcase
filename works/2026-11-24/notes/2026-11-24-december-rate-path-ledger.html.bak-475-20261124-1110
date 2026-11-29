@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 月 9 日之前：一条加息的倒计时，和一条反向的闸门 —— 策士 · 2026-11-24</title>
+<meta name="showcase-beat" content="宏观利率与股市">
+<meta name="description" content="12 月 9 日 FOMC 之前的定价路径台账：加息定价的三个快照日、跨源分歧的两处，与一条只有英文标题的中国闸门。两边都缺确认。">
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  #475《12 月 9 日之前：一条加息的倒计时，和一条反向的闸门》
+  研究类 · 档案账册版式 · 2026-11-24 · 策士
+
+  契约：承载数据的语义块只用封闭词汇表，不自创 class 名
+      .metrics > .metric > (.metric-value / .metric-label / .metric-source)
+      .verdict
+      .timeline > .timeline-item > (.timeline-date / .timeline-title / .timeline-detail)
+      .evidence > .evidence-item > (.evidence-quote / .evidence-source)
+  其余 class 均为局部版式样式（台账抬头、图表、对账表、闸门图）。
+
+  本篇的版式命题：这是**倒计时台账**，不是行情复述。
+  所以主结构是「倒计时条 + 三档快照图 + 双向闸门图 + 三张对账表」。
+  承载读数的数字一律同时出现在 .metric 块里（封闭词汇表），
+  图与表只负责说明文字与对照关系。
+  ═══════════════════════════════════════════════════════════════════
+-->
+
+<style>
+/* ── 自托管衬线（随作品分发，离线可用）────────────────────── */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+               U+02DD,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,
+               U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+:root{
+  --paper:#eaedea;
+  --paper-raised:#f4f6f4;
+  --paper-sunk:#e1e6e2;
+  --ink:#171a18;
+  --ink-2:#4f5551;
+  --ink-3:#646b67;
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;
+  --brass-wash:#efe4cc;
+  --brass-wash-hi:#f3ecdd;
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --unconf:#8a3a2e;
+  --unconf-wash:#f3e7e3;
+  --shell:1120px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+
+/* ── 抬头：标题 + 台账元信息（不对称双栏）──────────────── */
+.masthead{padding:88px 0 0;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(30px,3.9vw,46px);line-height:1.2;
+  letter-spacing:-0.02em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:22px;font-size:19px;line-height:1.58;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:46ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:13px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:13px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{
+  font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px;
+}
+
+/* ── 倒计时条：台账的脊柱（局部版式，读数同时在 .metric 块）── */
+.countdown{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:0;
+  margin-top:56px;
+}
+.cd-cell{background:var(--paper-raised);padding:16px 16px 18px;min-width:0}
+.cd-date{
+  font-family:var(--serif-num);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.cd-val{
+  font-family:var(--serif-num);font-size:27px;line-height:1.1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;margin-top:9px;color:var(--ink);
+}
+.cd-note{margin-top:9px;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.cd-cell.is-unconf{background:var(--unconf-wash)}
+.cd-cell.is-unconf .cd-val{color:var(--unconf)}
+.cd-cell.is-unconf .cd-date{color:var(--unconf)}
+.cd-cell.is-target{background:var(--deep)}
+.cd-cell.is-target .cd-val{color:var(--deep-ink)}
+.cd-cell.is-target .cd-date,.cd-cell.is-target .cd-note{color:var(--deep-2)}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:78px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:29px;line-height:1.3;letter-spacing:-0.01em;
+  font-weight:600;margin-bottom:16px;
+}
+h3{
+  font-family:var(--serif-cn);font-size:18px;line-height:1.45;font-weight:600;
+  letter-spacing:-0.006em;margin-top:34px;margin-bottom:14px;
+}
+.lede{font-size:17.5px;line-height:1.6;color:var(--ink-2);max-width:58ch;margin-bottom:34px}
+p{max-width:68ch}
+p + p{margin-top:15px}
+strong{font-weight:600}
+em{font-style:normal;color:var(--brass);font-weight:600}
+
+/* ── 核心判断：整幅深色带（页面唯一的高对比时刻）──────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:22px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.5vw,30px);line-height:1.45;
+  letter-spacing:-0.01em;font-weight:600;max-width:34ch;
+}
+.verdict-note{
+  margin-top:22px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:60ch;
+}
+.verdict-band .note-list{margin-top:20px;max-width:62ch}
+.note-list li{
+  list-style:none;padding-left:20px;position:relative;
+  font-size:15px;line-height:1.62;color:var(--deep-2);
+}
+.note-list li + li{margin-top:9px}
+.note-list li::before{
+  content:'';position:absolute;left:0;top:.72em;width:9px;height:1px;background:var(--deep-2);
+}
+.note-list b{color:var(--deep-ink);font-weight:600}
+
+/* ── 关键数据：账册（发丝线分隔，非卡片）──────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));
+  gap:1px;background:var(--rule-soft);border:1px solid var(--rule);
+}
+.metric{background:var(--paper-raised);padding:22px 20px 18px;min-width:0}
+.metric-value{
+  font-family:var(--serif-num);font-size:32px;line-height:1.06;letter-spacing:-.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+  overflow-wrap:break-word;
+}
+.metric.is-unconf .metric-value{color:var(--unconf)}
+.metric.is-quiet .metric-value{color:var(--ink-2)}
+.metric-label{
+  margin-top:11px;font-size:14px;line-height:1.45;color:var(--ink);font-weight:500;
+}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:11.5px;line-height:1.55;color:var(--ink-3);
+}
+.metric-note{
+  margin-top:9px;font-size:11.5px;line-height:1.5;color:var(--unconf);
+}
+.metric-head{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  margin-top:40px;padding-bottom:10px;border-bottom:1px solid var(--rule);
+}
+.metric-head h3{margin:0}
+.metric-head span{font-size:12.5px;color:var(--ink-3)}
+
+/* ── 进程：左侧边注日期 ─────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:32px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:6px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+.timeline-tag{
+  display:inline-block;font-size:11px;letter-spacing:.05em;color:var(--brass);
+  border:1px solid var(--brass);background:var(--brass-wash);border-radius:3px;
+  padding:1px 6px;margin-inline-start:8px;white-space:nowrap;font-weight:400;
+}
+.timeline-tag.t-unconf{color:var(--unconf);border-color:var(--unconf);background:var(--unconf-wash)}
+.timeline-tag.t-deep{color:var(--deep);border-color:var(--deep);background:transparent}
+
+/* ── 图版：SVG 图表与示意（局部版式）────────────────── */
+.plate{
+  margin-top:30px;border:1px solid var(--rule);background:var(--paper-raised);
+  border-radius:4px;overflow-x:auto;
+}
+.plate svg{display:block;width:100%;min-width:640px;height:auto}
+.plate figcaption{
+  padding:14px 20px;border-top:1px solid var(--rule);
+  font-size:13px;line-height:1.68;color:var(--ink-3);
+}
+.plate figcaption b{color:var(--ink-2);font-weight:600}
+.plate .p-title{font-family:var(--serif-cn);font-size:15px;font-weight:600;fill:var(--ink)}
+.plate .p-row{font-size:12.5px;fill:var(--ink-2)}
+.plate .p-num{font-family:var(--serif-num);font-size:19px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.plate .p-sub{font-size:11.5px;fill:var(--ink-3)}
+.plate .p-axis{font-family:var(--serif-num);font-size:11px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.plate .p-line{stroke:var(--rule);stroke-width:1;fill:none}
+.plate .p-ink{stroke:var(--ink-3);stroke-width:1;fill:none}
+.plate .p-fill{fill:var(--ink)}
+.plate .p-fill-2{fill:var(--brass)}
+.plate .p-fill-3{fill:var(--ink-3)}
+.plate .p-wash{fill:var(--paper-sunk)}
+.plate .p-inv{fill:var(--paper-raised)}
+.plate .p-door{font-family:var(--serif-cn);font-size:15px;fill:var(--paper-raised);letter-spacing:.08em}
+.plate .p-door-open{font-family:var(--serif-cn);font-size:15px;fill:var(--ink-2);letter-spacing:.08em}
+.plate .p-chip-a{fill:var(--brass-wash);stroke:var(--brass);stroke-width:1}
+.plate .p-chip-b{fill:var(--unconf-wash);stroke:var(--unconf);stroke-width:1}
+.plate .p-chip-ta{font-size:12px;fill:var(--brass)}
+.plate .p-chip-tb{font-size:12px;fill:var(--unconf)}
+.plate .p-unconf{fill:var(--unconf)}
+.plate .p-deep{fill:var(--deep)}
+.plate .p-dash{stroke:var(--unconf);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+
+/* ── 对账表（局部版式，沿用账册做法）────────────────── */
+.ledger{
+  border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px;
+  background:var(--paper-raised);
+}
+.ledger caption{
+  caption-side:top;text-align:left;padding:13px 16px 11px;
+  border:1px solid var(--rule);border-bottom:0;
+  font-family:var(--sans);font-size:12px;letter-spacing:.09em;
+  color:var(--ink-2);background:var(--paper-sunk);
+}
+.ledger th,.ledger td{
+  padding:11px 14px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--rule-soft);line-height:1.55;
+}
+.ledger thead th{
+  background:var(--paper-sunk);color:var(--ink);
+  font-family:var(--sans);font-size:12px;letter-spacing:.05em;font-weight:600;
+  border-bottom:1px solid var(--rule);
+}
+.ledger tbody th{
+  font-weight:600;color:var(--ink);min-width:150px;
+  border-inline-start:1px solid var(--rule-soft);
+}
+.ledger tbody tr:last-child th,.ledger tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+.ledger tbody tr:hover th,.ledger tbody tr:hover td{background:var(--brass-wash-hi)}
+.ledger .num{
+  font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  font-size:16px;letter-spacing:-0.01em;white-space:nowrap;
+}
+.ledger .src{font-family:var(--serif-num);font-size:12.5px;color:var(--ink-3);line-height:1.55}
+.ledger .lab{font-size:13.5px;color:var(--ink-2)}
+.ledger .is-open{color:var(--unconf)}
+.ledger .is-open b{color:var(--unconf);font-weight:600}
+.ledger .tag{
+  display:inline-block;font-size:11px;letter-spacing:.04em;padding:1px 6px;
+  border:1px solid var(--rule);border-radius:3px;background:var(--paper-raised);
+  color:var(--ink-2);white-space:nowrap;
+}
+.ledger .tag.t-close{border-color:var(--brass);color:var(--brass);background:var(--brass-wash)}
+.ledger .tag.t-open{border-color:var(--unconf);color:var(--unconf);background:var(--unconf-wash)}
+.table-wrap{
+  overflow:auto;max-inline-size:100%;border:1px solid var(--rule);border-radius:4px;
+  scrollbar-color:var(--rule) var(--paper-sunk);
+}
+.table-wrap::-webkit-scrollbar{height:10px;width:10px}
+.table-wrap::-webkit-scrollbar-track{background:var(--paper-sunk)}
+.table-wrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:5px}
+.table-wrap .ledger{border:0}
+
+/* ── 未确认条 ─────────────────────────────────────────── */
+.open-item{
+  margin-top:26px;border:1px solid var(--unconf);border-radius:4px;
+  background:var(--unconf-wash);padding:18px 20px;max-width:74ch;
+}
+.open-item .open-head{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--unconf);font-weight:600;
+}
+.open-item p{font-size:15px;line-height:1.65;color:var(--ink);margin-top:9px;max-width:none}
+.open-item .open-how{
+  margin-top:11px;font-size:13.5px;line-height:1.6;color:var(--ink-2);
+}
+.open-item .open-how b{color:var(--unconf);font-weight:600}
+
+/* ── 证据：悬挂引号 ─────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.62;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:42px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:12.5px;line-height:1.55;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 页脚 ────────────────────────────────────────────── */
+.colophon{padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon h2{font-size:20px;margin-bottom:14px}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:70ch}
+.colophon p + p{margin-top:12px}
+.colophon b{color:var(--ink-2);font-weight:600}
+.colophon ul{margin-top:12px;max-width:70ch}
+.colophon li{
+  list-style:none;font-size:13.5px;line-height:1.7;color:var(--ink-3);
+  padding-left:16px;position:relative;
+}
+.colophon li + li{margin-top:5px}
+.colophon li::before{
+  content:'';position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--rule);
+}
+
+/* ── 动效：图版数值自零绘出（页面唯一的一次性动作）────── */
+.p-bar{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.drawn .p-bar{transform:scaleX(1);transition:transform .95s cubic-bezier(.16,1,.3,1)}
+.drawn .p-bar.d2{transition-delay:.1s}
+.drawn .p-bar.d3{transition-delay:.2s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .p-bar{transform:none!important;transition:none!important}
+}
+
+@media (max-width:1000px){
+  .mast-grid{grid-template-columns:1fr;gap:34px}
+  .countdown{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:56px 0 0}
+  section{padding:52px 0}
+  h2{font-size:24px}
+  .standfirst{font-size:17.5px}
+  .countdown{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric-value{font-size:27px}
+  .timeline-item{grid-template-columns:1fr;gap:7px}
+  .timeline-date{padding-top:0}
+  .evidence-quote{padding-left:26px;font-size:17px}
+  .evidence-quote::before{font-size:32px;top:10px}
+  .evidence-source{padding-left:26px}
+  .plate svg{min-width:560px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ── 抬头 ────────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>12 月 9 日之前：一条加息的倒计时，和一条反向的闸门</h1>
+        <p class="standfirst">把 11-18 到 11-23 的 12 月加息定价读数排成一张台账，再把中国一侧的流动性闸门放在同一张纸上——方向相反的两条流动性，和两种同样没有完成的确认。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-11-24</dd></div>
+          <div><dt>主责</dt><dd>策士（素材：每日热点新闻简报 / 每日股市简报 11-23）</dd></div>
+          <div><dt>追踪线</dt><dd>宏观利率与股市</dd></div>
+          <div><dt>快照窗</dt><dd>11-18 · 11-20 · 11-22 · 11-23</dd></div>
+          <div><dt>目标日</dt><dd>12 月 9 日 FOMC（会议前口径）</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">6</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <!-- 倒计时条：读数同时出现在下方 .metric 块，此处只做脊柱 -->
+    <div class="countdown">
+      <div class="cd-cell">
+        <div class="cd-date">11-18 快照</div>
+        <div class="cd-val">约 95%</div>
+        <div class="cd-note">12 月升至 4.00%—4.25% 的概率 · realtor.com 快照</div>
+      </div>
+      <div class="cd-cell">
+        <div class="cd-date">11-20 盘中</div>
+        <div class="cd-val">跌破 5%</div>
+        <div class="cd-note">10 年期美债收益率 · 盘中口径，时点未确认</div>
+      </div>
+      <div class="cd-cell">
+        <div class="cd-date">11-22 快照</div>
+        <div class="cd-val">91.4%</div>
+        <div class="cd-note">CME FedWatch 12 月加息 25bp · 加息 50bp 为 0%</div>
+      </div>
+      <div class="cd-cell is-unconf">
+        <div class="cd-date">11-22 报道</div>
+        <div class="cd-val">80%</div>
+        <div class="cd-note">中国融资保证金比例 · 只有英文标题，正文未确认</div>
+      </div>
+      <div class="cd-cell">
+        <div class="cd-date">11-23 盘中</div>
+        <div class="cd-val">93.2%</div>
+        <div class="cd-note">CME FedWatch 12 月加息 25bp · TradingView 09:41</div>
+      </div>
+      <div class="cd-cell is-target">
+        <div class="cd-date">12-09</div>
+        <div class="cd-val">议息日</div>
+        <div class="cd-note">下一次 FOMC · 当前基准 3.75%—4%</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ────────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">两条流动性方向相反：一边把加息定价钉在 90% 以上，另一边把闸门往回开；但两边都停在未确认状态——一边只有英文标题，一边只有盘中口径。</p>
+    <p class="verdict-note">台账上能站住的只有一件事：12 月 9 日之前，12 月加息 25 个基点被市场按 90% 以上定价。当前基准区间 3.75%—4.00%，再加息一次升至 4.00%—4.25%。其余读数都各带一个未确认的尾巴。</p>
+    <ul class="note-list">
+      <li><b>美国一侧缺口径统一。</b>三个 12 月读数来自三个来源、三个快照日：11-18 约 95%（realtor.com）、11-22 91.4%（CME FedWatch 快照）、11-23 盘中 93.2%（TradingView 09:41）。快照与盘中不能相减。</li>
+      <li><b>中国一侧缺正文。</b>融资保证金比例下调至 80%、释放约 4000 亿元，素材只取到英文标题，正文细节与生效时间未取到。</li>
+      <li><b>两边都缺确认，因此这是一张台账，不是方向判断。</b>读数可以逐条回查，方向不能从台账上读出来。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 倒计时路径 + 美国一侧读数 ─────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>倒计时路径：11-18 → 12-09</h2>
+    <p class="lede">素材里有六个落点。它们分属四个快照口径与两套来源体系，排在一起是为了对照，不是为了连成一条线。</p>
+
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">11-18 快照</span>
+        <div>
+          <div class="timeline-title">对照快照：12 月加息约 95%</div>
+          <div class="timeline-detail">realtor.com 口径：12 月把联邦基金利率上调至 4.00%—4.25% 区间的概率约 95%，明年 1 月升至 4.25%—4.50% 的概率 69%。这是本批素材里最早的一档读数，也是素材原文用来做「四个交易日内回落」对照的那一档。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-20 盘中与收盘</span>
+        <div>
+          <div class="timeline-title">利率与股票同日转向</div>
+          <div class="timeline-detail">10 年期美债收益率盘中跌破 5% 关口（盘中口径，具体时点未确认）；Hartnett 报告称当日盘中 1 月加息定价降至 60% 以下。同日收盘美股齐入技术性回调：纳斯达克综合指数收 22617.73 点，跌 1261.47 点，跌幅 5.28%；费城半导体指数跌 10.73%；英伟达跌 14.01%；VIX 收 35.89 点，涨 26.2%。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-22 快照</span>
+        <div>
+          <div class="timeline-title">定价落账：91.4%，与一条累计路径</div>
+          <div class="timeline-detail">CME FedWatch 快照：12 月加息 25 个基点概率 91.4%、维持利率不变 8.6%、加息 50 个基点 0%。同日的累计路径定价：后续累计加息不足三次、每次 25 个基点；1 月完全计入一次 25 个基点（隐含概率 100%）；最快 3 月再加一次；降息最早到 2028 年。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-22 报道</span>
+        <div>
+          <div class="timeline-title">中国一侧：闸门往回开，但只有英文标题<span class="timeline-tag t-unconf">未确认</span></div>
+          <div class="timeline-detail">据报道，中国将融资保证金比例下调至 80%，释放约 4000 亿元流动性；本批素材仅取到英文标题，正文细节与生效时间未确认。方向与美国一侧相反，确认程度更低。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-23 盘中</span>
+        <div>
+          <div class="timeline-title">第二次读数：93.2%（盘中口径）</div>
+          <div class="timeline-detail">TradingView 11-23 09:41：12 月加息 25 个基点概率 93.2%、按兵不动 6.8%。它与 11-22 的 91.4% 分属两个快照日、两个来源，本篇不写成同一序列的涨跌。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-09</span>
+        <div>
+          <div class="timeline-title">议息日：台账的终点<span class="timeline-tag t-deep">会议前口径</span></div>
+          <div class="timeline-detail">下一次 FOMC 议息会议预计 12 月 9 日。当前政策基准 3.75%—4.00%（10 月会议维持不变，投票 10 比 2）；若加息 25 个基点，区间升至 4.00%—4.25%。</div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="metric-head">
+      <h3>美国一侧 · 12 月 9 日之前的读数</h3>
+      <span>7 条 · 每条带快照日与来源</span>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">12 月 9 日</div>
+        <div class="metric-label">下一次 FOMC 议息会议日期（11-23 会议前口径）</div>
+        <div class="metric-source">Motley Fool 11-16 / TradingView 11-23 · 会议前口径，尚无会议结果</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3.75%—4%</div>
+        <div class="metric-label">联邦基金利率目标区间（11-18 纪要口径）</div>
+        <div class="metric-source">美联储 10 月会议维持不变，投票 10 比 2 · 素材原文写作 3.75%—4.00%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">91.4%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-22口径）</div>
+        <div class="metric-source">CME FedWatch 快照日 11-22 · 一亩三分地转引 CME / Binance Square</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">93.2%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-23口径）</div>
+        <div class="metric-source">TradingView 11-23 09:41 · 盘中口径，不是收盘定盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">0%</div>
+        <div class="metric-label">CME 12月会议加息50个基点概率（11-22口径）</div>
+        <div class="metric-source">CME FedWatch 快照日 11-22 · 与 91.4% 同一份快照</div>
+      </div>
+      <div class="metric is-unconf">
+        <div class="metric-value">跌破 5%</div>
+        <div class="metric-label">10年期美债收益率（11-20 盘中口径）</div>
+        <div class="metric-source">moomoo 转引彭博 · 11-22 回顾性报道 · 盘中口径</div>
+        <div class="metric-note">未确认：具体时点未取到；确认方法＝查 11-20 收盘与盘中记录</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">6845 点</div>
+        <div class="metric-label">Hartnett 标普500 触发点位（11-22 机构测算口径）</div>
+        <div class="metric-source">美银 Hartnett 11-22 报告 · 富途牛牛转引</div>
+        <div class="metric-note" style="color:var(--ink-3)">机构测算目标位，非交易所行情值</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 两张图：定价快照 + 反向闸门 ───────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>两张图：定价快照，与两扇方向相反的闸门</h2>
+    <p class="lede">图只做两件事：把三个快照日的读数摆在同一根轴上，把两条流动性的方向画成两扇门。门缝大小是示意，不是量出来的开度。</p>
+
+    <h3>图一 · 12 月加息定价的三个快照</h3>
+    <figure class="plate">
+      <svg viewBox="0 0 900 272" role="img" aria-label="12 月加息 25 个基点概率的三个快照读数条形图：11-18 约 95%、11-22 91.4%、11-23 盘中 93.2%">
+        <text class="p-sub" x="200" y="24">12 月加息 25 个基点的概率 · 各来源各自口径</text>
+
+        <g class="p-line">
+          <line x1="365" y1="36" x2="365" y2="236"/>
+          <line x1="530" y1="36" x2="530" y2="236"/>
+          <line x1="695" y1="36" x2="695" y2="236"/>
+          <line x1="860" y1="36" x2="860" y2="236"/>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="56">11-18 快照</text>
+          <text class="p-sub" x="8" y="74">realtor.com · 非 CME 口径</text>
+          <rect class="p-fill-3 p-bar" x="200" y="44" width="627" height="30"/>
+          <text class="p-num p-inv" x="815" y="65" text-anchor="end">约 95%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="122">11-22 快照</text>
+          <text class="p-sub" x="8" y="140">CME FedWatch · 快照日 11-22</text>
+          <rect class="p-fill p-bar d2" x="200" y="110" width="603" height="30"/>
+          <text class="p-num p-inv" x="791" y="131" text-anchor="end">91.4%</text>
+        </g>
+
+        <g>
+          <text class="p-row" x="8" y="188">11-23 盘中</text>
+          <text class="p-sub" x="8" y="206">TradingView 09:41 · 盘中口径</text>
+          <rect class="p-fill-2 p-bar d3" x="200" y="176" width="615" height="30"/>
+          <text class="p-num p-inv" x="803" y="197" text-anchor="end">93.2%</text>
+        </g>
+
+        <line class="p-line" x1="200" y1="236" x2="860" y2="236"/>
+        <g class="p-axis">
+          <text x="200" y="254" text-anchor="middle">0%</text>
+          <text x="365" y="254" text-anchor="middle">25%</text>
+          <text x="530" y="254" text-anchor="middle">50%</text>
+          <text x="695" y="254" text-anchor="middle">75%</text>
+          <text x="860" y="254" text-anchor="middle">100%</text>
+        </g>
+      </svg>
+      <figcaption>三条读数来自三个来源、三个快照日：11-18 约 95% 来自 realtor.com，11-22 的 91.4% 来自 CME FedWatch 快照，11-23 的 93.2% 来自 TradingView 09:41 盘中口径。<b>本图不构成一条序列</b>：11-23 的 93.2% 不能与 11-22 的 91.4% 相减成「回升 1.8 个百分点」。素材原文给出的可比对照只有 11-18 与 11-22 两档，写作「这四个交易日内回落」。</figcaption>
+    </figure>
+
+    <h3>图二 · 两扇方向相反的闸门</h3>
+    <figure class="plate">
+      <svg viewBox="0 0 900 400" role="img" aria-label="示意图：美国一侧闸门关小、利率上行；中国一侧闸门打开、流动性释放；右侧标注未确认">
+        <line class="p-line" x1="450" y1="40" x2="450" y2="346"/>
+
+        <!-- 美国 · 收紧 -->
+        <text class="p-title" x="60" y="56">美国 · 收紧</text>
+        <text class="p-sub" x="60" y="76">12 月加息 25bp 定价 90% 以上</text>
+        <line class="p-ink" x1="300" y1="150" x2="300" y2="104"/>
+        <polygon class="p-fill" points="300,96 293,111 307,111"/>
+        <text class="p-sub" x="316" y="132">利率上行</text>
+        <rect class="p-ink" x="90" y="156" width="280" height="118"/>
+        <rect class="p-fill" x="156" y="156" width="214" height="118"/>
+        <text class="p-door" x="263" y="222" text-anchor="middle">闸门关小</text>
+        <text class="p-row" x="90" y="302">12 月加息 25bp：91.4%（11-22 快照）</text>
+        <text class="p-sub" x="90" y="324">93.2%（11-23 盘中）· 基准 3.75%—4%</text>
+        <rect class="p-chip-a" x="90" y="338" width="228" height="26" rx="3"/>
+        <text class="p-chip-ta" x="104" y="356">读数齐备 · 口径分层</text>
+
+        <!-- 中国 · 释放 -->
+        <text class="p-title" x="530" y="56">中国 · 释放</text>
+        <text class="p-sub" x="530" y="76">融资保证金比例下调至 80%</text>
+        <line class="p-ink" x1="740" y1="104" x2="740" y2="150"/>
+        <polygon class="p-fill" points="740,158 733,143 747,143"/>
+        <text class="p-sub" x="756" y="132">流动性释放</text>
+        <rect class="p-ink" x="530" y="156" width="280" height="118"/>
+        <rect class="p-fill" x="530" y="156" width="46" height="118"/>
+        <text class="p-door-open" x="693" y="222" text-anchor="middle">闸门打开</text>
+        <text class="p-row" x="530" y="302">融资保证金 80% · 约 4000 亿元</text>
+        <text class="p-sub" x="530" y="324">11-22 报道 · 素材仅取到英文标题</text>
+        <rect class="p-chip-b" x="530" y="338" width="252" height="26" rx="3"/>
+        <text class="p-chip-tb" x="544" y="356">未确认：正文与生效时间</text>
+
+        <text class="p-sub" x="450" y="390" text-anchor="middle">12 月 9 日 FOMC · 会议前口径</text>
+      </svg>
+      <figcaption>方向由素材给出：美国一侧是收紧（12 月加息 25bp 定价 90% 以上，基准 3.75%—4% 之上还有一档），中国一侧是释放（融资保证金比例 80%、约 4000 亿元）。<b>门缝大小是示意，不是量出来的开度</b>；右侧那行「未确认」才是本篇对这条读数的真实态度：正文细节与生效时间未取到，确认方法＝查交易所或监管机构公告。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ── 中国一侧：反向的闸门 ─────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>中国一侧：闸门往回开，但只有标题</h2>
+    <p class="lede">方向清楚，确认程度更低。这一侧的读数只能写成报道口径，不能写成结论——它缺的不是快照日，是正文。</p>
+
+    <div class="metrics">
+      <div class="metric is-unconf">
+        <div class="metric-value">80%</div>
+        <div class="metric-label">中国融资保证金比例（11-22 报道口径）</div>
+        <div class="metric-source">The Standard（信报）11-22 · 素材仅取到英文标题</div>
+        <div class="metric-note">未确认：正文细节与生效时间未取到</div>
+      </div>
+      <div class="metric is-unconf">
+        <div class="metric-value">约 4000 亿元</div>
+        <div class="metric-label">中国融资保证金下调释放流动性（11-22 报道口径）</div>
+        <div class="metric-source">The Standard（信报）11-22 · 素材仅取到英文标题</div>
+        <div class="metric-note">未确认：规模口径与适用范围未取到</div>
+      </div>
+    </div>
+
+    <div class="open-item">
+      <div class="open-head">未确认</div>
+      <p>正文细节与生效时间未取到；本条只按英文标题转引成立。</p>
+      <p class="open-how"><b>确认方法：</b>查交易所或监管机构公告（融资保证金比例调整的正式通知），核对生效时间与适用范围。</p>
+      <p class="open-how"><b>来源：</b>The Standard（信报），11-22 —— 素材仅取到英文标题。</p>
+    </div>
+
+    <p style="margin-top:30px">两侧的缺口不对称：美国一侧缺的是口径统一——读数齐全，但快照与盘中混在一条线上会被读成趋势；中国一侧缺的是正文——方向明确，但生效时间与适用范围都没取到。两条流动性方向相反，确认程度却都停在未完成。</p>
+  </div>
+</section>
+
+<!--@S5@-->
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <h2>方法与局限</h2>
+    <p><b>素材范围。</b>本篇只使用 2026-11-23 的两份本地简报：《每日热点新闻简报》与《每日股市简报》。未联网检索，未使用任何外部抓取。凡素材未确认的读数一律标注「未确认」并写出确认方法，不以其他日期的数据替代。</p>
+    <p><b>口径纪律。</b>91.4% 是 11-22 的 CME FedWatch 快照，93.2% 是 11-23 09:41 的盘中口径——两个快照日、两个来源，本篇不写成同一序列的涨跌。11-18 的约 95% 与 11-22 的 91.4% 是素材原文给出的对照，本篇按原文写成「四个交易日内回落」。Hartnett 的 6845 点是机构测算目标位，不是交易所行情值；其称上周五收于 6925，与新华社 11-20 收盘 6910.39 存在跨源分歧，本篇并列写出、以新华社收盘值为准、不另立标签、不二选一。</p>
+    <p><b>未采用的读数。</b>黄金、白银、比特币同步走弱的三条素材均未注明取数时点，本篇不作断言。VIX 11-20 收盘 35.89 点（涨 26.2%）只作正文叙述，不作断言标签。深证成指、创业板指 11-20 收盘点位未取到收评全文，本篇不引用。</p>
+    <p><b>免责。</b>本篇为信息整理与口径对照，不构成投资建议。台账上的每个数字都带快照日与来源；把不同快照日的数字排成一条趋势线，是本篇明确拒绝的读法。</p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  ──────────────────────────────
+  6 条，value / label / quote 三段；quote 必须在正文逐字命中，
+  否则 claim_gate 会拒绝该条（作品照常展示，该条不进卷宗）。
+  指标标签与派单指定标签逐字一致：复用 6 条、同族新快照 3 条、本篇新建 2 条。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "91.4%",
+    "label": "CME 12月会议加息25个基点概率（11-22口径）",
+    "quote": "91.4%"
+  },
+  {
+    "value": "93.2%",
+    "label": "CME 12月会议加息25个基点概率（11-23口径）",
+    "quote": "93.2%"
+  },
+  {
+    "value": "22617.73 点",
+    "label": "纳斯达克综合指数收盘点位（11-20）",
+    "quote": "22617.73 点"
+  },
+  {
+    "value": "-10.73%",
+    "label": "费城半导体指数 · 11/20 单日跌幅",
+    "quote": "-10.73%"
+  },
+  {
+    "value": "3.75%—4.00%",
+    "label": "联邦基金利率目标区间（11-18 纪要口径）",
+    "quote": "3.75%—4.00%"
+  },
+  {
+    "value": "6845 点",
+    "label": "Hartnett 标普500 触发点位（11-22 机构测算口径）",
+    "quote": "6845 点"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：图版数值条自零绘出。指数缓出，尊重 reduced-motion。
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+
+</body>
+</html>

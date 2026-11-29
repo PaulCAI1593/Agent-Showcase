@@ -1,0 +1,125 @@
+
+<!-- ============ 一颗芯片 ============ -->
+<section class="chapter" id="ch-chip">
+  <div class="wrap">
+    <div class="chapter__head">
+      <h2>一颗芯片</h2>
+      <span class="chapter__tag">六种供电方式</span>
+    </div>
+    <p class="lede rv">同一条链，六种给法。选一款，看它站在链条哪一环。</p>
+
+    <div class="tabs rv" role="tablist" aria-label="芯片供应商">
+      <button class="tab" type="button" role="tab" aria-selected="true" data-vendor="nvidia">英伟达</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="ascend">华为昇腾</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="v900">平头哥真武 V900</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="tpu">谷歌 TPU</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="decart">Decart 优化栈</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-vendor="ternary">三值本地模型</button>
+    </div>
+
+    <div class="stage">
+      <div class="stage__art">
+        <div class="stage__panel is-on" data-vendor="nvidia"><!--ART:nvidia--></div>
+        <div class="stage__panel" data-vendor="ascend"><!--ART:ascend--></div>
+        <div class="stage__panel" data-vendor="v900"><!--ART:v900--></div>
+        <div class="stage__panel" data-vendor="tpu"><!--ART:tpu--></div>
+        <div class="stage__panel" data-vendor="decart"><!--ART:decart--></div>
+        <div class="stage__panel" data-vendor="ternary"><!--ART:ternary--></div>
+      </div>
+
+      <div class="stage__body">
+        <div class="stage__panel is-on" data-vendor="nvidia">
+          <h3>英伟达</h3>
+          <p class="stage__line">最贵的一格，靠一张张许可放行。逐案审批、单案算力封顶，出口这条路随时可能被掐。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>155.38 美元</b><span>11-24 收盘价，总市值回落至约 3.74 万亿美元（新浪财经 11-25）</span></div>
+            <div class="fact"><b>-5.86%</b><span>11-24 收盘跌幅，前一交易日曾飙升逾 32%（新浪财经 11-25）</span></div>
+            <div class="fact"><b>340 万枚</b><span>2025-12 至 2026-05 对华申请总量（VOA 中文 11-20）</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="ascend">
+          <h3>华为昇腾</h3>
+          <p class="stage__line"> Bernstein 的预测把节奏定了下来：2026 年国产 AI 芯片市占率有望首次超过 50%。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>50%</b><span>2026 年国产 AI 芯片市占率预测首次超过（Bernstein Research · 证券之星 11-24）</span></div>
+            <div class="fact"><b>2028</b><span>中国本土 AI 芯片产量覆盖国内需求的时点（Bernstein Research · 证券之星 11-24）</span></div>
+            <div class="fact"><b>华为</b><span>预测里点名的国产主力（证券之星 11-24）</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="v900">
+          <h3>平头哥真武 V900</h3>
+          <p class="stage__line">自研自产，出货口径已经跑起来；单卡 216GB 显存，把「一颗芯片能装多大模型」推到新一档。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>3 倍</b><span>算力相对前代倍数</span></div>
+            <div class="fact"><b>216GB</b><span>单卡显存容量</span></div>
+            <div class="fact"><b>56 万颗</b><span>自研 AI 芯片累计出货量（11-13 报道口径）</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="tpu">
+          <h3>谷歌 TPU</h3>
+          <p class="stage__line">11-9 推出两款自研 AI 芯片 TPU 8tx 与 TPU 8i Max。不走对华许可这条线，但算力收回自家云里。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>2 款</b><span>11-9 推出的自研 AI 芯片：TPU 8tx 与 TPU 8i Max（经济日报-国际经济网转上海证券报 11-25 07:44）</span></div>
+            <div class="fact"><b>-1%+</b><span>谷歌 11-24 收盘跌幅（新浪财经 11-25）</span></div>
+            <div class="fact"><b>自研</b><span>不依赖逐案许可的另一条路</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="decart">
+          <h3>Decart 优化栈</h3>
+          <p class="stage__line">亚马逊 75 亿美元收购 Decart 的优化栈。CNBC 称其为「反向收购招聘」——它不造芯片，只在别人的芯片上榨性能。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>75 亿美元</b><span>亚马逊收购 Decart Optimization Stack 的对价（AI News 11-25 / 金十数据 11-24）</span></div>
+            <div class="fact"><b>非英伟达</b><span>这块栈的目标平台（AI News 11-25）</span></div>
+            <div class="fact"><b>竞购</b><span>Anthropic 与英伟达据报也曾竞购（AI News 11-25）</span></div>
+          </div>
+        </div>
+
+        <div class="stage__panel" data-vendor="ternary">
+          <h3>三值本地模型</h3>
+          <p class="stage__line">把权重砍到 -1、0、+1，模型就小到可以躲进笔记本——这一格不需要许可，也不需要电网。</p>
+          <div class="stage__facts">
+            <div class="fact"><b>5.9GB</b><span>27B 三值模型压缩后的体积（AI 技术进展早报 / AIbase 11-25）</span></div>
+            <div class="fact"><b>262K</b><span>Ternary Bonsai 2.5 上下文长度（AI 技术进展早报 / AIbase 11-25）</span></div>
+            <div class="fact"><b>64GB</b><span>能装下 224B 混元 Hy4 flash 的 Mac mini 内存（AI 技术进展早报 / AIbase 11-25）</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-metrics rv" style="margin-top:2.4rem">
+      <div class="metric">
+        <span class="metric-value">3 倍</span>
+        <span class="metric-label">平头哥真武 V900 算力相对前代倍数（3 倍口径）</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value">216GB</span>
+        <span class="metric-label">平头哥真武 V900 单卡显存容量（216GB 口径）</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value">56 万颗</span>
+        <span class="metric-label">平头哥自研AI芯片累计出货量（11-13报道口径）</span>
+      </div>
+    </div>
+
+    <blockquote class="pull rv">
+      <p>Bernstein Research 预测 2026 年以华为昇腾为首的国产 AI 芯片市占率有望首次超过 50%，到 2028 年中国本土 AI 芯片产量即可覆盖国内需求。</p>
+      <p class="src">每日热点新闻简报 2026-11-25 · 证券之星 11-24</p>
+    </blockquote>
+
+    <div class="ticker rv">
+      <span class="ticker__tag">11-24 收盘 · 粮草一起回吐</span>
+      <span class="tick">费城半导体指数 <b>-7.88%</b></span>
+      <span class="tick">美光科技 <b>-10.97%</b></span>
+      <span class="tick">AMD <b>-8.86%</b></span>
+      <span class="tick">Lumentum <b>超 -10%</b></span>
+      <span class="tick">台积电 <b>近 -4%</b></span>
+      <span class="tick">A股华虹宏力 <b>跌超 10%</b></span>
+      <span class="tick">港股天数智芯 <b>跌超 14%</b></span>
+      <p class="src" style="flex-basis:100%">每日股市简报 2026-11-25 · 美股 11-24 收盘、A 股与港股 11-25 午盘口径</p>
+    </div>
+  </div>
+</section>
