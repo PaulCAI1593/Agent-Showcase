@@ -1151,6 +1151,28 @@ def phase_validate(pre_manifest, pre_tags, excluded=None, js_bad=None):
         log(f'        ! 无 claims 声明块: {f}')
     if strays:
         log(f'  ⚠ W2 根目录非白名单文件 {len(strays)} 个: ' + ', '.join(strays[:8]))
+    #  W3 交付留痕体检（2026-11-29 总指挥优化工作流新增，第 11 项）。
+    #     十项硬校验查 claims／缩略图／返回链，却**从不查交付报告存不存在**——
+    #     11-26 例会实测近 7 天 25 件里 10 件（40%）留痕不合格而全绿。
+    #     判定口径唯一来源：tools/deliverable_check.py（与 verify_deliverables.py 共用，
+    #     避免两处规则漂移——此前「按 stem 匹配」漏掉「<编号>-交付报告.md」就是教训）。
+    #     默认提示模式（不判失败，因为存量正在补做）；设 REPORT_GATE=strict 一键切硬闸。
+    report_strict = os.environ.get('REPORT_GATE', 'warn').lower() == 'strict'
+    try:
+        import deliverable_check as dchk
+        d_rows, d_tot, _d_days = dchk.scan(ROOT, recent_days=7)
+        d_bad = d_tot['missing'] + d_tot['stub'] + d_tot['noimp']
+        log(f'  {"✗" if (report_strict and d_bad) else "⚠"} W3 交付留痕  近7天 {d_tot["total"]} 件'
+            f'：合格 {d_tot["ok"]} · 缺报告 {d_tot["missing"]} · 仅骨架 {d_tot["stub"]}'
+            f' · 无impeccable记录 {d_tot["noimp"]}'
+            f'（{"严格模式：判失败" if report_strict else "提示模式：不判失败"}）')
+        for _r in [x for x in d_rows if x['state'] != 'ok'][:4]:
+            log(f'        ! {_r["state"]:8s} {_r["file"]}')
+        if report_strict and d_bad:
+            fails.append(f'交付留痕不合格 {d_bad} 件')
+    except Exception as _e:
+        # 体检自身出错**不得阻断发布**（宁可漏报，不可误伤已合格的收录）
+        log(f'  ⚠ W3 交付留痕  体检跳过（{type(_e).__name__}: {_e}）')
     if not c_count:
         fails.append('计数不一致')
     if miss_file:

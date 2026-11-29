@@ -113,23 +113,45 @@ def check_day(root: str, day: str, required: bool = False) -> dict:
     works = work_files(day_dir)
     reports = report_files(day_dir)
 
+    # 匹配与分级一律走 tools/deliverable_check.py（唯一口径，2026-11-29 起）。
+    # 原实现只按 `slug in 报告名` 匹配，作者写成 `<编号>-交付报告.md` 时会被
+    # 误报「缺留痕」+ 报告沦为 orphan（14:05 心跳已记为假阳性缺陷）。
+    try:
+        import deliverable_check as dchk
+    except Exception as _e:                      # 缺模块时退回旧口径，不阻断核销
+        dchk = None
+    notes_dir = os.path.join(day_dir, "notes")
+    code_map = dchk.codes_for_day(root, day) if dchk else {}
+    slug2code = {}
+    for _c, _ss in code_map.items():
+        for _s in _ss:
+            slug2code.setdefault(_s, _c)
+
     matched_reports = set()
     rows = []
     missing_report = []
     not_grown = []
     for w in works:
-        hits = [r for r in reports if w["slug"] in r["name"]]
+        if dchk:
+            hit_paths = dchk.match_reports(notes_dir, w["slug"], code_map,
+                                           slug2code.get(w["slug"]))
+            grade, gsize = dchk.classify(hit_paths)
+            hits = [{"name": os.path.basename(p), "bytes": gsize} for p in hit_paths]
+        else:
+            hits = [r for r in reports if w["slug"] in r["name"]]
+            grade = "ok" if hits else "missing"
         for h in hits:
             matched_reports.add(h["name"])
         ok_size = w["bytes"] > MIN_BYTES
-        ok_report = bool(hits)
+        ok_report = grade == "ok"          # 骨架/无记录不再算合格（旧口径只判存在）
         rows.append({
             "type": w["type"], "slug": w["slug"], "bytes": w["bytes"],
             "grown_over_10kb": ok_size, "report_present": ok_report,
+            "report_grade": grade,
             "reports": [h["name"] for h in hits],
         })
-        if not ok_report:
-            missing_report.append(w["slug"])
+        if grade != "ok":
+            missing_report.append(f'{w["slug"]}[{grade}]')
         if not ok_size:
             not_grown.append(f'{w["slug"]} ({w["bytes"]}B)')
 
