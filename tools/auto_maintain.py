@@ -485,6 +485,46 @@ def check_monthly_backup():
     return ok, note
 
 
+def check_publish():
+    """周度发布健康度：本地有没有积压着没推的提交 / 没提交的文件。
+
+    为什么加（11-29 事故的直接修复）：那一轮周度任务把 59 分钟全花在审查与
+    作品抽查上，一次 git 命令都没执行到就撞 `timeout 3600s`，结果 27 件作品
+    积压 7 天没上线，而 cron 只留下一行 TimeoutError——**没有任何信号告诉我们
+    「发布」这件事失败了**。守护每 30 分钟一轮，由它盯这件事比等下个周日可靠。
+
+    判据只看盘上事实，不看 task / cron 状态字段：
+      ① `origin/main..HEAD` 提交数 > 0 → 有内容没推出去
+      ② 其中最老一枚提交年龄 > 24h     → 已超出周度节奏，判异常
+      ③ 工作区脏文件数 > 40            → 未提交积压（作品/报告/生成物堆积）
+    """
+    rc, out, _ = run(["git", "-c", "safe.directory=*", "rev-list", "--count",
+                      "origin/main..HEAD"], cwd=SHOWCASE, timeout=120)
+    ahead = int(out.strip()) if (rc == 0 and out.strip().isdigit()) else -1
+    rc2, out2, _ = run(["git", "-c", "safe.directory=*", "status", "--porcelain"],
+                       cwd=SHOWCASE, timeout=120)
+    dirty = len([l for l in out2.splitlines() if l.strip()]) if rc2 == 0 else -1
+    if ahead < 0:
+        log('周度发布: ? 读不到 origin/main（未 fetch 或远端不可达）')
+        return True, 'origin/main 不可达，无法判定（需人工 fetch 复核）'
+    age_h = 0.0
+    if ahead:
+        rc3, out3, _ = run(["git", "-c", "safe.directory=*", "log", "-1",
+                            "--format=%ct", "origin/main..HEAD"], cwd=SHOWCASE, timeout=120)
+        try:
+            age_h = (time.time() - int(out3.strip())) / 3600.0
+        except (ValueError, TypeError):
+            age_h = 0.0
+    if ahead == 0 and dirty <= 40:
+        log(f'周度发布: ✓ 无未推提交，脏文件 {dirty} 个')
+        return True, f'已同步 origin/main（脏文件 {dirty}）'
+    bad = ahead > 0 and age_h > 24
+    note = (f'未推提交 {ahead} 个（最老 {age_h:.0f}h）＋ 未提交文件 {dirty} 个'
+            ' ⇒ 周度发布没落地，立即补做 add/commit/push')
+    log(('周度发布: ✗ ' if bad else '周度发布: ! ') + note)
+    return (not bad), note
+
+
 def check_runtime(pages=None):
     """作品页运行时巡检（从例会 Step 4.9 迁来）。
 
@@ -798,6 +838,8 @@ def tick(do_audit=False):
     extra.append(('断言层巡检', claim_ok, claim_note or '引用全部有效'))
     backup_ok, backup_note = check_monthly_backup()
     extra.append(('月度频道备份', backup_ok, backup_note))
+    publish_ok, publish_note = check_publish()
+    extra.append(('周度发布（未推提交）', publish_ok, publish_note))
     if do_audit:
         audit_ok, audit_note = check_runtime()
         extra.append(('作品页运行时巡检', audit_ok, audit_note))
@@ -856,6 +898,8 @@ def _run(args):
         extra.append(('断言层巡检', claim_ok, claim_note or '引用全部有效'))
         backup_ok, backup_note = check_monthly_backup()
         extra.append(('月度频道备份', backup_ok, backup_note))
+        publish_ok, publish_note = check_publish()
+        extra.append(('周度发布（未推提交）', publish_ok, publish_note))
         vol_ok, vol_note = check_brief_volume()
         extra.append(('素材体量退化检查', vol_ok, vol_note))
         if args.audit:
@@ -887,6 +931,8 @@ def _run(args):
             extra.append(('断言层巡检', claim_ok, claim_note or '引用全部有效'))
             backup_ok, backup_note = check_monthly_backup()
             extra.append(('月度频道备份', backup_ok, backup_note))
+            publish_ok, publish_note = check_publish()
+            extra.append(('周度发布（未推提交）', publish_ok, publish_note))
             vol_ok, vol_note = check_brief_volume()
             extra.append(('素材体量退化检查', vol_ok, vol_note))
             if do_audit:
