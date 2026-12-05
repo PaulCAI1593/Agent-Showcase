@@ -1,0 +1,4832 @@
+{
+  "meta": {
+    "generated_at": "2026-12-05 18:03:12",
+    "tool": "tools/claim_label_consistency.py",
+    "version": "包十三 + 包十七（双向扩展版）",
+    "works_root": "/app/working/shared/showcase/works",
+    "source": "metric",
+    "tolerance": 0.005,
+    "date_window": 60,
+    "min_trunk_len": 4,
+    "alias_similarity": 0.86,
+    "n_works": 200,
+    "n_occurrences": 682,
+    "n_base": 434,
+    "n_trunks": 422,
+    "n_groups": 95,
+    "n_tier1": 0,
+    "n_tier2": 3,
+    "n_tier3": 29,
+    "n_alias_families": 27,
+    "n_alias_candidates": 1,
+    "n_subject_gaps": 2,
+    "path_json": "/app/working/shared/showcase/works/2026-12-06/notes/label-consistency-双向清单.json",
+    "path_csv": "/app/working/shared/showcase/works/2026-12-06/notes/label-consistency-双向清单.csv",
+    "path_md": "/app/working/shared/showcase/works/2026-12-06/notes/label-consistency-双向扩展报告.md",
+    "path_alias_csv": "/app/working/shared/showcase/works/2026-12-06/notes/label-consistency-别名族清单.csv",
+    "path_alias_json": "/app/working/shared/showcase/works/2026-12-06/notes/label-consistency-别名族清单.json"
+  },
+  "alias_families": [
+    {
+      "direction": "reverse",
+      "trunk": "cme12月会议加息总概率",
+      "subject": "",
+      "kind": "series_qualifier",
+      "verdict": "series_qualifier",
+      "tier": "",
+      "reason": "同一主干、同主体、同值，指标名本体相同，差别只在限定语 —— 属时间序列的正常写法，无需裁定",
+      "labels": [
+        "CME 12月会议加息总概率（11-12口径）",
+        "CME 12月会议加息总概率（11-13口径）"
+      ],
+      "label_variants": [
+        "CME 12月会议加息总概率（11-12口径）",
+        "CME 12月会议加息总概率（11-13口径）"
+      ],
+      "name_cores": [
+        "CME 12月会议加息总概率"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "100%"
+      ],
+      "n_occurrences": 2,
+      "n_files": 2,
+      "files": [
+        "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+        "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html"
+      ],
+      "snapshots": [
+        "11-12",
+        "11-13"
+      ],
+      "steps": {
+        "CME 12月会议加息总概率（11-12口径）": [
+          "strip_date: 剥快照日期 11-12",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息总概率（11-13口径）": [
+          "strip_date: 剥快照日期 11-13",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+          "work_date": "2026-11-13",
+          "label": "CME 12月会议加息总概率（11-12口径）",
+          "value": "100%",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息总概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-12",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息总概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+          "work_date": "2026-11-16",
+          "label": "CME 12月会议加息总概率（11-13口径）",
+          "value": "100%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息总概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息总概率",
+          "qualifier": "",
+          "outlet": "口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "cme12月会议加息25个基点概率",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 17 个快照日期（11-09、11-11、11-12、11-13、11-16、11-18、11-19、11-20、11-22、11-23、11-24、11-25、11-26、11-27、11-30、12-02、12-04），属序列形态的合法差异",
+      "labels": [
+        "CME 12月会议加息25个基点概率（11-09口径）",
+        "CME 12月会议加息25个基点概率（11-11盘前口径）",
+        "CME 12月会议加息25个基点概率（11-12口径）",
+        "CME 12月会议加息25个基点概率（11-13口径）",
+        "CME 12月会议加息25个基点概率（11-16口径）",
+        "CME 12月会议加息25个基点概率（11-18口径）",
+        "CME 12月会议加息25个基点概率（11-19口径）",
+        "CME 12月会议加息25个基点概率（11-20口径）",
+        "CME 12月会议加息25个基点概率（11-22口径）",
+        "CME 12月会议加息25个基点概率（11-23口径）",
+        "CME 12月会议加息25个基点概率（11-24口径）",
+        "CME 12月会议加息25个基点概率（11-25口径）",
+        "CME 12月会议加息25个基点概率（11-26口径）",
+        "CME 12月会议加息25个基点概率（11-27口径）",
+        "CME 12月会议加息25个基点概率（11-30口径）",
+        "CME 12月会议加息25个基点概率（12-02口径）",
+        "CME 12月会议加息25个基点概率（12-04 盘前口径）",
+        "CME 12月会议加息25个基点概率（12-04 非农后口径）"
+      ],
+      "label_variants": [
+        "CME 12月会议加息25个基点概率（11-09口径）",
+        "CME 12月会议加息25个基点概率（11-11盘前口径）",
+        "CME 12月会议加息25个基点概率（11-12口径）",
+        "CME 12月会议加息25个基点概率（11-13口径）",
+        "CME 12月会议加息25个基点概率（11-16口径）",
+        "CME 12月会议加息25个基点概率（11-18口径）",
+        "CME 12月会议加息25个基点概率（11-19口径）",
+        "CME 12月会议加息25个基点概率（11-20口径）",
+        "CME 12月会议加息25个基点概率（11-22口径）",
+        "CME 12月会议加息25个基点概率（11-23口径）",
+        "CME 12月会议加息25个基点概率（11-24口径）",
+        "CME 12月会议加息25个基点概率（11-25口径）",
+        "CME 12月会议加息25个基点概率（11-26口径）",
+        "CME 12月会议加息25个基点概率（11-27口径）",
+        "CME 12月会议加息25个基点概率（11-30口径）",
+        "CME 12月会议加息25个基点概率（12-02口径）",
+        "CME 12月会议加息25个基点概率（12-04 盘前口径）",
+        "CME 12月会议加息25个基点概率（12-04 非农后口径）"
+      ],
+      "name_cores": [
+        "CME 12月会议加息25个基点概率"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "",
+        "78%",
+        "84.7%",
+        "86.8%",
+        "88.5%",
+        "88.9%",
+        "91.4%",
+        "91.9%",
+        "92.7%",
+        "93.2%",
+        "93.5%",
+        "94%",
+        "94.1%",
+        "94.9%",
+        "95.9%",
+        "96.8%",
+        "97.2%",
+        "97.4%"
+      ],
+      "n_occurrences": 26,
+      "n_files": 22,
+      "files": [
+        "2026-11-06/research/2026-11-06-midterm-ai-repricing.html",
+        "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+        "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+        "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+        "2026-11-16/creative/2026-11-16-who-pressed-the-stop.html",
+        "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+        "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+        "2026-11-17/research/2026-11-17-monday-divergence.html",
+        "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+        "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+        "2026-11-24/research/2026-11-24-december-rate-path-ledger.html",
+        "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+        "2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html",
+        "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html",
+        "2026-11-26/research/2026-11-26-two-fronts-nov24.html",
+        "2026-11-28/research/2026-11-28-hedge-reversal-audit.html",
+        "2026-11-29/research/2026-11-29-cme-hike-consensus.html",
+        "2026-12-01/creative/2026-12-01-chip-price-tag-race.html",
+        "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html",
+        "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+        "2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html",
+        "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html"
+      ],
+      "snapshots": [
+        "11-09",
+        "11-11",
+        "11-12",
+        "11-13",
+        "11-16",
+        "11-18",
+        "11-19",
+        "11-20",
+        "11-22",
+        "11-23",
+        "11-24",
+        "11-25",
+        "11-26",
+        "11-27",
+        "11-30",
+        "12-02",
+        "12-04"
+      ],
+      "steps": {
+        "CME 12月会议加息25个基点概率（11-09口径）": [
+          "strip_date: 剥快照日期 11-09",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-11盘前口径）": [
+          "strip_date: 剥快照日期 11-11",
+          "strip_bracket: 剥掉出处限定「盘前口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-12口径）": [
+          "strip_date: 剥快照日期 11-12",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-13口径）": [
+          "strip_date: 剥快照日期 11-13",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-16口径）": [
+          "strip_date: 剥快照日期 11-16",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-18口径）": [
+          "strip_date: 剥快照日期 11-18",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-20口径）": [
+          "strip_date: 剥快照日期 11-20",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-19口径）": [
+          "strip_date: 剥快照日期 11-19",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-22口径）": [
+          "strip_date: 剥快照日期 11-22",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-23口径）": [
+          "strip_date: 剥快照日期 11-23",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-25口径）": [
+          "strip_date: 剥快照日期 11-25",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-24口径）": [
+          "strip_date: 剥快照日期 11-24",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-26口径）": [
+          "strip_date: 剥快照日期 11-26",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-27口径）": [
+          "strip_date: 剥快照日期 11-27",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（11-30口径）": [
+          "strip_date: 剥快照日期 11-30",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（12-02口径）": [
+          "strip_date: 剥快照日期 12-02",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息25个基点概率（12-04 盘前口径）": [
+          "strip_date: 剥快照日期 12-04",
+          "strip_bracket: 剥掉出处限定「盘前口径」"
+        ],
+        "CME 12月会议加息25个基点概率（12-04 非农后口径）": [
+          "strip_date: 剥快照日期 12-04",
+          "strip_bracket: 剥掉出处限定「非农后口径」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-06/research/2026-11-06-midterm-ai-repricing.html",
+          "work_date": "2026-11-06",
+          "label": "CME 12月会议加息25个基点概率（11-09口径）",
+          "value": "78%",
+          "snapshot": "11-09",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-09",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+          "work_date": "2026-11-11",
+          "label": "CME 12月会议加息25个基点概率（11-11盘前口径）",
+          "value": "88.5%",
+          "snapshot": "11-11",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-11",
+            "strip_bracket: 剥掉出处限定「盘前口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "盘前口径"
+        },
+        {
+          "file": "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+          "work_date": "2026-11-12",
+          "label": "CME 12月会议加息25个基点概率（11-11盘前口径）",
+          "value": "88.5%",
+          "snapshot": "11-11",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-11",
+            "strip_bracket: 剥掉出处限定「盘前口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "盘前口径"
+        },
+        {
+          "file": "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+          "work_date": "2026-11-13",
+          "label": "CME 12月会议加息25个基点概率（11-12口径）",
+          "value": "86.8%",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-12",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-16/creative/2026-11-16-who-pressed-the-stop.html",
+          "work_date": "2026-11-16",
+          "label": "CME 12月会议加息25个基点概率（11-13口径）",
+          "value": "",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+          "work_date": "2026-11-16",
+          "label": "CME 12月会议加息25个基点概率（11-13口径）",
+          "value": "84.7%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+          "work_date": "2026-11-16",
+          "label": "CME 12月会议加息25个基点概率（11-13口径）",
+          "value": "84.7%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-17/research/2026-11-17-monday-divergence.html",
+          "work_date": "2026-11-17",
+          "label": "CME 12月会议加息25个基点概率（11-16口径）",
+          "value": "93.5%",
+          "snapshot": "11-16",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-16",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+          "work_date": "2026-11-19",
+          "label": "CME 12月会议加息25个基点概率（11-18口径）",
+          "value": "96.8%",
+          "snapshot": "11-18",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-18",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+          "work_date": "2026-11-23",
+          "label": "CME 12月会议加息25个基点概率（11-20口径）",
+          "value": "94%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-20",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+          "work_date": "2026-11-23",
+          "label": "CME 12月会议加息25个基点概率（11-19口径）",
+          "value": "92.7%",
+          "snapshot": "11-19",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-19",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-december-rate-path-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "CME 12月会议加息25个基点概率（11-22口径）",
+          "value": "91.4%",
+          "snapshot": "11-22",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-22",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-december-rate-path-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "CME 12月会议加息25个基点概率（11-23口径）",
+          "value": "93.2%",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-23",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+          "work_date": "2026-11-25",
+          "label": "CME 12月会议加息25个基点概率（11-22口径）",
+          "value": "91.4%",
+          "snapshot": "11-22",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-22",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html",
+          "work_date": "2026-11-26",
+          "label": "CME 12月会议加息25个基点概率（11-25口径）",
+          "value": "97.4%",
+          "snapshot": "11-25",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-25",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html",
+          "work_date": "2026-11-26",
+          "label": "CME 12月会议加息25个基点概率（11-24口径）",
+          "value": "95.9%",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-24",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-two-fronts-nov24.html",
+          "work_date": "2026-11-26",
+          "label": "CME 12月会议加息25个基点概率（11-24口径）",
+          "value": "95.9%",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-24",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-28/research/2026-11-28-hedge-reversal-audit.html",
+          "work_date": "2026-11-28",
+          "label": "CME 12月会议加息25个基点概率（11-25口径）",
+          "value": "97.4%",
+          "snapshot": "11-25",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-25",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-29/research/2026-11-29-cme-hike-consensus.html",
+          "work_date": "2026-11-29",
+          "label": "CME 12月会议加息25个基点概率（11-26口径）",
+          "value": "97.2%",
+          "snapshot": "11-26",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-26",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-29/research/2026-11-29-cme-hike-consensus.html",
+          "work_date": "2026-11-29",
+          "label": "CME 12月会议加息25个基点概率（11-25口径）",
+          "value": "97.4%",
+          "snapshot": "11-25",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-25",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-12-01/creative/2026-12-01-chip-price-tag-race.html",
+          "work_date": "2026-12-01",
+          "label": "CME 12月会议加息25个基点概率（11-27口径）",
+          "value": "97.4%",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-27",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html",
+          "work_date": "2026-12-01",
+          "label": "CME 12月会议加息25个基点概率（11-27口径）",
+          "value": "97.4%",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-27",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+          "work_date": "2026-12-02",
+          "label": "CME 12月会议加息25个基点概率（11-30口径）",
+          "value": "94.1%",
+          "snapshot": "11-30",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-30",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html",
+          "work_date": "2026-12-03",
+          "label": "CME 12月会议加息25个基点概率（12-02口径）",
+          "value": "88.9%",
+          "snapshot": "12-02",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 12-02",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html",
+          "work_date": "2026-12-05",
+          "label": "CME 12月会议加息25个基点概率（12-04 盘前口径）",
+          "value": "91.9%",
+          "snapshot": "12-04",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 12-04",
+            "strip_bracket: 剥掉出处限定「盘前口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "盘前口径"
+        },
+        {
+          "file": "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html",
+          "work_date": "2026-12-05",
+          "label": "CME 12月会议加息25个基点概率（12-04 非农后口径）",
+          "value": "94.9%",
+          "snapshot": "12-04",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息25个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 12-04",
+            "strip_bracket: 剥掉出处限定「非农后口径」"
+          ],
+          "name_core": "CME 12月会议加息25个基点概率",
+          "qualifier": "",
+          "outlet": "非农后口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "10年期美债收益率",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 12 个快照日期（10-29、11-04、11-10、11-12、11-13、11-17、11-20、11-23、11-27、11-30、12-02、12-04），属序列形态的合法差异",
+      "labels": [
+        "10年期美债收益率（10-29）",
+        "10年期美债收益率（11-04）",
+        "10年期美债收益率（11-10收盘口径）",
+        "10年期美债收益率（11-12收盘口径）",
+        "10年期美债收益率（11-13收盘口径）",
+        "10年期美债收益率（11-17收盘口径）",
+        "10年期美债收益率（11-20 盘中口径）",
+        "10年期美债收益率（11-23收盘口径）",
+        "10年期美债收益率（11-27收盘口径）",
+        "10年期美债收益率（11-30收盘口径）",
+        "10年期美债收益率（12-02收盘口径）",
+        "10年期美债收益率（12-04 盘中口径）"
+      ],
+      "label_variants": [
+        "10年期美债收益率（10-29）",
+        "10年期美债收益率（11-04）",
+        "10年期美债收益率（11-10收盘口径）",
+        "10年期美债收益率（11-12收盘口径）",
+        "10年期美债收益率（11-13收盘口径）",
+        "10年期美债收益率（11-17收盘口径）",
+        "10年期美债收益率（11-20 盘中口径）",
+        "10年期美债收益率（11-23收盘口径）",
+        "10年期美债收益率（11-27收盘口径）",
+        "10年期美债收益率（11-30收盘口径）",
+        "10年期美债收益率（12-02收盘口径）",
+        "10年期美债收益率（12-04 盘中口径）"
+      ],
+      "name_cores": [
+        "10年期美债收益率"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "4.89%",
+        "4.9218%",
+        "4.93%",
+        "4.99%",
+        "5.021%",
+        "5.042%",
+        "5.075%",
+        "5.103%",
+        "5.11%",
+        "5.15%",
+        "约 4.94%",
+        "跌破 5%"
+      ],
+      "n_occurrences": 17,
+      "n_files": 17,
+      "files": [
+        "2026-11-02/research/2026-11-02-fed-communication-bandwidth.html",
+        "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html",
+        "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+        "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+        "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+        "2026-11-13/research/2026-11-13-nvidia-succession-power-shift.html",
+        "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+        "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+        "2026-11-17/research/2026-11-17-europe-open-model-procurement.html",
+        "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+        "2026-11-24/research/2026-11-24-december-rate-path-ledger.html",
+        "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+        "2026-11-28/research/2026-11-28-hedge-reversal-audit.html",
+        "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html",
+        "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+        "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+        "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html"
+      ],
+      "snapshots": [
+        "10-29",
+        "11-04",
+        "11-10",
+        "11-12",
+        "11-13",
+        "11-17",
+        "11-20",
+        "11-23",
+        "11-27",
+        "11-30",
+        "12-02",
+        "12-04"
+      ],
+      "steps": {
+        "10年期美债收益率（10-29）": [
+          "strip_date: 剥快照日期 10-29"
+        ],
+        "10年期美债收益率（11-04）": [
+          "strip_date: 剥快照日期 11-04"
+        ],
+        "10年期美债收益率（11-10收盘口径）": [
+          "strip_date: 剥快照日期 11-10",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "10年期美债收益率（11-12收盘口径）": [
+          "strip_date: 剥快照日期 11-12",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "10年期美债收益率（11-13收盘口径）": [
+          "strip_date: 剥快照日期 11-13",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "10年期美债收益率（11-17收盘口径）": [
+          "strip_date: 剥快照日期 11-17",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "10年期美债收益率（11-20 盘中口径）": [
+          "strip_date: 剥快照日期 11-20",
+          "strip_bracket: 剥掉出处限定「盘中口径」"
+        ],
+        "10年期美债收益率（11-23收盘口径）": [
+          "strip_date: 剥快照日期 11-23",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "10年期美债收益率（11-27收盘口径）": [
+          "strip_date: 剥快照日期 11-27",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "10年期美债收益率（11-30收盘口径）": [
+          "strip_date: 剥快照日期 11-30",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "10年期美债收益率（12-02收盘口径）": [
+          "strip_date: 剥快照日期 12-02",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "10年期美债收益率（12-04 盘中口径）": [
+          "strip_date: 剥快照日期 12-04",
+          "strip_bracket: 剥掉出处限定「盘中口径」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-02/research/2026-11-02-fed-communication-bandwidth.html",
+          "work_date": "2026-11-02",
+          "label": "10年期美债收益率（10-29）",
+          "value": "5.021%",
+          "snapshot": "10-29",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 10-29"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html",
+          "work_date": "2026-11-06",
+          "label": "10年期美债收益率（11-04）",
+          "value": "4.89%",
+          "snapshot": "11-04",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-04"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+          "work_date": "2026-11-11",
+          "label": "10年期美债收益率（11-10收盘口径）",
+          "value": "4.99%",
+          "snapshot": "11-10",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-10",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+          "work_date": "2026-11-12",
+          "label": "10年期美债收益率（11-10收盘口径）",
+          "value": "4.99%",
+          "snapshot": "11-10",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-10",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+          "work_date": "2026-11-13",
+          "label": "10年期美债收益率（11-12收盘口径）",
+          "value": "5.11%",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-12",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-13/research/2026-11-13-nvidia-succession-power-shift.html",
+          "work_date": "2026-11-13",
+          "label": "10年期美债收益率（11-12收盘口径）",
+          "value": "5.11%",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-12",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+          "work_date": "2026-11-16",
+          "label": "10年期美债收益率（11-13收盘口径）",
+          "value": "5.15%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+          "work_date": "2026-11-16",
+          "label": "10年期美债收益率（11-13收盘口径）",
+          "value": "5.15%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-17/research/2026-11-17-europe-open-model-procurement.html",
+          "work_date": "2026-11-17",
+          "label": "10年期美债收益率（11-13收盘口径）",
+          "value": "5.15%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+          "work_date": "2026-11-19",
+          "label": "10年期美债收益率（11-17收盘口径）",
+          "value": "5.103%",
+          "snapshot": "11-17",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-17",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-december-rate-path-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "10年期美债收益率（11-20 盘中口径）",
+          "value": "跌破 5%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-20",
+            "strip_bracket: 剥掉出处限定「盘中口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "盘中口径"
+        },
+        {
+          "file": "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+          "work_date": "2026-11-25",
+          "label": "10年期美债收益率（11-23收盘口径）",
+          "value": "4.9218%",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-23",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-28/research/2026-11-28-hedge-reversal-audit.html",
+          "work_date": "2026-11-28",
+          "label": "10年期美债收益率（11-23收盘口径）",
+          "value": "4.9218%",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-23",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html",
+          "work_date": "2026-12-01",
+          "label": "10年期美债收益率（11-27收盘口径）",
+          "value": "4.93%",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-27",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+          "work_date": "2026-12-02",
+          "label": "10年期美债收益率（11-30收盘口径）",
+          "value": "约 4.94%",
+          "snapshot": "11-30",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-30",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+          "work_date": "2026-12-04",
+          "label": "10年期美债收益率（12-02收盘口径）",
+          "value": "5.075%",
+          "snapshot": "12-02",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 12-02",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html",
+          "work_date": "2026-12-05",
+          "label": "10年期美债收益率（12-04 盘中口径）",
+          "value": "5.042%",
+          "snapshot": "12-04",
+          "kind": "metric-label",
+          "trunk": "10年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 12-04",
+            "strip_bracket: 剥掉出处限定「盘中口径」"
+          ],
+          "name_core": "10年期美债收益率",
+          "qualifier": "",
+          "outlet": "盘中口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "纳斯达克综合指数收盘点位",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 9 个快照日期（11-20、11-23、11-24、11-25、11-27、11-30、12-01、12-02、12-04），属序列形态的合法差异",
+      "labels": [
+        "纳斯达克综合指数收盘点位（11-20）",
+        "纳斯达克综合指数收盘点位（11-23）",
+        "纳斯达克综合指数收盘点位（11-24）",
+        "纳斯达克综合指数收盘点位（11-25）",
+        "纳斯达克综合指数收盘点位（11-27）",
+        "纳斯达克综合指数收盘点位（11-30）",
+        "纳斯达克综合指数收盘点位（12-01）",
+        "纳斯达克综合指数收盘点位（12-02）",
+        "纳斯达克综合指数收盘点位（12-04）"
+      ],
+      "label_variants": [
+        "纳斯达克综合指数收盘点位（11-20）",
+        "纳斯达克综合指数收盘点位（11-23）",
+        "纳斯达克综合指数收盘点位（11-24）",
+        "纳斯达克综合指数收盘点位（11-25）",
+        "纳斯达克综合指数收盘点位（11-27）",
+        "纳斯达克综合指数收盘点位（11-30）",
+        "纳斯达克综合指数收盘点位（12-01）",
+        "纳斯达克综合指数收盘点位（12-02）",
+        "纳斯达克综合指数收盘点位（12-04）"
+      ],
+      "name_cores": [
+        "纳斯达克综合指数收盘点位"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "22617.73 点",
+        "23585.80",
+        "23585.80 点",
+        "23733.54 点",
+        "24089.56 点",
+        "24129.50",
+        "24129.50 点",
+        "24186.78点",
+        "24479.21",
+        "24689.01 点",
+        "24800.05"
+      ],
+      "n_occurrences": 17,
+      "n_files": 16,
+      "files": [
+        "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+        "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+        "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+        "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+        "2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html",
+        "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html",
+        "2026-11-27/research/2026-11-27-southeast-asia-shipping-halt.html",
+        "2026-11-28/research/2026-11-28-hedge-reversal-audit.html",
+        "2026-11-29/research/2026-11-29-cme-hike-consensus.html",
+        "2026-12-01/creative/2026-12-01-chip-price-tag-race.html",
+        "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html",
+        "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+        "2026-12-03/research/2026-12-03-compute-two-ledgers-supply-glut.html",
+        "2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html",
+        "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+        "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html"
+      ],
+      "snapshots": [
+        "11-20",
+        "11-23",
+        "11-24",
+        "11-25",
+        "11-27",
+        "11-30",
+        "12-01",
+        "12-02",
+        "12-04"
+      ],
+      "steps": {
+        "纳斯达克综合指数收盘点位（11-20）": [
+          "strip_date: 剥快照日期 11-20"
+        ],
+        "纳斯达克综合指数收盘点位（11-23）": [
+          "strip_date: 剥快照日期 11-23"
+        ],
+        "纳斯达克综合指数收盘点位（11-24）": [
+          "strip_date: 剥快照日期 11-24"
+        ],
+        "纳斯达克综合指数收盘点位（11-25）": [
+          "strip_date: 剥快照日期 11-25"
+        ],
+        "纳斯达克综合指数收盘点位（11-27）": [
+          "strip_date: 剥快照日期 11-27"
+        ],
+        "纳斯达克综合指数收盘点位（11-30）": [
+          "strip_date: 剥快照日期 11-30"
+        ],
+        "纳斯达克综合指数收盘点位（12-01）": [
+          "strip_date: 剥快照日期 12-01"
+        ],
+        "纳斯达克综合指数收盘点位（12-02）": [
+          "strip_date: 剥快照日期 12-02"
+        ],
+        "纳斯达克综合指数收盘点位（12-04）": [
+          "strip_date: 剥快照日期 12-04"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+          "work_date": "2026-11-22",
+          "label": "纳斯达克综合指数收盘点位（11-20）",
+          "value": "22617.73 点",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+          "work_date": "2026-11-23",
+          "label": "纳斯达克综合指数收盘点位（11-20）",
+          "value": "22617.73 点",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "纳斯达克综合指数收盘点位（11-20）",
+          "value": "22617.73 点",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+          "work_date": "2026-11-25",
+          "label": "纳斯达克综合指数收盘点位（11-23）",
+          "value": "24089.56 点",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-23"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html",
+          "work_date": "2026-11-26",
+          "label": "纳斯达克综合指数收盘点位（11-24）",
+          "value": "23733.54 点",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-24"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html",
+          "work_date": "2026-11-26",
+          "label": "纳斯达克综合指数收盘点位（11-24）",
+          "value": "23733.54 点",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-24"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-27/research/2026-11-27-southeast-asia-shipping-halt.html",
+          "work_date": "2026-11-27",
+          "label": "纳斯达克综合指数收盘点位（11-25）",
+          "value": "23585.80 点",
+          "snapshot": "11-25",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-25"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-28/research/2026-11-28-hedge-reversal-audit.html",
+          "work_date": "2026-11-28",
+          "label": "纳斯达克综合指数收盘点位（11-25）",
+          "value": "23585.80 点",
+          "snapshot": "11-25",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-25"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-29/research/2026-11-29-cme-hike-consensus.html",
+          "work_date": "2026-11-29",
+          "label": "纳斯达克综合指数收盘点位（11-27）",
+          "value": "24129.50",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-29/research/2026-11-29-cme-hike-consensus.html",
+          "work_date": "2026-11-29",
+          "label": "纳斯达克综合指数收盘点位（11-25）",
+          "value": "23585.80",
+          "snapshot": "11-25",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-25"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-01/creative/2026-12-01-chip-price-tag-race.html",
+          "work_date": "2026-12-01",
+          "label": "纳斯达克综合指数收盘点位（11-27）",
+          "value": "24129.50 点",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html",
+          "work_date": "2026-12-01",
+          "label": "纳斯达克综合指数收盘点位（11-27）",
+          "value": "24129.50 点",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+          "work_date": "2026-12-02",
+          "label": "纳斯达克综合指数收盘点位（11-30）",
+          "value": "24479.21",
+          "snapshot": "11-30",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-30"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-03/research/2026-12-03-compute-two-ledgers-supply-glut.html",
+          "work_date": "2026-12-03",
+          "label": "纳斯达克综合指数收盘点位（12-01）",
+          "value": "24800.05",
+          "snapshot": "12-01",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-01"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html",
+          "work_date": "2026-12-03",
+          "label": "纳斯达克综合指数收盘点位（12-01）",
+          "value": "24800.05",
+          "snapshot": "12-01",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-01"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+          "work_date": "2026-12-04",
+          "label": "纳斯达克综合指数收盘点位（12-02）",
+          "value": "24689.01 点",
+          "snapshot": "12-02",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-02"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html",
+          "work_date": "2026-12-05",
+          "label": "纳斯达克综合指数收盘点位（12-04）",
+          "value": "24186.78点",
+          "snapshot": "12-04",
+          "kind": "metric-label",
+          "trunk": "纳斯达克综合指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-04"
+          ],
+          "name_core": "纳斯达克综合指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "现货黄金收盘价",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 10 个快照日期（10-29、11-04、11-12、11-13、11-17、11-23、11-27、11-30、12-01、12-02），属序列形态的合法差异",
+      "labels": [
+        "现货黄金收盘价（10-29）",
+        "现货黄金收盘价（11-04）",
+        "现货黄金收盘价（11-12）",
+        "现货黄金收盘价（11-13）",
+        "现货黄金收盘价（11-17）",
+        "现货黄金收盘价（11-23）",
+        "现货黄金收盘价（11-27）",
+        "现货黄金收盘价（11-30）",
+        "现货黄金收盘价（12-01）",
+        "现货黄金收盘价（12-02）"
+      ],
+      "label_variants": [
+        "现货黄金收盘价（10-29）",
+        "现货黄金收盘价（11-04）",
+        "现货黄金收盘价（11-12）",
+        "现货黄金收盘价（11-13）",
+        "现货黄金收盘价（11-17）",
+        "现货黄金收盘价（11-23）",
+        "现货黄金收盘价（11-27）",
+        "现货黄金收盘价（11-30）",
+        "现货黄金收盘价（12-01）",
+        "现货黄金收盘价（12-02）"
+      ],
+      "name_cores": [
+        "现货黄金收盘价"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "",
+        "3,894.52 美元/盎司",
+        "3606.41",
+        "3627.64 美元/盎司",
+        "3636.83 美元/盎司",
+        "3653.79 美元/盎司",
+        "3660.58 美元/盎司",
+        "3847.4 美元/盎司",
+        "3876.62 美元/盎司",
+        "4063 美元/盎司",
+        "4068.76 美元"
+      ],
+      "n_occurrences": 14,
+      "n_files": 14,
+      "files": [
+        "2026-11-02/research/2026-11-02-fed-communication-bandwidth.html",
+        "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html",
+        "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+        "2026-11-16/creative/2026-11-16-who-pressed-the-stop.html",
+        "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+        "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+        "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+        "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+        "2026-11-28/research/2026-11-28-hedge-reversal-audit.html",
+        "2026-12-01/creative/2026-12-01-chip-price-tag-race.html",
+        "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html",
+        "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+        "2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html",
+        "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html"
+      ],
+      "snapshots": [
+        "10-29",
+        "11-04",
+        "11-12",
+        "11-13",
+        "11-17",
+        "11-23",
+        "11-27",
+        "11-30",
+        "12-01",
+        "12-02"
+      ],
+      "steps": {
+        "现货黄金收盘价（10-29）": [
+          "strip_date: 剥快照日期 10-29"
+        ],
+        "现货黄金收盘价（11-04）": [
+          "strip_date: 剥快照日期 11-04"
+        ],
+        "现货黄金收盘价（11-12）": [
+          "strip_date: 剥快照日期 11-12"
+        ],
+        "现货黄金收盘价（11-13）": [
+          "strip_date: 剥快照日期 11-13"
+        ],
+        "现货黄金收盘价（11-17）": [
+          "strip_date: 剥快照日期 11-17"
+        ],
+        "现货黄金收盘价（11-23）": [
+          "strip_date: 剥快照日期 11-23"
+        ],
+        "现货黄金收盘价（11-27）": [
+          "strip_date: 剥快照日期 11-27"
+        ],
+        "现货黄金收盘价（11-30）": [
+          "strip_date: 剥快照日期 11-30"
+        ],
+        "现货黄金收盘价（12-01）": [
+          "strip_date: 剥快照日期 12-01"
+        ],
+        "现货黄金收盘价（12-02）": [
+          "strip_date: 剥快照日期 12-02"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-02/research/2026-11-02-fed-communication-bandwidth.html",
+          "work_date": "2026-11-02",
+          "label": "现货黄金收盘价（10-29）",
+          "value": "4068.76 美元",
+          "snapshot": "10-29",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 10-29"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html",
+          "work_date": "2026-11-06",
+          "label": "现货黄金收盘价（11-04）",
+          "value": "4063 美元/盎司",
+          "snapshot": "11-04",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-04"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+          "work_date": "2026-11-13",
+          "label": "现货黄金收盘价（11-12）",
+          "value": "3876.62 美元/盎司",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-12"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-16/creative/2026-11-16-who-pressed-the-stop.html",
+          "work_date": "2026-11-16",
+          "label": "现货黄金收盘价（11-13）",
+          "value": "",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-13"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+          "work_date": "2026-11-16",
+          "label": "现货黄金收盘价（11-13）",
+          "value": "3,894.52 美元/盎司",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-13"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+          "work_date": "2026-11-16",
+          "label": "现货黄金收盘价（11-13）",
+          "value": "3,894.52 美元/盎司",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-13"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+          "work_date": "2026-11-19",
+          "label": "现货黄金收盘价（11-17）",
+          "value": "3847.4 美元/盎司",
+          "snapshot": "11-17",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-17"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+          "work_date": "2026-11-25",
+          "label": "现货黄金收盘价（11-23）",
+          "value": "3636.83 美元/盎司",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-23"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-28/research/2026-11-28-hedge-reversal-audit.html",
+          "work_date": "2026-11-28",
+          "label": "现货黄金收盘价（11-23）",
+          "value": "3636.83 美元/盎司",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-23"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-01/creative/2026-12-01-chip-price-tag-race.html",
+          "work_date": "2026-12-01",
+          "label": "现货黄金收盘价（11-27）",
+          "value": "3653.79 美元/盎司",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html",
+          "work_date": "2026-12-01",
+          "label": "现货黄金收盘价（11-27）",
+          "value": "3653.79 美元/盎司",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+          "work_date": "2026-12-02",
+          "label": "现货黄金收盘价（11-30）",
+          "value": "3627.64 美元/盎司",
+          "snapshot": "11-30",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 11-30"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html",
+          "work_date": "2026-12-03",
+          "label": "现货黄金收盘价（12-01）",
+          "value": "3606.41",
+          "snapshot": "12-01",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 12-01"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+          "work_date": "2026-12-04",
+          "label": "现货黄金收盘价（12-02）",
+          "value": "3660.58 美元/盎司",
+          "snapshot": "12-02",
+          "kind": "metric-label",
+          "trunk": "现货黄金收盘价",
+          "steps": [
+            "strip_date: 剥快照日期 12-02"
+          ],
+          "name_core": "现货黄金收盘价",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "cme12月会议加息50个基点概率",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 8 个快照日期（11-13、11-19、11-20、11-22、11-24、11-30、12-02、12-04），属序列形态的合法差异",
+      "labels": [
+        "CME 12月会议加息50个基点概率（11-13口径）",
+        "CME 12月会议加息50个基点概率（11-19口径）",
+        "CME 12月会议加息50个基点概率（11-20口径）",
+        "CME 12月会议加息50个基点概率（11-22口径）",
+        "CME 12月会议加息50个基点概率（11-24口径）",
+        "CME 12月会议加息50个基点概率（11-30口径）",
+        "CME 12月会议加息50个基点概率（12-02口径）",
+        "CME 12月会议加息50个基点概率（12-04 盘前口径）",
+        "CME 12月会议加息50个基点概率（12-04 非农后口径）"
+      ],
+      "label_variants": [
+        "CME 12月会议加息50个基点概率（11-13口径）",
+        "CME 12月会议加息50个基点概率（11-19口径）",
+        "CME 12月会议加息50个基点概率（11-20口径）",
+        "CME 12月会议加息50个基点概率（11-22口径）",
+        "CME 12月会议加息50个基点概率（11-24口径）",
+        "CME 12月会议加息50个基点概率（11-30口径）",
+        "CME 12月会议加息50个基点概率（12-02口径）",
+        "CME 12月会议加息50个基点概率（12-04 盘前口径）",
+        "CME 12月会议加息50个基点概率（12-04 非农后口径）"
+      ],
+      "name_cores": [
+        "CME 12月会议加息50个基点概率"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "0%",
+        "11.1%",
+        "15.3%",
+        "4.1%",
+        "5.1%",
+        "5.9%",
+        "6%",
+        "7.3%",
+        "8.1%"
+      ],
+      "n_occurrences": 10,
+      "n_files": 8,
+      "files": [
+        "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+        "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+        "2026-11-24/research/2026-11-24-december-rate-path-ledger.html",
+        "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html",
+        "2026-11-26/research/2026-11-26-two-fronts-nov24.html",
+        "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+        "2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html",
+        "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html"
+      ],
+      "snapshots": [
+        "11-13",
+        "11-19",
+        "11-20",
+        "11-22",
+        "11-24",
+        "11-30",
+        "12-02",
+        "12-04"
+      ],
+      "steps": {
+        "CME 12月会议加息50个基点概率（11-13口径）": [
+          "strip_date: 剥快照日期 11-13",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息50个基点概率（11-20口径）": [
+          "strip_date: 剥快照日期 11-20",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息50个基点概率（11-19口径）": [
+          "strip_date: 剥快照日期 11-19",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息50个基点概率（11-22口径）": [
+          "strip_date: 剥快照日期 11-22",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息50个基点概率（11-24口径）": [
+          "strip_date: 剥快照日期 11-24",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息50个基点概率（11-30口径）": [
+          "strip_date: 剥快照日期 11-30",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息50个基点概率（12-02口径）": [
+          "strip_date: 剥快照日期 12-02",
+          "strip_bracket: 剥掉出处限定「口径」"
+        ],
+        "CME 12月会议加息50个基点概率（12-04 盘前口径）": [
+          "strip_date: 剥快照日期 12-04",
+          "strip_bracket: 剥掉出处限定「盘前口径」"
+        ],
+        "CME 12月会议加息50个基点概率（12-04 非农后口径）": [
+          "strip_date: 剥快照日期 12-04",
+          "strip_bracket: 剥掉出处限定「非农后口径」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+          "work_date": "2026-11-16",
+          "label": "CME 12月会议加息50个基点概率（11-13口径）",
+          "value": "15.3%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+          "work_date": "2026-11-23",
+          "label": "CME 12月会议加息50个基点概率（11-20口径）",
+          "value": "6%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-20",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+          "work_date": "2026-11-23",
+          "label": "CME 12月会议加息50个基点概率（11-19口径）",
+          "value": "7.3%",
+          "snapshot": "11-19",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-19",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-december-rate-path-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "CME 12月会议加息50个基点概率（11-22口径）",
+          "value": "0%",
+          "snapshot": "11-22",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-22",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html",
+          "work_date": "2026-11-26",
+          "label": "CME 12月会议加息50个基点概率（11-24口径）",
+          "value": "4.1%",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-24",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-two-fronts-nov24.html",
+          "work_date": "2026-11-26",
+          "label": "CME 12月会议加息50个基点概率（11-24口径）",
+          "value": "4.1%",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-24",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+          "work_date": "2026-12-02",
+          "label": "CME 12月会议加息50个基点概率（11-30口径）",
+          "value": "5.9%",
+          "snapshot": "11-30",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 11-30",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html",
+          "work_date": "2026-12-03",
+          "label": "CME 12月会议加息50个基点概率（12-02口径）",
+          "value": "11.1%",
+          "snapshot": "12-02",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 12-02",
+            "strip_bracket: 剥掉出处限定「口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "口径"
+        },
+        {
+          "file": "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html",
+          "work_date": "2026-12-05",
+          "label": "CME 12月会议加息50个基点概率（12-04 盘前口径）",
+          "value": "8.1%",
+          "snapshot": "12-04",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 12-04",
+            "strip_bracket: 剥掉出处限定「盘前口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "盘前口径"
+        },
+        {
+          "file": "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html",
+          "work_date": "2026-12-05",
+          "label": "CME 12月会议加息50个基点概率（12-04 非农后口径）",
+          "value": "5.1%",
+          "snapshot": "12-04",
+          "kind": "metric-label",
+          "trunk": "cme12月会议加息50个基点概率",
+          "steps": [
+            "strip_date: 剥快照日期 12-04",
+            "strip_bracket: 剥掉出处限定「非农后口径」"
+          ],
+          "name_core": "CME 12月会议加息50个基点概率",
+          "qualifier": "",
+          "outlet": "非农后口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "费城半导体指数单日跌幅",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 6 个快照日期（11-05、11-10、11-12、11-13、11-20、11-24），属序列形态的合法差异",
+      "labels": [
+        "费城半导体指数 · 11/05 单日跌幅",
+        "费城半导体指数 · 11/10 单日跌幅",
+        "费城半导体指数 · 11/12 单日跌幅",
+        "费城半导体指数 · 11/13 单日跌幅",
+        "费城半导体指数 · 11/20 单日跌幅",
+        "费城半导体指数 · 11/24 单日跌幅"
+      ],
+      "label_variants": [
+        "费城半导体指数 · 11/05 单日跌幅",
+        "费城半导体指数 · 11/10 单日跌幅",
+        "费城半导体指数 · 11/12 单日跌幅",
+        "费城半导体指数 · 11/13 单日跌幅",
+        "费城半导体指数 · 11/20 单日跌幅",
+        "费城半导体指数 · 11/24 单日跌幅"
+      ],
+      "name_cores": [
+        "费城半导体指数 · 单日跌幅"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "-0.35%",
+        "-0.54%",
+        "-10.73%",
+        "-12.25%",
+        "-3.43%",
+        "-7.88%"
+      ],
+      "n_occurrences": 9,
+      "n_files": 9,
+      "files": [
+        "2026-11-06/research/2026-11-06-midterm-ai-repricing.html",
+        "2026-11-08/research/2026-11-08-ai-valuation-meets-hikes.html",
+        "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+        "2026-11-13/research/2026-11-13-nvidia-succession-power-shift.html",
+        "2026-11-17/research/2026-11-17-monday-divergence.html",
+        "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+        "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+        "2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html",
+        "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html"
+      ],
+      "snapshots": [
+        "11-05",
+        "11-10",
+        "11-12",
+        "11-13",
+        "11-20",
+        "11-24"
+      ],
+      "steps": {
+        "费城半导体指数 · 11/05 单日跌幅": [
+          "strip_date: 剥快照日期 11-05"
+        ],
+        "费城半导体指数 · 11/10 单日跌幅": [
+          "strip_date: 剥快照日期 11-10"
+        ],
+        "费城半导体指数 · 11/12 单日跌幅": [
+          "strip_date: 剥快照日期 11-12"
+        ],
+        "费城半导体指数 · 11/13 单日跌幅": [
+          "strip_date: 剥快照日期 11-13"
+        ],
+        "费城半导体指数 · 11/20 单日跌幅": [
+          "strip_date: 剥快照日期 11-20"
+        ],
+        "费城半导体指数 · 11/24 单日跌幅": [
+          "strip_date: 剥快照日期 11-24"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-06/research/2026-11-06-midterm-ai-repricing.html",
+          "work_date": "2026-11-06",
+          "label": "费城半导体指数 · 11/05 单日跌幅",
+          "value": "-12.25%",
+          "snapshot": "11-05",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-05"
+          ],
+          "name_core": "费城半导体指数 · 单日跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-08/research/2026-11-08-ai-valuation-meets-hikes.html",
+          "work_date": "2026-11-08",
+          "label": "费城半导体指数 · 11/05 单日跌幅",
+          "value": "-12.25%",
+          "snapshot": "11-05",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-05"
+          ],
+          "name_core": "费城半导体指数 · 单日跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+          "work_date": "2026-11-12",
+          "label": "费城半导体指数 · 11/10 单日跌幅",
+          "value": "-0.35%",
+          "snapshot": "11-10",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-10"
+          ],
+          "name_core": "费城半导体指数 · 单日跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-13/research/2026-11-13-nvidia-succession-power-shift.html",
+          "work_date": "2026-11-13",
+          "label": "费城半导体指数 · 11/12 单日跌幅",
+          "value": "-0.54%",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-12"
+          ],
+          "name_core": "费城半导体指数 · 单日跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-17/research/2026-11-17-monday-divergence.html",
+          "work_date": "2026-11-17",
+          "label": "费城半导体指数 · 11/13 单日跌幅",
+          "value": "-3.43%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-13"
+          ],
+          "name_core": "费城半导体指数 · 单日跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+          "work_date": "2026-11-22",
+          "label": "费城半导体指数 · 11/20 单日跌幅",
+          "value": "-10.73%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "费城半导体指数 · 单日跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "费城半导体指数 · 11/20 单日跌幅",
+          "value": "-10.73%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "费城半导体指数 · 单日跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html",
+          "work_date": "2026-11-26",
+          "label": "费城半导体指数 · 11/24 单日跌幅",
+          "value": "-7.88%",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-24"
+          ],
+          "name_core": "费城半导体指数 · 单日跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html",
+          "work_date": "2026-11-26",
+          "label": "费城半导体指数 · 11/24 单日跌幅",
+          "value": "-7.88%",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-24"
+          ],
+          "name_core": "费城半导体指数 · 单日跌幅",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "2年期美债收益率",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 5 个快照日期（11-07、11-10、11-12、11-13、12-04），属序列形态的合法差异",
+      "labels": [
+        "2年期美债收益率（11-07）",
+        "2年期美债收益率（11-10收盘口径）",
+        "2年期美债收益率（11-12收盘口径）",
+        "2年期美债收益率（11-13收盘口径）",
+        "2年期美债收益率（12-04 盘中口径）"
+      ],
+      "label_variants": [
+        "2年期美债收益率（11-07）",
+        "2年期美债收益率（11-10收盘口径）",
+        "2年期美债收益率（11-12收盘口径）",
+        "2年期美债收益率（11-13收盘口径）",
+        "2年期美债收益率（12-04 盘中口径）"
+      ],
+      "name_cores": [
+        "2年期美债收益率"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "4.51%",
+        "4.74%",
+        "4.819%",
+        "4.86%",
+        "4.88%"
+      ],
+      "n_occurrences": 6,
+      "n_files": 6,
+      "files": [
+        "2026-11-08/research/2026-11-08-ai-valuation-meets-hikes.html",
+        "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+        "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+        "2026-11-13/research/2026-11-13-nvidia-succession-power-shift.html",
+        "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+        "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html"
+      ],
+      "snapshots": [
+        "11-07",
+        "11-10",
+        "11-12",
+        "11-13",
+        "12-04"
+      ],
+      "steps": {
+        "2年期美债收益率（11-07）": [
+          "strip_date: 剥快照日期 11-07"
+        ],
+        "2年期美债收益率（11-10收盘口径）": [
+          "strip_date: 剥快照日期 11-10",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "2年期美债收益率（11-12收盘口径）": [
+          "strip_date: 剥快照日期 11-12",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "2年期美债收益率（11-13收盘口径）": [
+          "strip_date: 剥快照日期 11-13",
+          "strip_bracket: 剥掉出处限定「收盘口径」"
+        ],
+        "2年期美债收益率（12-04 盘中口径）": [
+          "strip_date: 剥快照日期 12-04",
+          "strip_bracket: 剥掉出处限定「盘中口径」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-08/research/2026-11-08-ai-valuation-meets-hikes.html",
+          "work_date": "2026-11-08",
+          "label": "2年期美债收益率（11-07）",
+          "value": "4.51%",
+          "snapshot": "11-07",
+          "kind": "metric-label",
+          "trunk": "2年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-07"
+          ],
+          "name_core": "2年期美债收益率",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+          "work_date": "2026-11-11",
+          "label": "2年期美债收益率（11-10收盘口径）",
+          "value": "4.74%",
+          "snapshot": "11-10",
+          "kind": "metric-label",
+          "trunk": "2年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-10",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "2年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+          "work_date": "2026-11-12",
+          "label": "2年期美债收益率（11-10收盘口径）",
+          "value": "4.74%",
+          "snapshot": "11-10",
+          "kind": "metric-label",
+          "trunk": "2年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-10",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "2年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-13/research/2026-11-13-nvidia-succession-power-shift.html",
+          "work_date": "2026-11-13",
+          "label": "2年期美债收益率（11-12收盘口径）",
+          "value": "4.86%",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "2年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-12",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "2年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+          "work_date": "2026-11-16",
+          "label": "2年期美债收益率（11-13收盘口径）",
+          "value": "4.88%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "2年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「收盘口径」"
+          ],
+          "name_core": "2年期美债收益率",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html",
+          "work_date": "2026-12-05",
+          "label": "2年期美债收益率（12-04 盘中口径）",
+          "value": "4.819%",
+          "snapshot": "12-04",
+          "kind": "metric-label",
+          "trunk": "2年期美债收益率",
+          "steps": [
+            "strip_date: 剥快照日期 12-04",
+            "strip_bracket: 剥掉出处限定「盘中口径」"
+          ],
+          "name_core": "2年期美债收益率",
+          "qualifier": "",
+          "outlet": "盘中口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "上证指数午盘点位",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 5 个快照日期（11-16、11-20、11-27、12-03、12-04），属序列形态的合法差异",
+      "labels": [
+        "上证指数午盘点位（11-16）",
+        "上证指数午盘点位（11-20）",
+        "上证指数午盘点位（11-27）",
+        "上证指数午盘点位（12-03）",
+        "上证指数午盘点位（12-04）"
+      ],
+      "label_variants": [
+        "上证指数午盘点位（11-16）",
+        "上证指数午盘点位（11-20）",
+        "上证指数午盘点位（11-27）",
+        "上证指数午盘点位（12-03）",
+        "上证指数午盘点位（12-04）"
+      ],
+      "name_cores": [
+        "上证指数午盘点位"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "3486.76",
+        "3521.40 点",
+        "3620.00 点",
+        "3641.17点",
+        "3667.94 点"
+      ],
+      "n_occurrences": 6,
+      "n_files": 6,
+      "files": [
+        "2026-11-17/research/2026-11-17-monday-divergence.html",
+        "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+        "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html",
+        "2026-12-04/creative/2026-12-04-robot-affection-ethics.html",
+        "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+        "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html"
+      ],
+      "snapshots": [
+        "11-16",
+        "11-20",
+        "11-27",
+        "12-03",
+        "12-04"
+      ],
+      "steps": {
+        "上证指数午盘点位（11-16）": [
+          "strip_date: 剥快照日期 11-16"
+        ],
+        "上证指数午盘点位（11-20）": [
+          "strip_date: 剥快照日期 11-20"
+        ],
+        "上证指数午盘点位（11-27）": [
+          "strip_date: 剥快照日期 11-27"
+        ],
+        "上证指数午盘点位（12-03）": [
+          "strip_date: 剥快照日期 12-03"
+        ],
+        "上证指数午盘点位（12-04）": [
+          "strip_date: 剥快照日期 12-04"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-17/research/2026-11-17-monday-divergence.html",
+          "work_date": "2026-11-17",
+          "label": "上证指数午盘点位（11-16）",
+          "value": "3620.00 点",
+          "snapshot": "11-16",
+          "kind": "metric-label",
+          "trunk": "上证指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-16"
+          ],
+          "name_core": "上证指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+          "work_date": "2026-11-21",
+          "label": "上证指数午盘点位（11-20）",
+          "value": "3521.40 点",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "上证指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "上证指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html",
+          "work_date": "2026-11-27",
+          "label": "上证指数午盘点位（11-27）",
+          "value": "3486.76",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "上证指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "上证指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/creative/2026-12-04-robot-affection-ethics.html",
+          "work_date": "2026-12-04",
+          "label": "上证指数午盘点位（12-03）",
+          "value": "3667.94 点",
+          "snapshot": "12-03",
+          "kind": "metric-label",
+          "trunk": "上证指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-03"
+          ],
+          "name_core": "上证指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+          "work_date": "2026-12-04",
+          "label": "上证指数午盘点位（12-03）",
+          "value": "3667.94 点",
+          "snapshot": "12-03",
+          "kind": "metric-label",
+          "trunk": "上证指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-03"
+          ],
+          "name_core": "上证指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html",
+          "work_date": "2026-12-05",
+          "label": "上证指数午盘点位（12-04）",
+          "value": "3641.17点",
+          "snapshot": "12-04",
+          "kind": "metric-label",
+          "trunk": "上证指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-04"
+          ],
+          "name_core": "上证指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "布伦特1月合约结算价",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 4 个快照日期（11-04、11-11、11-12、11-13），属序列形态的合法差异",
+      "labels": [
+        "布伦特 1 月合约结算价（11-04）",
+        "布伦特 1 月合约结算价（11-11）",
+        "布伦特 1 月合约结算价（11-12）",
+        "布伦特 1 月合约结算价（11-13）"
+      ],
+      "label_variants": [
+        "布伦特 1 月合约结算价（11-04）",
+        "布伦特 1 月合约结算价（11-11）",
+        "布伦特 1 月合约结算价（11-12）",
+        "布伦特 1 月合约结算价（11-13）"
+      ],
+      "name_cores": [
+        "布伦特 1 月合约结算价"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "",
+        "91.49 美元/桶",
+        "92.76 美元/桶",
+        "94.62 美元/桶",
+        "95.82 美元/桶"
+      ],
+      "n_occurrences": 6,
+      "n_files": 6,
+      "files": [
+        "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html",
+        "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+        "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+        "2026-11-16/creative/2026-11-16-who-pressed-the-stop.html",
+        "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+        "2026-11-16/research/2026-11-16-nvidia-three-test-week.html"
+      ],
+      "snapshots": [
+        "11-04",
+        "11-11",
+        "11-12",
+        "11-13"
+      ],
+      "steps": {
+        "布伦特 1 月合约结算价（11-04）": [
+          "strip_date: 剥快照日期 11-04"
+        ],
+        "布伦特 1 月合约结算价（11-11）": [
+          "strip_date: 剥快照日期 11-11"
+        ],
+        "布伦特 1 月合约结算价（11-12）": [
+          "strip_date: 剥快照日期 11-12"
+        ],
+        "布伦特 1 月合约结算价（11-13）": [
+          "strip_date: 剥快照日期 11-13"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html",
+          "work_date": "2026-11-06",
+          "label": "布伦特 1 月合约结算价（11-04）",
+          "value": "94.62 美元/桶",
+          "snapshot": "11-04",
+          "kind": "metric-label",
+          "trunk": "布伦特1月合约结算价",
+          "steps": [
+            "strip_date: 剥快照日期 11-04"
+          ],
+          "name_core": "布伦特 1 月合约结算价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+          "work_date": "2026-11-11",
+          "label": "布伦特 1 月合约结算价（11-11）",
+          "value": "91.49 美元/桶",
+          "snapshot": "11-11",
+          "kind": "metric-label",
+          "trunk": "布伦特1月合约结算价",
+          "steps": [
+            "strip_date: 剥快照日期 11-11"
+          ],
+          "name_core": "布伦特 1 月合约结算价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+          "work_date": "2026-11-13",
+          "label": "布伦特 1 月合约结算价（11-12）",
+          "value": "92.76 美元/桶",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "布伦特1月合约结算价",
+          "steps": [
+            "strip_date: 剥快照日期 11-12"
+          ],
+          "name_core": "布伦特 1 月合约结算价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-16/creative/2026-11-16-who-pressed-the-stop.html",
+          "work_date": "2026-11-16",
+          "label": "布伦特 1 月合约结算价（11-13）",
+          "value": "",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "布伦特1月合约结算价",
+          "steps": [
+            "strip_date: 剥快照日期 11-13"
+          ],
+          "name_core": "布伦特 1 月合约结算价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+          "work_date": "2026-11-16",
+          "label": "布伦特 1 月合约结算价（11-13）",
+          "value": "95.82 美元/桶",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "布伦特1月合约结算价",
+          "steps": [
+            "strip_date: 剥快照日期 11-13"
+          ],
+          "name_core": "布伦特 1 月合约结算价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+          "work_date": "2026-11-16",
+          "label": "布伦特 1 月合约结算价（11-13）",
+          "value": "95.82 美元/桶",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "布伦特1月合约结算价",
+          "steps": [
+            "strip_date: 剥快照日期 11-13"
+          ],
+          "name_core": "布伦特 1 月合约结算价",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "科创50午盘涨跌幅",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 5 个快照日期（11-16、11-20、11-23、11-27、12-03），属序列形态的合法差异",
+      "labels": [
+        "科创50午盘涨跌幅（11-16）",
+        "科创50午盘涨跌幅（11-20）",
+        "科创50午盘涨跌幅（11-23）",
+        "科创50午盘涨跌幅（11-27）",
+        "科创50午盘涨跌幅（12-03）"
+      ],
+      "label_variants": [
+        "科创50午盘涨跌幅（11-16）",
+        "科创50午盘涨跌幅（11-20）",
+        "科创50午盘涨跌幅（11-23）",
+        "科创50午盘涨跌幅（11-27）",
+        "科创50午盘涨跌幅（12-03）"
+      ],
+      "name_cores": [
+        "科创50午盘涨跌幅"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "+4.43%",
+        "-0.48%",
+        "-2.71%",
+        "-2.91%",
+        "跌 2.65%"
+      ],
+      "n_occurrences": 6,
+      "n_files": 6,
+      "files": [
+        "2026-11-17/research/2026-11-17-monday-divergence.html",
+        "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+        "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+        "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html",
+        "2026-12-04/creative/2026-12-04-robot-affection-ethics.html",
+        "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html"
+      ],
+      "snapshots": [
+        "11-16",
+        "11-20",
+        "11-23",
+        "11-27",
+        "12-03"
+      ],
+      "steps": {
+        "科创50午盘涨跌幅（11-16）": [
+          "strip_date: 剥快照日期 11-16"
+        ],
+        "科创50午盘涨跌幅（11-20）": [
+          "strip_date: 剥快照日期 11-20"
+        ],
+        "科创50午盘涨跌幅（11-23）": [
+          "strip_date: 剥快照日期 11-23"
+        ],
+        "科创50午盘涨跌幅（11-27）": [
+          "strip_date: 剥快照日期 11-27"
+        ],
+        "科创50午盘涨跌幅（12-03）": [
+          "strip_date: 剥快照日期 12-03"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-17/research/2026-11-17-monday-divergence.html",
+          "work_date": "2026-11-17",
+          "label": "科创50午盘涨跌幅（11-16）",
+          "value": "-2.91%",
+          "snapshot": "11-16",
+          "kind": "metric-label",
+          "trunk": "科创50午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-16"
+          ],
+          "name_core": "科创50午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+          "work_date": "2026-11-21",
+          "label": "科创50午盘涨跌幅（11-20）",
+          "value": "-2.71%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "科创50午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "科创50午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "科创50午盘涨跌幅（11-23）",
+          "value": "跌 2.65%",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "科创50午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-23"
+          ],
+          "name_core": "科创50午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html",
+          "work_date": "2026-11-27",
+          "label": "科创50午盘涨跌幅（11-27）",
+          "value": "+4.43%",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "科创50午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "科创50午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/creative/2026-12-04-robot-affection-ethics.html",
+          "work_date": "2026-12-04",
+          "label": "科创50午盘涨跌幅（12-03）",
+          "value": "-0.48%",
+          "snapshot": "12-03",
+          "kind": "metric-label",
+          "trunk": "科创50午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 12-03"
+          ],
+          "name_core": "科创50午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+          "work_date": "2026-12-04",
+          "label": "科创50午盘涨跌幅（12-03）",
+          "value": "-0.48%",
+          "snapshot": "12-03",
+          "kind": "metric-label",
+          "trunk": "科创50午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 12-03"
+          ],
+          "name_core": "科创50午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "费城半导体指数单日涨幅",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 4 个快照日期（11-06、11-11、11-23、11-27），属序列形态的合法差异",
+      "labels": [
+        "费城半导体指数 · 11/06 单日涨幅",
+        "费城半导体指数 · 11/11 单日涨幅",
+        "费城半导体指数 · 11/23 单日涨幅",
+        "费城半导体指数 · 11/27 单日涨幅"
+      ],
+      "label_variants": [
+        "费城半导体指数 · 11/06 单日涨幅",
+        "费城半导体指数 · 11/11 单日涨幅",
+        "费城半导体指数 · 11/23 单日涨幅",
+        "费城半导体指数 · 11/27 单日涨幅"
+      ],
+      "name_cores": [
+        "费城半导体指数 · 单日涨幅"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "+4.21%",
+        "+5.66%",
+        "14.03%",
+        "4.69%"
+      ],
+      "n_occurrences": 6,
+      "n_files": 6,
+      "files": [
+        "2026-11-08/research/2026-11-08-ai-valuation-meets-hikes.html",
+        "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+        "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+        "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+        "2026-12-01/creative/2026-12-01-chip-price-tag-race.html",
+        "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html"
+      ],
+      "snapshots": [
+        "11-06",
+        "11-11",
+        "11-23",
+        "11-27"
+      ],
+      "steps": {
+        "费城半导体指数 · 11/06 单日涨幅": [
+          "strip_date: 剥快照日期 11-06"
+        ],
+        "费城半导体指数 · 11/11 单日涨幅": [
+          "strip_date: 剥快照日期 11-11"
+        ],
+        "费城半导体指数 · 11/23 单日涨幅": [
+          "strip_date: 剥快照日期 11-23"
+        ],
+        "费城半导体指数 · 11/27 单日涨幅": [
+          "strip_date: 剥快照日期 11-27"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-08/research/2026-11-08-ai-valuation-meets-hikes.html",
+          "work_date": "2026-11-08",
+          "label": "费城半导体指数 · 11/06 单日涨幅",
+          "value": "+4.21%",
+          "snapshot": "11-06",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日涨幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-06"
+          ],
+          "name_core": "费城半导体指数 · 单日涨幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+          "work_date": "2026-11-12",
+          "label": "费城半导体指数 · 11/11 单日涨幅",
+          "value": "+5.66%",
+          "snapshot": "11-11",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日涨幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-11"
+          ],
+          "name_core": "费城半导体指数 · 单日涨幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+          "work_date": "2026-11-13",
+          "label": "费城半导体指数 · 11/11 单日涨幅",
+          "value": "+5.66%",
+          "snapshot": "11-11",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日涨幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-11"
+          ],
+          "name_core": "费城半导体指数 · 单日涨幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-25/research/2026-11-25-nvidia-restore-repricing.html",
+          "work_date": "2026-11-25",
+          "label": "费城半导体指数 · 11/23 单日涨幅",
+          "value": "14.03%",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日涨幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-23"
+          ],
+          "name_core": "费城半导体指数 · 单日涨幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-01/creative/2026-12-01-chip-price-tag-race.html",
+          "work_date": "2026-12-01",
+          "label": "费城半导体指数 · 11/27 单日涨幅",
+          "value": "4.69%",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日涨幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "费城半导体指数 · 单日涨幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-01/research/2026-12-01-h200-dual-channel-cutoff.html",
+          "work_date": "2026-12-01",
+          "label": "费城半导体指数 · 11/27 单日涨幅",
+          "value": "4.69%",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数单日涨幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "费城半导体指数 · 单日涨幅",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "费城半导体指数收盘点位",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 5 个快照日期（11-04、11-10、11-12、11-30、12-01），属序列形态的合法差异",
+      "labels": [
+        "费城半导体指数收盘点位（11-04）",
+        "费城半导体指数收盘点位（11-10）",
+        "费城半导体指数收盘点位（11-12）",
+        "费城半导体指数收盘点位（11-30）",
+        "费城半导体指数收盘点位（12-01）"
+      ],
+      "label_variants": [
+        "费城半导体指数收盘点位（11-04）",
+        "费城半导体指数收盘点位（11-10）",
+        "费城半导体指数收盘点位（11-12）",
+        "费城半导体指数收盘点位（11-30）",
+        "费城半导体指数收盘点位（12-01）"
+      ],
+      "name_cores": [
+        "费城半导体指数收盘点位"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "10,506.67 点",
+        "10270.85 点",
+        "9438.71",
+        "9883.19",
+        "9998.33 点"
+      ],
+      "n_occurrences": 6,
+      "n_files": 6,
+      "files": [
+        "2026-11-06/research/2026-11-06-midterm-ai-repricing.html",
+        "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+        "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+        "2026-11-13/research/2026-11-13-nvidia-succession-power-shift.html",
+        "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+        "2026-12-03/research/2026-12-03-compute-two-ledgers-supply-glut.html"
+      ],
+      "snapshots": [
+        "11-04",
+        "11-10",
+        "11-12",
+        "11-30",
+        "12-01"
+      ],
+      "steps": {
+        "费城半导体指数收盘点位（11-04）": [
+          "strip_date: 剥快照日期 11-04"
+        ],
+        "费城半导体指数收盘点位（11-10）": [
+          "strip_date: 剥快照日期 11-10"
+        ],
+        "费城半导体指数收盘点位（11-12）": [
+          "strip_date: 剥快照日期 11-12"
+        ],
+        "费城半导体指数收盘点位（11-30）": [
+          "strip_date: 剥快照日期 11-30"
+        ],
+        "费城半导体指数收盘点位（12-01）": [
+          "strip_date: 剥快照日期 12-01"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-06/research/2026-11-06-midterm-ai-repricing.html",
+          "work_date": "2026-11-06",
+          "label": "费城半导体指数收盘点位（11-04）",
+          "value": "10270.85 点",
+          "snapshot": "11-04",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-04"
+          ],
+          "name_core": "费城半导体指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+          "work_date": "2026-11-11",
+          "label": "费城半导体指数收盘点位（11-10）",
+          "value": "9998.33 点",
+          "snapshot": "11-10",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-10"
+          ],
+          "name_core": "费城半导体指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+          "work_date": "2026-11-12",
+          "label": "费城半导体指数收盘点位（11-10）",
+          "value": "9998.33 点",
+          "snapshot": "11-10",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-10"
+          ],
+          "name_core": "费城半导体指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-13/research/2026-11-13-nvidia-succession-power-shift.html",
+          "work_date": "2026-11-13",
+          "label": "费城半导体指数收盘点位（11-12）",
+          "value": "10,506.67 点",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-12"
+          ],
+          "name_core": "费城半导体指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html",
+          "work_date": "2026-12-02",
+          "label": "费城半导体指数收盘点位（11-30）",
+          "value": "9438.71",
+          "snapshot": "11-30",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-30"
+          ],
+          "name_core": "费城半导体指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-03/research/2026-12-03-compute-two-ledgers-supply-glut.html",
+          "work_date": "2026-12-03",
+          "label": "费城半导体指数收盘点位（12-01）",
+          "value": "9883.19",
+          "snapshot": "12-01",
+          "kind": "metric-label",
+          "trunk": "费城半导体指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-01"
+          ],
+          "name_core": "费城半导体指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "恒生指数午盘点位",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 4 个快照日期（11-16、11-20、11-27、12-03），属序列形态的合法差异",
+      "labels": [
+        "恒生指数午盘点位（11-16）",
+        "恒生指数午盘点位（11-20）",
+        "恒生指数午盘点位（11-27）",
+        "恒生指数午盘点位（12-03）"
+      ],
+      "label_variants": [
+        "恒生指数午盘点位（11-16）",
+        "恒生指数午盘点位（11-20）",
+        "恒生指数午盘点位（11-27）",
+        "恒生指数午盘点位（12-03）"
+      ],
+      "name_cores": [
+        "恒生指数午盘点位"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "22416.44",
+        "22472.38 点",
+        "23835.44 点",
+        "未确认"
+      ],
+      "n_occurrences": 5,
+      "n_files": 5,
+      "files": [
+        "2026-11-17/research/2026-11-17-monday-divergence.html",
+        "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+        "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html",
+        "2026-12-04/creative/2026-12-04-robot-affection-ethics.html",
+        "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html"
+      ],
+      "snapshots": [
+        "11-16",
+        "11-20",
+        "11-27",
+        "12-03"
+      ],
+      "steps": {
+        "恒生指数午盘点位（11-16）": [
+          "strip_date: 剥快照日期 11-16"
+        ],
+        "恒生指数午盘点位（11-20）": [
+          "strip_date: 剥快照日期 11-20"
+        ],
+        "恒生指数午盘点位（11-27）": [
+          "strip_date: 剥快照日期 11-27"
+        ],
+        "恒生指数午盘点位（12-03）": [
+          "strip_date: 剥快照日期 12-03"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-17/research/2026-11-17-monday-divergence.html",
+          "work_date": "2026-11-17",
+          "label": "恒生指数午盘点位（11-16）",
+          "value": "23835.44 点",
+          "snapshot": "11-16",
+          "kind": "metric-label",
+          "trunk": "恒生指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-16"
+          ],
+          "name_core": "恒生指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+          "work_date": "2026-11-21",
+          "label": "恒生指数午盘点位（11-20）",
+          "value": "未确认",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "恒生指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "恒生指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html",
+          "work_date": "2026-11-27",
+          "label": "恒生指数午盘点位（11-27）",
+          "value": "22416.44",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "恒生指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "恒生指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/creative/2026-12-04-robot-affection-ethics.html",
+          "work_date": "2026-12-04",
+          "label": "恒生指数午盘点位（12-03）",
+          "value": "22472.38 点",
+          "snapshot": "12-03",
+          "kind": "metric-label",
+          "trunk": "恒生指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-03"
+          ],
+          "name_core": "恒生指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+          "work_date": "2026-12-04",
+          "label": "恒生指数午盘点位（12-03）",
+          "value": "22472.38 点",
+          "snapshot": "12-03",
+          "kind": "metric-label",
+          "trunk": "恒生指数午盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 12-03"
+          ],
+          "name_core": "恒生指数午盘点位",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "深证成指午盘涨跌幅",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 4 个快照日期（11-20、11-23、11-27、12-03），属序列形态的合法差异",
+      "labels": [
+        "深证成指午盘涨跌幅（11-20）",
+        "深证成指午盘涨跌幅（11-23）",
+        "深证成指午盘涨跌幅（11-27）",
+        "深证成指午盘涨跌幅（12-03）"
+      ],
+      "label_variants": [
+        "深证成指午盘涨跌幅（11-20）",
+        "深证成指午盘涨跌幅（11-23）",
+        "深证成指午盘涨跌幅（11-27）",
+        "深证成指午盘涨跌幅（12-03）"
+      ],
+      "name_cores": [
+        "深证成指午盘涨跌幅"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "+0.40%",
+        "+2.16%",
+        "-2.05%",
+        "涨 0.24%"
+      ],
+      "n_occurrences": 5,
+      "n_files": 5,
+      "files": [
+        "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+        "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+        "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html",
+        "2026-12-04/creative/2026-12-04-robot-affection-ethics.html",
+        "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html"
+      ],
+      "snapshots": [
+        "11-20",
+        "11-23",
+        "11-27",
+        "12-03"
+      ],
+      "steps": {
+        "深证成指午盘涨跌幅（11-20）": [
+          "strip_date: 剥快照日期 11-20"
+        ],
+        "深证成指午盘涨跌幅（11-23）": [
+          "strip_date: 剥快照日期 11-23"
+        ],
+        "深证成指午盘涨跌幅（11-27）": [
+          "strip_date: 剥快照日期 11-27"
+        ],
+        "深证成指午盘涨跌幅（12-03）": [
+          "strip_date: 剥快照日期 12-03"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+          "work_date": "2026-11-21",
+          "label": "深证成指午盘涨跌幅（11-20）",
+          "value": "-2.05%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "深证成指午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "深证成指午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "深证成指午盘涨跌幅（11-23）",
+          "value": "涨 0.24%",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "深证成指午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-23"
+          ],
+          "name_core": "深证成指午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html",
+          "work_date": "2026-11-27",
+          "label": "深证成指午盘涨跌幅（11-27）",
+          "value": "+2.16%",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "深证成指午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "深证成指午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/creative/2026-12-04-robot-affection-ethics.html",
+          "work_date": "2026-12-04",
+          "label": "深证成指午盘涨跌幅（12-03）",
+          "value": "+0.40%",
+          "snapshot": "12-03",
+          "kind": "metric-label",
+          "trunk": "深证成指午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 12-03"
+          ],
+          "name_core": "深证成指午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-12-04/research/2026-12-04-pqc-migration-eight-giants.html",
+          "work_date": "2026-12-04",
+          "label": "深证成指午盘涨跌幅（12-03）",
+          "value": "+0.40%",
+          "snapshot": "12-03",
+          "kind": "metric-label",
+          "trunk": "深证成指午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 12-03"
+          ],
+          "name_core": "深证成指午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "创业板指午盘涨跌幅",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 4 个快照日期（11-16、11-20、11-23、11-27），属序列形态的合法差异",
+      "labels": [
+        "创业板指午盘涨跌幅（11-16）",
+        "创业板指午盘涨跌幅（11-20）",
+        "创业板指午盘涨跌幅（11-23）",
+        "创业板指午盘涨跌幅（11-27）"
+      ],
+      "label_variants": [
+        "创业板指午盘涨跌幅（11-16）",
+        "创业板指午盘涨跌幅（11-20）",
+        "创业板指午盘涨跌幅（11-23）",
+        "创业板指午盘涨跌幅（11-27）"
+      ],
+      "name_cores": [
+        "创业板指午盘涨跌幅"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "+3.79%",
+        "-2.08%",
+        "-2.34%",
+        "涨 1.22%"
+      ],
+      "n_occurrences": 4,
+      "n_files": 4,
+      "files": [
+        "2026-11-17/research/2026-11-17-monday-divergence.html",
+        "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+        "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+        "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html"
+      ],
+      "snapshots": [
+        "11-16",
+        "11-20",
+        "11-23",
+        "11-27"
+      ],
+      "steps": {
+        "创业板指午盘涨跌幅（11-16）": [
+          "strip_date: 剥快照日期 11-16"
+        ],
+        "创业板指午盘涨跌幅（11-20）": [
+          "strip_date: 剥快照日期 11-20"
+        ],
+        "创业板指午盘涨跌幅（11-23）": [
+          "strip_date: 剥快照日期 11-23"
+        ],
+        "创业板指午盘涨跌幅（11-27）": [
+          "strip_date: 剥快照日期 11-27"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-17/research/2026-11-17-monday-divergence.html",
+          "work_date": "2026-11-17",
+          "label": "创业板指午盘涨跌幅（11-16）",
+          "value": "-2.34%",
+          "snapshot": "11-16",
+          "kind": "metric-label",
+          "trunk": "创业板指午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-16"
+          ],
+          "name_core": "创业板指午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+          "work_date": "2026-11-21",
+          "label": "创业板指午盘涨跌幅（11-20）",
+          "value": "-2.08%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "创业板指午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "创业板指午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "创业板指午盘涨跌幅（11-23）",
+          "value": "涨 1.22%",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "创业板指午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-23"
+          ],
+          "name_core": "创业板指午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html",
+          "work_date": "2026-11-27",
+          "label": "创业板指午盘涨跌幅（11-27）",
+          "value": "+3.79%",
+          "snapshot": "11-27",
+          "kind": "metric-label",
+          "trunk": "创业板指午盘涨跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-27"
+          ],
+          "name_core": "创业板指午盘涨跌幅",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "a股午盘成交额",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 3 个快照日期（11-16、11-20、11-23），属序列形态的合法差异",
+      "labels": [
+        "A股午盘成交额（11-16）",
+        "A股午盘成交额（11-20）",
+        "A股午盘成交额（11-23）"
+      ],
+      "label_variants": [
+        "A股午盘成交额（11-16）",
+        "A股午盘成交额（11-20）",
+        "A股午盘成交额（11-23）"
+      ],
+      "name_cores": [
+        "A股午盘成交额"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "8473 亿元",
+        "9066 亿元",
+        "9225 亿元"
+      ],
+      "n_occurrences": 3,
+      "n_files": 3,
+      "files": [
+        "2026-11-17/research/2026-11-17-monday-divergence.html",
+        "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+        "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html"
+      ],
+      "snapshots": [
+        "11-16",
+        "11-20",
+        "11-23"
+      ],
+      "steps": {
+        "A股午盘成交额（11-16）": [
+          "strip_date: 剥快照日期 11-16"
+        ],
+        "A股午盘成交额（11-20）": [
+          "strip_date: 剥快照日期 11-20"
+        ],
+        "A股午盘成交额（11-23）": [
+          "strip_date: 剥快照日期 11-23"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-17/research/2026-11-17-monday-divergence.html",
+          "work_date": "2026-11-17",
+          "label": "A股午盘成交额（11-16）",
+          "value": "9066 亿元",
+          "snapshot": "11-16",
+          "kind": "metric-label",
+          "trunk": "a股午盘成交额",
+          "steps": [
+            "strip_date: 剥快照日期 11-16"
+          ],
+          "name_core": "A股午盘成交额",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-21/research/2026-11-21-a-share-morning-divergence.html",
+          "work_date": "2026-11-21",
+          "label": "A股午盘成交额（11-20）",
+          "value": "8473 亿元",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "a股午盘成交额",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "A股午盘成交额",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "A股午盘成交额（11-23）",
+          "value": "9225 亿元",
+          "snapshot": "11-23",
+          "kind": "metric-label",
+          "trunk": "a股午盘成交额",
+          "steps": [
+            "strip_date: 剥快照日期 11-23"
+          ],
+          "name_core": "A股午盘成交额",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "ipo目标完全摊薄估值",
+      "subject": "Anthropic",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 2 个快照日期（11-11、11-12），属序列形态的合法差异",
+      "labels": [
+        "Anthropic IPO 目标完全摊薄估值（11-11）",
+        "Anthropic IPO 目标完全摊薄估值（11-12 承销团队考虑上调口径，未落地）"
+      ],
+      "label_variants": [
+        "Anthropic IPO 目标完全摊薄估值（11-11）",
+        "Anthropic IPO 目标完全摊薄估值（11-12 承销团队考虑上调口径，未落地）"
+      ],
+      "name_cores": [
+        "Anthropic IPO 目标完全摊薄估值"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "1.4 万亿美元",
+        "1.5 万亿美元"
+      ],
+      "n_occurrences": 3,
+      "n_files": 2,
+      "files": [
+        "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+        "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html"
+      ],
+      "snapshots": [
+        "11-11",
+        "11-12"
+      ],
+      "steps": {
+        "Anthropic IPO 目标完全摊薄估值（11-11）": [
+          "strip_date: 剥快照日期 11-11",
+          "strip_subject: 去掉主体前缀「anthropic」"
+        ],
+        "Anthropic IPO 目标完全摊薄估值（11-12 承销团队考虑上调口径，未落地）": [
+          "strip_date: 剥快照日期 11-12",
+          "strip_bracket: 剥掉出处限定「承销团队考虑上调口径，未落地」",
+          "strip_subject: 去掉主体前缀「anthropic」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-11/research/2026-11-11-anthropic-ipo-pricing-window.html",
+          "work_date": "2026-11-11",
+          "label": "Anthropic IPO 目标完全摊薄估值（11-11）",
+          "value": "1.4 万亿美元",
+          "snapshot": "11-11",
+          "kind": "metric-label",
+          "trunk": "ipo目标完全摊薄估值",
+          "steps": [
+            "strip_date: 剥快照日期 11-11",
+            "strip_subject: 去掉主体前缀「anthropic」"
+          ],
+          "name_core": "Anthropic IPO 目标完全摊薄估值",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+          "work_date": "2026-11-12",
+          "label": "Anthropic IPO 目标完全摊薄估值（11-11）",
+          "value": "1.4 万亿美元",
+          "snapshot": "11-11",
+          "kind": "metric-label",
+          "trunk": "ipo目标完全摊薄估值",
+          "steps": [
+            "strip_date: 剥快照日期 11-11",
+            "strip_subject: 去掉主体前缀「anthropic」"
+          ],
+          "name_core": "Anthropic IPO 目标完全摊薄估值",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-12/research/2026-11-12-anthropic-ipo-capital-loop.html",
+          "work_date": "2026-11-12",
+          "label": "Anthropic IPO 目标完全摊薄估值（11-12 承销团队考虑上调口径，未落地）",
+          "value": "1.5 万亿美元",
+          "snapshot": "11-12",
+          "kind": "metric-label",
+          "trunk": "ipo目标完全摊薄估值",
+          "steps": [
+            "strip_date: 剥快照日期 11-12",
+            "strip_bracket: 剥掉出处限定「承销团队考虑上调口径，未落地」",
+            "strip_subject: 去掉主体前缀「anthropic」"
+          ],
+          "name_core": "Anthropic IPO 目标完全摊薄估值",
+          "qualifier": "",
+          "outlet": "承销团队考虑上调口径，未落地"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "单周市值蒸发",
+      "subject": "英伟达",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 2 个快照日期（11-13、11-20），属序列形态的合法差异",
+      "labels": [
+        "英伟达单周市值蒸发（11-13 收盘口径）",
+        "英伟达单周市值蒸发（11-20 收盘口径）"
+      ],
+      "label_variants": [
+        "英伟达单周市值蒸发（11-13 收盘口径）",
+        "英伟达单周市值蒸发（11-20 收盘口径）"
+      ],
+      "name_cores": [
+        "英伟达单周市值蒸发"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "5,730 亿美元",
+        "约 9,000 亿美元"
+      ],
+      "n_occurrences": 3,
+      "n_files": 3,
+      "files": [
+        "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+        "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+        "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html"
+      ],
+      "snapshots": [
+        "11-13",
+        "11-20"
+      ],
+      "steps": {
+        "英伟达单周市值蒸发（11-13 收盘口径）": [
+          "strip_date: 剥快照日期 11-13",
+          "strip_bracket: 剥掉出处限定「收盘口径」",
+          "strip_subject: 去掉主体前缀「英伟达」"
+        ],
+        "英伟达单周市值蒸发（11-20 收盘口径）": [
+          "strip_date: 剥快照日期 11-20",
+          "strip_bracket: 剥掉出处限定「收盘口径」",
+          "strip_subject: 去掉主体前缀「英伟达」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+          "work_date": "2026-11-16",
+          "label": "英伟达单周市值蒸发（11-13 收盘口径）",
+          "value": "5,730 亿美元",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "单周市值蒸发",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「收盘口径」",
+            "strip_subject: 去掉主体前缀「英伟达」"
+          ],
+          "name_core": "英伟达单周市值蒸发",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+          "work_date": "2026-11-22",
+          "label": "英伟达单周市值蒸发（11-20 收盘口径）",
+          "value": "约 9,000 亿美元",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "单周市值蒸发",
+          "steps": [
+            "strip_date: 剥快照日期 11-20",
+            "strip_bracket: 剥掉出处限定「收盘口径」",
+            "strip_subject: 去掉主体前缀「英伟达」"
+          ],
+          "name_core": "英伟达单周市值蒸发",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "英伟达单周市值蒸发（11-20 收盘口径）",
+          "value": "约 9,000 亿美元",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "单周市值蒸发",
+          "steps": [
+            "strip_date: 剥快照日期 11-20",
+            "strip_bracket: 剥掉出处限定「收盘口径」",
+            "strip_subject: 去掉主体前缀「英伟达」"
+          ],
+          "name_core": "英伟达单周市值蒸发",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "单周跌幅",
+      "subject": "英伟达",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 2 个快照日期（11-13、11-20），属序列形态的合法差异",
+      "labels": [
+        "英伟达单周跌幅（11-13 收盘口径）",
+        "英伟达单周跌幅（11-20 收盘口径）"
+      ],
+      "label_variants": [
+        "英伟达单周跌幅（11-13 收盘口径）",
+        "英伟达单周跌幅（11-20 收盘口径）"
+      ],
+      "name_cores": [
+        "英伟达单周跌幅"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "-12.75%",
+        "近 23%"
+      ],
+      "n_occurrences": 3,
+      "n_files": 3,
+      "files": [
+        "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+        "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+        "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html"
+      ],
+      "snapshots": [
+        "11-13",
+        "11-20"
+      ],
+      "steps": {
+        "英伟达单周跌幅（11-13 收盘口径）": [
+          "strip_date: 剥快照日期 11-13",
+          "strip_bracket: 剥掉出处限定「收盘口径」",
+          "strip_subject: 去掉主体前缀「英伟达」"
+        ],
+        "英伟达单周跌幅（11-20 收盘口径）": [
+          "strip_date: 剥快照日期 11-20",
+          "strip_bracket: 剥掉出处限定「收盘口径」",
+          "strip_subject: 去掉主体前缀「英伟达」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-16/research/2026-11-16-nvidia-three-test-week.html",
+          "work_date": "2026-11-16",
+          "label": "英伟达单周跌幅（11-13 收盘口径）",
+          "value": "-12.75%",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "单周跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-13",
+            "strip_bracket: 剥掉出处限定「收盘口径」",
+            "strip_subject: 去掉主体前缀「英伟达」"
+          ],
+          "name_core": "英伟达单周跌幅",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+          "work_date": "2026-11-22",
+          "label": "英伟达单周跌幅（11-20 收盘口径）",
+          "value": "近 23%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "单周跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-20",
+            "strip_bracket: 剥掉出处限定「收盘口径」",
+            "strip_subject: 去掉主体前缀「英伟达」"
+          ],
+          "name_core": "英伟达单周跌幅",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "英伟达单周跌幅（11-20 收盘口径）",
+          "value": "近 23%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "单周跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-20",
+            "strip_bracket: 剥掉出处限定「收盘口径」",
+            "strip_subject: 去掉主体前缀「英伟达」"
+          ],
+          "name_core": "英伟达单周跌幅",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "单夜拦截乌克兰无人机数",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 2 个快照日期（11-16、11-24），属序列形态的合法差异",
+      "labels": [
+        "单夜拦截乌克兰无人机数（11-16，俄国防部口径）",
+        "单夜拦截乌克兰无人机数（11-24，俄国防部口径）"
+      ],
+      "label_variants": [
+        "单夜拦截乌克兰无人机数（11-16，俄国防部口径）",
+        "单夜拦截乌克兰无人机数（11-24，俄国防部口径）"
+      ],
+      "name_cores": [
+        "单夜拦截乌克兰无人机数"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "1336 架",
+        "819 架"
+      ],
+      "n_occurrences": 3,
+      "n_files": 2,
+      "files": [
+        "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+        "2026-11-26/research/2026-11-26-two-fronts-nov24.html"
+      ],
+      "snapshots": [
+        "11-16",
+        "11-24"
+      ],
+      "steps": {
+        "单夜拦截乌克兰无人机数（11-16，俄国防部口径）": [
+          "strip_date: 剥快照日期 11-16",
+          "strip_bracket: 剥掉出处限定「俄国防部口径」"
+        ],
+        "单夜拦截乌克兰无人机数（11-24，俄国防部口径）": [
+          "strip_date: 剥快照日期 11-24",
+          "strip_bracket: 剥掉出处限定「俄国防部口径」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+          "work_date": "2026-11-19",
+          "label": "单夜拦截乌克兰无人机数（11-16，俄国防部口径）",
+          "value": "1336 架",
+          "snapshot": "11-16",
+          "kind": "metric-label",
+          "trunk": "单夜拦截乌克兰无人机数",
+          "steps": [
+            "strip_date: 剥快照日期 11-16",
+            "strip_bracket: 剥掉出处限定「俄国防部口径」"
+          ],
+          "name_core": "单夜拦截乌克兰无人机数",
+          "qualifier": "",
+          "outlet": "俄国防部口径"
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-two-fronts-nov24.html",
+          "work_date": "2026-11-26",
+          "label": "单夜拦截乌克兰无人机数（11-24，俄国防部口径）",
+          "value": "819 架",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "单夜拦截乌克兰无人机数",
+          "steps": [
+            "strip_date: 剥快照日期 11-24",
+            "strip_bracket: 剥掉出处限定「俄国防部口径」"
+          ],
+          "name_core": "单夜拦截乌克兰无人机数",
+          "qualifier": "",
+          "outlet": "俄国防部口径"
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-two-fronts-nov24.html",
+          "work_date": "2026-11-26",
+          "label": "单夜拦截乌克兰无人机数（11-16，俄国防部口径）",
+          "value": "1336 架",
+          "snapshot": "11-16",
+          "kind": "metric-label",
+          "trunk": "单夜拦截乌克兰无人机数",
+          "steps": [
+            "strip_date: 剥快照日期 11-16",
+            "strip_bracket: 剥掉出处限定「俄国防部口径」"
+          ],
+          "name_core": "单夜拦截乌克兰无人机数",
+          "qualifier": "",
+          "outlet": "俄国防部口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "单日跌幅",
+      "subject": "英伟达",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 2 个快照日期（11-20、11-24），属序列形态的合法差异",
+      "labels": [
+        "英伟达 11-20 单日跌幅（收盘口径）",
+        "英伟达 11-24 单日跌幅（收盘口径）"
+      ],
+      "label_variants": [
+        "英伟达 11-20 单日跌幅（收盘口径）",
+        "英伟达 11-24 单日跌幅（收盘口径）"
+      ],
+      "name_cores": [
+        "英伟达 单日跌幅"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "-14.01%",
+        "-5.86%"
+      ],
+      "n_occurrences": 3,
+      "n_files": 3,
+      "files": [
+        "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+        "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+        "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html"
+      ],
+      "snapshots": [
+        "11-20",
+        "11-24"
+      ],
+      "steps": {
+        "英伟达 11-20 单日跌幅（收盘口径）": [
+          "strip_date: 剥快照日期 11-20",
+          "strip_bracket: 剥掉出处限定「收盘口径」",
+          "strip_subject: 去掉主体前缀「英伟达」"
+        ],
+        "英伟达 11-24 单日跌幅（收盘口径）": [
+          "strip_date: 剥快照日期 11-24",
+          "strip_bracket: 剥掉出处限定「收盘口径」",
+          "strip_subject: 去掉主体前缀「英伟达」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-22/research/2026-11-22-nvidia-crash-week.html",
+          "work_date": "2026-11-22",
+          "label": "英伟达 11-20 单日跌幅（收盘口径）",
+          "value": "-14.01%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-20",
+            "strip_bracket: 剥掉出处限定「收盘口径」",
+            "strip_subject: 去掉主体前缀「英伟达」"
+          ],
+          "name_core": "英伟达 单日跌幅",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-china-ai-equity-rewriting-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "英伟达 11-20 单日跌幅（收盘口径）",
+          "value": "-14.01%",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-20",
+            "strip_bracket: 剥掉出处限定「收盘口径」",
+            "strip_subject: 去掉主体前缀「英伟达」"
+          ],
+          "name_core": "英伟达 单日跌幅",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        },
+        {
+          "file": "2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html",
+          "work_date": "2026-11-26",
+          "label": "英伟达 11-24 单日跌幅（收盘口径）",
+          "value": "-5.86%",
+          "snapshot": "11-24",
+          "kind": "metric-label",
+          "trunk": "单日跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-24",
+            "strip_bracket: 剥掉出处限定「收盘口径」",
+            "strip_subject: 去掉主体前缀「英伟达」"
+          ],
+          "name_core": "英伟达 单日跌幅",
+          "qualifier": "",
+          "outlet": "收盘口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "现货黄金亚市盘中低点",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 2 个快照日期（11-18、11-20），属序列形态的合法差异",
+      "labels": [
+        "现货黄金亚市盘中低点（11-18）",
+        "现货黄金亚市盘中低点（11-20）"
+      ],
+      "label_variants": [
+        "现货黄金亚市盘中低点（11-18）",
+        "现货黄金亚市盘中低点（11-20）"
+      ],
+      "name_cores": [
+        "现货黄金亚市盘中低点"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "3514 美元/盎司",
+        "跌破 3,800 美元/盎司"
+      ],
+      "n_occurrences": 3,
+      "n_files": 3,
+      "files": [
+        "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+        "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+        "2026-11-28/research/2026-11-28-hedge-reversal-audit.html"
+      ],
+      "snapshots": [
+        "11-18",
+        "11-20"
+      ],
+      "steps": {
+        "现货黄金亚市盘中低点（11-18）": [
+          "strip_date: 剥快照日期 11-18"
+        ],
+        "现货黄金亚市盘中低点（11-20）": [
+          "strip_date: 剥快照日期 11-20"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-19/research/2026-11-19-shenzhen-summit-eve.html",
+          "work_date": "2026-11-19",
+          "label": "现货黄金亚市盘中低点（11-18）",
+          "value": "跌破 3,800 美元/盎司",
+          "snapshot": "11-18",
+          "kind": "metric-label",
+          "trunk": "现货黄金亚市盘中低点",
+          "steps": [
+            "strip_date: 剥快照日期 11-18"
+          ],
+          "name_core": "现货黄金亚市盘中低点",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+          "work_date": "2026-11-23",
+          "label": "现货黄金亚市盘中低点（11-20）",
+          "value": "3514 美元/盎司",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "现货黄金亚市盘中低点",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "现货黄金亚市盘中低点",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-28/research/2026-11-28-hedge-reversal-audit.html",
+          "work_date": "2026-11-28",
+          "label": "现货黄金亚市盘中低点（11-20）",
+          "value": "3514 美元/盎司",
+          "snapshot": "11-20",
+          "kind": "metric-label",
+          "trunk": "现货黄金亚市盘中低点",
+          "steps": [
+            "strip_date: 剥快照日期 11-20"
+          ],
+          "name_core": "现货黄金亚市盘中低点",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "美元指数收盘点位",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 2 个快照日期（11-11、11-13），属序列形态的合法差异",
+      "labels": [
+        "美元指数收盘点位（11-11）",
+        "美元指数收盘点位（11-13）"
+      ],
+      "label_variants": [
+        "美元指数收盘点位（11-11）",
+        "美元指数收盘点位（11-13）"
+      ],
+      "name_cores": [
+        "美元指数收盘点位"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "",
+        "102.908",
+        "103.412"
+      ],
+      "n_occurrences": 3,
+      "n_files": 3,
+      "files": [
+        "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+        "2026-11-16/creative/2026-11-16-who-pressed-the-stop.html",
+        "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html"
+      ],
+      "snapshots": [
+        "11-11",
+        "11-13"
+      ],
+      "steps": {
+        "美元指数收盘点位（11-11）": [
+          "strip_date: 剥快照日期 11-11"
+        ],
+        "美元指数收盘点位（11-13）": [
+          "strip_date: 剥快照日期 11-13"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-13/research/2026-11-13-fed-hike-full-pricing.html",
+          "work_date": "2026-11-13",
+          "label": "美元指数收盘点位（11-11）",
+          "value": "102.908",
+          "snapshot": "11-11",
+          "kind": "metric-label",
+          "trunk": "美元指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-11"
+          ],
+          "name_core": "美元指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-16/creative/2026-11-16-who-pressed-the-stop.html",
+          "work_date": "2026-11-16",
+          "label": "美元指数收盘点位（11-13）",
+          "value": "",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "美元指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-13"
+          ],
+          "name_core": "美元指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-16/research/2026-11-16-ai-infra-inflation-ppi.html",
+          "work_date": "2026-11-16",
+          "label": "美元指数收盘点位（11-13）",
+          "value": "103.412",
+          "snapshot": "11-13",
+          "kind": "metric-label",
+          "trunk": "美元指数收盘点位",
+          "steps": [
+            "strip_date: 剥快照日期 11-13"
+          ],
+          "name_core": "美元指数收盘点位",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "联邦基金利率目标区间",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "conflict_same_day",
+      "reason": "同标签同日期（11-18）不同值",
+      "labels": [
+        "联邦基金利率目标区间（11-18 纪要口径）",
+        "联邦基金利率目标区间（11-18纪要口径）"
+      ],
+      "label_variants": [
+        "联邦基金利率目标区间（11-18 纪要口径）",
+        "联邦基金利率目标区间（11-18纪要口径）"
+      ],
+      "name_cores": [
+        "联邦基金利率目标区间"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "3.75%–4%",
+        "3.75%—4%",
+        "3.75%—4.00%"
+      ],
+      "n_occurrences": 3,
+      "n_files": 3,
+      "files": [
+        "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+        "2026-11-24/research/2026-11-24-december-rate-path-ledger.html",
+        "2026-11-29/research/2026-11-29-cme-hike-consensus.html"
+      ],
+      "snapshots": [
+        "11-18"
+      ],
+      "steps": {
+        "联邦基金利率目标区间（11-18 纪要口径）": [
+          "strip_date: 剥快照日期 11-18",
+          "strip_bracket: 剥掉出处限定「纪要口径」"
+        ],
+        "联邦基金利率目标区间（11-18纪要口径）": [
+          "strip_date: 剥快照日期 11-18",
+          "strip_bracket: 剥掉出处限定「纪要口径」"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-23/research/2026-11-23-fci-rates-ledger.html",
+          "work_date": "2026-11-23",
+          "label": "联邦基金利率目标区间（11-18 纪要口径）",
+          "value": "3.75%—4%",
+          "snapshot": "11-18",
+          "kind": "metric-label",
+          "trunk": "联邦基金利率目标区间",
+          "steps": [
+            "strip_date: 剥快照日期 11-18",
+            "strip_bracket: 剥掉出处限定「纪要口径」"
+          ],
+          "name_core": "联邦基金利率目标区间",
+          "qualifier": "",
+          "outlet": "纪要口径"
+        },
+        {
+          "file": "2026-11-24/research/2026-11-24-december-rate-path-ledger.html",
+          "work_date": "2026-11-24",
+          "label": "联邦基金利率目标区间（11-18 纪要口径）",
+          "value": "3.75%–4%",
+          "snapshot": "11-18",
+          "kind": "metric-label",
+          "trunk": "联邦基金利率目标区间",
+          "steps": [
+            "strip_date: 剥快照日期 11-18",
+            "strip_bracket: 剥掉出处限定「纪要口径」"
+          ],
+          "name_core": "联邦基金利率目标区间",
+          "qualifier": "",
+          "outlet": "纪要口径"
+        },
+        {
+          "file": "2026-11-29/research/2026-11-29-cme-hike-consensus.html",
+          "work_date": "2026-11-29",
+          "label": "联邦基金利率目标区间（11-18纪要口径）",
+          "value": "3.75%—4.00%",
+          "snapshot": "11-18",
+          "kind": "metric-label",
+          "trunk": "联邦基金利率目标区间",
+          "steps": [
+            "strip_date: 剥快照日期 11-18",
+            "strip_bracket: 剥掉出处限定「纪要口径」"
+          ],
+          "name_core": "联邦基金利率目标区间",
+          "qualifier": "",
+          "outlet": "纪要口径"
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "wti12月合约结算价",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 2 个快照日期（10-29、11-04），属序列形态的合法差异",
+      "labels": [
+        "WTI 12月合约结算价（10-29）",
+        "WTI 12月合约结算价（11-04）"
+      ],
+      "label_variants": [
+        "WTI 12月合约结算价（10-29）",
+        "WTI 12月合约结算价（11-04）"
+      ],
+      "name_cores": [
+        "WTI 12月合约结算价"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "102.78 美元",
+        "88.12 美元/桶"
+      ],
+      "n_occurrences": 2,
+      "n_files": 2,
+      "files": [
+        "2026-11-02/research/2026-11-02-fed-communication-bandwidth.html",
+        "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html"
+      ],
+      "snapshots": [
+        "10-29",
+        "11-04"
+      ],
+      "steps": {
+        "WTI 12月合约结算价（10-29）": [
+          "strip_date: 剥快照日期 10-29"
+        ],
+        "WTI 12月合约结算价（11-04）": [
+          "strip_date: 剥快照日期 11-04"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-11-02/research/2026-11-02-fed-communication-bandwidth.html",
+          "work_date": "2026-11-02",
+          "label": "WTI 12月合约结算价（10-29）",
+          "value": "102.78 美元",
+          "snapshot": "10-29",
+          "kind": "metric-label",
+          "trunk": "wti12月合约结算价",
+          "steps": [
+            "strip_date: 剥快照日期 10-29"
+          ],
+          "name_core": "WTI 12月合约结算价",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html",
+          "work_date": "2026-11-06",
+          "label": "WTI 12月合约结算价（11-04）",
+          "value": "88.12 美元/桶",
+          "snapshot": "11-04",
+          "kind": "metric-label",
+          "trunk": "wti12月合约结算价",
+          "steps": [
+            "strip_date: 剥快照日期 11-04"
+          ],
+          "name_core": "WTI 12月合约结算价",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "trunk": "布伦特结算跌幅",
+      "subject": "",
+      "kind": "fork",
+      "verdict": "alias_fork",
+      "tier": "legitimate_series",
+      "reason": "取值跨 2 个快照日期（10-27、11-04），属序列形态的合法差异",
+      "labels": [
+        "布伦特结算跌幅（10-27）",
+        "布伦特结算跌幅（11-04）"
+      ],
+      "label_variants": [
+        "布伦特结算跌幅（10-27）",
+        "布伦特结算跌幅（11-04）"
+      ],
+      "name_cores": [
+        "布伦特结算跌幅"
+      ],
+      "qualifiers": [
+        ""
+      ],
+      "values": [
+        "-1.7%",
+        "-8.67%"
+      ],
+      "n_occurrences": 2,
+      "n_files": 2,
+      "files": [
+        "2026-10-29/research/2026-10-29-ras-tanura-risk-premium.html",
+        "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html"
+      ],
+      "snapshots": [
+        "10-27",
+        "11-04"
+      ],
+      "steps": {
+        "布伦特结算跌幅（10-27）": [
+          "strip_date: 剥快照日期 10-27"
+        ],
+        "布伦特结算跌幅（11-04）": [
+          "strip_date: 剥快照日期 11-04"
+        ]
+      },
+      "occurrences": [
+        {
+          "file": "2026-10-29/research/2026-10-29-ras-tanura-risk-premium.html",
+          "work_date": "2026-10-29",
+          "label": "布伦特结算跌幅（10-27）",
+          "value": "-1.7%",
+          "snapshot": "10-27",
+          "kind": "metric-label",
+          "trunk": "布伦特结算跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 10-27"
+          ],
+          "name_core": "布伦特结算跌幅",
+          "qualifier": "",
+          "outlet": ""
+        },
+        {
+          "file": "2026-11-06/research/2026-11-06-oil-risk-premium-reset.html",
+          "work_date": "2026-11-06",
+          "label": "布伦特结算跌幅（11-04）",
+          "value": "-8.67%",
+          "snapshot": "11-04",
+          "kind": "metric-label",
+          "trunk": "布伦特结算跌幅",
+          "steps": [
+            "strip_date: 剥快照日期 11-04"
+          ],
+          "name_core": "布伦特结算跌幅",
+          "qualifier": "",
+          "outlet": ""
+        }
+      ]
+    }
+  ],
+  "alias_candidates": [
+    {
+      "value": "",
+      "value_key": "r:",
+      "trunk_a": "布伦特原油峰值",
+      "trunk_b": "布伦特原油峰值价格",
+      "similarity": 0.9,
+      "labels_a": [
+        "布伦特原油峰值"
+      ],
+      "labels_b": [
+        "布伦特原油峰值价格（3月）"
+      ],
+      "files": [
+        "2026-05-31/research/2026-05-31-DeepSeek-valuation.html",
+        "2026-07-09/research/2026-07-09-kling-ai-valuation.html",
+        "2026-07-16/research/2026-07-16-a-share-crash-analysis.html",
+        "2026-09-08/research/2026-09-08-ai-ultrasound-robot-surgery.html",
+        "2026-09-10/research/2026-09-10-strait-of-hormuz-chokepoint.html",
+        "2026-09-12/research/2026-09-12-iran-multi-front-war.html",
+        "2026-09-17/research/2026-09-17-openai-agents-api-open-source.html",
+        "2026-10-06/research/2026-10-06-ai-carbon-footprint.html",
+        "2026-11-16/creative/2026-11-16-who-pressed-the-stop.html",
+        "2026-11-19/creative/2026-11-19-ascend-embodied-world-model.html"
+      ]
+    }
+  ],
+  "subject_gaps": [
+    {
+      "kind": "base_shared_by_subjects",
+      "key": "表外承诺合计上限",
+      "labels": [
+        "表外承诺合计上限"
+      ],
+      "subjects": [
+        "Anthropic",
+        "Meta"
+      ],
+      "title_subjects": [
+        "Anthropic",
+        "Meta"
+      ],
+      "subject_files": {
+        "Meta": [
+          "2026-10-27/research/2026-10-27-meta-offbs-ai-debt.html"
+        ],
+        "Anthropic": [
+          "2026-11-04/research/2026-11-04-anthropic-compute-leverage-ratio.html"
+        ]
+      },
+      "suggested_labels": [
+        "Anthropic 表外承诺合计上限",
+        "Meta 表外承诺合计上限"
+      ],
+      "n_occurrences": 3,
+      "files": [
+        "2026-10-27/research/2026-10-27-meta-offbs-ai-debt.html",
+        "2026-11-04/research/2026-11-04-anthropic-compute-leverage-ratio.html",
+        "2026-11-05/research/2026-11-05-wartime-compute-governance.html"
+      ],
+      "values": [
+        "8,249 亿美元",
+        "8,954 亿美元"
+      ],
+      "note": "标签本身无主体前缀，文件名主体 ≥2 个且取值随主体而异 —— 建议给每个主体各加前缀。"
+    },
+    {
+      "kind": "base_shared_by_subjects",
+      "key": "表外承诺与股东权益之比",
+      "labels": [
+        "表外承诺与股东权益之比"
+      ],
+      "subjects": [
+        "Anthropic",
+        "Meta"
+      ],
+      "title_subjects": [
+        "Anthropic",
+        "Meta"
+      ],
+      "subject_files": {
+        "Meta": [
+          "2026-10-27/research/2026-10-27-meta-offbs-ai-debt.html"
+        ],
+        "Anthropic": [
+          "2026-11-04/research/2026-11-04-anthropic-compute-leverage-ratio.html"
+        ]
+      },
+      "suggested_labels": [
+        "Anthropic 表外承诺与股东权益之比",
+        "Meta 表外承诺与股东权益之比"
+      ],
+      "n_occurrences": 2,
+      "files": [
+        "2026-10-27/research/2026-10-27-meta-offbs-ai-debt.html",
+        "2026-11-04/research/2026-11-04-anthropic-compute-leverage-ratio.html"
+      ],
+      "values": [
+        "3.03 倍",
+        "不适用"
+      ],
+      "note": "标签本身无主体前缀，文件名主体 ≥2 个且取值随主体而异 —— 建议给每个主体各加前缀。"
+    }
+  ]
+}
