@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>91.9% 的十二月：非农前夜的最后定价与 12-04 早盘读数</title>
+
+<!--
+  量研 · 研究类作品 · 「定价终端」骨架 + 本篇自排版式
+  视觉身份：夜盘终端 + 三色语义账。
+    冷绿 teal    = 加息路径概率（12 月会议的定价核心）
+    数据蓝 blue   = 资产价格（利率 / 汇率 / 股指）
+    亏损红 red    = 负向读数（非农转负、资产下跌）
+    琥珀 amber    = 分歧与未确认（口径打架、素材缺口）
+  颜色只承担这四条语义；排版与结构用中性色。
+
+  封闭语义词汇表（承载数据的语义块只用这些）：
+    .metrics > .metric > (.metric-value/.metric-label/.metric-source)
+    .verdict
+    .timeline > .timeline-item > (.timeline-date/.timeline-title/.timeline-detail)
+    .evidence > .evidence-item > (.evidence-quote/.evidence-source)
+-->
+<meta name="showcase-beat" content="宏观利率与股市">
+<meta name="description" content="12-04 早盘 CME 口径给 12 月加息 25 个基点 91.9%、50 个基点 8.1%；11 月非农 12-04 公布为减少 0.6 万人，25 个基点概率反升至 94.9%，50 个基点尾巴降至 5.1%，10 年期美债盘中跌至 5.042%。">
+
+<style>
+/* ── 自托管衬线与数字 ─────────────────────────────────
+   字体取自展厅自带 assets/vendor/fonts/，随作品分发，离线可用。 */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:'Newsreader';
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB,U+02BC,U+02C6,U+02DA,
+                 U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+                 U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  color-scheme: dark;
+  --bg:#080b11;            /* 夜盘底 */
+  --surface:#111823;       /* 卡面 */
+  --surface-2:#16202e;     /* 抬起面 */
+  --rule:#233149;          /* 分隔线 */
+  --rule-soft:#1b2637;
+  --ink:#eef3f8;           /* 主文字 */
+  --ink-2:#b3c0d0;         /* 次要文字 */
+  --ink-3:#8494a8;         /* 三级文字 */
+  --teal:#2fe3b8;          /* 加息路径 */
+  --teal-dim:#1c9c80;
+  --teal-wash:#102b28;
+  --blue:#5aa9ff;          /* 资产价格 */
+  --blue-wash:#102136;
+  --red:#ff7a7a;           /* 负向读数 */
+  --red-wash:#2a1418;
+  --amber:#ffc44d;         /* 分歧 / 未确认 */
+  --amber-wash:#2b2110;
+  --shell:1120px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+  scrollbar-color:var(--rule) var(--bg);
+}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--ink);
+  font-size:17px;line-height:1.66;letter-spacing:-0.006em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--teal);color:#04211b}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+:where(a,button):focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+
+.skip-link{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:20;
+  background:var(--surface-2);color:var(--ink);
+  padding:12px 18px;font-size:0.875rem;text-decoration:none;
+}
+.skip-link:focus{inset-inline-start:12px;top:12px}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:104px 0 68px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(2rem,1rem + 3.4vw,3.125rem);
+  line-height:1.22;letter-spacing:-0.016em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:1.1875rem;line-height:1.62;color:var(--ink-2);
+  max-width:46ch;text-wrap:pretty;
+}
+.mast-meta{font-family:var(--serif-num);font-size:0.8125rem;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta .claim-n{
+  font-family:var(--serif-num);font-size:1.375rem;color:var(--teal);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px;
+}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:84px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:2rem;line-height:1.28;letter-spacing:-0.014em;
+  font-weight:600;margin-bottom:18px;text-wrap:balance;
+}
+h3{font-size:1.0625rem;font-weight:600;letter-spacing:-0.006em;line-height:1.42;margin-bottom:12px}
+.lede{font-size:1.125rem;line-height:1.64;color:var(--ink-2);max-width:60ch;margin-bottom:38px;text-wrap:pretty}
+p{max-width:68ch;text-wrap:pretty}
+p + p{margin-top:16px}
+.fig-note{
+  margin-top:16px;font-size:0.8125rem;line-height:1.62;color:var(--ink-2);
+  max-width:72ch;padding-left:14px;border-left:2px solid var(--rule);
+}
+.fig-note b{color:var(--ink);font-weight:600}
+
+/* ── 核心判断 ─────────────────────────────────────────── */
+.verdict-band{background:var(--surface);border-bottom:1px solid var(--rule)}
+.verdict-band h2{color:var(--ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(1.375rem,0.9rem + 1.6vw,1.875rem);
+  line-height:1.46;letter-spacing:-0.01em;font-weight:600;max-width:36ch;text-wrap:pretty;
+}
+.verdict em{font-style:normal;color:var(--teal)}
+.verdict-note{
+  margin-top:26px;font-size:1rem;line-height:1.7;color:var(--ink-2);max-width:64ch;
+}
+
+/* ── 关键读数：账册 ───────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--surface);padding:24px 22px 20px}
+.metric-value{
+  font-family:var(--serif-num);font-size:2rem;line-height:1.08;letter-spacing:-0.02em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+  word-break:keep-all;
+}
+.metric-value .unit{font-size:1.125rem;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+.metric-value.teal{color:var(--teal)}
+.metric-value.blue{color:var(--blue)}
+.metric-value.red{color:var(--red)}
+.metric-value.amber{color:var(--amber)}
+.metric-label{
+  margin-top:11px;font-size:0.875rem;line-height:1.46;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:0.78125rem;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 时间线 ───────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:148px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:0.84375rem;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;padding-top:3px;
+}
+.timeline-title{font-size:1.0625rem;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:0.96875rem;line-height:1.64;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据 ─────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:1.125rem;line-height:1.66;color:var(--ink);
+  max-width:62ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:10px;
+  font-family:var(--serif-num);font-size:2.75rem;line-height:1;color:var(--teal);
+}
+.evidence-source{
+  margin-top:12px;padding-left:34px;font-size:0.78125rem;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 表格 ─────────────────────────────────────────────── */
+.table-wrap{
+  overflow-x:auto;max-inline-size:100%;
+  border-block:1px solid var(--rule);
+  scrollbar-color:var(--rule) var(--bg);scrollbar-width:thin;
+  container-type:inline-size;
+}
+.t-readings{--c2:"25 个基点";--c3:"50 个基点";--c4:"出处"}
+.t-repricing{--c2:"前值";--c3:"后值";--c4:"变动";--c5:"单位"}
+
+/* 窄屏：表格转卡片，把列名注入每格，保持数据与表头的对应关系 */
+@container (width < 680px){
+  table,tbody,tbody tr,tbody th,tbody td{display:block}
+  caption{display:block;padding:0 0 10px}
+  thead{display:none}
+  tbody tr{
+    margin-block-end:14px;border:1px solid var(--rule);border-radius:4px;
+    background:var(--surface);padding:2px 0;
+  }
+  tbody th{
+    padding:11px 16px;background:var(--surface-2);
+    font-family:var(--serif-cn);font-size:1rem;
+    border-bottom:1px solid var(--rule);
+  }
+  tbody td{
+    display:flex;gap:16px;align-items:baseline;justify-content:space-between;
+    padding:9px 16px;border-bottom:1px solid var(--rule-soft);
+  }
+  tbody tr td:last-child{border-bottom:none}
+  tbody td::before{
+    color:var(--ink-3);font-family:var(--sans);font-size:0.78125rem;
+    line-height:1.5;flex:0 0 auto;
+  }
+  .t-readings tbody td:nth-child(2)::before{content:var(--c2)}
+  .t-readings tbody td:nth-child(3)::before{content:var(--c3)}
+  .t-readings tbody td:nth-child(4)::before{content:var(--c4)}
+  .t-repricing tbody td:nth-child(2)::before{content:var(--c2)}
+  .t-repricing tbody td:nth-child(3)::before{content:var(--c3)}
+  .t-repricing tbody td:nth-child(4)::before{content:var(--c4)}
+  .t-repricing tbody td:nth-child(5)::before{content:var(--c5)}
+}
+.table-wrap:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  font-size:0.9375rem;line-height:1.5;
+}
+caption{
+  caption-side:top;text-align:left;padding:0 0 12px;
+  font-size:0.8125rem;line-height:1.5;color:var(--ink-3);border-bottom:1px solid var(--rule-soft);
+}
+th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+thead th{
+  font-size:0.78125rem;letter-spacing:.06em;color:var(--ink-3);font-weight:600;
+  background:var(--surface-2);white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+td .up{color:var(--red)}
+td .down{color:var(--teal)}
+th[scope="row"]{font-weight:600;color:var(--ink)}
+
+/* ── 图 ───────────────────────────────────────────────── */
+.figure{margin-top:8px}
+.figure-head{
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:18px;
+}
+.figure-head h3{margin-bottom:0}
+.figure-cap{margin-top:14px;font-size:0.78125rem;line-height:1.6;color:var(--ink-3);max-width:78ch}
+.plot-wrap{overflow-x:auto;max-inline-size:100%;scrollbar-width:thin}
+.plot-svg{width:100%;min-width:600px;height:auto;display:block;overflow:visible}
+.g-axis{stroke:var(--rule);stroke-width:1}
+.g-tick{stroke:var(--ink-3);stroke-width:1}
+.g-grid{stroke:var(--rule-soft);stroke-width:1}
+.g-label{font-family:var(--sans);font-size:12.5px;fill:var(--ink-2)}
+.g-value{font-family:var(--serif-num);font-size:13.5px;fill:var(--ink)}
+.g-strong{font-family:var(--sans);font-size:12.5px;fill:var(--ink);font-weight:600}
+
+/* ── 结论块 ───────────────────────────────────────────── */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+.panel{border:1px solid var(--rule);border-radius:4px;background:var(--surface);padding:26px 24px}
+.panel h3{margin-bottom:14px}
+.panel ul{list-style:none;padding:0}
+.panel li{
+  padding:12px 0;border-top:1px solid var(--rule-soft);
+  font-size:0.9375rem;line-height:1.6;color:var(--ink-2);
+}
+.panel li:first-child{border-top:none;padding-top:0}
+.panel li b{color:var(--ink);font-weight:600}
+.tag-open{
+  display:inline-block;font-size:0.75rem;letter-spacing:.08em;color:var(--amber);
+  border:1px solid var(--amber);border-radius:3px;padding:1px 6px;margin-bottom:12px;
+}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+footer{padding:64px 0 76px;border-top:1px solid var(--rule)}
+footer h3{margin-bottom:16px}
+footer p{font-size:0.9375rem;line-height:1.7;color:var(--ink-2);max-width:74ch}
+footer p + p{margin-top:14px}
+.src-list{font-size:0.8125rem;line-height:1.7;color:var(--ink-3);margin-top:10px}
+
+/* ── 动效：CSS 原生滚动渐显（view timeline），尊重减弱动效偏好 ── */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()) and (animation-range:entry){
+    @keyframes reveal-up{
+      from{opacity:0;transform:translateY(14px)}
+    }
+    .reveal{
+      animation:reveal-up auto linear backwards;
+      animation-timeline:view();
+      animation-range:entry;
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .timeline-item{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .shell{padding:0 18px}
+  section{padding:60px 0}
+  .metric-value{font-size:1.75rem}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<div class="shell">
+  <header class="masthead">
+    <div class="mast-grid">
+      <div>
+        <h1>91.9% 的十二月：非农前夜的最后定价与 12-04 早盘读数</h1>
+        <p class="standfirst">
+          12-04 早盘，市场把 12 月加息的概率钉在 91.9%。当晚公布的 11 月非农是减少 0.6 万人。
+          数据落地后，25 个基点的概率不降反升到 94.9%，被剪掉的是 50 个基点那条尾巴。
+        </p>
+      </div>
+      <div class="mast-meta">
+        <dl>
+          <dt>研究对象</dt>
+          <dd>美联储 12 月 8—9 日议息会议前的期货定价</dd>
+          <dt>核心读数时点</dt>
+          <dd>2026-12-04 早盘（北京时间 06:00—06:03）</dd>
+          <dt>验证读数时点</dt>
+          <dd>2026-12-04 21:30（非农公布后盘中）与 23:00</dd>
+          <dt>素材范围</dt>
+          <dd>本地简报四份，不联网</dd>
+          <dt>断言条数</dt>
+          <dd><span class="claim-n">8 条</span></dd>
+          <dt>追踪线</dt>
+          <dd>宏观利率与股市</dd>
+        </dl>
+      </div>
+    </div>
+  </header>

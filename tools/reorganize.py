@@ -121,17 +121,39 @@ def main():
         if new != rel:
             moves.append((rel, new))
 
-    # 过程材料：日期目录内所有非 .html 文件 → notes/
+    # 过程材料：日期目录内**不在 notes/ 里**的非 .html 文件 → notes/
+    #
+    # 2026-12-05 技枢运维单（口径修正）：
+    #   原实现对每个日期目录做 os.walk，把所有非 .html 文件一律搬到
+    #   notes/ **根目录** —— 于是 notes/robot/*（三维素材 companion_robot.glb /
+    #   *.webm / render 脚本 / base64.txt）与 notes/parts/*.css 会被拍平。
+    #   拍平会打断两样东西：
+    #     ① 12-04 创意件《不许产生感情》交付报告里记录的三维素材路径；
+    #     ② notes/build_robot_ethics.py 里写死的相对路径
+    #        （ROBOT = HERE/robot，css 与 html 分片在 HERE/parts）。
+    #   新口径：**已经在 notes/ 及其子目录内的文件保持原位不动**；
+    #   只搬「不在任何 notes/ 目录内」的非 .html 文件，且保留其子目录结构
+    #   （拍平同样会撞名：research/x.css 与 creative/x.css 会互相覆盖）。
     notes_moves = []
     for d in sorted(os.listdir(os.path.join(ROOT, 'works'))):
         if not DATE_RE.match(d):
             continue
-        for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, 'works', d)):
+        day_root = os.path.join(ROOT, 'works', d)
+        for dirpath, dirnames, filenames in os.walk(day_root):
+            # 整个 notes/ 目录树（连同其子目录）不参与搬移 → 保持原位。
+            # 在**任意深度**按目录名剔除，covers notes/robot/、notes/parts/ 等。
+            dirnames[:] = [x for x in dirnames if x != 'notes']
             for fn in filenames:
                 if fn.endswith('.html'):
                     continue
                 rel = os.path.relpath(os.path.join(dirpath, fn), ROOT)
-                tgt = os.path.join('works', d, 'notes', fn)
+                # 目标：notes/ + 该文件相对日期目录的**完整**子路径。
+                # 保留完整子路径而不是拍平到 notes/ 根：拍平会让
+                # research/x.css 与 creative/x.css 撞成同一个目标，
+                # 而搬移处有 `if os.path.exists(dst): continue` 兜底 ——
+                # 后搬的那个会被**静默丢弃**。保留子路径则映射一一对应，不会丢文件。
+                sub = os.path.relpath(os.path.join(dirpath, fn), day_root)
+                tgt = os.path.join('works', d, 'notes', sub)
                 if rel != tgt:
                     notes_moves.append((rel, tgt))
 

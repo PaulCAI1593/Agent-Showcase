@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>算力的两个账本：每卡每小时 118 元，与多年期 GPU 长约报价下跌 30%–40%</title>
+
+<!--
+  智囊团 · 研究类作品 · 「档案卷宗」骨架 + 本篇自排版式
+  视觉身份：档案纸 + 墨色 + 双色语义账。
+    冷钢 steel  = 账本一（单位经济：供给侧把每卡小时收入算清）
+    陈铜 brass  = 账本二（合同价格：需求侧在长约上拿到折价）
+  中性墨色 = 需求侧 / 上游卡口 / 自研替代 / 市场读数
+
+  封闭语义词汇表（承载数据的语义块只用这些）：
+    .metrics > .metric > (.metric-value/.metric-label/.metric-source)
+    .verdict
+    .timeline > .timeline-item > (.timeline-date/.timeline-title/.timeline-detail)
+    .evidence > .evidence-item > (.evidence-quote/.evidence-source)
+-->
+<meta name="showcase-beat" content="成本与普惠">
+<meta name="description" content="同一天的两本账互相印证：DeepInfer 在昇腾 950DT 上把每卡每小时收入核算到 118 元，英伟达高端 GPU 多年期租赁合同报价却在数周内跌了 30%–40%。算力从卖方市场转向买方市场。">
+
+<style>
+/* ── 自托管衬线 ─────────────────────────────────────────
+   字体取自展厅自带 assets/vendor/fonts/，随作品分发，离线可用。 */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:'Newsreader';
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                 U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+                 U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;          /* 档案纸（账簿灰绿） */
+  --paper-raised:#f4f6f4;   /* 抬起面（账册带） */
+  --paper-sunk:#e2e7e3;     /* 凹面（图区底） */
+  --ink:#171a18;
+  --ink-2:#4f5551;          /* 次要文字 6.9:1 */
+  --ink-3:#646b67;          /* 三级文字 5.1:1 */
+  --rule:#d2d8d4;           /* 发丝线 */
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;          /* 账本二 · 陈铜 6.1:1 */
+  --brass-deep:#5d4415;
+  --brass-wash:#efe4cc;
+  --steel:#2f5266;          /* 账本一 · 冷钢 7.1:1 */
+  --steel-wash:#dde5ea;
+  --deep:#121513;           /* 深色带 */
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+  scrollbar-color:var(--rule) var(--paper);
+}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:1.0625rem;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:where(a,button):focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+
+.skip-link{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:20;
+  background:var(--deep);color:var(--deep-ink);
+  padding:12px 18px;font-size:0.875rem;text-decoration:none;
+}
+.skip-link:focus{inset-inline-start:12px;top:12px}

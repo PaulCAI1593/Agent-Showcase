@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>91.9% 的十二月：非农前夜的最后定价与 12-04 早盘读数</title>
+
+<!--
+  量研 · 研究类作品 · 「定价终端」骨架 + 本篇自排版式
+  视觉身份：夜盘终端 + 三色语义账。
+    冷绿 teal    = 加息路径概率（12 月会议的定价核心）
+    数据蓝 blue   = 资产价格（利率 / 汇率 / 股指）
+    亏损红 red    = 负向读数（非农转负、资产下跌）
+    琥珀 amber    = 分歧与未确认（口径打架、素材缺口）
+  颜色只承担这四条语义；排版与结构用中性色。
+
+  封闭语义词汇表（承载数据的语义块只用这些）：
+    .metrics > .metric > (.metric-value/.metric-label/.metric-source)
+    .verdict
+    .timeline > .timeline-item > (.timeline-date/.timeline-title/.timeline-detail)
+    .evidence > .evidence-item > (.evidence-quote/.evidence-source)
+-->
+<meta name="showcase-beat" content="宏观利率与股市">
+<meta name="description" content="12-04 早盘 CME 口径给 12 月加息 25 个基点 91.9%、50 个基点 8.1%；11 月非农 12-04 公布为减少 0.6 万人，25 个基点概率反升至 94.9%，50 个基点尾巴降至 5.1%，10 年期美债盘中跌至 5.042%。">
+
+<style>
+/* ── 自托管衬线与数字 ─────────────────────────────────
+   字体取自展厅自带 assets/vendor/fonts/，随作品分发，离线可用。 */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:'Newsreader';
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB,U+02BC,U+02C6,U+02DA,
+                 U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+                 U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  color-scheme: dark;
+  --bg:#080b11;            /* 夜盘底 */
+  --surface:#111823;       /* 卡面 */
+  --surface-2:#16202e;     /* 抬起面 */
+  --rule:#233149;          /* 分隔线 */
+  --rule-soft:#1b2637;
+  --ink:#eef3f8;           /* 主文字 */
+  --ink-2:#b3c0d0;         /* 次要文字 */
+  --ink-3:#8494a8;         /* 三级文字 */
+  --teal:#2fe3b8;          /* 加息路径 */
+  --teal-dim:#1c9c80;
+  --teal-wash:#102b28;
+  --blue:#5aa9ff;          /* 资产价格 */
+  --blue-wash:#102136;
+  --red:#ff7a7a;           /* 负向读数 */
+  --red-wash:#2a1418;
+  --amber:#ffc44d;         /* 分歧 / 未确认 */
+  --amber-wash:#2b2110;
+  --shell:1120px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+  scrollbar-color:var(--rule) var(--bg);
+}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--ink);
+  font-size:17px;line-height:1.66;letter-spacing:-0.006em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--teal);color:#04211b}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+:where(a,button):focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+
+.skip-link{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:20;
+  background:var(--surface-2);color:var(--ink);
+  padding:12px 18px;font-size:0.875rem;text-decoration:none;
+}
+.skip-link:focus{inset-inline-start:12px;top:12px}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:104px 0 68px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(2rem,1rem + 3.4vw,3.125rem);
+  line-height:1.22;letter-spacing:-0.016em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:1.1875rem;line-height:1.62;color:var(--ink-2);
+  max-width:46ch;text-wrap:pretty;
+}
+.mast-meta{font-family:var(--serif-num);font-size:0.8125rem;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta .claim-n{
+  font-family:var(--serif-num);font-size:1.375rem;color:var(--teal);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px;
+}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:84px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:2rem;line-height:1.28;letter-spacing:-0.014em;
+  font-weight:600;margin-bottom:18px;text-wrap:balance;
+}
+h3{font-size:1.0625rem;font-weight:600;letter-spacing:-0.006em;line-height:1.42;margin-bottom:12px}
+.lede{font-size:1.125rem;line-height:1.64;color:var(--ink-2);max-width:60ch;margin-bottom:38px;text-wrap:pretty}
+p{max-width:68ch;text-wrap:pretty}
+p + p{margin-top:16px}
+.fig-note{
+  margin-top:16px;font-size:0.8125rem;line-height:1.62;color:var(--ink-2);
+  max-width:72ch;padding-left:14px;border-left:2px solid var(--rule);
+}
+.fig-note b{color:var(--ink);font-weight:600}
+
+/* ── 核心判断 ─────────────────────────────────────────── */
+.verdict-band{background:var(--surface);border-bottom:1px solid var(--rule)}
+.verdict-band h2{color:var(--ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(1.375rem,0.9rem + 1.6vw,1.875rem);
+  line-height:1.46;letter-spacing:-0.01em;font-weight:600;max-width:36ch;text-wrap:pretty;
+}
+.verdict em{font-style:normal;color:var(--teal)}
+.verdict-note{
+  margin-top:26px;font-size:1rem;line-height:1.7;color:var(--ink-2);max-width:64ch;
+}
+
+/* ── 关键读数：账册 ───────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--surface);padding:24px 22px 20px}
+.metric-value{
+  font-family:var(--serif-num);font-size:2rem;line-height:1.08;letter-spacing:-0.02em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+  word-break:keep-all;
+}
+.metric-value .unit{font-size:1.125rem;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+.metric-value.teal{color:var(--teal)}
+.metric-value.blue{color:var(--blue)}
+.metric-value.red{color:var(--red)}
+.metric-value.amber{color:var(--amber)}
+.metric-label{
+  margin-top:11px;font-size:0.875rem;line-height:1.46;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:0.78125rem;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 时间线 ───────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:148px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:0.84375rem;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;padding-top:3px;
+}
+.timeline-title{font-size:1.0625rem;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:0.96875rem;line-height:1.64;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据 ─────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:1.125rem;line-height:1.66;color:var(--ink);
+  max-width:62ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:10px;
+  font-family:var(--serif-num);font-size:2.75rem;line-height:1;color:var(--teal);
+}
+.evidence-source{
+  margin-top:12px;padding-left:34px;font-size:0.78125rem;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 表格 ─────────────────────────────────────────────── */
+.table-wrap{
+  overflow-x:auto;max-inline-size:100%;
+  border-block:1px solid var(--rule);
+  scrollbar-color:var(--rule) var(--bg);scrollbar-width:thin;
+  container-type:inline-size;
+}
+.t-readings{--c2:"25 个基点";--c3:"50 个基点";--c4:"出处"}
+.t-repricing{--c2:"前值";--c3:"后值";--c4:"变动";--c5:"单位"}
+
+/* 窄屏：表格转卡片，把列名注入每格，保持数据与表头的对应关系 */
+@container (width < 680px){
+  table,tbody,tbody tr,tbody th,tbody td{display:block}
+  caption{display:block;padding:0 0 10px}
+  thead{display:none}
+  tbody tr{
+    margin-block-end:14px;border:1px solid var(--rule);border-radius:4px;
+    background:var(--surface);padding:2px 0;
+  }
+  tbody th{
+    padding:11px 16px;background:var(--surface-2);
+    font-family:var(--serif-cn);font-size:1rem;
+    border-bottom:1px solid var(--rule);
+  }
+  tbody td{
+    display:flex;gap:16px;align-items:baseline;justify-content:space-between;
+    padding:9px 16px;border-bottom:1px solid var(--rule-soft);
+  }
+  tbody tr td:last-child{border-bottom:none}
+  tbody td::before{
+    color:var(--ink-3);font-family:var(--sans);font-size:0.78125rem;
+    line-height:1.5;flex:0 0 auto;
+  }
+  .t-readings tbody td:nth-child(2)::before{content:var(--c2)}
+  .t-readings tbody td:nth-child(3)::before{content:var(--c3)}
+  .t-readings tbody td:nth-child(4)::before{content:var(--c4)}
+  .t-repricing tbody td:nth-child(2)::before{content:var(--c2)}
+  .t-repricing tbody td:nth-child(3)::before{content:var(--c3)}
+  .t-repricing tbody td:nth-child(4)::before{content:var(--c4)}
+  .t-repricing tbody td:nth-child(5)::before{content:var(--c5)}
+}
+.table-wrap:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  font-size:0.9375rem;line-height:1.5;
+}
+caption{
+  caption-side:top;text-align:left;padding:0 0 12px;
+  font-size:0.8125rem;line-height:1.5;color:var(--ink-3);border-bottom:1px solid var(--rule-soft);
+}
+th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+thead th{
+  font-size:0.78125rem;letter-spacing:.06em;color:var(--ink-3);font-weight:600;
+  background:var(--surface-2);white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+td .up{color:var(--red)}
+td .down{color:var(--teal)}
+th[scope="row"]{font-weight:600;color:var(--ink)}
+
+/* ── 图 ───────────────────────────────────────────────── */
+.figure{margin-top:8px}
+.figure-head{
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:18px;
+}
+.figure-head h3{margin-bottom:0}
+.figure-cap{margin-top:14px;font-size:0.78125rem;line-height:1.6;color:var(--ink-3);max-width:78ch}
+.plot-wrap{overflow-x:auto;max-inline-size:100%;scrollbar-width:thin}
+.plot-svg{width:100%;min-width:600px;height:auto;display:block;overflow:visible}
+.g-axis{stroke:var(--rule);stroke-width:1}
+.g-tick{stroke:var(--ink-3);stroke-width:1}
+.g-grid{stroke:var(--rule-soft);stroke-width:1}
+.g-label{font-family:var(--sans);font-size:12.5px;fill:var(--ink-2)}
+.g-value{font-family:var(--serif-num);font-size:13.5px;fill:var(--ink)}
+.g-strong{font-family:var(--sans);font-size:12.5px;fill:var(--ink);font-weight:600}
+
+/* ── 结论块 ───────────────────────────────────────────── */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+.panel{border:1px solid var(--rule);border-radius:4px;background:var(--surface);padding:26px 24px}
+.panel h3{margin-bottom:14px}
+.panel ul{list-style:none;padding:0}
+.panel li{
+  padding:12px 0;border-top:1px solid var(--rule-soft);
+  font-size:0.9375rem;line-height:1.6;color:var(--ink-2);
+}
+.panel li:first-child{border-top:none;padding-top:0}
+.panel li b{color:var(--ink);font-weight:600}
+.tag-open{
+  display:inline-block;font-size:0.75rem;letter-spacing:.08em;color:var(--amber);
+  border:1px solid var(--amber);border-radius:3px;padding:1px 6px;margin-bottom:12px;
+}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+footer{padding:64px 0 76px;border-top:1px solid var(--rule)}
+footer h3{margin-bottom:16px}
+footer p{font-size:0.9375rem;line-height:1.7;color:var(--ink-2);max-width:74ch}
+footer p + p{margin-top:14px}
+.src-list{font-size:0.8125rem;line-height:1.7;color:var(--ink-3);margin-top:10px}
+
+/* ── 动效：CSS 原生滚动渐显（view timeline），尊重减弱动效偏好 ── */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()) and (animation-range:entry){
+    @keyframes reveal-up{
+      from{opacity:0;transform:translateY(14px)}
+    }
+    .reveal{
+      animation:reveal-up auto linear backwards;
+      animation-timeline:view();
+      animation-range:entry;
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .timeline-item{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .shell{padding:0 18px}
+  section{padding:60px 0}
+  .metric-value{font-size:1.75rem}
+}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><span class="sb-sep">/</span><span class="sb-date">2026-12-05</span><span class="sb-sep">/</span><span class="sb-beat">宏观利率与股市</span><span class="sb-sep">/</span><span class="sb-cnt">10 件 / 2026-12</span><span class="sb-sep">/</span><span class="sb-cnt sb-claims">8 条已验证断言</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<div class="shell">
+  <header class="masthead">
+    <div class="mast-grid">
+      <div>
+        <h1>91.9% 的十二月：非农前夜的最后定价与 12-04 早盘读数</h1>
+        <p class="standfirst">
+          12-04 早盘，市场把 12 月加息的概率钉在 91.9%。当晚公布的 11 月非农是减少 0.6 万人。
+          数据落地后，25 个基点的概率不降反升到 94.9%，被剪掉的是 50 个基点那条尾巴。
+        </p>
+      </div>
+      <div class="mast-meta">
+        <dl>
+          <dt>研究对象</dt>
+          <dd>美联储 12 月 8—9 日议息会议前的期货定价</dd>
+          <dt>核心读数时点</dt>
+          <dd>2026-12-04 早盘（北京时间 06:00—06:03）</dd>
+          <dt>验证读数时点</dt>
+          <dd>2026-12-04 21:30（非农公布后盘中）与 23:00</dd>
+          <dt>素材范围</dt>
+          <dd>本地简报四份，不联网</dd>
+          <dt>断言条数</dt>
+          <dd><span class="claim-n">8 条</span></dd>
+          <dt>追踪线</dt>
+          <dd>宏观利率与股市</dd>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <section class="verdict-band">
+    <div class="shell">
+      <h2>核心判断</h2>
+      <p class="verdict">
+        91.9% 不是一份定价，是<em>一张被反复引用的快照</em>。非农把 12 月加息的 25 个基点概率推高到 94.9%，
+        被剪掉的不是这 25 个基点，而是 50 个基点那条尾巴，和 2027 年的整条路径。
+      </p>
+      <p class="verdict-note">
+        12-04 早盘 06:00—06:03 的读数给出 91.9%（加息 25 个基点）与 8.1%（加息 50 个基点）。
+        同一份素材里，12-03 15:00 的读数是 96.1%／3.9%，12-01 的读数是 94.1%／5.9%，
+        非农公布前的读数是 87.5%／12.5%。四个时点跨度不到 36 小时，25 个基点概率在 87.5% 到 96.1% 之间摆动，
+        91.9% 只是这条锯齿线上的一个点。把其中任意一个点当成「最后的定价」，等于把采样误差当成了共识。
+        真正被非农改写的是另外两处：50 个基点的尾部从 8.1% 降到 5.1%，
+        与 2027 年 7 月会议挂钩的隔夜指数掉期隐含累计加息幅度从 88 个基点降到 80 个基点。
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <h2>一、关键读数</h2>
+      <p class="lede">
+        下表 12 条读数分两组：上面 6 条是利率路径的定价读数，下面 6 条是数据与资产价格读数。
+        每条读数后标出处所在文件与行号，全部取自本地四份简报。
+      </p>
+
+      <div class="metrics">
+        <div class="metric reveal">
+          <div class="metric-value teal">91.9<span class="unit">%</span></div>
+          <div class="metric-label">CME 12月会议加息25个基点概率（12-04 盘前口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-04.md:59；每日股市简报/2026-12-04.md:30</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value amber">8.1<span class="unit">%</span></div>
+          <div class="metric-label">CME 12月会议加息50个基点概率（12-04 盘前口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-04.md:59；每日股市简报/2026-12-04.md:30</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value teal">94.9<span class="unit">%</span></div>
+          <div class="metric-label">CME 12月会议加息25个基点概率（12-04 非农后口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-05.md:55</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value amber">5.1<span class="unit">%</span></div>
+          <div class="metric-label">CME 12月会议加息50个基点概率（12-04 非农后口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-05.md:55</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value red">-0.6<span class="unit">万人</span></div>
+          <div class="metric-label">美国11月非农新增就业（12-04 公布口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-05.md:27</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value">4.0<span class="unit">%</span></div>
+          <div class="metric-label">美国11月失业率（12-04 公布口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-05.md:27</div>
+        </div>
+      </div>
+
+      <div class="metrics" style="margin-top:22px">
+        <div class="metric reveal">
+          <div class="metric-value blue">80<span class="unit">个基点</span></div>
+          <div class="metric-label">隔夜指数掉期隐含累计加息幅度（至 2027 年 7 月，非农后口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-05.md:63</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value blue">5.042<span class="unit">%</span></div>
+          <div class="metric-label">10年期美债收益率（12-04 盘中口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-05.md:29</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value blue">4.819<span class="unit">%</span></div>
+          <div class="metric-label">2年期美债收益率（12-04 盘中口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-05.md:29</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value blue">104.822</div>
+          <div class="metric-label">美元指数盘中点位（12-04 21:30 口径）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-05.md:29</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value blue">24186.78<span class="unit">点</span></div>
+          <div class="metric-label">纳斯达克综合指数收盘点位（12-04）</div>
+          <div class="metric-source">每日热点新闻简报/2026-12-05.md:21</div>
+        </div>
+        <div class="metric reveal">
+          <div class="metric-value blue">3641.17<span class="unit">点</span></div>
+          <div class="metric-label">上证指数午盘点位（12-04）</div>
+          <div class="metric-source">每日股市简报/2026-12-04.md:5</div>
+        </div>
+      </div>
+
+      <p class="fig-note">
+        <b>口径提醒：</b>「91.9%」与「94.9%」分属两个时点的读数，不是同一份概率的两个版本；
+        前者是 12-04 早盘快照，后者是非农公布后的重定价。表内两条读数来自两条不同素材（热点简报与股市简报），
+        数值一致、时间戳写法不同（06:00 与 06:03），本篇按同一读数处理，差异记在未确认清单。
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <h2>二、91.9% 的来路：一条被截出来的锯齿</h2>
+      <p class="lede">
+        把素材里所有 12 月会议的定价读数按时间排开，91.9% 落在 12-03 15:00 的 96.1% 与非农公布前的 87.5% 之间。
+        它既不是当天的极值，也不是任何两端的锚。
+      </p>
+
+      <div class="figure reveal">
+        <div class="figure-head">
+          <h3>图 1 · 12 月会议加息概率的读数轨迹</h3>
+          <p class="figure-cap">纵轴只截取 80%—100% 区间，用于显示读数之间的距离；50 个基点概率与本图互补，标注在每个读数下方。每点都是素材中的一次独立读数。</p>
+        </div>
+
+        <div class="plot-wrap"><svg class="plot-svg" viewBox="0 0 960 420" role="img" aria-labelledby="fig1-title fig1-desc">
+          <title id="fig1-title">12 月会议加息 25 个基点与 50 个基点的概率读数轨迹</title>
+          <desc id="fig1-desc">折线图，纵轴只截取 80% 到 100% 区间。25 个基点概率在 12-01 的 94.1%、12-03 15:00 的 96.1%、12-04 早盘的 91.9%、非农公布前的 87.5%、非农后的 94.9%、12-04 23:00 的 94.6% 之间摆动。每个读数下方同时标注 50 个基点概率。</desc>
+
+          <!-- 网格 -->
+          <g class="g-grid">
+            <line x1="86" y1="52" x2="930" y2="52"/>
+            <line x1="86" y1="128" x2="930" y2="128"/>
+            <line x1="86" y1="204" x2="930" y2="204"/>
+            <line x1="86" y1="280" x2="930" y2="280"/>
+            <line x1="86" y1="356" x2="930" y2="356"/>
+          </g>
+          <!-- 纵轴刻度 -->
+          <g class="g-axis">
+            <line x1="86" y1="52" x2="86" y2="356"/>
+            <line x1="86" y1="356" x2="930" y2="356"/>
+          </g>
+          <g class="g-label" text-anchor="end">
+            <text x="74" y="56">100%</text>
+            <text x="74" y="132">95%</text>
+            <text x="74" y="208">90%</text>
+            <text x="74" y="284">85%</text>
+            <text x="74" y="360">80%</text>
+          </g>
+
+          <!-- 25 个基点概率（冷绿）；50 个基点概率与本图互补，标注在每个读数下方 -->
+          <polyline fill="none" stroke="#2fe3b8" stroke-width="2.5"
+            points="150,141.7 300,111.3 470,175.1 610,242 760,129.5 890,134.1"/>
+
+          <g>
+            <circle cx="150" cy="141.7" r="6" fill="#2fe3b8"/>
+            <circle cx="300" cy="111.3" r="6" fill="#2fe3b8"/>
+            <circle cx="470" cy="175.1" r="7.5" fill="#2fe3b8"/>
+            <circle cx="610" cy="242" r="6" fill="#2fe3b8"/>
+            <circle cx="760" cy="129.5" r="7.5" fill="#2fe3b8"/>
+            <circle cx="890" cy="134.1" r="6" fill="#2fe3b8"/>
+          </g>
+
+          <!-- 数值标注 -->
+          <g class="g-value" text-anchor="middle">
+            <text x="150" y="127">94.1</text>
+            <text x="300" y="97">96.1</text>
+            <text x="470" y="161">91.9</text>
+            <text x="610" y="228">87.5</text>
+            <text x="760" y="115">94.9</text>
+            <text x="890" y="120">94.6</text>
+          </g>
+          <g class="g-label" text-anchor="middle">
+            <text x="150" y="366">12-01 读数</text>
+            <text x="300" y="366">12-03 15:00</text>
+            <text x="470" y="366">12-04 06:03</text>
+            <text x="610" y="366">12-04 非农前</text>
+            <text x="760" y="366">12-04 21:30 后</text>
+            <text x="890" y="366">12-04 23:00</text>
+          </g>
+          <g class="g-label" text-anchor="middle">
+            <text x="150" y="390">94.1<tspan fill="#ffc44d"> / 5.9</tspan></text>
+            <text x="300" y="390">96.1<tspan fill="#ffc44d"> / 3.9</tspan></text>
+            <text x="470" y="390">91.9<tspan fill="#ffc44d"> / 8.1</tspan></text>
+            <text x="610" y="390">87.5<tspan fill="#ffc44d"> / 12.5</tspan></text>
+            <text x="760" y="390">94.9<tspan fill="#ffc44d"> / 5.1</tspan></text>
+            <text x="890" y="390">94.6<tspan fill="#ffc44d"> / 5.4</tspan></text>
+          </g>
+
+          <!-- 图例 -->
+          <g>
+            <rect x="660" y="30" width="14" height="4" fill="#2fe3b8"/>
+            <text class="g-strong" x="682" y="36">加息 25 个基点概率</text>
+            <rect x="660" y="52" width="14" height="4" fill="#ffc44d"/>
+            <text class="g-strong" x="682" y="58">加息 50 个基点概率（标注在读数下方）</text>
+          </g>
+        </svg></div>
+
+        <p class="fig-cap">
+          出处：每日股市简报/2026-12-04.md:31（12-01 读数）、每日热点新闻简报/2026-12-04.md:61（12-03 15:00）、
+          每日热点新闻简报/2026-12-04.md:59（12-04 06:03）、每日热点新闻简报/2026-12-05.md:55（非农前与非农后）、
+          每日热点新闻简报/2026-12-05.md:57（12-04 23:00）。
+          图中每个读数下方标注「25 个基点概率 / 50 个基点概率」两个数，两条线之和恒为 100%。
+        </p>
+      </div>
+
+      <div class="table-wrap reveal" role="region" aria-labelledby="t1-caption" tabindex="0" style="margin-top:34px">
+        <table class="t-readings">
+          <caption id="t1-caption">表 1 · 12 月会议加息定价的六次读数与两条异源读数</caption>
+          <thead>
+            <tr>
+              <th scope="col">读数时点</th>
+              <th scope="col">25 个基点</th>
+              <th scope="col">50 个基点</th>
+              <th scope="col">出处</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">12-01 读数</th>
+              <td class="num">94.1%</td>
+              <td class="num">5.9%</td>
+              <td>每日股市简报/2026-12-04.md:31</td>
+            </tr>
+            <tr>
+              <th scope="row">12-03 15:00</th>
+              <td class="num">96.1%</td>
+              <td class="num">3.9%</td>
+              <td>每日热点新闻简报/2026-12-04.md:61</td>
+            </tr>
+            <tr>
+              <th scope="row">12-04 06:00</th>
+              <td class="num">91.9%</td>
+              <td class="num">8.1%</td>
+              <td>每日股市简报/2026-12-04.md:30</td>
+            </tr>
+            <tr>
+              <th scope="row">12-04 06:03</th>
+              <td class="num">91.9%</td>
+              <td class="num">8.1%</td>
+              <td>每日热点新闻简报/2026-12-04.md:59</td>
+            </tr>
+            <tr>
+              <th scope="row">12-04 非农公布前</th>
+              <td class="num">87.5%</td>
+              <td class="num">12.5%</td>
+              <td>每日热点新闻简报/2026-12-05.md:55</td>
+            </tr>
+            <tr>
+              <th scope="row">12-04 21:30 非农后</th>
+              <td class="num">94.9%</td>
+              <td class="num">5.1%</td>
+              <td>每日热点新闻简报/2026-12-05.md:55</td>
+            </tr>
+            <tr>
+              <th scope="row">12-04 23:00</th>
+              <td class="num">94.6%</td>
+              <td class="num">5.4%</td>
+              <td>每日热点新闻简报/2026-12-05.md:57</td>
+            </tr>
+            <tr>
+              <th scope="row">12-04 14:18（Polymarket）</th>
+              <td class="num">约 94%</td>
+              <td class="num">—</td>
+              <td>每日热点新闻简报/2026-12-05.md:59</td>
+            </tr>
+            <tr>
+              <th scope="row">12-02（Polymarket）</th>
+              <td class="num">95%</td>
+              <td class="num">—</td>
+              <td>每日热点新闻简报/2026-12-04.md:63</td>
+            </tr>
+            <tr>
+              <th scope="row">12-02（路透社民调）</th>
+              <td class="num">93 位一致预期</td>
+              <td class="num">—</td>
+              <td>每日热点新闻简报/2026-12-04.md:65</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split" style="margin-top:34px">
+        <div class="panel reveal">
+          <h3>91.9% 这一天里被引用的方式</h3>
+          <ul>
+            <li><b>早盘锚。</b>12-04 06:00 与 06:03 两个时间戳给出同一组数值，两条素材互相印证，这是它被当作定盘价的原因。</li>
+            <li><b>但它不是当日低点。</b>非农公布前的读数 87.5% 比它低 4.4 个百分点，出现在同一天。</li>
+            <li><b>也不是当日高点。</b>12-03 15:00 的 96.1% 比它高 4.2 个百分点，出现在不到 15 小时之前。</li>
+          </ul>
+        </div>
+        <div class="panel reveal">
+          <h3>外部口径当时怎么说</h3>
+          <ul>
+            <li><b>路透社民调（12-02）。</b>93 位经济学家一致预计 12 月 9 日加息 25 个基点至 4.00%—4.25%，其中 52 位预计 2027 年一季度前还会再加息一次。</li>
+            <li><b>同一条民调的回看。</b>一个月前同样比例的经济学家认为 12 月就是最后一次。</li>
+            <li><b>衍生品与投行。</b>法巴预测自 12 月起连续三次各加息 25 个基点，利率推向 4.5%—4.75%。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <h2>三、非农落地：剪掉的是尾巴，不是 25 个基点</h2>
+      <p class="lede">
+        12-04 21:30（北京时间）公布的 11 月非农是减少 0.6 万人，为 7 月以来首次负增长，
+        远低于市场预期的新增 9 万人，前值为增加 16.5 万人；失业率回落至 4.0%（预期 4.1%），
+        9 月与 10 月合计下修 7.8 万人。
+        就业转负、失业率却低于预期，这组数据对 12 月是偏鹰的。
+      </p>
+
+      <div class="figure reveal">
+        <div class="figure-head">
+          <h3>图 2 · 非农公布后 12 月会议概率的两段位移</h3>
+          <p class="figure-cap">单位为百分点。中轴为 0，两条概率之和恒为 100%。</p>
+        </div>
+        <div class="plot-wrap"><svg class="plot-svg" viewBox="0 0 960 260" role="img" aria-labelledby="fig2-title fig2-desc">
+          <title id="fig2-title">非农公布后 12 月会议加息概率的位移</title>
+          <desc id="fig2-desc">条形图。25 个基点概率由 87.5% 升至 94.9%，位移 7.4 个百分点；50 个基点概率由 12.5% 降至 5.1%，位移负 7.4 个百分点。</desc>
+
+          <line class="g-axis" x1="480" y1="30" x2="480" y2="230"/>
+          <line class="g-grid" x1="260" y1="30" x2="260" y2="230"/>
+          <line class="g-grid" x1="700" y1="30" x2="700" y2="230"/>
+
+          <text class="g-strong" x="20" y="72">25 个基点概率</text>
+          <text class="g-label" x="20" y="94">87.5% → 94.9%</text>
+          <rect x="480" y="56" width="220" height="38" fill="#2fe3b8" rx="2"/>
+          <text class="g-value" x="714" y="81">+7.4</text>
+
+          <text class="g-strong" x="20" y="162">50 个基点概率</text>
+          <text class="g-label" x="20" y="184">12.5% → 5.1%</text>
+          <rect x="260" y="146" width="220" height="38" fill="#ffc44d" rx="2"/>
+          <text class="g-value" x="248" y="171" text-anchor="end">−7.4</text>
+
+          <text class="g-label" x="480" y="248" text-anchor="middle">0</text>
+          <text class="g-label" x="700" y="248" text-anchor="middle">+7.4</text>
+          <text class="g-label" x="260" y="248" text-anchor="middle">−7.4</text>
+        </svg></div>
+        <p class="fig-cap">
+          出处：每日热点新闻简报/2026-12-05.md:55。该行同时写明「12 月整体加息概率维持 100%，大幅加息押注明显降温」。
+        </p>
+      </div>
+
+      <p>
+        市场的反应不是「降息交易」，而是「加息幅度交易」。25 个基点的概率从非农前的 87.5% 升到 94.9%，
+        涨了 7.4 个百分点；50 个基点的概率从 12.5% 降到 5.1%，跌了 7.4 个百分点。
+        这两个数在 12-04 21:30 之前分属两个来源，变动幅度由素材给出。
+        换句话说，负的非农没有削弱 12 月加息本身，它削弱的是「一次加更多」这个选项，
+        以及 2027 年继续加息的斜率。
+      </p>
+
+      <div class="table-wrap reveal" role="region" aria-labelledby="t2-caption" tabindex="0" style="margin-top:30px">
+        <table class="t-repricing">
+          <caption id="t2-caption">表 2 · 非农公布前后的三处重定价与资产反应</caption>
+          <thead>
+            <tr>
+              <th scope="col">指标</th>
+              <th scope="col">前值</th>
+              <th scope="col">后值</th>
+              <th scope="col">变动</th>
+              <th scope="col">单位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">25 个基点加息概率</th>
+              <td class="num">87.5</td>
+              <td class="num">94.9</td>
+              <td class="num">+7.4</td>
+              <td>百分点</td>
+            </tr>
+            <tr>
+              <th scope="row">50 个基点加息概率</th>
+              <td class="num">12.5</td>
+              <td class="num">5.1</td>
+              <td class="num">−7.4</td>
+              <td>百分点</td>
+            </tr>
+            <tr>
+              <th scope="row">掉期隐含累计加息（至 2027 年 7 月）</th>
+              <td class="num">88</td>
+              <td class="num">80</td>
+              <td class="num">−8</td>
+              <td>个基点</td>
+            </tr>
+            <tr>
+              <th scope="row">10 年期美债收益率</th>
+              <td class="num">5.095</td>
+              <td class="num">5.042</td>
+              <td class="num">−4.45</td>
+              <td>%／个基点</td>
+            </tr>
+            <tr>
+              <th scope="row">2 年期美债收益率</th>
+              <td class="num">4.879</td>
+              <td class="num">4.819</td>
+              <td class="num">−5.37</td>
+              <td>%／个基点</td>
+            </tr>
+            <tr>
+              <th scope="row">美元指数</th>
+              <td class="num">105.04</td>
+              <td class="num">104.822</td>
+              <td class="num">跌超 0.2</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <th scope="row">伦敦现货黄金</th>
+              <td class="num">3733.35</td>
+              <td class="num">未确认</td>
+              <td class="num">跌幅收窄至 1% 以内</td>
+              <td>美元／盎司</td>
+            </tr>
+            <tr>
+              <th scope="row">标普 500 指数</th>
+              <td class="num">7405.98</td>
+              <td class="num">7297.07</td>
+              <td class="num">−1.47</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <th scope="row">纳斯达克综合指数</th>
+              <td class="num">24773.02</td>
+              <td class="num">24186.78</td>
+              <td class="num">−2.37</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <th scope="row">道琼斯工业平均指数</th>
+              <td class="num">51156.87</td>
+              <td class="num">50760.79</td>
+              <td class="num">−0.77</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <th scope="row">费城半导体指数涨跌幅</th>
+              <td class="num">+3.90</td>
+              <td class="num">−6.40</td>
+              <td class="num">−10.30</td>
+              <td>百分点</td>
+            </tr>
+            <tr>
+              <th scope="row">上证指数</th>
+              <td class="num">3667.94</td>
+              <td class="num">3641.17</td>
+              <td class="num">−26.77</td>
+              <td>点（午盘）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-cap">
+        出处：每日热点新闻简报/2026-12-05.md:55、:63、:29、:21、:7，2026-12-04.md:27、:29、:5、:21、:25，
+        每日股市简报/2026-12-04.md:5、:23。前值为 12-03 收盘或午盘读数，后值为 12-04 收盘或 21:30 盘中读数，口径见各行单位列。
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <h2>四、12-04 的股市并不在交易非农</h2>
+      <p class="lede">
+        利率侧确实动了：10 年期美债收益率盘中跌 4.45 个基点报 5.042%，2 年期跌 5.37 个基点报 4.819%，
+        美元指数盘中跌超 0.2% 报 104.822。股票侧却不是同一件事。
+      </p>
+
+      <div class="split">
+        <div class="panel reveal">
+          <h3>美股：跌的是公司事件</h3>
+          <ul>
+            <li><b>12-04 收盘。</b>道指 50760.79 点跌 0.77%，标普 500 收 7297.07 点跌 1.47%，纳斯达克综合指数收 24186.78 点跌 2.37%。</li>
+            <li><b>半导体是主跌项。</b>费城半导体指数跌 6.4%，AMD 跌超 8%，英特尔跌超 7%，SK 海力士跌 5.77%。</li>
+            <li><b>触发事件在公司层面。</b>英伟达确认推迟提交截至 10 月 25 日的第三季度 10-Q 文件，披露董事会 11 月 8 日启动对 CEO 黄仁勋的独立调查，并承认财报内部控制存在重大缺陷；英伟达当日收盘跌 7.81%。</li>
+            <li><b>对照。</b>12-03 收盘费城半导体指数还涨 3.90%，英伟达跌 0.76%。一个交易日内方向完全翻转。</li>
+          </ul>
+        </div>
+        <div class="panel reveal">
+          <h3>A 股与港股：跌的是算力链估值</h3>
+          <ul>
+            <li><b>A 股 12-04 午盘。</b>上证 3641.17 点跌 0.62%，深证成指 10895.08 点跌 1.27%，创业板指 2422.09 点跌 1.72%，科创 50 逆势涨 0.36%；上涨 631 家、下跌 4902 家。</li>
+            <li><b>A 股 12-04 收盘。</b>上证 3618.69 点跌 1.24%，深证成指 10701.06 点跌 3.03%，创业板指 2354.09 点跌 4.48%；算力硬件股下挫，天孚通信跌超 10%、中京电子跌停。</li>
+            <li><b>成交与结构。</b>沪深北三市合计成交约 2.04 万亿元，较前一交易日放量约 3958 亿元；领涨是家用电器、食品饮料、银行。</li>
+            <li><b>港股 12-04 收盘。</b>恒生 22272.52 点跌 1.17%，恒生科技 3469.14 点跌 1.38%；PCB、CPO 概念股大跌，家电、白酒逆市上涨。</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="margin-top:34px">
+        把三块证据并排看：债与汇按「加息预期不再升温」定价，股票按「AI 硬件链的公司级与估值级冲击」定价。
+        这两件事在同一个交易日内并行，不是一件事的两种表现。
+        12-04 的股市不是非农交易日的股市，它是一个从瑞银大会「供给是约束」叙事、
+        到英伟达内控事件、再到费半单日跌 6.4% 的估值收缩日，
+        非农只是同一夜里另一个方向相反的宏观变量。
+      </p>
+      <p>
+        还有一个更窄的读数支持这个判断：伦敦现货黄金在 12-04 盘中跌幅收窄至 1% 以内，
+        12-03 收盘价还是 3733.35 美元／盎司、单日涨 1.99%。
+        避险没有退潮，说明市场没有把负的非农读成「加息结束」。
+        这与「12 月整体加息概率维持 100%」是同一件事的两种表述。
+      </p>
+
+      <div class="panel" style="margin-top:34px;border-color:var(--teal-dim)">
+        <span class="tag-open">口径分歧</span>
+        <h3>三处素材打架，本篇的处理</h3>
+        <ul>
+          <li><b>时间戳。</b>股市简报写「12月4日 06:00 读数」，热点简报写「北京时间 12-04 06:03 读数」，数值同为 91.9%／8.1%。本篇按同一读数处理，在图 1 中保留两个时间戳。</li>
+          <li><b>黄金。</b>股市简报记 12-03 收盘 3733.6 美元／盎司，热点简报记 3733.35 美元／盎司。本篇引用热点简报口径，并在表 2 中标注 12-04 收盘价未确认。</li>
+          <li><b>非农前的读数。</b>87.5%／12.5% 由 12-05 简报回述，素材未给出该读数的具体时点，只写「非农公布前」。本篇据此称它为「12-04 非农公布前」，不写死钟点。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <h2>五、证据</h2>
+      <p class="lede">
+        以下八条为素材原文片段，逐字引用并标注文件与行号。全部取自本地简报，未联网核对。
+      </p>
+
+      <div class="evidence">
+        <div class="evidence-item reveal">
+          <p class="evidence-quote">CME「美联储观察」（12月4日 06:00 读数）：美联储12月加息25个基点的概率91.9%，加息50个基点的概率8.1%</p>
+          <p class="evidence-source">每日股市简报/2026-12-04.md:30（同一读数见每日热点新闻简报/2026-12-04.md:59，时间戳记为 06:03）</p>
+        </div>
+        <div class="evidence-item reveal">
+          <p class="evidence-quote">11 月非农就业人数减少 0.6 万人，为 7 月以来首次负增长，远低于市场预期的新增 9 万人，前值为增加 16.5 万人；失业率回落至 4.0%（预期 4.1%），9 月、10 月合计下修 7.8 万人</p>
+          <p class="evidence-source">每日热点新闻简报/2026-12-05.md:27</p>
+        </div>
+        <div class="evidence-item reveal">
+          <p class="evidence-quote">市场预计美联储 12 月 9 日加息 25 个基点概率升至 94.9%，加息 50 个基点概率降至 5.1%；非农公布前两者分别为 87.5% 和 12.5%，分别变动 7.4 个百分点</p>
+          <p class="evidence-source">每日热点新闻简报/2026-12-05.md:55</p>
+        </div>
+        <div class="evidence-item reveal">
+          <p class="evidence-quote">非农公布后市场预计到 2027 年 7 月美联储议息会议时累计加息约 80 个基点，低于数据公布前预期的 88 个基点；市场维持对 12 月议息会议加息 25 个基点的押注，但削减对 2027 年进一步加息的押注</p>
+          <p class="evidence-source">每日热点新闻简报/2026-12-05.md:63</p>
+        </div>
+        <div class="evidence-item reveal">
+          <p class="evidence-quote">10 年期美债收益率盘中跌 4.45 个基点，报 5.042%；2 年期美债收益率盘中跌 5.37 个基点，报 4.819%；美元指数盘中跌超 0.2%，报 104.822；伦敦现货黄金盘中跌幅收窄至 1% 以内</p>
+          <p class="evidence-source">每日热点新闻简报/2026-12-05.md:29</p>
+        </div>
+        <div class="evidence-item reveal">
+          <p class="evidence-quote">93 位经济学家一致预计 12 月 9 日加息 25 个基点至 4.00%—4.25%，其中 52 位（近六成）预计 2027 年一季度前还会再加息一次，一个月前同样比例的经济学家认为 12 月就是最后一次</p>
+          <p class="evidence-source">每日热点新闻简报/2026-12-04.md:65</p>
+        </div>
+        <div class="evidence-item reveal">
+          <p class="evidence-quote">英伟达确认推迟提交截至 10 月 25 日的第三季度 10-Q 文件并向 SEC 提交延期通知；公司披露董事会 11 月 8 日启动对 CEO 黄仁勋的独立调查……同时承认财务报告内部控制存在重大缺陷</p>
+          <p class="evidence-source">每日热点新闻简报/2026-12-05.md:5</p>
+        </div>
+        <div class="evidence-item reveal">
+          <p class="evidence-quote">联邦基金利率目标区间现为 3.75%—4.00%，为 9 月加息 25 个基点、10 月暂停后维持的水平。FOMC 会议定于 12 月 8 日至 9 日召开，12 月 9 日公布决议</p>
+          <p class="evidence-source">每日热点新闻简报/2026-12-04.md:57</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shell">
+      <h2>六、未确认清单</h2>
+      <p class="lede">
+        素材没有覆盖、或只覆盖一半的事项列在这里，本篇不补数字。以下每条都可由对应方法确认。
+      </p>
+      <div class="panel reveal">
+        <ul>
+          <li><b>12-04 收盘的债汇读数。</b>素材只给 12-04 21:30 盘中值（10 年期 5.042%、2 年期 4.819%、美元指数 104.822），收盘值未给。确认方法：调取 12-04 美债收盘与纽约尾盘美元指数。</li>
+          <li><b>伦敦现货黄金 12-04 收盘价。</b>素材明确标注「12-04 收盘价未确认」，只给盘中跌幅收窄至 1% 以内。</li>
+          <li><b>非农公布前 87.5% 读数的时点。</b>该读数由 12-05 简报回述，未给钟点。本篇因此不把它写进图 1 的横轴标签序列说明之外的具体时刻。</li>
+          <li><b>11 月非农前值 16.5 万人的初值与修正值是否一致。</b>素材只给前值，未说明是否已修正。</li>
+          <li><b>11 月失业率前值。</b>素材只给 4.0% 与预期 4.1%，未给前值。</li>
+          <li><b>12-04 A 股北向资金盘中成交与净流入。</b>股市简报明确写「未确认」，并说明沪深港通披露机制调整后盘中不再披露；只给了 12-03 的 2088.29 亿元成交总额。</li>
+          <li><b>11 月平均时薪。</b>环比涨 0.2%、同比涨 3.0%，但素材未给前值，无法判断薪资分项的加速幅度。</li>
+          <li><b>12 月 10 日通胀数据。</b>素材称其为决议前最后一个关键变量，但 12-05 简报未包含该数据的读数。</li>
+          <li><b>12-04 欧洲与亚太收盘。</b>素材只给 A 股、港股与美股，欧洲与亚太指数未覆盖。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <h3>口径、来源与免责</h3>
+      <p>
+        本篇全部数据取自本地四份简报文件，未联网核对：每日AI技术动态简报/2026-12-04.md、
+        每日热点新闻简报/2026-12-04.md、每日热点新闻简报/2026-12-05.md、每日股市简报/2026-12-04.md。
+        正文中的每一处引用都标注了文件名与行号，可逐条回查。
+      </p>
+      <p>
+        已验证与未验证：8 条断言的数值与措辞已逐字回查素材原文。
+        「91.9% 不是一份定价，是一张快照」「被剪掉的是 50 个基点尾巴与 2027 路径」
+        「12-04 的股市不在交易非农」这三句是本篇的分析判断，不是素材原文的结论。
+        素材未覆盖的 9 项写在第六节未确认清单，一律不补数字。
+      </p>
+      <p>
+        判断归属：把 12-04 的股市走弱归因于公司与估值事件而非非农，是本篇基于素材的对照分析；
+        素材本身把美股走弱的主要原因写给半导体板块与英伟达事件，本篇在此基础上做了跨市场对照。
+      </p>
+      <p class="src-list">
+        追踪线：宏观利率与股市。断言：8 条。指标标签：12 条（既有族 9 条 ＋ 本期新建 3 条）。
+        本页为研究类展示件，数据不构成投资建议。
+      </p>
+    </div>
+  </footer>
+</div>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "91.9%",
+    "label": "CME 12月会议加息25个基点概率（12-04 盘前口径）",
+    "quote": "91.9% CME 12月会议加息25个基点概率（12-04 盘前口径）"
+  },
+  {
+    "value": "8.1%",
+    "label": "CME 12月会议加息50个基点概率（12-04 盘前口径）",
+    "quote": "8.1% CME 12月会议加息50个基点概率（12-04 盘前口径）"
+  },
+  {
+    "value": "94.9%",
+    "label": "CME 12月会议加息25个基点概率（12-04 非农后口径）",
+    "quote": "94.9% CME 12月会议加息25个基点概率（12-04 非农后口径）"
+  },
+  {
+    "value": "-0.6万人",
+    "label": "美国11月非农新增就业（12-04 公布口径）",
+    "quote": "-0.6万人 美国11月非农新增就业（12-04 公布口径）"
+  },
+  {
+    "value": "80个基点",
+    "label": "隔夜指数掉期隐含累计加息幅度（至 2027 年 7 月，非农后口径）",
+    "quote": "80个基点 隔夜指数掉期隐含累计加息幅度（至 2027 年 7 月，非农后口径）"
+  },
+  {
+    "value": "5.042%",
+    "label": "10年期美债收益率（12-04 盘中口径）",
+    "quote": "5.042% 10年期美债收益率（12-04 盘中口径）"
+  },
+  {
+    "value": "24186.78点",
+    "label": "纳斯达克综合指数收盘点位（12-04）",
+    "quote": "24186.78点 纳斯达克综合指数收盘点位（12-04）"
+  },
+  {
+    "value": "104.822",
+    "label": "美元指数盘中点位（12-04 21:30 口径）",
+    "quote": "104.822 美元指数盘中点位（12-04 21:30 口径）"
+  }
+]
+</script>
+
+
+</body>
+</html>

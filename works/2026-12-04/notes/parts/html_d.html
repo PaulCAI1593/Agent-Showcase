@@ -1,0 +1,84 @@
+
+<section id="evidence" class="tight">
+  <div class="shell">
+    <h2 data-reveal>原文，和原文没有覆盖的地方</h2>
+    <p class="lede" data-reveal>下面五段是素材原话，逐字引用，标出处机构与日期。再往下是本篇的未确认清单：素材没写的，本文一律不补数字。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">工信部拟制定人形机器人伦理强制国标，明确禁止诱导用户产生情感依赖；市场监管总局提出强化反垄断执法，加强算法共谋、“全网最低价”、“扼杀式收购”等新型行为研究。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-03》金融动态 8 · 中新经纬／华尔街见闻早餐／陆家嘴财经早餐，12-02</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">12-03 午盘（11:30）上证指数 3667.94 点、涨 0.01%，深证成指 11106.34 点、涨 0.40%，创业板指 2484.92 点、涨 0.03%；午后走低，12-03 收盘沪指跌 0.1%、深证成指跌 0.25%、创业板指跌 0.8%、科创 50 指数跌 1.04%。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-04》金融动态 1 · 21财经，12-03 午盘与收盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">沪深两市成交额约 16282.7 亿元，较前一交易日缩量约 1900 亿元；3534 只上涨、1866 只下跌，92 只涨停、15 只跌停。化工、电子特气、量子科技走强，AI 影视、短剧、人形机器人回调。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-04》金融动态 1 · 界面新闻／每日经济新闻，12-03 收盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">恒生指数 12-03 收盘报 22536.62 点，跌 126.73 点、跌幅 0.56%；恒生科技指数报 3517.81 点，跌 22.54 点、跌 0.64%；国企指数报 7532.38 点，跌 73.53 点、跌 0.97%。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-04》金融动态 2 · 同花顺财经／东方财富，12-03 收盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">11 月非农就业报告定于 12-04 公布，是 12-08 至 12-09 议息会议前最后一份重磅就业数据，华尔街预计新增就业 8.6 万人、失业率维持 4.1%。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-04》金融动态 7 · 汇通网／新华财经／腾讯新闻，12-02、12-03</cite>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px" data-reveal>未确认清单</h3>
+    <ul class="gaps">
+      <li data-reveal><b>标准名称与编号</b>：素材只写「人形机器人伦理强制国标」，没有名称、编号、发布机构与生效日期。</li>
+      <li data-reveal><b>进度</b>：素材写的是「拟制定」。是否已立项、是否公开征求意见、是否进入送审，素材均未给出。</li>
+      <li data-reveal><b>「诱导情感依赖」的认定口径</b>：哪些产品行为算诱导、怎么判定、由谁判定，素材未给出。</li>
+      <li data-reveal><b>适用范围</b>：是否覆盖商用、养老、医疗、��教场景，素材未给出。</li>
+      <li data-reveal><b>回应侧是否受管</b>：素材未说明标准是否涉及整机回应行为，本篇第二节因此标为解读。</li>
+      <li data-reveal><b>监护与告知</b>：适用对象、监护主体、告知的形式与时点、违规处理，素材未给出。</li>
+      <li data-reveal><b>责任与罚则</b>：违反强制国标的后果，素材未给出。</li>
+      <li data-reveal><b>三维素材的对应物</b>：本文画面为自制示意件，不对应任何真实产品或型号，素材未提供任何可比对象。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="shell">
+    <h2 data-reveal>三维素材与制作链路</h2>
+    <p class="lede" data-reveal>页面里的机器人不是照片，也不是现成模型文件。几何由一段 Python 程序定义，渲染由 Blender 的 bpy 脚本完成，产物是 WebM 动画与 JPEG 兜底帧，最后整体 base64 内联进这个 HTML 文件。整个链路没有外链，也没有 CDN。</p>
+    <div class="pipeline">
+      <div class="copy">
+        <p data-reveal>链路有五步：sand3d 用 loft、fillet、extrude、superellipse 这些动词定义肩轭、颈柱、头壳、面屏与眼带；模型导出成 GLB；bpy 建夜灯场景，用 Cycles 出 24 帧转头动画；同一场景再出一张静帧；最后由脚本把两个文件写成 base64 文本，本页再把它们还原成 data URI 贴进 video 与 img 标签。</p>
+        <p data-reveal>本页用了两段 WebM：抬头那段胸像转头，和边界一里的深夜情境。另外两个场景只用了静帧，对应边界二与边界三。它们的 WebM 留在素材目录里，没有进页面。</p>
+        <p class="note" data-reveal>全部素材在离线环境渲染，字节数与来源见下表。表中数字取自素材目录中的实际文件，不是估算。</p>
+      </div>
+      <div class="table-scroll">
+        <table class="ledger">
+          <caption style="text-align:left;font-size:13px;color:var(--ink-3);padding-bottom:12px;line-height:1.55">素材字节账（取自素材目录实际文件）</caption>
+          <thead>
+            <tr><th scope="col">环节</th><th scope="col">产物</th><th scope="col">字节</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">建模</th><td>companion_robot.py</td><td class="num">3,086</td></tr>
+            <tr><th scope="row">网格</th><td>companion_robot.glb</td><td class="num">439,108</td></tr>
+            <tr><th scope="row">动画</th><td>companion_robot.webm</td><td class="num">12,153</td></tr>
+            <tr><th scope="row">兜底帧</th><td>companion_robot_poster.jpg</td><td class="num">7,864</td></tr>
+            <tr><th scope="row">内联文本</th><td>base64.txt</td><td class="num">26,707</td></tr>
+            <tr><th scope="row">情境一</th><td>scene_breakup.webm / .jpg</td><td class="num">8,902 / 7,025</td></tr>
+            <tr><th scope="row">情境二</th><td>scene_elder.webm / .jpg</td><td class="num">11,092 / 7,664</td></tr>
+            <tr><th scope="row">情境三</th><td>scene_parent.webm / .jpg</td><td class="num">11,622 / 7,934</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p id="colophon"><b>素材范围</b>：全文事实取自本地两份简报——《每日热点新闻简报 2026-12-03》《每日热点新闻简报 2026-12-04》。撰写过程未做外部检索，未新增外部数据。</p>
+    <p><b>口径处理</b>：断言层统一用 12-03 午盘口径，与馆内既有同族标签一致；收盘口径只出现在对照表里。两套数字在页面上分开，不混用。</p>
+    <p><b>已验证与未验证</b>：6 条断言的数值与措辞逐字回查正文。三维素材的字节数取自素材目录实际文件，画面本身为自制示意件，不指向任何真实产品。</p>
+    <p><b>判断归属</b>：三道边界中的第二道与第三道是本篇的解读，不是标准条款，页面上逐处标注。素材没有写的地方一律列进未确认清单，不补数字。</p>
+  </div>
+</footer>

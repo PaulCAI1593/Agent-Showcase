@@ -1,0 +1,136 @@
+
+/* ── 抬头：标题 + 边注元信息（不对称双栏）───────────────── */
+.masthead{padding:104px 0 68px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(2rem,1rem + 3.5vw,3.125rem);
+  line-height:1.22;letter-spacing:-0.014em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:1.25rem;line-height:1.58;color:var(--ink-2);
+  max-width:44ch;text-wrap:pretty;
+}
+.mast-meta{font-family:var(--serif-num);font-size:0.8125rem;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:1.375rem;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:84px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:2rem;line-height:1.28;letter-spacing:-0.012em;
+  font-weight:600;margin-bottom:18px;text-wrap:balance;
+}
+h3{font-size:1.0625rem;font-weight:600;letter-spacing:-0.006em;line-height:1.4;margin-bottom:12px}
+p + h3{margin-top:36px}
+.lede{font-size:1.125rem;line-height:1.62;color:var(--ink-2);max-width:58ch;margin-bottom:38px;text-wrap:pretty}
+p{max-width:68ch;text-wrap:pretty}
+p + p{margin-top:16px}
+.fig-note{
+  margin-top:14px;font-size:0.8125rem;line-height:1.6;color:var(--ink-2);
+  max-width:70ch;padding-left:14px;border-left:1px solid var(--rule);
+}
+.fig-note b{color:var(--ink);font-weight:600}
+
+/* ── 核心判断：整幅深色带 ─────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(1.375rem,0.9rem + 1.6vw,1.875rem);
+  line-height:1.46;letter-spacing:-0.008em;font-weight:600;max-width:34ch;text-wrap:pretty;
+}
+.verdict-note{
+  margin-top:26px;font-size:1rem;line-height:1.68;color:var(--deep-2);max-width:62ch;
+}
+
+/* ── 关键数据：账册 ───────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));
+  background:var(--rule-soft);
+  border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:26px 22px 22px}
+.metric-value{
+  font-family:var(--serif-num);font-size:2rem;line-height:1.06;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+  word-break:keep-all;
+}
+.metric-label{
+  margin-top:12px;font-size:0.90625rem;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:0.75rem;line-height:1.5;color:var(--ink-3);
+}
+
+/* ── 进程：左侧边注日期 ───────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:0.84375rem;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;padding-top:3px;
+}
+.timeline-title{font-size:1.09375rem;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:0.96875rem;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据：悬挂引号 ───────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:1.1875rem;line-height:1.64;color:var(--ink);
+  max-width:60ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:2.75rem;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:12px;padding-left:34px;font-size:0.78125rem;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 图：双账对照 ─────────────────────────────────────── */
+.figure{margin-top:8px}
+.figure-head{
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:18px;
+}
+.figure-head h3{margin-bottom:0}
+.figure-cap{
+  margin-top:14px;font-size:0.78125rem;line-height:1.6;color:var(--ink-3);max-width:76ch;
+}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.pair-side + .pair-side{padding-inline-start:34px;border-inline-start:1px solid var(--rule)}
+.pair-kicker{
+  font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:6px;
+}
+.pair-side.steel .pair-kicker{color:var(--steel)}
+.pair-side.brass .pair-kicker{color:var(--brass)}
+.pair-head{
+  font-family:var(--serif-cn);font-size:1.25rem;line-height:1.34;font-weight:600;
+  letter-spacing:-0.008em;margin-bottom:10px;
+}
+.pair-body{font-size:0.9375rem;line-height:1.62;color:var(--ink-2);max-width:42ch}
+.pair-read{
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.pair-num{
+  font-family:var(--serif-num);font-size:2.125rem;line-height:1;
+  font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:-0.018em;
+}
+.pair-side.steel .pair-num{color:var(--steel)}
+.pair-side.brass .pair-num{color:var(--brass)}
+.pair-num-label{font-size:0.875rem;line-height:1.45;color:var(--ink-2)}
+.pair-num-label b{display:block;font-size:0.75rem;color:var(--ink-3);font-weight:500;letter-spacing:.04em}

@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安全优先的代价清算 —— Anthropic 推迟预训练至少六周与 14 天等待期提案，撞上 94.1% 的 12 月加息定价</title>
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  智囊团 · 研究类作品 · 「档案卷宗」骨架 + 本篇自排版式
+  ═══════════════════════════════════════════════════════════════════
+  视觉身份：暖纸 + 墨色 + 双色语义账。
+    陈铜 brass  = 安全侧（Anthropic 自己吸收的成本）
+    冷钢 steel  = 资本侧（外部资金与利率定的成本）
+  颜色只承担这两条语义；涨跌方向由零轴两侧与正负号承担，不另开第三色。
+
+  封闭语义词汇表（承载数据的语义块只用这些）：
+    .metrics > .metric > (.metric-value/.metric-label/.metric-source)
+    .verdict
+    .timeline > .timeline-item > (.timeline-date/.timeline-title/.timeline-detail)
+    .evidence > .evidence-item > (.evidence-quote/.evidence-source)
+  ═══════════════════════════════════════════════════════════════════
+-->
+<meta name="showcase-beat" content="安全与治理">
+<meta name="description" content="Anthropic 推迟预训练至少六周、给能力研究加 14 天等待期，同日 12 月加息定价 94.1%、10 年期美债约 4.94%。安全成本与资本成本落在同一张表上。">
+
+<style>
+/* ── 自托管衬线 ───────────────────────────────────────────
+   字体取自展厅自带 assets/vendor/fonts/，随作品分发，离线可用。
+   中文衬线只取字频最高的切片，生僻字回落系统字体。 */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:'Newsreader';
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DC,
+                 U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+                 U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;          /* 档案纸（账簿灰绿） */
+  --paper-raised:#f4f6f4;   /* 抬起面（账册带） */
+  --paper-sunk:#e2e7e3;     /* 凹面（图区底） */
+  --ink:#171a18;
+  --ink-2:#4f5551;          /* 次要文字 6.9:1 */
+  --ink-3:#646b67;          /* 三级文字 5.1:1 */
+  --rule:#d2d8d4;           /* 发丝线 */
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;          /* 安全侧 · 陈铜 6.1:1 */
+  --brass-deep:#5d4415;
+  --brass-wash:#efe4cc;
+  --steel:#2f5266;          /* 资本侧 · 冷钢 7.1:1 */
+  --steel-wash:#dde5ea;
+  --deep:#121513;           /* 深色带 */
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+  scrollbar-color:var(--rule) var(--paper);
+}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:1.0625rem;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:where(a,button):focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+
+/* 跳到正文：键盘可达，视觉隐藏 */
+.skip-link{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:20;
+  background:var(--deep);color:var(--deep-ink);
+  padding:12px 18px;font-size:0.875rem;text-decoration:none;
+}
+.skip-link:focus{inset-inline-start:12px;top:12px}
+
+/* ── 抬头：标题 + 边注元信息（不对称双栏）───────────────── */
+.masthead{padding:104px 0 68px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(2.125rem,1.05rem + 3.6vw,3.25rem);
+  line-height:1.2;letter-spacing:-0.014em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:1.25rem;line-height:1.55;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:42ch;text-wrap:pretty;
+}
+.mast-meta{font-family:var(--serif-num);font-size:0.8125rem;line-height:1.5;letter-spacing:0}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:1.375rem;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:84px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:2rem;line-height:1.28;letter-spacing:-0.012em;
+  font-weight:600;margin-bottom:18px;text-wrap:balance;
+}
+h3{font-size:1.0625rem;font-weight:600;letter-spacing:-0.006em;line-height:1.4}
+.lede{font-size:1.125rem;line-height:1.62;color:var(--ink-2);max-width:56ch;margin-bottom:38px;text-wrap:pretty}
+p{max-width:68ch;text-wrap:pretty}
+p + p{margin-top:16px}
+.tight p{max-width:none}
+.note{
+  font-size:0.8125rem;line-height:1.6;color:var(--ink-3);max-width:74ch;
+  margin-top:18px;padding-top:12px;border-top:1px solid var(--rule-soft);
+}
+mark{background:var(--brass-wash);color:var(--ink);padding:0 .12em}
+
+/* ── 核心判断：整幅深色带 ────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(1.5rem,1.1rem + 1.6vw,2rem);
+  line-height:1.42;letter-spacing:-0.008em;font-weight:600;max-width:32ch;text-wrap:balance;
+}
+.verdict-note{
+  margin-top:26px;font-size:1rem;line-height:1.68;color:var(--deep-2);max-width:62ch;
+  padding-top:22px;border-top:1px solid #333a36;text-wrap:pretty;
+}
+.verdict-note b{color:var(--deep-ink);font-weight:600}
+.verdict-side{
+  margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1px;background:#333a36;border:1px solid #333a36;
+}
+.verdict-side div{background:var(--deep);padding:20px 20px 18px}
+.verdict-side dt{
+  font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--deep-2);
+  margin-bottom:8px;
+}
+.verdict-side dd{
+  font-family:var(--serif-num);font-size:1.5rem;color:var(--deep-ink);
+  font-variant-numeric:tabular-nums;line-height:1.2;
+}
+.verdict-side dd span{font-family:var(--sans);font-size:0.8125rem;color:var(--deep-2);
+  margin-inline-start:8px;letter-spacing:0}
+
+/* ── 关键数据：同一张表的两栏（安全账 / 资本账）───────── */
+.ledger{display:grid;grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr);gap:34px}
+.ledger-col{min-width:0}
+.ledger-head{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:18px;border-bottom:1.5px solid var(--ink);
+}
+.ledger-mark{
+  inline-size:11px;block-size:11px;border-radius:2px;flex:none;
+  transform:translateY(-1px);
+}
+.ledger-mark[data-side="safety"]{background:var(--brass)}
+.ledger-mark[data-side="capital"]{background:var(--steel)}
+.ledger-head em{
+  font-style:normal;font-size:0.8125rem;color:var(--ink-3);
+  margin-inline-start:auto;font-family:var(--serif-num);
+}
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:22px 20px 18px}
+.metric-value{
+  font-family:var(--serif-num);font-size:2.125rem;line-height:1.06;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+  word-break:keep-all;overflow-wrap:normal;
+}
+.metric[data-side="safety"] .metric-value{color:var(--brass-deep)}
+.metric[data-side="capital"] .metric-value{color:var(--steel)}
+.metric-label{
+  margin-top:11px;font-size:0.875rem;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:0.75rem;line-height:1.5;color:var(--ink-3);
+}
+
+/* ── 图：容器 + 图说 ──────────────────────────────────── */
+.figure{margin:0}
+.figure + .figure{margin-top:46px}
+.figure-head{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--rule);
+}
+.figure-head h3{font-family:var(--serif-cn);font-size:1.125rem;font-weight:600}
+.figure-head span{font-size:0.8125rem;color:var(--ink-3);font-family:var(--serif-num)}
+.chart{
+  background:var(--paper-raised);border:1px solid var(--rule);border-radius:4px;
+  padding:26px 24px 22px;
+}
+.chart svg{display:block;width:100%;height:auto}
+.fig-cap{
+  margin-top:14px;font-size:0.8125rem;line-height:1.62;color:var(--ink-3);max-width:78ch;
+}
+.fig-cap b{color:var(--ink-2);font-weight:600}
+
+/* 图一：时间刻度 */
+.ruler-zone{fill:var(--steel-wash)}
+.ruler-zone-line{stroke:var(--steel);stroke-width:1;stroke-dasharray:3 3}
+.ruler-grid{stroke:var(--rule);stroke-width:1}
+.ruler-axis{stroke:var(--ink-3);stroke-width:1}
+.ruler-tick{stroke:var(--ink-3);stroke-width:1}
+.ruler-txt{font-family:var(--sans);font-size:12px;fill:var(--ink-3)}
+.ruler-name{font-family:var(--sans);font-size:13px;fill:var(--ink-2)}
+.ruler-big{font-family:var(--serif-num);font-size:15px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.ruler-note{font-family:var(--sans);font-size:12px;fill:var(--ink-3)}
+.ruler-bar{fill:var(--brass)}
+.ruler-sum{fill:var(--brass-deep);opacity:.9}
+.ruler-gap{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}
+.ruler-zonelbl{font-family:var(--sans);font-size:12.5px;fill:var(--steel)}
+.ruler-swatch{fill:var(--steel-wash);stroke:var(--steel);stroke-width:1;stroke-dasharray:3 3}
+
+/* 图二：概率条 */
+.meter{display:flex;block-size:38px;border:1px solid var(--rule);background:var(--paper-sunk)}
+.meter-seg{flex:0 0 var(--w);min-inline-size:0}
+.meter-seg[data-k="25"]{background:var(--brass)}
+.meter-seg[data-k="50"]{background:var(--steel)}
+.meter-key{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 22px;margin-top:16px;
+}
+.meter-key div{display:flex;align-items:baseline;gap:9px;font-size:0.8125rem;color:var(--ink-2)}
+.meter-key i{
+  inline-size:10px;block-size:10px;border-radius:2px;flex:none;transform:translateY(-1px);
+}
+.meter-key i[data-k="25"]{background:var(--brass)}
+.meter-key i[data-k="50"]{background:var(--steel)}
+.meter-key b{font-family:var(--serif-num);font-size:1.125rem;color:var(--ink);
+  font-variant-numeric:tabular-nums;font-weight:500}
+.meter-axis{
+  display:flex;justify-content:space-between;margin-top:8px;
+  font-family:var(--serif-num);font-size:0.75rem;color:var(--ink-3);
+}
+
+/* 图三：零轴双面板 */
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:30px}
+.panel{min-width:0}
+.panel h4{
+  font-size:0.8125rem;font-weight:600;letter-spacing:.06em;color:var(--ink-2);
+  padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:14px;
+}
+.bars{display:grid;gap:7px}
+.bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 66px;gap:10px;align-items:center}
+.bar-name{font-size:0.8125rem;color:var(--ink-2);text-align:end;line-height:1.3}
+.bar-name[data-subject="1"]{color:var(--ink);font-weight:600}
+.bar-track{position:relative;block-size:16px;background:var(--paper-sunk);border:1px solid var(--rule)}
+.bar-zero{position:absolute;inset-block:-4px;inline-size:1px;background:var(--ink-3)}
+.bar-fill{position:absolute;inset-block:0;inset-inline-start:var(--l);inline-size:var(--w);background:var(--steel)}
+.bar-fill[data-subject="1"]{background:var(--brass)}
+.bar-fill[data-neg="1"]{opacity:.45}
+.bar-val{
+  font-family:var(--serif-num);font-size:0.875rem;color:var(--ink);
+  font-variant-numeric:tabular-nums;text-align:end;
+}
+.bar-axis{display:grid;grid-template-columns:112px minmax(0,1fr) 66px;gap:10px;align-items:start}
+.bar-scale{
+  position:relative;block-size:2.3em;
+  font-family:var(--serif-num);font-size:0.6875rem;color:var(--ink-3);
+}
+.bar-scale span{position:absolute;white-space:nowrap}
+.bar-scale span[data-at="z"]{inset-block-start:0;inset-inline-start:var(--z);transform:translateX(-50%)}
+.bar-scale span[data-at="l"]{inset-block-start:1.15em;inset-inline-start:0}
+.bar-scale span[data-at="r"]{inset-block-start:1.15em;inset-inline-start:auto;inset-inline-end:0}
+.panel-note{margin-top:14px;font-size:0.75rem;line-height:1.55;color:var(--ink-3)}
+
+/* ── 表：语义表格 + 窄屏堆叠 ────────────────────────── */
+.table-wrap{
+  overflow:auto;max-inline-size:100%;container-type:inline-size;
+}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:0.9375rem;border-top:1.5px solid var(--ink)}
+.table-wrap caption{
+  text-align:start;font-family:var(--serif-cn);font-size:1rem;font-weight:600;
+  padding:0 0 14px;color:var(--ink);
+}
+.table-wrap th,.table-wrap td{
+  padding:13px 16px;text-align:start;vertical-align:top;
+  border-bottom:1px solid var(--rule);line-height:1.55;
+}
+.table-wrap thead th{
+  font-size:0.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-2);border-bottom:1px solid var(--ink-3);white-space:nowrap;
+}
+.table-wrap tbody th{font-weight:600;color:var(--ink)}
+.table-wrap td.num{text-align:end;font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  white-space:nowrap}
+.table-wrap td.unconfirmed{color:var(--ink-3)}
+.table-wrap tbody tr:last-child th,.table-wrap tbody tr:last-child td{border-bottom:0}
+@container (width < 660px){
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap th,.table-wrap td{display:block}
+  .table-wrap thead{display:none}
+  .table-wrap tr{border-bottom:1px solid var(--rule);padding:12px 0}
+  .table-wrap tr:last-child{border-bottom:0}
+  .table-wrap th,.table-wrap td{border-bottom:0;padding:5px 0}
+  .table-wrap td.num{text-align:start}
+  .table-wrap td::before{content:var(--h) "：";color:var(--ink-3);font-size:0.75rem;
+    display:inline-block;min-inline-size:6.5em}
+}
+
+/* ── 进程：左侧边注日期 ─────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:0.8125rem;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:4px;
+}
+.timeline-title{font-size:1.0625rem;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:6px;font-size:0.9375rem;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据：悬挂引号 ─────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:1.125rem;line-height:1.64;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:10px;
+  font-family:var(--serif-num);font-size:2.75rem;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:0.75rem;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 页脚 ────────────────────────────────────────────── */
+.colophon{
+  padding:52px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule);
+}
+.colophon p{font-size:0.8125rem;line-height:1.72;color:var(--ink-3);max-width:74ch}
+.colophon p + p{margin-top:14px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+/* 视觉隐藏（仅朗读） */
+.visually-hidden{
+  position:absolute!important;inline-size:1px;block-size:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+}
+
+/* ── 唯一的一次性动效：图一的时间刻度自左绘出 ─────────
+   指数缓出，起始状态即为可见，不做逐段入场。尊重 reduced-motion。
+   只有在 JS 可用时才隐藏初始态：脚本关闭时图表直接呈现完成态。 */
+html.js .ruler-bar{
+  transform:scaleX(0);transform-origin:left center;transform-box:fill-box;
+}
+html.js .drawn .ruler-bar{
+  transform:scaleX(1);transition:transform .95s cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .ruler-bar{transform:none!important;transition:none!important}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:38px}
+  .mast-meta dl{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+  .mast-meta dl > div{display:contents}
+  .ledger{grid-template-columns:1fr;gap:38px}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:64px 0 46px}
+  section{padding:56px 0}
+  h2{font-size:1.5rem}
+  .timeline-item{grid-template-columns:1fr;gap:6px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:2.25rem}
+  .evidence-source{padding-left:26px}
+  .chart{padding:18px 14px 16px}
+  .bar-row,.bar-axis{grid-template-columns:96px minmax(0,1fr) 58px;gap:8px}
+  .bar-name{font-size:0.75rem}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+<a class="skip-link" href="#main">跳到正文</a>
+<!-- ── 抬头 ────────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>安全优先的代价清算：六周、十四天，与 94.1%</h1>
+        <p class="standfirst">Anthropic 把下一代模型预训练推迟至少六周，给前沿模型的能力研究加一道 14 天等待期，再把逾 100 名工程师转去做安全。同一天，市场给 12 月加息的定价是 94.1%。两笔成本落在同一张表上，谁在付，付的规模多大。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-12-02</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>安全与治理</dd></div>
+          <div><dt>素材</dt><dd>本地三份 12-01 简报<br>不联网</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ── 核心判断 ────────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">AI 安全正在从自愿承诺变成强制制度，但成本的第一笔账，仍然由模型公司自己付。</p>
+    <p class="verdict-note">
+      12-01 披露的三件事构成一次内部转移支付：<b>推迟下一代模型预训练至少六周</b>、<b>前沿模型用于能力研究前设 14 天等待期</b>、<b>逾 100 名工程师转做安全</b>。三笔都由 Anthropic 自己吸收，素材中未见外部付费方。与此同时，资本端的价格已经先走完一步：CME「美联储观察」对 12 月加息 25 个基点的定价是 <b>94.1%</b>，维持不变 0%，10 年期美国国债收益率约 <b>4.94%</b>。把「安全」从自愿变成强制的下一道闸门是立法，Amodei 呼吁强制 <b>60–90 天</b>等待期；立法尚未发生。
+    </p>
+    <dl class="verdict-side">
+      <div>
+        <dt>安全侧 · Anthropic 自付</dt>
+        <dd>至少 6 周<span>预训练推迟</span></dd>
+      </div>
+      <div>
+        <dt>安全侧 · 公司自设闸门</dt>
+        <dd>14 天<span>能力研究前置</span></dd>
+      </div>
+      <div>
+        <dt>资本侧 · 12 月议息</dt>
+        <dd>94.1%<span>加息 25bp 定价</span></dd>
+      </div>
+      <div>
+        <dt>资本侧 · 10 年期美债</dt>
+        <dd>约 4.94%<span>11-30 收盘</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<!-- ── 关键数据：同一张表的两栏 ─────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>同一张表的两栏</h2>
+    <p class="lede">左栏是安全成本，记的是谁在吸收它；右栏是资本成本，记的是外部资金在给这件事定什么价。两栏的读数时点不同（12-01 报道口径与 11-30 收盘口径），本篇不把它们混成同一时点。</p>
+
+    <div class="ledger">
+      <div class="ledger-col">
+        <h3 class="ledger-head"><span class="ledger-mark" data-side="safety"></span>安全成本账<span>谁在吸收</span></h3>
+        <div class="metrics">
+          <div class="metric" data-side="safety">
+            <div class="metric-value">至少6周</div>
+            <div class="metric-label">Anthropic 下一代模型预训练推迟时长（至少6周，12-01报道口径）</div>
+            <div class="metric-source">每日AI技术动态简报 2026-12-01 · 焦点 5 · 华尔街见闻 12-01</div>
+          </div>
+          <div class="metric" data-side="safety">
+            <div class="metric-value">14天</div>
+            <div class="metric-label">Anthropic 前沿模型能力研究前置等待期（14天，12-01报道口径）</div>
+            <div class="metric-source">每日AI技术动态简报 2026-12-01 · 焦点 5 · 华尔街见闻 12-01</div>
+          </div>
+          <div class="metric" data-side="safety">
+            <div class="metric-value">60–90天</div>
+            <div class="metric-label">Anthropic 呼吁立法强制等待期区间（60–90天，12-01报道口径）</div>
+            <div class="metric-source">每日AI技术动态简报 2026-12-01 · 热门观点 1 · 华尔街见闻 12-01</div>
+          </div>
+          <div class="metric" data-side="safety">
+            <div class="metric-value">1.18 万亿美元</div>
+            <div class="metric-label">Anthropic 市值（11-24 报道口径）</div>
+            <div class="metric-source">沿用 2026-11-26 件既有读数 · 11-24 报道口径 · 承担安全成本的体量</div>
+          </div>
+        </div>
+        <p class="note">同栏另有一条无既有指标标签的读数：<mark>逾 100 名工程师转做安全</mark>。它没有标签可沿用，因此只在正文与图表中出现，不进指标表。</p>
+      </div>
+
+      <div class="ledger-col">
+        <h3 class="ledger-head"><span class="ledger-mark" data-side="capital"></span>资本成本账<span>外部定价</span></h3>
+        <div class="metrics">
+          <div class="metric" data-side="capital">
+            <div class="metric-value">94.1%</div>
+            <div class="metric-label">CME 12月会议加息25个基点概率（11-30口径）</div>
+            <div class="metric-source">每日股市简报 2026-12-01 · CME「美联储观察」12-01 07:11 读数</div>
+          </div>
+          <div class="metric" data-side="capital">
+            <div class="metric-value">5.9%</div>
+            <div class="metric-label">CME 12月会议加息50个基点概率（11-30口径）</div>
+            <div class="metric-source">每日股市简报 2026-12-01 · CME「美联储观察」12-01 07:11 读数</div>
+          </div>
+          <div class="metric" data-side="capital">
+            <div class="metric-value">约 4.94%</div>
+            <div class="metric-label">10年期美债收益率（11-30收盘口径）</div>
+            <div class="metric-source">每日热点新闻简报 2026-12-01 · 金融动态 5 · Yahoo Finance 11-30</div>
+          </div>
+          <div class="metric" data-side="capital">
+            <div class="metric-value">24479.21</div>
+            <div class="metric-label">纳斯达克综合指数收盘点位（11-30）</div>
+            <div class="metric-source">每日热点新闻简报 2026-12-01 · 金融动态 3 · 新华社、澎湃新闻 12-01</div>
+          </div>
+          <div class="metric" data-side="capital">
+            <div class="metric-value">9438.71</div>
+            <div class="metric-label">费城半导体指数收盘点位（11-30）</div>
+            <div class="metric-source">每日热点新闻简报 2026-12-01 · 金融动态 3 · 新华社、澎湃新闻 12-01</div>
+          </div>
+          <div class="metric" data-side="capital">
+            <div class="metric-value">3627.64 美元/盎司</div>
+            <div class="metric-label">现货黄金收盘价（11-30）</div>
+            <div class="metric-source">每日股市简报 2026-12-01 · 商品与汇率段 · 智通财经 12-01 07:59</div>
+          </div>
+        </div>
+        <p class="note">右栏时点说明：CME 读数取 12-01 07:11 的「美联储观察」快照，对应 12-8 至 12-9 的议息会议；点位、收益率、黄金均为 11-30 收盘口径。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ── 图一：安全成本的时间刻度 ─────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>安全成本，先用天来计价</h2>
+    <p class="lede">Anthropic 12-01 的三项动作落在同一条时间轴上：公司自设的两道闸门，和它呼吁写进法律的第三道。把三条并排放在 0 到 90 天的刻度上，规模问题就不再是形容词。</p>
+
+    <figure class="figure" id="fig-ruler">
+      <div class="figure-head">
+        <h3>图一 · 三条等待期刻度的并置</h3>
+        <span>0 → 90 天</span>
+      </div>
+      <div class="chart">
+        <svg viewBox="0 0 960 320" role="img" aria-labelledby="fig-ruler-title fig-ruler-desc">
+          <title id="fig-ruler-title">三条等待期刻度的并置</title>
+          <desc id="fig-ruler-desc">横轴为 0 到 90 天。三条：前沿模型能力研究前置等待期 14 天；下一代模型预训练推迟至少 42 天（6 周）；Amodei 呼吁立法强制的等待期区间 60 到 90 天，尚未立法。若前两项可叠加，合计 56 天，距呼吁的法定下限 60 天还差 4 天。</desc>
+
+          <rect class="ruler-swatch" x="110" y="16" width="12" height="12" rx="1"/>
+          <text class="ruler-zonelbl" x="130" y="26">Amodei 呼吁立法强制的等待期区间 60–90 天（尚未立法）</text>
+
+          <rect class="ruler-zone" x="647.3" y="46" width="268.7" height="186"/>
+          <line class="ruler-zone-line" x1="647.3" y1="46" x2="647.3" y2="232"/>
+
+          <text class="ruler-note" x="110" y="62">公司自设 · 前沿模型用于能力研究前</text>
+          <rect class="ruler-bar" x="110" y="72" width="125.4" height="26" rx="2"/>
+          <text class="ruler-name" x="100" y="91" text-anchor="end">能力研究前置</text>
+          <text class="ruler-big" x="243" y="91">14 天</text>
+
+          <text class="ruler-note" x="110" y="112">公司自设 · 下一代模型预训练推迟至明年 1 月</text>
+          <rect class="ruler-bar" x="110" y="122" width="376.1" height="26" rx="2"/>
+          <text class="ruler-name" x="100" y="141" text-anchor="end">预训练推迟</text>
+          <text class="ruler-big" x="494" y="141">至少 42 天（6 周）</text>
+
+          <text class="ruler-name" x="100" y="200" text-anchor="end">两项合计</text>
+          <rect class="ruler-bar ruler-sum" x="110" y="192" width="501.5" height="6" rx="1"/>
+          <rect class="ruler-gap" x="611.5" y="190" width="35.8" height="10" rx="1"/>
+          <text class="ruler-note" x="110" y="222">14 + 42 = 56 天</text>
+          <text class="ruler-note" x="629.4" y="222" text-anchor="middle">差 4 天</text>
+
+          <line class="ruler-axis" x1="110" y1="248" x2="916" y2="248"/>
+          <line class="ruler-tick" x1="110" y1="248" x2="110" y2="257"/>
+          <line class="ruler-tick" x1="244.3" y1="248" x2="244.3" y2="257"/>
+          <line class="ruler-tick" x1="378.7" y1="248" x2="378.7" y2="257"/>
+          <line class="ruler-tick" x1="513" y1="248" x2="513" y2="257"/>
+          <line class="ruler-tick" x1="647.3" y1="248" x2="647.3" y2="257"/>
+          <line class="ruler-tick" x1="781.7" y1="248" x2="781.7" y2="257"/>
+          <line class="ruler-tick" x1="916" y1="248" x2="916" y2="257"/>
+          <text class="ruler-txt" x="110" y="273" text-anchor="middle">0</text>
+          <text class="ruler-txt" x="244.3" y="273" text-anchor="middle">15</text>
+          <text class="ruler-txt" x="378.7" y="273" text-anchor="middle">30</text>
+          <text class="ruler-txt" x="513" y="273" text-anchor="middle">45</text>
+          <text class="ruler-txt" x="647.3" y="273" text-anchor="middle">60</text>
+          <text class="ruler-txt" x="781.7" y="273" text-anchor="middle">75</text>
+          <text class="ruler-txt" x="916" y="273" text-anchor="middle">90</text>
+
+          <text class="ruler-txt" x="110" y="296">单位：天（6 周 = 42 天）</text>
+          <text class="ruler-txt" x="916" y="296" text-anchor="end">每日AI技术动态简报 2026-12-01 · 焦点 5、热门观点 1</text>
+        </svg>
+      </div>
+      <figcaption class="fig-cap">
+        <b>读法。</b>三条刻度不是同一件事：14 天是 Anthropic 对自己前沿模型能力研究设的前置闸门；至少 42 天是下一代模型预训练的整体推迟；60–90 天是 Amodei 呼吁写进法律的强制区间，截至 12-01 未见立法文本。第三条「两项合计 56 天」是本篇推算，不是简报原文：<b>未确认：缺两项措施是否可叠加及其适用对象与时序的官方说明</b>。若两项互斥或对象不同，合计值不成立，图中 4 天缺口也不成立。
+      </figcaption>
+      <div class="visually-hidden">
+        <table>
+          <caption>图一数据表：三条等待期刻度</caption>
+        <thead><tr><th scope="col">项目</th><th scope="col">时长</th><th scope="col">性质</th></tr></thead>
+        <tbody>
+          <tr><td>前沿模型能力研究前置等待期</td><td>14 天</td><td>公司自设</td></tr>
+          <tr><td>下一代模型预训练推迟</td><td>至少 42 天（6 周）</td><td>公司自设</td></tr>
+          <tr><td>呼吁立法强制的等待期区间</td><td>60–90 天</td><td>立法倡议，尚未立法</td></tr>
+        </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <p>把刻度换算成钱之前的第一个问题，是这两道闸门各自约束谁。素材只给出「用于能力研究前」这一条限定，<b>未确认：缺 14 天等待期的适用范围（覆盖哪些模型、哪些研究方、是否已生效、是否存在例外）</b>。第二条推迟的对象相对明确，是下一代模型的预训练本身。两条闸门的方向一致：<mark>都让 Anthropic 自己先停</mark>。</p>
+  </div>
+</section>
+<!-- ── 表一：谁在为安全付款 ─────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>谁在为安全付款</h2>
+    <p class="lede">把「安全优先」拆成承担当事人，四种承担形态排在同一张表上。表里最重要的信息不是规模那一列，而是最后一列：素材中看不见任何一个外部付款方。</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-payer-caption">
+      <table id="tbl-payer" style="--h-1:'承担者';--h-2:'付出什么';--h-3:'规模（可量化读数）';--h-4:'外部对价与未确认项'">
+        <caption id="tbl-payer-caption">表一 · 安全成本的承担者清单</caption>
+        <thead>
+          <tr>
+            <th scope="col">承担者</th>
+            <th scope="col">付出什么</th>
+            <th scope="col">规模（可量化读数）</th>
+            <th scope="col">外部对价与未确认项</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Anthropic 的股东</th>
+            <td>下一代模型预训练推迟，新模型与相关收入延后</td>
+            <td class="num">至少 6 周</td>
+            <td>未见外部对价。未确认：缺推迟造成的算力成本与收入影响数据</td>
+          </tr>
+          <tr>
+            <th scope="row">Anthropic 的工程资源</th>
+            <td>逾 100 名工程师转做安全</td>
+            <td class="num">逾 100 人</td>
+            <td>未见外部对价。未确认：缺转岗人员的岗位构成与来源团队</td>
+          </tr>
+          <tr>
+            <th scope="row">外部能力研究方</th>
+            <td>前沿模型用于能力研究前等待</td>
+            <td class="num">14 天</td>
+            <td>未见外部对价。未确认：缺受影响研究方数量与豁免安排</td>
+          </tr>
+          <tr>
+            <th scope="row">潜在客户</th>
+            <td>等待期内拿不到前沿模型的能力研究结论</td>
+            <td class="num unconfirmed">未确认：缺受影响客户数与合同条款</td>
+            <td>未确认：缺是否存在商业补偿或服务等级条款</td>
+          </tr>
+          <tr>
+            <th scope="row">行业整体（立法之后）</th>
+            <td>合规成本改由全行业承担</td>
+            <td class="num unconfirmed">未确认：缺立法文本与成本估算</td>
+            <td>尚未立法，成本尚未发生</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">「未见外部对价」是本篇对素材的<b>阅读结论</b>，不是素材原文的否认：三份简报没有记录任何一笔由客户、监管方或第三方为 Anthropic 这三项动作付费的对价。</p>
+  </div>
+</section>
+
+<!-- ── 图二：资本侧的定价 ───────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>资本侧的同一时间读数</h2>
+    <p class="lede">安全成本之外，同一天还有一个已被市场算完的数字：12 月加息 25 个基点的概率 94.1%。这不是情景，是几乎满格的定价。它决定了「等 60 到 90 天」这件事要在什么样的利率环境里发生。</p>
+
+    <figure class="figure" id="fig-cme">
+      <div class="figure-head">
+        <h3>图二 · CME「美联储观察」对 12 月议息的概率分布</h3>
+        <span>12-01 07:11 读数</span>
+      </div>
+      <div class="chart">
+        <div class="meter" role="img" aria-label="12 月议息概率分布：加息 25 个基点 94.1%，加息 50 个基点 5.9%，维持利率不变 0%。">
+          <span class="meter-seg" data-k="25" style="--w:94.1%"></span>
+          <span class="meter-seg" data-k="50" style="--w:5.9%"></span>
+        </div>
+        <div class="meter-axis"><span>0%</span><span>100%</span></div>
+        <div class="meter-key">
+          <div><i data-k="25"></i><span>加息 25 个基点</span><b>94.1%</b></div>
+          <div><i data-k="50"></i><span>加息 50 个基点</span><b>5.9%</b></div>
+          <div><i data-k="0"></i><span>维持利率不变</span><b>0%</b></div>
+        </div>
+      </div>
+      <figcaption class="fig-cap">
+        <b>读法。</b>维持不变的概率是 0%，意味着 12 月加不加息已经不是一个判断题，剩下的问题只是加多少。路径可回溯：11-24 读数为 25 个基点 95.8%、50 个基点 4.2%；11-26 读数为 25 个基点约 98.1%；11-30 读数为 25 个基点 94.1%；12-01 07:11 读数为 25 个基点 94.1%、50 个基点 5.9%。对应 12-8 至 12-9 的议息会议，当前联邦基金利率目标区间 3.75%—4.00%，若加息 25 个基点将升至 4.00%—4.25%。
+      </figcaption>
+    </figure>
+    <p class="note">读数来源：每日热点新闻简报 2026-12-01「利率预期」1–4、6、8 与每日股市简报 2026-12-01「CME FedWatch」段。<b>未确认：缺 11-30 读数中 50 个基点档的完整披露</b>，简报原文标注该档「未完整披露」。</p>
+  </div>
+</section>
+<!-- ── 图三：11-30 收盘的两组读数 ─────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>同一天的另一张表</h2>
+    <p class="lede">11-30 收盘留下的读数分两组，各用一个刻度：大型科技股一组，指数、美元与商品一组。Anthropic 在第一组里是最长的一根。这一节的读法必须带着一条时序限制往下走。</p>
+
+    <figure class="figure" id="fig-quotes">
+      <div class="figure-head">
+        <h3>图三 · 11-30 收盘涨跌分布</h3>
+        <span>两组 · 各自刻度</span>
+      </div>
+      <div class="chart">
+        <div class="panels">
+
+          <div class="panel">
+            <h4>大型科技股（11-30 收盘涨跌幅）</h4>
+            <div class="bars" style="--z:11.111%">
+              <div class="bar-row"><span class="bar-name" data-subject="1">Anthropic</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" data-subject="1" style="--l:11.111%;--w:88.28%"></span></span><span class="bar-val">+15.89%</span></div>
+              <div class="bar-row"><span class="bar-name">谷歌 A</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" style="--l:11.111%;--w:40.83%"></span></span><span class="bar-val">+7.35%</span></div>
+              <div class="bar-row"><span class="bar-name">特斯拉</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" style="--l:11.111%;--w:19.06%"></span></span><span class="bar-val">+3.43%</span></div>
+              <div class="bar-row"><span class="bar-name">亚马逊</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" style="--l:11.111%;--w:10.11%"></span></span><span class="bar-val">+1.82%</span></div>
+              <div class="bar-row"><span class="bar-name">英伟达</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" style="--l:11.111%;--w:7.78%"></span></span><span class="bar-val">+1.40%</span></div>
+              <div class="bar-row"><span class="bar-name">Meta</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" style="--l:11.111%;--w:4.00%"></span></span><span class="bar-val">+0.72%</span></div>
+              <div class="bar-row"><span class="bar-name">微软</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" data-neg="1" style="--l:4.72%;--w:6.39%"></span></span><span class="bar-val">−1.15%</span></div>
+              <div class="bar-row"><span class="bar-name">苹果</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" data-neg="1" style="--l:4.06%;--w:7.06%"></span></span><span class="bar-val">−1.27%</span></div>
+            </div>
+            <div class="bar-axis">
+              <span></span>
+              <div class="bar-scale" style="--z:11.111%"><span data-at="l">−2%</span><span data-at="z">0%</span><span data-at="r">+16%</span></div>
+              <span></span>
+            </div>
+            <p class="panel-note">刻度 −2% 至 +16%。陈铜色一根是本篇主角 Anthropic。</p>
+          </div>
+
+          <div class="panel">
+            <h4>指数、美元与商品（11-30 收盘涨跌幅）</h4>
+            <div class="bars" style="--z:40%">
+              <div class="bar-row"><span class="bar-name">费城半导体指数</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" style="--l:40%;--w:54.8%"></span></span><span class="bar-val">+2.74%</span></div>
+              <div class="bar-row"><span class="bar-name">纳斯达克综合指数</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" style="--l:40%;--w:29%"></span></span><span class="bar-val">+1.45%</span></div>
+              <div class="bar-row"><span class="bar-name">美元指数</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" style="--l:40%;--w:6.8%"></span></span><span class="bar-val">+0.34%</span></div>
+              <div class="bar-row"><span class="bar-name">现货黄金</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" data-neg="1" style="--l:33%;--w:7%"></span></span><span class="bar-val">−0.35%</span></div>
+              <div class="bar-row"><span class="bar-name">现货白银</span><span class="bar-track"><span class="bar-zero" style="left:var(--z)"></span><span class="bar-fill" data-neg="1" style="--l:5.8%;--w:34.2%"></span></span><span class="bar-val">−1.71%</span></div>
+            </div>
+            <div class="bar-axis">
+              <span></span>
+              <div class="bar-scale" style="--z:40%"><span data-at="l">−2%</span><span data-at="z">0%</span><span data-at="r">+3%</span></div>
+              <span></span>
+            </div>
+            <p class="panel-note">刻度 −2% 至 +3%。负值以同色半透明表示，方向由零轴位置承担。</p>
+          </div>
+
+        </div>
+      </div>
+      <figcaption class="fig-cap">
+        <b>读数原文。</b>11-30 收盘：<b>Anthropic 涨 15.89%、英伟达涨 1.4%</b>，特斯拉与 SpaceX 涨超 3%，谷歌涨超 7%，微软、苹果跌超 1%；<b>费城半导体指数 9438.71 点（+2.74%）</b>、<b>纳斯达克综合指数报24479.21点、涨1.45%</b>（涨 349.71 点）；<b>现货黄金收盘价 3627.64 美元/盎司</b>、跌 0.35%，现货白银收盘价 42.99 美元/盎司、跌 1.71%，美元指数收于 104.389、涨 0.34%。热点简报另记：Anthropic 11-30 收盘涨近 16%，<b>创 IPO 以来最高收盘价</b>。
+      </figcaption>
+      <div class="visually-hidden">
+        <table>
+          <caption>图三数据表：11-30 收盘涨跌幅</caption>
+        <thead><tr><th scope="col">标的</th><th scope="col">涨跌幅</th><th scope="col">分组</th></tr></thead>
+        <tbody>
+          <tr><td>Anthropic</td><td>+15.89%</td><td>大型科技股</td></tr>
+          <tr><td>谷歌 A</td><td>+7.35%</td><td>大型科技股</td></tr>
+          <tr><td>特斯拉</td><td>+3.43%</td><td>大型科技股</td></tr>
+          <tr><td>亚马逊</td><td>+1.82%</td><td>大型科技股</td></tr>
+          <tr><td>英伟达</td><td>+1.40%</td><td>大型科技股</td></tr>
+          <tr><td>Meta</td><td>+0.72%</td><td>大型科技股</td></tr>
+          <tr><td>微软</td><td>−1.15%</td><td>大型科技股</td></tr>
+          <tr><td>苹果</td><td>−1.27%</td><td>大型科技股</td></tr>
+          <tr><td>费城半导体指数</td><td>+2.74%</td><td>指数</td></tr>
+          <tr><td>纳斯达克综合指数</td><td>+1.45%</td><td>指数</td></tr>
+          <tr><td>美元指数</td><td>+0.34%</td><td>汇率</td></tr>
+          <tr><td>现货黄金</td><td>−0.35%</td><td>商品</td></tr>
+          <tr><td>现货白银</td><td>−1.71%</td><td>商品</td></tr>
+        </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <p><b>这一节的时序限制必须写在最前面。</b>推迟决定在素材中的最早时点是 12-01 的简报报道，而 11-30 收盘价由当日 06:13 至 08:54 的行情快讯记录。<b>未确认：缺 Anthropic 推迟决定的官方宣布日期与时刻</b>，因此本篇无法判断 11-30 的 +15.89% 里是否已经含有这条消息。两种读法都成立：</p>
+    <ul class="tight">
+      <li>若推迟决定在 11-30 收盘前已公开，那么市场给「主动推迟」记的是 <mark>IPO 以来最高收盘价</mark>；</li>
+      <li>若在其后，那么这条涨幅与安全决定无关，11-30 另有驱动因素，而素材未记录它。</li>
+    </ul>
+    <p>本篇不选边。但两种读法都指向同一个结论：<b>没有出现「安全成本被市场惩罚」的证据</b>。资本成本这一栏，在 11-30 这一格是空的。</p>
+  </div>
+</section>
+<!-- ── 表二：强制力的三个方向（同框对照）───────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>强制力的三个方向</h2>
+    <p class="lede">同一天里，三家公司的动作看起来都在讲安全，但强制力指向完全不同的方向：有的对着自己，有的对着客户，有的主张还没变成制度。把它们放在一张表上，才看得出「从自愿走向强制」这句话走到哪一步了。</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-force-caption">
+      <table id="tbl-force" style="--h-1:'主体';--h-2:'制度动作';--h-3:'强制力方向';--h-4:'覆盖规模与状态'">
+        <caption id="tbl-force-caption">表二 · 同框对照：Anthropic、英伟达、OpenAI 的制度动作</caption>
+        <thead>
+          <tr>
+            <th scope="col">主体</th>
+            <th scope="col">制度动作</th>
+            <th scope="col">强制力方向</th>
+            <th scope="col">覆盖规模与状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Anthropic</th>
+            <td>前沿模型用于能力研究前设 14 天等待期</td>
+            <td>对自己 · 自愿推迟</td>
+            <td>未确认：缺适用范围。已宣布（12-01 报道口径）</td>
+          </tr>
+          <tr>
+            <th scope="row">Anthropic（Amodei）</th>
+            <td>呼吁立法强制 60–90 天等待期</td>
+            <td>对行业 · 立法倡议</td>
+            <td>面向全行业。尚未立法</td>
+          </tr>
+          <tr>
+            <th scope="row">英伟达</th>
+            <td>新设首席合规官、首席安全官</td>
+            <td>对内 · 治理结构</td>
+            <td>组织级。已宣布（12-01 报道口径）</td>
+          </tr>
+          <tr>
+            <th scope="row">英伟达</th>
+            <td>要求美国以外 neocloud 客户部署 Fleet Intelligence 定位核验</td>
+            <td>对客户 · 准入约束</td>
+            <td>已覆盖超 10 万颗数据中心 GPU</td>
+          </tr>
+          <tr>
+            <th scope="row">OpenAI</th>
+            <td>Altman 与 Brockman 主张动态能力上限：宁愿永不构建超级智能，也不愿以放弃人类控制权的方式构建</td>
+            <td>对话层面 · 主张</td>
+            <td>未确认：缺具体机制与时间表。主张阶段</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>三个方向的差别，不在于力度大小，而在于谁被约束。<b>Anthropic 的 14 天是对自己的约束</b>：公司自己先停，账单落在自己的股东和工程资源上。<b>英伟达的 Fleet Intelligence 是对客户的约束</b>：要求美国以外的 neocloud 客户部署定位核验工具，工具已经部署，覆盖超 10 万颗数据中心 GPU，这已经是交易条件而不是倡议。<b>Amodei 的 60–90 天是对行业的约束</b>：方向明确，但还停在呼吁立法这一步。</p>
+
+    <p>英伟达这条要求的落点也不在模型安全，而在芯片可追溯性。素材把它放在出口管制扩围的同一段：美国 11 月底新规要求出口马来西亚、新加坡、印尼、泰国、巴西的先进芯片（含英伟达 H100）须先取得许可证；路透社引述知情人士称，月之暗面若海外算力被完全切断，通常 6 个月的发布间隔可能延长至 12 个月或更久，下一旗舰模型 Kimi K4 可能推迟至 2027 年中。同一天，OpenAI 侧的表述停在主张层：Altman 与 Brockman 主张动态能力上限。</p>
+
+    <p class="note">从这一天起，安全议题分成了三套互不相同的工具：<b>公司自设的时间闸门</b>（Anthropic，14 天）、<b>合同与准入层面的部署要求</b>（英伟达，Fleet Intelligence）、<b>尚未立法的等待期倡议</b>（Amodei，60–90 天）。素材另记，Anthropic 的 14 天等待期与限速提案，把安全评估与认证变成新刚需。<b>未确认：缺三家制度之间是否存在配合或竞争关系，以及限速提案的具体内容</b>。</p>
+  </div>
+</section>
+<!-- ── 进程 ──────────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>进程</h2>
+    <p class="lede">这条线索从 11-24 的市值读数走到 12-10 的 CPI，中间只隔了两周。安全侧的三个动作与资本侧的四个读数落在同一段窗口里。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-24</span>
+        <div>
+          <div class="timeline-title">Anthropic 市值读数 1.18 万亿美元</div>
+          <div class="timeline-detail">11-24 报道口径，本件沿用 2026-11-26 件的既有读数。这一栏是后面几笔安全成本的分母。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-27</span>
+        <div>
+          <div class="timeline-title">10 年期美国国债收益率收于约 4.93%</div>
+          <div class="timeline-detail">11-30 之前的上一个收盘读数，两天后的 4.94% 是从这一档上行的。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-30</span>
+        <div>
+          <div class="timeline-title">Anthropic 收盘涨 15.89%，创 IPO 以来最高收盘价</div>
+          <div class="timeline-detail">同日谷歌 A 涨 7.35%、英伟达涨 1.4%。这条涨幅是否已包含推迟消息，未确认。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-30</span>
+        <div>
+          <div class="timeline-title">10 年期美国国债收益率升至约 4.94%</div>
+          <div class="timeline-detail">美元指数收于 104.389、涨 0.34%，仍落在 103.5—104.5 的高位区间。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-30</span>
+        <div>
+          <div class="timeline-title">费城半导体指数 9438.71 点（+2.74%），纳斯达克综合指数 24479.21 点（+1.45%）</div>
+          <div class="timeline-detail">同日通信服务板块涨 4.03% 领涨，必需消费品板块跌 1.58% 领跌。同月纳指与标普 500 录得 2008 年以来最差单月，英伟达 11 月市值蒸发 12553 亿美元。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-01</span>
+        <div>
+          <div class="timeline-title">Anthropic 推迟下一代模型预训练至少六周至明年 1 月</div>
+          <div class="timeline-detail">公司自设的第一道闸门，时间成本落在自己的训练排期上。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-01</span>
+        <div>
+          <div class="timeline-title">新训练的前沿模型用于能力研究前先设 14 天等待期</div>
+          <div class="timeline-detail">第二道闸门。适用范围、生效日与豁免安排未确认。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-01</span>
+        <div>
+          <div class="timeline-title">Amodei：推迟出于主动选择而非安全事故，呼吁立法强制 60–90 天等待期</div>
+          <div class="timeline-detail">已抽调逾 100 名工程师转做安全。安全议题从一家公司的承诺，转为面向行业的立法倡议。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-01</span>
+        <div>
+          <div class="timeline-title">英伟达新设首席合规官、首席安全官，要求美国以外 neocloud 客户部署 Fleet Intelligence 定位核验</div>
+          <div class="timeline-detail">已覆盖超 10 万颗数据中心 GPU。同一周美国芯片出口管制扩围至五个东南亚国家与巴西。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-01 07:11</span>
+        <div>
+          <div class="timeline-title">CME「美联储观察」：维持利率不变 0%、加息 25 个基点 94.1%、加息 50 个基点 5.9%</div>
+          <div class="timeline-detail">对应 12-8 至 12-9 的议息会议。若加息 25 个基点，联邦基金利率目标区间由 3.75%—4.00% 升至 4.00%—4.25%。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-04</span>
+        <div>
+          <div class="timeline-title">美国 11 月非农就业报告公布</div>
+          <div class="timeline-detail">FactSet 共识新增 8.75 万人、失业率 4.1%、平均时薪增速约 3%。议息前最后一个数据点。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-09</span>
+        <div>
+          <div class="timeline-title">美联储 12-8 至 12-9 议息会议</div>
+          <div class="timeline-detail">12 月加息已被定价到 94.1%，议息前后的变量是幅度与之后的路径。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-10</span>
+        <div>
+          <div class="timeline-title">美国 11 月 CPI 公布</div>
+          <div class="timeline-detail">比 12-9 决议晚一天。债券交易员押注本轮周期总共还将加息三次，掉期市场定价到 2027 年 3 月加息两次。</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<!-- ── 证据 ──────────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">以下引文逐字照抄三份简报原文，只去掉句末的出处括注。断言层的 8 条读数全部出自这八段。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">Anthropic 推迟下一代模型预训练至少六周至明年1月，新训练的前沿模型用于能力研究前先设14天等待期。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-12-01 · 焦点 5 · 华尔街见闻 12-01</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">Dario Amodei（Anthropic CEO）：推迟出于主动选择而非安全事故，呼吁立法强制60–90天等待期，已抽调逾100名工程师转做安全。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-12-01 · 热门观点 1 · 华尔街见闻 12-01</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">英伟达新设首席合规官、首席安全官，要求美国以外neocloud客户部署 Fleet Intelligence 定位核验，已覆盖超10万颗数据中心GPU。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-12-01 · 焦点 7 · 华尔街见闻 12-01</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">Sam Altman 与 Greg Brockman（OpenAI）：宁愿永不构建超级智能，也不愿以放弃人类控制权的方式构建；提出动态能力上限。</p>
+        <cite class="evidence-source">每日AI技术动态简报 2026-12-01 · 热门观点 2 · 凤凰网科技 12-01</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">Anthropic 11-30 收盘涨近 16%，创 IPO 以来最高收盘价</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-01 · 科技动态 4 · 每日经济新闻 11-30、Motley Fool 11-30、澎湃新闻 12-01</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">10 年期美国国债收益率升至约 4.94%，上周五（11-27）收于约 4.93%</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-01 · 金融动态 5 · Yahoo Finance、新浪财经、华泰期货 11-30</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">CME「美联储观察」（12月1日 07:11 读数）：12月议息维持利率不变概率0%，加息25个基点概率94.1%，加息50个基点概率5.9%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-01 · CME FedWatch 段 · 新华财经、中国基金报、每经网 12-01 06:13–07:11</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">现货黄金收盘价3627.64美元/盎司、跌0.35%，现货白银收盘价42.99美元/盎司、跌1.71%；美元指数收于104.389、涨0.34%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-01 · 商品与汇率段 · 智通财经 12-01 07:59</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 未确认与方法 ──────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>未确认与方法</h2>
+    <p class="lede">简报没有的量，正文不补。本篇把缺口逐条列出，并写明它影响哪条结论。</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-open-caption">
+      <table id="tbl-open" style="--h-1:'未确认项';--h-2:'缺什么';--h-3:'影响哪条结论'">
+        <caption id="tbl-open-caption">表三 · 未确认清单</caption>
+        <thead>
+          <tr>
+            <th scope="col">未确认项</th>
+            <th scope="col">缺什么</th>
+            <th scope="col">影响哪条结论</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Anthropic 推迟决定的官方宣布日期与时刻</th>
+            <td>缺官方公告时间戳</td>
+            <td>图三的 +15.89% 不能读作市场对安全决定的评价</td>
+          </tr>
+          <tr>
+            <th scope="row">推迟造成的算力与收入成本</th>
+            <td>缺金额</td>
+            <td>表一「规模」列无法给安全成本标价</td>
+          </tr>
+          <tr>
+            <th scope="row">14 天等待期的适用范围、生效日与豁免安排</th>
+            <td>缺适用范围条款</td>
+            <td>图一第二行只能标为「公司自设」，受影响研究方数量无法量化</td>
+          </tr>
+          <tr>
+            <th scope="row">两项措施是否可叠加及其适用对象与时序</th>
+            <td>缺官方说明</td>
+            <td>图一「56 天合计」与「差 4 天」是本篇假设推算，前提不成立则结论不成立</td>
+          </tr>
+          <tr>
+            <th scope="row">逾 100 名工程师的岗位构成与来源团队</th>
+            <td>缺人员口径</td>
+            <td>无法判断产品线与安全线之间的资源转移比例</td>
+          </tr>
+          <tr>
+            <th scope="row">11-30 Anthropic 上涨的驱动因素</th>
+            <td>缺公司公告与事件时间线</td>
+            <td>图三只作同期并列，不作因果认定</td>
+          </tr>
+          <tr>
+            <th scope="row">OpenAI 动态能力上限的具体机制与时间表</th>
+            <td>缺机制说明</td>
+            <td>表二该行只写到「主张」层，不参与制度化程度比较</td>
+          </tr>
+          <tr>
+            <th scope="row">11-30 读数中 50 个基点档的完整披露</th>
+            <td>缺该档读数</td>
+            <td>图二的 5.9% 取自 12-01 07:11 快照，不等同于 11-30 档</td>
+          </tr>
+          <tr>
+            <th scope="row">12-04 非农与 12-10 CPI 的实际值</th>
+            <td>缺 12 月数据</td>
+            <td>加息路径只写定价，不写结果</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p><b>素材范围。</b>本篇取自本地三份简报：<code>tasks/每日AI技术动态简报/2026-12-01.md</code>、<code>tasks/每日热点新闻简报/2026-12-01.md</code>、<code>tasks/每日股市简报/2026-12-01.md</code>。事实与数字以原文为准，全篇不联网，未做一手原文核对。</p>
+    <p><b>推算只有一处。</b>图一的「14 + 42 = 56 天」与「差 4 天」是本篇推算，前提是两项措施可叠加；该前提未确认，前提不成立则两处数字同时作废。其余数字均为简报原文读数或其四舍五入后的显示值。</p>
+    <p><b>断言与判断分开。</b>页面底部 <code>script#claims</code> 的 8 条只放可被逐字回查的读数；因果解释、时序推断与规模判断留在正文，由读者检验。</p>
+    <p><b>指标标签。</b>7 条沿用既有标签原文（CME 两档、10 年期美债、纳指、费半、现货黄金、Anthropic 市值），后缀只保留快照日期；3 条为新建标签，本轮一次性定名，后续作品原样复用：<code>Anthropic 下一代模型预训练推迟时长（至少6周，12-01报道口径）</code>、<code>Anthropic 前沿模型能力研究前置等待期（14天，12-01报道口径）</code>、<code>Anthropic 呼吁立法强制等待期区间（60–90天，12-01报道口径）</code>。</p>
+    <p><b>已知局限。</b>素材止于 12-01 07:11，之后的行情与议息结果不在本篇范围内；推迟决定的官方宣布时刻缺失，因此 11-30 收盘价与安全决定的先后关系未确认；11-24 的 Anthropic 市值为 2026-11-26 件的既有读数，本件沿用，未重新核对。本篇不构成投资建议。</p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  ──────────────────────────────────────
+  quote 必须在本文件正文里逐字存在，否则 claim_gate 会拒绝该条。
+  建议 3~8 条。本篇 8 条：3 条新建标签 + 5 条既有族读数。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "至少6周",
+    "label": "Anthropic 下一代模型预训练推迟时长（至少6周，12-01报道口径）",
+    "quote": "推迟下一代模型预训练至少六周"
+  },
+  {
+    "value": "14天",
+    "label": "Anthropic 前沿模型能力研究前置等待期（14天，12-01报道口径）",
+    "quote": "新训练的前沿模型用于能力研究前先设14天等待期"
+  },
+  {
+    "value": "60–90天",
+    "label": "Anthropic 呼吁立法强制等待期区间（60–90天，12-01报道口径）",
+    "quote": "呼吁立法强制60–90天等待期"
+  },
+  {
+    "value": "94.1%",
+    "label": "CME 12月会议加息25个基点概率（11-30口径）",
+    "quote": "加息25个基点概率94.1%"
+  },
+  {
+    "value": "约 4.94%",
+    "label": "10年期美债收益率（11-30收盘口径）",
+    "quote": "10 年期美国国债收益率升至约 4.94%"
+  },
+  {
+    "value": "3627.64 美元/盎司",
+    "label": "现货黄金收盘价（11-30）",
+    "quote": "现货黄金收盘价 3627.64 美元/盎司"
+  },
+  {
+    "value": "9438.71",
+    "label": "费城半导体指数收盘点位（11-30）",
+    "quote": "费城半导体指数 9438.71 点（+2.74%）"
+  },
+  {
+    "value": "24479.21",
+    "label": "纳斯达克综合指数收盘点位（11-30）",
+    "quote": "纳斯达克综合指数报24479.21点、涨1.45%"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：图一的时间刻度自左绘出（指数缓出，尊重 reduced-motion）。
+// 兜底：3 秒后无论是否滚动到该图都完成绘出，避免任何情况下图表停留在初始态。
+(function(){
+  var target=document.getElementById('fig-ruler');
+  if(!target){return;}
+  var done=false;
+  function draw(){
+    if(done){return;}
+    done=true;
+    target.classList.add('drawn');
+    if(io){io.disconnect();}
+  }
+  if(!('IntersectionObserver' in window)){draw();return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){draw();}
+    });
+  },{threshold:.25});
+  io.observe(target);
+  setTimeout(draw,3000);
+})();
+</script>
+</body>
+</html>

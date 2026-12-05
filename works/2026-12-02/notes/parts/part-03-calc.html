@@ -1,0 +1,65 @@
+<section class="sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>一张卡的账</h2>
+      <p class="sec-note">收入侧是报道口径的闲时收入；成本侧素材未覆盖，全部是可拖的假设值。</p>
+    </div>
+    <div class="calc">
+      <div>
+        <div class="ctrl">
+          <div class="ctrl-row"><label for="c-util">利用率 · 被 DeepInfer 接住的时间占比</label><output id="o-util" for="c-util">60<small>%</small></output></div>
+          <input class="slider" type="range" id="c-util" min="0" max="100" step="1" value="60" aria-label="利用率（百分比）">
+          <p class="ctrl-src">假设值 · 闲时口径下卡原本是闲着的</p>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-row"><label for="c-capex">卡价 · 折旧基数</label><output id="o-capex" for="c-capex">120,000<small>元</small></output></div>
+          <input class="slider amber" type="range" id="c-capex" min="0" max="400000" step="1000" value="120000" aria-label="卡价（元）">
+          <p class="ctrl-src">假设值 · 素材未覆盖昇腾 950DT 报价</p>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-row"><label for="c-rent">租金 · 每卡每小时</label><output id="o-rent" for="c-rent">15<small>元</small></output></div>
+          <input class="slider amber" type="range" id="c-rent" min="0" max="60" step="1" value="15" aria-label="租金（元 / 卡 · 小时）">
+          <p class="ctrl-src">假设值 · 自建与租赁行情素材未覆盖</p>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-row"><label for="c-elec">电价 · 每度</label><output id="o-elec" for="c-elec">0.80<small>元</small></output></div>
+          <input class="slider amber" type="range" id="c-elec" min="0" max="200" step="1" value="80" aria-label="电价（角 / 度）">
+          <p class="ctrl-src">假设值 · 素材未覆盖机房电价</p>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-row"><label for="c-watt">单卡功耗</label><output id="o-watt" for="c-watt">700<small>W</small></output></div>
+          <input class="slider amber" type="range" id="c-watt" min="100" max="1500" step="10" value="700" aria-label="单卡功耗（瓦）">
+          <p class="ctrl-src">假设值 · 素材未覆盖 950DT 功耗</p>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-row"><label for="c-life">折旧年限</label><output id="o-life" for="c-life">3<small>年</small></output></div>
+          <input class="slider" type="range" id="c-life" min="1" max="8" step="1" value="3" aria-label="折旧年限（年）">
+          <p class="ctrl-src">假设值 · 折旧口径由你定</p>
+        </div>
+      </div>
+      <div>
+        <div class="bill">
+          <dl class="bill-rows">
+            <div class="bill-row"><dt class="bill-k">年收入<small>118 元 × 8760 小时 × 利用率</small></dt><dd class="bill-v num" id="b-gross">620,208</dd></div>
+            <div class="bill-row"><dt class="bill-k">年电费<small>功耗 × 8760 小时 × 电价</small></dt><dd class="bill-v num minus" id="b-power">-4,906</dd></div>
+            <div class="bill-row"><dt class="bill-k">年租金<small>租金 × 8760 小时 × 利用率</small></dt><dd class="bill-v num minus" id="b-rent">-78,840</dd></div>
+            <div class="bill-row"><dt class="bill-k">年折旧<small>卡价 ÷ 折旧年限</small></dt><dd class="bill-v num minus" id="b-dep">-40,000</dd></div>
+          </dl>
+          <div class="bill-total">
+            <div class="t-k">年净额</div>
+            <div class="t-v num" id="b-net">496,462</div>
+          </div>
+          <div class="bar" role="img" aria-label="收入与三项成本占比">
+            <i class="b-net" id="seg-net" style="width:70%"></i>
+            <i class="b-power" id="seg-power" style="width:1%"></i>
+            <i class="b-rent" id="seg-rent" style="width:12%"></i>
+            <i class="b-dep" id="seg-dep" style="width:6%"></i>
+          </div>
+          <p class="verdict" id="verdict">利用率跌破 <b>5.0%</b> 这张卡开始亏 · 回本周期 <b>2.9 个月</b></p>
+          <p class="fine" style="margin-top:12px">回本周期 = 卡价 ÷ 月净额。收入侧口径不变时，租金与折旧决定了这笔生意是赚是亏。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

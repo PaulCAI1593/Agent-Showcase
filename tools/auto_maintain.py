@@ -496,7 +496,16 @@ def check_publish():
     判据只看盘上事实，不看 task / cron 状态字段：
       ① `origin/main..HEAD` 提交数 > 0 → 有内容没推出去
       ② 其中最老一枚提交年龄 > 24h     → 已超出周度节奏，判异常
-      ③ 工作区脏文件数 > 40            → 未提交积压（作品/报告/生成物堆积）
+
+    未提交文件数（工作区脏文件）**只作巡检记录项，不触发失败告警**
+    （2026-12-05 技枢运维单 · 口径修正）：
+      原实现把「脏文件 > 40」也当成失败条件，于是本地工作区堆着
+      1263 个未提交文件时，每 30 分钟稳定写一句
+      「未推提交 0 个（最老 0h）＋ 未提交文件 1263 个 ⇒ 周度发布没落地，
+      立即补做 add/commit/push」—— 但 `origin/main..HEAD` 实测为 0，
+      **没有任何待推提交**，这句话是假的。
+      按「发布出口唯一」，本地未提交内容由 12-06 02:00 周度任务统一处理；
+      守护只负责「有没有待推提交」这一个问题。
     """
     rc, out, _ = run(["git", "-c", "safe.directory=*", "rev-list", "--count",
                       "origin/main..HEAD"], cwd=SHOWCASE, timeout=120)
@@ -515,14 +524,21 @@ def check_publish():
             age_h = (time.time() - int(out3.strip())) / 3600.0
         except (ValueError, TypeError):
             age_h = 0.0
-    if ahead == 0 and dirty <= 40:
-        log(f'周度发布: ✓ 无未推提交，脏文件 {dirty} 个')
-        return True, f'已同步 origin/main（脏文件 {dirty}）'
-    bad = ahead > 0 and age_h > 24
-    note = (f'未推提交 {ahead} 个（最老 {age_h:.0f}h）＋ 未提交文件 {dirty} 个'
-            ' ⇒ 周度发布没落地，立即补做 add/commit/push')
-    log(('周度发布: ✗ ' if bad else '周度发布: ! ') + note)
-    return (not bad), note
+    # ── 唯一的告警依据：有没有待推提交 ──────────────────────
+    if ahead == 0:
+        # 没有待推提交 → 无论工作区多脏都不报警（脏文件只记录）。
+        log(f'周度发布: ✓ 无未推提交，未提交文件 {dirty} 个（巡检记录项）')
+        return True, f'已同步 origin/main（无待推提交；未提交文件 {dirty} 个，仅记录）'
+    bad = age_h > 24
+    if bad:
+        note = (f'未推提交 {ahead} 个（最老 {age_h:.0f}h）'
+                ' ⇒ 周度发布没落地，立即补做 add/commit/push')
+        log('周度发布: ✗ ' + note)
+        return False, note
+    note = (f'未推提交 {ahead} 个（最老 {age_h:.0f}h，未超 24h）'
+            f'；未提交文件 {dirty} 个（巡检记录项）')
+    log('周度发布: ! ' + note)
+    return True, note
 
 
 def check_runtime(pages=None):

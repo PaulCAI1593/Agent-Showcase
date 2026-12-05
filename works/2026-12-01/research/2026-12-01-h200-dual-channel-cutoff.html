@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双通道封堵与国产算力「可施工」——英伟达 H200 对华停供（11-30）与替代证据链</title>
+
+<meta name="showcase-beat" content="工具链与产业主权">
+<meta name="description" content="英伟达 11-30 全面停发 H200，物理与云端通道同时切断；昇腾 950 预填充 425 TFLOPS、8192 张昇腾 910C 训完 2850 亿参数 MoE，国产算力从跑通走向可施工。">
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  智囊团 · 研究类作品 · 2026-12-01
+  「施工图」视觉世界：冷灰制图纸 + 发丝线 + 两色语义（封堵＝氧化红，
+  可施工＝铜绿）。颜色只承担两条通道的含义；涨跌方向由零轴位置与
+  正负号承担，不另开第三套色，避免语义串台。
+
+  契约：封闭语义词汇表（只用这些 class，不自创统计块名）
+      .metrics > .metric > (.metric-value/.metric-label/.metric-source)
+      .verdict
+      .timeline > .timeline-item
+      .evidence > .evidence-item
+  其余 class 均为版式/装饰类（见 tools/check_semantic_vocab.py 白名单口径）。
+
+  本件唯一的一次性动效：图一的连线在进入视口时按顺序「落墨」
+  （stroke-dashoffset 过渡）。无 JS 或 prefers-reduced-motion 时
+  连线直接呈现为完成态。
+  ═══════════════════════════════════════════════════════════════════
+-->
+<script>document.documentElement.classList.add('js');</script>
+
+<style>
+/* ── 自托管字体（零远程依赖，离线可开）──────────────────────── */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:"Newsreader";
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DD,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+    U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#e4e9ec;           /* 制图纸 */
+  --paper-raised:#f1f4f6;    /* 抬起面 */
+  --paper-inset:#d7dfe4;     /* 凹陷面 */
+  --ink:#111820;             /* 主墨 15.4:1 */
+  --ink-2:#3f4c54;           /* 次墨 7.2:1 */
+  --ink-3:#556169;           /* 三级墨 5.2:1 */
+  --rule:#c2ccd2;            /* 发丝线 */
+  --rule-soft:#d5dce1;
+  --cut:#99321f;             /* 封堵语义 · 氧化红 6.0:1 */
+  --cut-wash:#f2e2dd;
+  --build:#1c6a5e;           /* 可施工语义 · 铜绿 5.2:1 */
+  --build-wash:#dcebe8;
+  --deep:#0e1418;            /* 墨底带 */
+  --deep-ink:#eef3f5;
+  --deep-2:#a9b6bd;          /* 8.9:1 */
+  --shell:1120px;
+  --serif-cn:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;
+  --serif-num:"Newsreader","Newsreader Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--cut-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--cut);outline-offset:3px}
+html{
+  scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin;
+  scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--rule);border:3px solid var(--paper)}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.68;letter-spacing:-0.004em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 30px}
+p{max-width:70ch}
+p + p{margin-top:14px}
+h1,h2,h3,h4{font-family:var(--serif-cn);letter-spacing:-0.008em}
+.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums}
+
+/* ── 抬头：图纸框 + 图签 ──────────────────────────────────── */
+.masthead{padding:74px 0 46px;border-bottom:1px solid var(--ink)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+h1{
+  font-size:clamp(29px,3.9vw,48px);line-height:1.22;font-weight:700;
+  text-wrap:balance;
+}
+.standfirst{
+  margin-top:20px;font-size:19px;line-height:1.62;color:var(--ink-2);
+  max-width:50ch;
+}
+.scope-note{
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);
+  font-size:13.5px;line-height:1.7;color:var(--ink-3);max-width:62ch;
+}
+.scope-note b{color:var(--ink-2);font-weight:600}
+
+/* 图签：制图标题栏 */
+.titleblock{
+  border:1px solid var(--ink);background:var(--paper-raised);
+}
+.tb-head{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:8px 12px;background:var(--ink);color:var(--paper-raised);
+  font-size:12px;letter-spacing:.1em;
+}
+.tb-head span:last-child{color:#b9c6cd}
+.titleblock dl{display:grid;grid-template-columns:1fr 1fr}
+.titleblock dl > div{padding:10px 12px;border-top:1px solid var(--rule)}
+.titleblock dl > div:nth-child(odd){border-right:1px solid var(--rule)}
+.titleblock dt{
+  font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+}
+.titleblock dd{margin-top:3px;font-size:14px;color:var(--ink);line-height:1.45}
+.titleblock dd b{font-family:var(--serif-num);font-size:19px;font-weight:600}
+
+/* ── 区块骨架 ─────────────────────────────────────────────── */
+section{padding:72px 0;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:none}
+h2{
+  font-size:clamp(24px,2.5vw,30px);line-height:1.3;font-weight:700;
+  margin-bottom:14px;max-width:30ch;
+}
+h3{font-size:18.5px;line-height:1.42;font-weight:600;margin:34px 0 10px}
+h4{font-size:15.5px;font-weight:600;margin:22px 0 8px;color:var(--ink-2)}
+.lede{font-size:17.5px;line-height:1.64;color:var(--ink-2);max-width:62ch;margin-bottom:30px}
+.note{font-size:13.5px;line-height:1.7;color:var(--ink-3);max-width:70ch}
+.note + .note{margin-top:8px}
+
+/* ── 核心判断：墨底带 ─────────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink);border-top:none}
+.verdict-band h2{color:var(--deep-ink)}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(22px,2.5vw,30px);line-height:1.46;
+  font-weight:700;max-width:34ch;
+}
+.verdict-note{
+  margin-top:20px;font-size:16px;line-height:1.72;color:var(--deep-2);max-width:66ch;
+}
+.verdict-note b{color:var(--deep-ink);font-weight:600}
+.verdict-caveat{
+  margin-top:16px;padding-top:14px;border-top:1px solid #2b363c;
+  font-size:13.5px;line-height:1.7;color:#93a2aa;max-width:70ch;
+}
+
+/* ── 关键数据：账册（发丝线分隔，非卡片）───────────────────── */
+.ledger{margin-bottom:40px}
+.ledger:last-child{margin-bottom:0}
+.ledger-head{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  padding-bottom:9px;border-bottom:1px solid var(--ink);margin-bottom:14px;
+}
+.ledger-head h3{margin:0;font-size:17px}
+.ledger-head .src{font-size:12.5px;color:var(--ink-3)}
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));
+  gap:0;background:var(--paper-raised);border:1px solid var(--rule);
+  margin-right:-1px;margin-bottom:-1px;
+}
+.metrics.is-wide{grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
+.metric{
+  background:var(--paper-raised);padding:22px 20px 18px;
+  border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);
+}
+.metric-value{
+  font-family:var(--serif-num);font-size:clamp(23px,2.1vw,29px);line-height:1.14;
+  font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.008em;
+  text-wrap:balance;
+}
+.metric-label{
+  margin-top:10px;font-size:14px;line-height:1.52;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--rule-soft);
+  font-size:12.5px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 图：制图板 ───────────────────────────────────────────── */
+.fig{
+  margin:0;border:1px solid var(--rule);background:var(--paper-raised);
+  padding:20px 20px 14px;
+}
+.fig-cap{
+  margin-top:14px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:13px;line-height:1.68;color:var(--ink-3);max-width:78ch;
+}
+.fig-cap b{color:var(--ink-2);font-weight:600}
+.fig-title{
+  display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+  padding-bottom:9px;margin-bottom:14px;border-bottom:1px solid var(--rule);
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+}
+.fig-title .fid{font-family:var(--serif-num);letter-spacing:.04em;color:var(--ink-2)}
+
+/* 图一：施工示意（内联 SVG）*/
+.schematic{display:block;width:100%;max-width:470px;margin:0 auto;height:auto}
+.sv-zone{fill:none;stroke-width:1}
+.sv-zone-cut{fill:var(--cut-wash);stroke:var(--cut)}
+.sv-zone-build{fill:var(--build-wash);stroke:var(--build)}
+.sv-dot-cut{fill:var(--cut)}
+.sv-dot-build{fill:var(--build)}
+.sv-head{font-family:var(--sans);font-size:16px;font-weight:600}
+.sv-head-cut{fill:var(--cut)}
+.sv-head-build{fill:var(--build)}
+.sv-node{fill:var(--paper);stroke:var(--ink-2);stroke-width:1}
+.sv-node-build{fill:var(--build-wash);stroke:var(--build)}
+.sv-title{font-family:var(--sans);font-size:18px;fill:var(--ink);font-weight:600}
+.sv-cap{font-family:var(--sans);font-size:15px;fill:var(--ink-3)}
+.sv-cap-build{fill:#14564c}
+.sv-cutcap{font-family:var(--sans);font-size:14.5px;fill:var(--cut);font-weight:600}
+.sv-link{stroke:var(--ink-2);stroke-width:1.4;fill:none}
+.sv-link-build{stroke:var(--build);stroke-width:1.4;fill:none}
+.sv-arrow{fill:var(--ink-2)}
+.sv-arrow-build{fill:var(--build)}
+.sv-cut{stroke:var(--cut);stroke-width:2.4;fill:none}
+.sv-cutband{fill:var(--cut)}
+.sv-res{font-family:var(--sans);font-size:15.5px;fill:var(--build);font-weight:600}
+.js .schematic .draw{
+  stroke-dasharray:1;stroke-dashoffset:1;
+  transition:stroke-dashoffset 1s cubic-bezier(.16,1,.3,1);
+  transition-delay:var(--d,0s);
+}
+.js .schematic.inview .draw{stroke-dashoffset:0}
+.js .schematic .head{
+  opacity:0;transition:opacity .35s ease;transition-delay:var(--d,0s);
+}
+.js .schematic.inview .head{opacity:1}
+
+/* 图二：达成率量表 */
+.meter-list{display:grid;gap:18px}
+.meter{padding:0}
+.meter-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  flex-wrap:wrap;margin-bottom:7px;
+}
+.meter-name{font-size:15.5px;font-weight:600;color:var(--ink)}
+.meter-read{font-family:var(--serif-num);font-size:19px;font-weight:600;color:var(--build)}
+.meter-track{
+  position:relative;height:16px;background:var(--paper-inset);border:1px solid var(--rule);
+}
+.meter-fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--build)}
+.meter-note{margin-top:6px;font-size:12.5px;color:var(--ink-3)}
+
+/* 图三：跨市场涨跌（零轴两侧）*/
+.bar-list{display:grid;gap:7px}
+.bar-row{
+  display:grid;grid-template-columns:46px 128px minmax(0,1fr) 86px;
+  align-items:center;gap:12px;
+}
+.bar-grp{font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+.bar-name{font-size:14px;color:var(--ink-2);text-align:right}
+.bar-track{position:relative;display:block;height:18px;background:var(--paper-inset)}
+.bar-fill{position:absolute;inset-block:0;background:var(--ink-2)}
+.bar-fill.is-neg{background:var(--ink-3)}
+.bar-zero{position:absolute;inset-block:-3px;inset-inline-start:50%;width:1px;background:var(--ink)}
+.bar-read{font-family:var(--serif-num);font-size:15px;font-variant-numeric:tabular-nums}
+.bar-axis{
+  display:grid;grid-template-columns:46px 128px minmax(0,1fr) 86px;gap:12px;
+  margin-top:4px;font-size:12px;color:var(--ink-3);
+}
+.bar-axis .axis-scale{position:relative;height:14px}
+.bar-axis .axis-scale span{position:absolute;transform:translateX(-50%);top:0}
+.bar-axis .axis-scale .zero{transform:translateX(-50%)}
+
+/* ── 表格：账册表（容器查询 + 移动端堆叠）──────────────────── */
+.table-wrap{
+  overflow:auto;container-type:inline-size;
+  max-inline-size:100%;border:0;background:none;
+}
+.table-wrap:focus-visible{outline:2px solid var(--cut);outline-offset:2px}
+table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  font-size:15px;background:var(--paper-raised);
+  border:1px solid var(--rule);
+}
+caption{
+  caption-side:top;text-align:left;font-size:12.5px;color:var(--ink-3);
+  padding:13px 16px 11px;line-height:1.6;background:var(--paper-inset);
+  border-bottom:1px solid var(--rule);
+}
+th,td{
+  padding:12px 16px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--rule-soft);line-height:1.56;
+}
+thead th{
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;background:var(--paper-inset);
+  border-bottom:1px solid var(--rule);position:sticky;inset-block-start:0;z-index:1;
+}
+tbody th{font-weight:600;background:var(--paper-raised);white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mark-cut{color:var(--cut);font-weight:600}
+.mark-build{color:var(--build);font-weight:600}
+.mark-na{color:var(--ink-3)}
+
+@container (max-width:720px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  caption{display:block;padding:11px 13px;border-bottom:1px solid var(--rule)}
+  table{background:transparent}
+  tbody tr{
+    background:var(--paper-raised);border:1px solid var(--rule);
+    margin-bottom:10px;
+  }
+  tbody th,tbody td{
+    display:grid;grid-template-columns:36% minmax(0,1fr);gap:12px;
+    padding:9px 13px;border-bottom:1px solid var(--rule-soft);
+  }
+  tbody td::before{
+    content:attr(data-th);font-size:11.5px;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:600;
+  }
+  tbody th{background:transparent;border-bottom:1px solid var(--rule);white-space:normal}
+  tbody th::before{content:none}
+  td.num{text-align:left;white-space:normal}
+}
+
+/* ── 时间轴 ───────────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--ink)}
+.timeline-item{
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;
+  padding:20px 0;border-bottom:1px solid var(--rule-soft);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;padding-top:3px;
+}
+.timeline-title{font-size:17px;line-height:1.46;font-weight:600}
+.timeline-detail{
+  margin-top:6px;font-size:15px;line-height:1.66;color:var(--ink-2);max-width:66ch;
+}
+.stage{
+  display:inline-block;margin-left:10px;padding:1px 8px;
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;
+  border:1px solid var(--rule);background:var(--paper-raised);color:var(--ink-2);
+  vertical-align:2px;white-space:nowrap;
+}
+.stage.cut{border-color:#e0c6bd;background:var(--cut-wash);color:var(--cut)}
+.stage.build{border-color:#bcd9d3;background:var(--build-wash);color:var(--build)}
+
+/* ── 证据 ─────────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--ink)}
+.evidence-item{padding:22px 0;border-bottom:1px solid var(--rule-soft);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18px;line-height:1.68;
+  max-width:60ch;padding-left:32px;
+}
+.evidence-quote::before{
+  content:"“";position:absolute;left:0;top:11px;
+  font-family:var(--serif-num);font-size:40px;line-height:1;color:var(--cut);
+}
+.evidence-source{
+  display:block;margin-top:10px;padding-left:32px;
+  font-size:12.5px;line-height:1.6;color:var(--ink-3);font-style:normal;
+}
+
+/* ── 未确认清单 ───────────────────────────────────────────── */
+.gaps{list-style:none;border-top:1px solid var(--rule)}
+.gaps li{
+  padding:12px 0 12px 30px;border-bottom:1px solid var(--rule-soft);
+  font-size:15px;line-height:1.66;color:var(--ink-2);position:relative;max-width:80ch;
+}
+.gaps li::before{
+  content:"?";position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-weight:600;color:var(--cut);font-size:15px;
+}
+.gaps li b{color:var(--ink);font-weight:600}
+
+/* ── 页脚 ─────────────────────────────────────────────────── */
+.colophon{
+  padding:46px 0 66px;background:var(--paper-raised);border-top:1px solid var(--ink);
+}
+.colophon p{font-size:13.5px;line-height:1.78;color:var(--ink-3);max-width:70ch}
+.colophon p + p{margin-top:9px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .schematic .draw{
+    stroke-dasharray:none;stroke-dashoffset:0;transition:none;
+  }
+  .js .schematic .head{opacity:1;transition:none}
+}
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:30px}
+  .titleblock dl{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .shell{padding:0 18px}
+  .masthead{padding:50px 0 34px}
+  section{padding:48px 0}
+  h1{font-size:27px}
+  .standfirst{font-size:17.5px}
+  .metrics{grid-template-columns:1fr}
+  .timeline-item{grid-template-columns:1fr;gap:5px}
+  .timeline-date{padding-top:0}
+  .fig{padding:14px 13px 11px}
+  .evidence-quote{padding-left:26px;font-size:17px}
+  .evidence-quote::before{font-size:32px}
+  .evidence-source{padding-left:26px}
+  .bar-row{grid-template-columns:40px 92px minmax(0,1fr) 66px;gap:8px}
+  .bar-axis{grid-template-columns:40px 92px minmax(0,1fr) 66px;gap:8px}
+  .bar-name{font-size:13px}
+  .bar-read{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+<!-- ── 抬头：图纸 + 图签 ─────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>双通道封堵：英伟达对华停供 H200，与国产算力的「可施工」证据</h1>
+        <p class="standfirst">11-30 起，英伟达对华供给从「进禁运名单」升级为物理＋云端双通道封堵。同一周，昇腾 950 预填充达理论峰值 98.5%、8192 张昇腾 910C 全程训完 2850 亿参数 MoE，国产算力从「跑通」走向「可施工」。本篇把断供与替代拆成四段：规则变化 → 通道封堵 → 国产替代证据 → 市场反馈。</p>
+        <p class="scope-note"><b>素材范围</b>：本地三份 2026-11-30 简报（每日AI技术动态简报、每日热点新闻简报、每日股市简报），不联网，逐条标注出处与日期。B300 服务器开价与二手高端 GPU 待抛售规模沿用 2026-11-27 件的既有读数，作背景量使用。本页数字全部取自上述文件或已上展作品，未做推算；推断性判断在正文标明为本篇推断。</p>
+      </div>
+      <aside class="titleblock" aria-label="图签">
+        <div class="tb-head"><span>图号 D-1130-01</span><span>版本 2026-12-01</span></div>
+        <dl>
+          <div><dt>素材日</dt><dd>2026-11-30</dd></div>
+          <div><dt>成稿</dt><dd>2026-12-01</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>工具链与产业主权</dd></div>
+          <div><dt>已验证断言</dt><dd><b>8</b> 条</dd></div>
+          <div><dt>素材</dt><dd>三份本地简报 · 不联网</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ─────────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">这不是又一张禁运名单，而是把对华算力供给从「管芯片」改成「管通道」：物理与云端同时封堵；而同期国产算力的可施工证据说明，被掐住的是采购路径，不是训练能力。</p>
+    <p class="verdict-note">机制有三段。<b>其一，规则前置</b>：美商务部 11-19 生效的新规要求先进半导体出口先取得许可证，已服务相关客户的数据中心有 90 天过渡期至明年 2 月中。<b>其二，通道并封</b>：11-30 英伟达宣布全面停止向中国市场发货 H200，A100 与 H100 早已在禁运名单，物理与云端通道同时被切断。<b>其三，替代成链</b>：DeepSeek 于 11 月 26 日更新 FlashMLA 算子库，昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）；中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 加昇思 MindSpore 全程训完 2850 亿参数 MoE，并公开 32 页技术报告、权重与 PyTorch 转换权重。</p>
+    <p class="verdict-caveat">本篇的因果边界：11-27 的跨市场读数发生在 11-30 停供消息之前，是产业情绪的前置读数，不能读作对该消息的反应。四段之间只做同期并列，不做因果串联。</p>
+  </div>
+</section>
+
+<!-- ── 本篇结构 ─────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>四段结构</h2>
+    <p class="lede">断供与替代不是一条线，而是四条并行的线各自留下读数。本篇按「规则 → 通道 → 替代 → 市场」排列，每段给出可回查的原文出处。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-scope-caption">
+      <table>
+        <caption id="t-scope-caption">表零 · 本篇四段与各自的关键读数（全部取自 2026-11-30 三份本地简报）</caption>
+        <thead>
+          <tr>
+            <th scope="col">段</th>
+            <th scope="col">关键事件</th>
+            <th scope="col">关键读数</th>
+            <th scope="col">出处与日期</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">规则变化</th>
+            <td data-th="关键事件">美商务部新规生效，出口先取许可证</td>
+            <td data-th="关键读数">已服务相关客户的数据中心有 90 天过渡期至明年 2 月中</td>
+            <td data-th="出处与日期">每日热点新闻简报 2026-11-30「科技动态」6 · 有芯电子 11-27</td>
+          </tr>
+          <tr>
+            <th scope="row">通道封堵</th>
+            <td data-th="关键事件">英伟达宣布全面停止向中国市场发货 H200；A100、H100 早已在禁运名单</td>
+            <td data-th="关键读数">物理与云端通道同时被切断</td>
+            <td data-th="出处与日期">每日AI技术动态简报 2026-11-30「行业影响」1 · 腾讯新闻／读懂AI时代 11-30</td>
+          </tr>
+          <tr>
+            <th scope="row">国产替代证据</th>
+            <td data-th="关键事件">昇腾 950 算子更新；中国电信用昇腾集群全程训完大 MoE</td>
+            <td data-th="关键读数">预填充 425 TFLOPS（达理论峰值 98.5%）；8192 张昇腾 910C；2850 亿参数 MoE</td>
+            <td data-th="出处与日期">每日AI技术动态简报 2026-11-30「行业影响」2、「技术趋势」5 · 同花顺财经／量子位 11-28</td>
+          </tr>
+          <tr>
+            <th scope="row">市场反馈</th>
+            <td data-th="关键事件">11-27 收盘读数（早于 11-30 停供消息）</td>
+            <td data-th="关键读数">科创50 +15.07%；费城半导体指数 +4.69%；纳斯达克综合指数 24129.50 点</td>
+            <td data-th="出处与日期">每日热点新闻简报 2026-11-30「金融动态」1、3；每日股市简报 2026-11-30 美股段</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">本表是导览。四段的证据与数据在后续各节逐段展开；「市场反馈」一段只放 11-27 的读数，本篇不补 11-30 之后的行情（本地素材未覆盖）。</p>
+  </div>
+</section>
+<!-- ── 关键数据 ─────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">十一项读数分三组：封堵侧四项、国产算力侧两项、市场反馈五项。标签沿用全馆既有写法（跨作品同标签才能接成序列）；本轮新建三个标签，在下方各组内标出。</p>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <h3>封堵侧</h3>
+        <span class="src">每日AI技术动态简报 11-30「行业影响」1 · 每日热点新闻简报 11-30「科技动态」6 · 2026-11-27 件既有读数</span>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value">全面停发</div>
+          <div class="metric-label">英伟达 H200 对华停供范围（全面停发，11-30 报道口径）</div>
+          <div class="metric-source">腾讯新闻／读懂AI时代 · 行业影响段 · 2026-11-30</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">马来西亚、新加坡、泰国、印尼 4 国</div>
+          <div class="metric-label">纳入先进半导体出口许可范围的国家数（马来西亚、新加坡、印尼、泰国、巴西）</div>
+          <div class="metric-source">有芯电子 11-27 · 科技动态 6 · 本篇按停发国数计（11-27 件同标签读数为许可范围国数五国，两者口径不同）</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">约 300 万美元</div>
+          <div class="metric-label">B300服务器中国公开渠道开价（美元，11-27报道口径）</div>
+          <div class="metric-source">既有读数 · cnBeta 11-27 · 沿用 2026-11-27 件</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">数千颗</div>
+          <div class="metric-label">英伟达二手高端GPU待抛售规模（数千颗，11-27报道口径）</div>
+          <div class="metric-source">既有读数 · 快科技／驱动之家 11-27 · 沿用 2026-11-27 件</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <h3>国产算力侧</h3>
+        <span class="src">每日AI技术动态简报 11-30「行业影响」2、「技术趋势」5</span>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value">425 TFLOPS</div>
+          <div class="metric-label">昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）</div>
+          <div class="metric-source">同花顺财经／腾讯新闻 · 行业影响段 · 2026-11-30</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">8192 张</div>
+          <div class="metric-label">中国电信 Xing4.1-Preview 训练用昇腾 910C 数量（8192 张，11-28 报道口径）</div>
+          <div class="metric-source">量子位 · 技术趋势段 · 2026-11-28</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <h3>市场反馈（11-27 收盘）</h3>
+        <span class="src">每日热点新闻简报 2026-11-30「金融动态」 · 每日股市简报 2026-11-30 美股段、利率预期段</span>
+      </div>
+      <div class="metrics is-wide">
+        <div class="metric">
+          <div class="metric-value">24129.50 点</div>
+          <div class="metric-label">纳斯达克综合指数收盘点位（11-27）</div>
+          <div class="metric-source">东方财富／经济观察网 · 美股 11-27 收盘 · 2026-11-30</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">4.69%</div>
+          <div class="metric-label">费城半导体指数 · 11/27 单日涨幅</div>
+          <div class="metric-source">经济观察网／新浪财经 · 美股 11-27 收盘 · 2026-11-30</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">3653.79 美元/盎司</div>
+          <div class="metric-label">现货黄金收盘价（11-27）</div>
+          <div class="metric-source">金十数据 · 现货 11-27 收盘 · 2026-11-30</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">4.93%</div>
+          <div class="metric-label">10年期美债收益率（11-27收盘口径）</div>
+          <div class="metric-source">华尔街见闻早餐 · 美债 11-27 收盘 · 2026-11-30</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">97.4%</div>
+          <div class="metric-label">CME 12月会议加息25个基点概率（11-27口径）</div>
+          <div class="metric-source">新华财经／中国金融信息网 · CME 11-27 更新 · 2026-11-30</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:22px"><b>本轮新建三个标签</b>：英伟达 H200 对华停供范围（全面停发，11-30 报道口径）、昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）、中国电信 Xing4.1-Preview 训练用昇腾 910C 数量（8192 张，11-28 报道口径）。三者均取自 2026-11-30 素材日，后续作品沿用原样写法，不再改口径。<br><b>口径提示</b>：「纳入先进半导体出口许可范围的国家数」这一标签在 2026-11-27 件读作「五国」（许可范围内的国家总数），本篇读作「马来西亚、新加坡、泰国、印尼 4 国」（本次暂停交付的国家数）。同标签、同名、两种测法，跨件比较时须先对齐口径。</p>
+  </div>
+</section>
+<!-- ── 通道封堵 ─────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>通道封堵：规则与断点</h2>
+    <p class="lede">对华算力供给此前由「名单」管理：A100、H100 在禁运名单上，芯片本体走不出去。11-19 生效的新规把管制点前移到许可证与交付环节，11-30 的停发再把它从「卖芯片」改成「管通道」。下图标出两条通道各自的断点，以及同一时间窗内出现的第三条通道。</p>
+
+    <div class="fig">
+      <div class="fig-title"><span>图一 · 对华算力供给三通道与两处断点</span><span class="fid">FIG.1</span></div>
+      <svg class="schematic" viewBox="0 0 400 934" role="img" aria-labelledby="fig1-title fig1-desc">
+        <title id="fig1-title">对华算力供给的物理通道、云端通道与国产替代通道示意</title>
+        <desc id="fig1-desc">物理通道：英伟达 H200 产能经出口许可前置、制造伙伴交付到达中国终端用户，11-19 新规生效后在交付段被切断，11-30 全面停发。云端通道：海外 H200 数据中心经远程算力租用到达中国厂商，11-19 新规封堵租用通道。替代通道：昇腾 950 与 8192 张昇腾 910C 经昇思 MindSpore 全程训练，训完 2850 亿参数 MoE 并公开技术报告与权重。</desc>
+
+        <!-- 区域一：物理通道 -->
+        <rect class="sv-zone sv-zone-cut" x="8" y="8" width="384" height="340" fill-opacity=".45"/>
+        <rect class="sv-dot-cut" x="16" y="26" width="9" height="9"/>
+        <text class="sv-head sv-head-cut" x="32" y="36">物理通道 · 对华芯片与服务器交付</text>
+
+        <rect class="sv-node" x="40" y="46" width="320" height="46"/>
+        <text class="sv-title" x="56" y="68">英伟达 H200 产能</text>
+        <text class="sv-cap" x="56" y="85">对华供货来源</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="92" x2="200" y2="116" style="--d:.05s"/>
+        <path class="sv-arrow head" d="M193,110 L207,110 L200,121 Z" style="--d:.95s"/>
+
+        <rect class="sv-node" x="40" y="120" width="320" height="46"/>
+        <text class="sv-title" x="56" y="142">出口许可前置</text>
+        <text class="sv-cap" x="56" y="159">美商务部新规 11-19 生效</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="166" x2="200" y2="190" style="--d:.25s"/>
+        <path class="sv-arrow head" d="M193,184 L207,184 L200,195 Z" style="--d:1.15s"/>
+
+        <rect class="sv-node" x="40" y="194" width="320" height="46"/>
+        <text class="sv-title" x="56" y="216">制造伙伴交付</text>
+        <text class="sv-cap" x="56" y="233">马来西亚·新加坡·泰国·印尼 11-27 暂停</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="240" x2="200" y2="288" style="--d:.45s"/>
+        <rect class="sv-dot-cut" x="192" y="256" width="16" height="16" opacity=".16"/>
+        <path class="sv-cut" d="M191,255 L209,273"/>
+        <path class="sv-cut" d="M209,255 L191,273"/>
+        <text class="sv-cutcap" x="218" y="269">11-30 全面停发</text>
+
+        <rect class="sv-node" x="40" y="292" width="320" height="46"/>
+        <text class="sv-title" x="56" y="314">中国终端用户</text>
+        <text class="sv-cap" x="56" y="331">H200 全面停发 11-30，物理通道关闭</text>
+
+        <!-- 区域二：云端通道 -->
+        <rect class="sv-zone sv-zone-cut" x="8" y="358" width="384" height="270" fill-opacity=".45"/>
+        <rect class="sv-dot-cut" x="16" y="376" width="9" height="9"/>
+        <text class="sv-head sv-head-cut" x="32" y="386">云端通道 · 对华可远程调用的算力</text>
+
+        <rect class="sv-node" x="40" y="396" width="320" height="46"/>
+        <text class="sv-title" x="56" y="418">海外 H200 数据中心</text>
+        <text class="sv-cap" x="56" y="435">境外算力存量</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="442" x2="200" y2="466" style="--d:.65s"/>
+        <path class="sv-arrow head" d="M193,460 L207,460 L200,471 Z" style="--d:1.55s"/>
+
+        <rect class="sv-node" x="40" y="470" width="320" height="46"/>
+        <text class="sv-title" x="56" y="492">远程算力租用</text>
+        <text class="sv-cap" x="56" y="509">中国厂商采购的境外算力</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="516" x2="200" y2="564" style="--d:.85s"/>
+        <rect class="sv-dot-cut" x="192" y="532" width="16" height="16" opacity=".16"/>
+        <path class="sv-cut" d="M191,531 L209,549"/>
+        <path class="sv-cut" d="M209,531 L191,549"/>
+        <text class="sv-cutcap" x="218" y="545">新规封堵租用通道</text>
+
+        <rect class="sv-node" x="40" y="568" width="320" height="46"/>
+        <text class="sv-title" x="56" y="590">中国厂商</text>
+        <text class="sv-cap" x="56" y="607">云端通道随新规一并切断</text>
+
+        <!-- 区域三：替代通道 -->
+        <rect class="sv-zone sv-zone-build" x="8" y="638" width="384" height="286"/>
+        <rect class="sv-dot-build" x="16" y="656" width="9" height="9"/>
+        <text class="sv-head sv-head-build" x="32" y="666">替代通道 · 国产算力（可施工）</text>
+
+        <rect class="sv-node sv-node-build" x="40" y="676" width="320" height="46"/>
+        <text class="sv-title" x="56" y="698">昇腾 950</text>
+        <text class="sv-cap sv-cap-build" x="56" y="715">预填充 425 TFLOPS（达理论峰值 98.5%）</text>
+
+        <line class="sv-link-build draw" pathLength="1" x1="200" y1="722" x2="200" y2="746" style="--d:1.05s"/>
+        <path class="sv-arrow-build head" d="M193,740 L207,740 L200,751 Z" style="--d:1.95s"/>
+
+        <rect class="sv-node sv-node-build" x="40" y="750" width="320" height="46"/>
+        <text class="sv-title" x="56" y="772">8192 张昇腾 910C</text>
+        <text class="sv-cap sv-cap-build" x="56" y="789">单 token 激活 170 亿 · 百万上下文</text>
+
+        <line class="sv-link-build draw" pathLength="1" x1="200" y1="796" x2="200" y2="820" style="--d:1.25s"/>
+        <path class="sv-arrow-build head" d="M193,814 L207,814 L200,825 Z" style="--d:2.15s"/>
+
+        <rect class="sv-node sv-node-build" x="40" y="824" width="320" height="46"/>
+        <text class="sv-title" x="56" y="846">昇思 MindSpore 全程训练</text>
+        <text class="sv-cap sv-cap-build" x="56" y="863">训练集群与软件栈一体打通</text>
+
+        <text class="sv-res" x="40" y="894">2850 亿参数 MoE 全程训完</text>
+        <text class="sv-cap sv-cap-build" x="40" y="914">公开 32 页技术报告、权重与转换权重</text>
+      </svg>
+      <p class="fig-cap"><b>读法</b>：红色叉号是本篇的两处断点：11-30 的全面停发落在物理通道的交付段，11-19 的新规落在云端通道的租用段；两处断点相隔十一天，但指向同一件事：对华可获得的算力被从两条路上同时掐断。绿色区的四步是同期出现的替代路径，读数见下一节。<b>图示为本篇对素材的结构化整理，非原文图示</b>；各节点读数均可回查到下文表格与证据段。</p>
+    </div>
+
+    <h3>管制作用点与当前状态</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-cut-caption">
+      <table>
+        <caption id="t-cut-caption">表一 · 四类管制作用点（素材日 2026-11-30；口径逐条标注）</caption>
+        <thead>
+          <tr>
+            <th scope="col">作用点</th>
+            <th scope="col">管制工具</th>
+            <th scope="col">生效时点</th>
+            <th scope="col">本篇读到的状态</th>
+            <th scope="col">出处与日期</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">芯片本体</th>
+            <td data-th="管制工具">出口禁运名单</td>
+            <td data-th="生效时点">早已生效</td>
+            <td data-th="本篇读到的状态"><span class="mark-cut">A100、H100 在列；H200 于 11-30 全面停发</span></td>
+            <td data-th="出处与日期">每日AI技术动态简报 11-30「行业影响」1</td>
+          </tr>
+          <tr>
+            <th scope="row">服务器交付</th>
+            <td data-th="管制工具">出口许可前置</td>
+            <td data-th="生效时点">11-19 新规生效</td>
+            <td data-th="本篇读到的状态"><span class="mark-cut">四国暂停交付；已服务相关客户的数据中心有 90 天过渡期至明年 2 月中</span></td>
+            <td data-th="出处与日期">每日热点新闻简报 11-30「科技动态」6 · 有芯电子 11-27</td>
+          </tr>
+          <tr>
+            <th scope="row">云端租用</th>
+            <td data-th="管制工具">封堵海外租用芯片通道</td>
+            <td data-th="生效时点">11-19 新规生效</td>
+            <td data-th="本篇读到的状态"><span class="mark-cut">与物理通道同时被切断</span></td>
+            <td data-th="出处与日期">每日AI技术动态简报 11-30「行业影响」1</td>
+          </tr>
+          <tr>
+            <th scope="row">存量与二手</th>
+            <td data-th="管制工具">市场出清</td>
+            <td data-th="生效时点">11-27 报道</td>
+            <td data-th="本篇读到的状态">数千颗高端 GPU 待寻买家；B300 服务器公开渠道开价约 300 万美元</td>
+            <td data-th="出处与日期">2026-11-27 件既有读数（背景量）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">两处需要说明。其一，<b>90 天过渡期到明年 2 月中</b>意味着云端通道不是 11-19 当天归零，而是分批到期；11-30 的停发则落在物理通道上，两条通道的时间点不同。其二，<b>二手与公开渠道的读数来自 11-27 件</b>，不是本篇新取的数据，本篇只把它当作供给冲击已传导到二级市场的背景量。</p>
+    <p class="note">本篇推断（非简报原文）：管制形态从「管芯片本体」变为「管交付与调用环节」，意味着规避空间从海关与订单流转移到供应链履约与数据中心使用许可，制度成本上升一档。</p>
+  </div>
+</section>
+<!-- ── 国产算力侧 ───────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>国产算力：从「跑通」走向「可施工」</h2>
+    <p class="lede">「跑通」是单点结论：某张卡、某个算子、某个模型在某次演示里成功。「可施工」是体系结论：算子有人维护、峰值有人逼近、集群有人编排、训练有人跑完、方法与权重有人公开。四项同时成立，替代才从「能不能」变成「交不交得出来」。</p>
+
+    <div class="fig">
+      <div class="fig-title"><span>图二 · 昇腾 950 相对理论峰值的达成率</span><span class="fid">FIG.2</span></div>
+      <div class="meter-list">
+        <div class="meter">
+          <div class="meter-head">
+            <span class="meter-name">预填充（prefill）</span>
+            <span class="meter-read">425 TFLOPS</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" style="width:98.5%"></div></div>
+          <p class="meter-note">达理论峰值 98.5%，口径为 DeepSeek 于 11 月 26 日更新 FlashMLA 算子库之后</p>
+        </div>
+        <div class="meter">
+          <div class="meter-head">
+            <span class="meter-name">解码（decode）</span>
+            <span class="meter-read">372 TFLOPS</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" style="width:86.1%"></div></div>
+          <p class="meter-note">达理论峰值 86.1%，同一口径、同一批次读数</p>
+        </div>
+      </div>
+      <p class="fig-cap"><b>读法</b>：量表满格＝理论峰值，空余部分＝缺口。预填充吃掉峰值的 98.5%，意味着在长输入阶段几乎没有调度余量可让；解码 86.1% 的缺口则落在长输出阶段，这一段是推理成本的主导项，也是国产卡在真实服务里最先被看见的地方。<b>图示为本篇按原文两个百分比绘制的量表</b>；理论峰值绝对值原文未给，本页不做推算。</p>
+    </div>
+
+    <h3>可施工的四层证据</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-build-caption">
+      <table>
+        <caption id="t-build-caption">表二 · 国产算力「可施工」证据链（素材日 2026-11-30；每层给读数与出处）</caption>
+        <thead>
+          <tr>
+            <th scope="col">层</th>
+            <th scope="col">读数</th>
+            <th scope="col">出处与口径</th>
+            <th scope="col">为什么算「可施工」</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">算子层</th>
+            <td data-th="读数">DeepSeek 于 11 月 26 日更新 FlashMLA 算子库</td>
+            <td data-th="出处与口径">腾讯新闻／同花顺财经 · 行业影响段 · 11-30</td>
+            <td data-th="为什么算「可施工」">关键算子有持续维护方，不是一次性调优</td>
+          </tr>
+          <tr>
+            <th scope="row">单卡峰值</th>
+            <td data-th="读数">昇腾 950 预填充 425 TFLOPS（达理论峰值 98.5%）；解码 372 TFLOPS（86.1%）</td>
+            <td data-th="出处与口径">腾讯新闻／同花顺财经 · 行业影响段 · 11-30</td>
+            <td data-th="为什么算「可施工」">预填充几乎吃满理论峰值，长输入阶段可调度余量很小</td>
+          </tr>
+          <tr>
+            <th scope="row">集群规模</th>
+            <td data-th="读数">8192 张昇腾 910C</td>
+            <td data-th="出处与口径">量子位 · 技术趋势段 · 11-28</td>
+            <td data-th="为什么算「可施工」">千卡量级不再是演示规模，调度与容错成为工程量</td>
+          </tr>
+          <tr>
+            <th scope="row">训练闭环</th>
+            <td data-th="读数">全程训完 2850 亿参数 MoE（单 token 激活 170 亿、百万上下文）</td>
+            <td data-th="出处与口径">量子位 · 技术趋势段 · 11-28</td>
+            <td data-th="为什么算「可施工」">端到端训完，不是只跑通推理或单步对齐</td>
+          </tr>
+          <tr>
+            <th scope="row">可复现</th>
+            <td data-th="读数">公开 32 页技术报告、权重与 PyTorch 转换权重</td>
+            <td data-th="出处与口径">量子位 · 技术趋势段 · 11-28</td>
+            <td data-th="为什么算「可施工」">他人能复算；有施工图才谈得上照图施工</td>
+          </tr>
+          <tr>
+            <th scope="row">采购转向</th>
+            <td data-th="读数">阿里称未来绝大部分自研大模型的预训练与后训练将完全依托国产芯片</td>
+            <td data-th="出处与口径">腾讯新闻／读懂AI时代 · 行业影响段 · 11-30</td>
+            <td data-th="为什么算「可施工」">替代从单点突破转为体系迁移，采购口径跟着变</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px"><b>原文</b>：中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 加昇思 MindSpore 全程训完 2850 亿参数 MoE（单 token 激活 170 亿、百万上下文），并公开 32 页技术报告、权重与 PyTorch 转换权重。<b>出处</b>：每日AI技术动态简报 2026-11-30「技术趋势」5 · 量子位 11-28。</p>
+    <p class="note">本篇推断（非简报原文）：「可施工」的分水岭在第五层。前四层说明这套卡与软件栈能被用起来，第五层说明别人能照着复算。没有公开的技术报告与权重，采购方无法自行验收，替代就只能停在「能跑通」的说法上。</p>
+    <p class="note">另一条同期信号：阿里称未来绝大部分自研大模型的预训练与后训练将完全依托国产芯片（同上出处）。这与第四段的封堵互为表里：一端在收紧外部供给，一端在把内部采购口径整体迁过来。本篇不推断两者的因果先后，只做同期并列。</p>
+  </div>
+</section>
+<!-- ── 市场反馈 ─────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>市场反馈：11-27 收盘读数</h2>
+    <p class="lede">这一段读的是 11-27 收盘，早于 11-30 的停供消息。它能说明的是产业情绪与资金位置，不能说明市场对停供的反应。A 股算力链涨幅最大，港股芯片与光通信次之，美股半导体与大型科技股跟涨，利率与商品同时走高。</p>
+
+    <div class="fig">
+      <div class="fig-title"><span>图三 · 11-27 收盘涨跌（零轴两侧）</span><span class="fid">FIG.3</span></div>
+      <div class="bar-list">
+        <div class="bar-row"><span class="bar-grp">A 股</span><span class="bar-name">科创50</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:47.09%"></span><span class="bar-zero"></span></span><span class="bar-read">+15.07%</span></div>
+        <div class="bar-row"><span class="bar-grp">A 股</span><span class="bar-name">创业板指</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:36.28%"></span><span class="bar-zero"></span></span><span class="bar-read">+11.61%</span></div>
+        <div class="bar-row"><span class="bar-grp">A 股</span><span class="bar-name">深证成指</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:22.63%"></span><span class="bar-zero"></span></span><span class="bar-read">+7.24%</span></div>
+        <div class="bar-row"><span class="bar-grp">A 股</span><span class="bar-name">沪深300</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:13.03%"></span><span class="bar-zero"></span></span><span class="bar-read">+4.17%</span></div>
+        <div class="bar-row"><span class="bar-grp">A 股</span><span class="bar-name">上证指数</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:11.66%"></span><span class="bar-zero"></span></span><span class="bar-read">+3.73%</span></div>
+        <div class="bar-row"><span class="bar-grp">美股</span><span class="bar-name">费城半导体指数</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:14.66%"></span><span class="bar-zero"></span></span><span class="bar-read">+4.69%</span></div>
+        <div class="bar-row"><span class="bar-grp">美股</span><span class="bar-name">纳斯达克综合</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:7.22%"></span><span class="bar-zero"></span></span><span class="bar-read">+2.31%</span></div>
+        <div class="bar-row"><span class="bar-grp">美股</span><span class="bar-name">标普500</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:5.00%"></span><span class="bar-zero"></span></span><span class="bar-read">+1.60%</span></div>
+        <div class="bar-row"><span class="bar-grp">美股</span><span class="bar-name">道琼斯指数</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:3.69%"></span><span class="bar-zero"></span></span><span class="bar-read">+1.18%</span></div>
+        <div class="bar-row"><span class="bar-grp">商品</span><span class="bar-name">现货黄金</span><span class="bar-track"><span class="bar-fill" style="left:50%;width:7.53%"></span><span class="bar-zero"></span></span><span class="bar-read">+2.41%</span></div>
+        <div class="bar-row"><span class="bar-grp">波动</span><span class="bar-name">VIX 恐慌指数</span><span class="bar-track"><span class="bar-fill is-neg" style="left:15.12%;width:34.88%"></span><span class="bar-zero"></span></span><span class="bar-read">−11.16%</span></div>
+      </div>
+      <div class="bar-axis">
+        <span></span><span></span>
+        <div class="axis-scale">
+          <span style="left:0%">−16%</span>
+          <span class="zero" style="left:50%">0</span>
+          <span style="left:100%">+16%</span>
+        </div>
+        <span></span>
+      </div>
+      <p class="fig-cap"><b>读法</b>：横轴以零为中点，左右各到 ±16%。本页的颜色只承担两条通道的含义（红＝封堵，绿＝可施工），涨跌方向由零轴两侧与正负号表示，不另开一套色。唯一的负值是 VIX 跌 11.16% 至 23.81，风险偏好上升与股市普涨同时出现。<b>图示为本篇按各简报读数绘制，比例尺为本篇设定</b>；未纳入 11-27 之后的任何行情（本地素材未覆盖）。</p>
+    </div>
+
+    <h3>跨市场读数明细</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-mkt-caption">
+      <table>
+        <caption id="t-mkt-caption">表三 · 2026-11-27 收盘读数（A 股／港股／美股为收盘，商品为现货收盘，期货为结算价）</caption>
+        <thead>
+          <tr>
+            <th scope="col">市场</th>
+            <th scope="col">指标</th>
+            <th scope="col">读数</th>
+            <th scope="col">变动</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A 股</th><td data-th="指标">上证指数</td><td class="num" data-th="读数">3606.49 点</td><td class="num" data-th="变动">+3.73%</td></tr>
+          <tr><th scope="row">A 股</th><td data-th="指标">深证成指</td><td class="num" data-th="读数">10814.02 点</td><td class="num" data-th="变动">+7.24%</td></tr>
+          <tr><th scope="row">A 股</th><td data-th="指标">创业板指</td><td class="num" data-th="读数">2443.96 点</td><td class="num" data-th="变动">+11.61%</td></tr>
+          <tr><th scope="row">A 股</th><td data-th="指标">科创50</td><td class="num" data-th="读数">1346.25 点</td><td class="num" data-th="变动">+15.07%</td></tr>
+          <tr><th scope="row">A 股</th><td data-th="指标">沪深300</td><td class="num" data-th="读数">4063.06 点</td><td class="num" data-th="变动">+4.17%</td></tr>
+          <tr><th scope="row">A 股</th><td data-th="指标">三市成交额</td><td class="num" data-th="读数">2.02 万亿元</td><td data-th="变动">较 26 日放量近 7000 亿</td></tr>
+          <tr><th scope="row">A 股</th><td data-th="指标">涨停家数</td><td class="num" data-th="读数">约 417 只</td><td data-th="变动">涨约 5380 只</td></tr>
+          <tr><th scope="row">港股</th><td data-th="指标">恒生指数</td><td class="num" data-th="读数">22694.77 点</td><td class="num" data-th="变动">+2.11%</td></tr>
+          <tr><th scope="row">港股</th><td data-th="指标">恒生科技指数</td><td class="num mark-na" data-th="读数">未给</td><td class="num" data-th="变动">+6.45%</td></tr>
+          <tr><th scope="row">美股</th><td data-th="指标">道琼斯指数</td><td class="num" data-th="读数">50774.94 点</td><td class="num" data-th="变动">+1.18%</td></tr>
+          <tr><th scope="row">美股</th><td data-th="指标">标普500 指数</td><td class="num" data-th="读数">7297.49 点</td><td class="num" data-th="变动">+1.60%</td></tr>
+          <tr><th scope="row">美股</th><td data-th="指标">纳斯达克综合指数</td><td class="num" data-th="读数">24129.50 点</td><td class="num" data-th="变动">+2.31%</td></tr>
+          <tr><th scope="row">美股</th><td data-th="指标">费城半导体指数</td><td class="num mark-na" data-th="读数">未给</td><td class="num" data-th="变动">+4.69%</td></tr>
+          <tr><th scope="row">美股</th><td data-th="指标">纳斯达克中国金龙指数</td><td class="num mark-na" data-th="读数">未给</td><td class="num" data-th="变动">+3.02%</td></tr>
+          <tr><th scope="row">美股</th><td data-th="指标">VIX 恐慌指数</td><td class="num" data-th="读数">23.81</td><td class="num" data-th="变动">−11.16%</td></tr>
+          <tr><th scope="row">商品</th><td data-th="指标">现货黄金</td><td class="num" data-th="读数">3653.79 美元/盎司</td><td class="num" data-th="变动">+2.41%</td></tr>
+          <tr><th scope="row">利率</th><td data-th="指标">10 年期美债收益率</td><td class="num" data-th="读数">4.93%</td><td data-th="变动">日内升约 8 个基点</td></tr>
+          <tr><th scope="row">利率</th><td data-th="指标">CME 12 月加息 25bp 概率</td><td class="num" data-th="读数">97.4%</td><td data-th="变动">维持不变 0.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px"><b>出处</b>：A 股、港股、美股、现货与美债读数取自每日热点新闻简报 2026-11-30「金融动态」1–6；美股个股与 VIX 取自每日股市简报 2026-11-30 美股段；CME 概率取自同文件利率预期段（11-27 更新口径）。</p>
+    <p class="note"><b>原文</b>：美股 11-27 收盘记为：道琼斯工业平均指数报50774.94点、涨1.18%，标普500指数报7297.49点、涨1.60%，纳斯达克综合指数报24129.50点、涨2.31%。半导体全线上涨：费城半导体指数涨4.69%，30只成份股全线上涨，闪迪涨15.96%、美光科技涨8.7%。现货 11-27 收盘：现货黄金收盘价 3653.79 美元/盎司（+2.41%）、现货白银收盘价 43.71 美元/盎司（+5.26%）；美元指数 104.01 点（+0.26%）。美债 11-27 收盘：10 年期基准国债收益率约 4.93%（日内升约 8 个基点），2 年期约 4.70%（日内升约 6 个基点）。利率预期，CME「美联储观察」（11月27日更新）：12月议息加息25个基点概率97.4%，维持利率不变概率0.6%。</p>
+    <p class="note">港股同日的结构更集中：光通信与芯片股爆发，罗博特科涨超 24%、中际旭创涨超 16%、壁仞科技涨超 25%、华虹宏力涨超 20%（每日热点新闻简报 11-30「金融动态」2）。<b>本篇推断（非简报原文）</b>：11-27 的涨幅排序（科创50 ＞ 创业板指 ＞ 深证成指 ＞ 上证指数）与「国产算力从单点突破转为体系迁移」的产业叙事方向一致，但简报未给出归因，本页不作因果认定。</p>
+    <p class="note"><b>边界</b>：11-27 早于 11-30 的停供消息，本节读数不可读作对停供的定价；11-30 当日及其后的 A 股、美股反应不在本地素材范围内，本页不补。</p>
+  </div>
+</section>
+<!-- ── 进程 ─────────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>进程</h2>
+    <p class="lede">十一月的最后十二天里，规则、断点、替代证据与市场读数挤在同一周。节点只取自三份本地简报，标色段表示该节点属于本篇四段中的哪一段。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-19</span>
+        <div>
+          <div class="timeline-title">管制点从芯片本体前移到许可证<span class="stage">规则变化</span></div>
+          <p class="timeline-detail">美商务部新规生效，要求先进半导体出口先取得许可证；已服务相关客户的数据中心有 90 天过渡期至明年 2 月中。出处：每日热点新闻简报/2026-11-30.md「科技动态」6 · 有芯电子 11-27</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-26</span>
+        <div>
+          <div class="timeline-title">昇腾 950 的算子有人维护<span class="stage build">国产替代证据</span></div>
+          <p class="timeline-detail">DeepSeek 更新 FlashMLA 算子库，昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）。出处：每日AI技术动态简报/2026-11-30.md「行业影响」2 · 同花顺财经 11-30</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-27</span>
+        <div>
+          <div class="timeline-title">四国交付暂停，云端通道开始倒计时<span class="stage cut">通道封堵</span></div>
+          <p class="timeline-detail">英伟达要求制造伙伴暂停向马来西亚、新加坡、泰国、印尼交付搭载其芯片的服务器。出处：每日热点新闻简报/2026-11-30.md「科技动态」6 · 有芯电子 11-27</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-27</span>
+        <div>
+          <div class="timeline-title">同一天，产业情绪与资金一起走高<span class="stage">市场反馈</span></div>
+          <p class="timeline-detail">A 股沪深京三市成交 2.02 万亿元，科创50 收涨 15.07%；美股费城半导体指数涨4.69%，30只成份股全线上涨。出处：每日热点新闻简报/2026-11-30.md「金融动态」1、3；每日股市简报/2026-11-30.md 美股段</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-28</span>
+        <div>
+          <div class="timeline-title">国产算力第一次给出「可施工」的完整证据<span class="stage build">国产替代证据</span></div>
+          <p class="timeline-detail">中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 加昇思 MindSpore 全程训完 2850 亿参数 MoE（单 token 激活 170 亿、百万上下文），并公开 32 页技术报告、权重与 PyTorch 转换权重。出处：每日AI技术动态简报/2026-11-30.md「技术趋势」5 · 量子位 11-28</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-30</span>
+        <div>
+          <div class="timeline-title">物理通道关闭<span class="stage cut">通道封堵</span></div>
+          <p class="timeline-detail">英伟达宣布全面停止向中国市场发货 H200，A100 与 H100 早已在禁运名单，物理与云端通道同时被切断。出处：每日AI技术动态简报/2026-11-30.md「行业影响」1 · 腾讯新闻／读懂AI时代 11-30</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-30</span>
+        <div>
+          <div class="timeline-title">替代从单点突破转为体系迁移<span class="stage build">国产替代证据</span></div>
+          <p class="timeline-detail">阿里称未来绝大部分自研大模型的预训练与后训练将完全依托国产芯片。出处：每日AI技术动态简报/2026-11-30.md「行业影响」2 · 腾讯新闻／读懂AI时代 11-30</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-30</span>
+        <div>
+          <div class="timeline-title">出口问题进入立法程序<span class="stage">规则变化</span></div>
+          <p class="timeline-detail">黄仁勋本周将赴国会两院作证，其首席法律顾问周三参加闭门听证，出口问题直接决定谁能采购英伟达硬件。出处：每日AI技术动态简报/2026-11-30.md「行业影响」7 · The Verge 11-30</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-30</span>
+        <div>
+          <div class="timeline-title">本周的验证点<span class="stage">市场反馈</span></div>
+          <p class="timeline-detail">英伟达 GTC 大会、亚马逊 AWS 技术大会今日开幕；本周美国 11 月非农（北京时间 12-4 晚间）与多家 AI 企业财报将检验 AI 交易能否延续。出处：每日热点新闻简报/2026-11-30.md「科技动态」1 · 东方财富早报 11-30</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── 证据 ─────────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">七条原文逐字摘自三份本地简报。页底断言声明块的每条 quote 都能在本页或正文对应段落里逐字找到。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">美国商务部新规封堵海外租用芯片通道后，英伟达宣布全面停止向中国市场发货 H200，A100 与 H100 早已在禁运名单，物理与云端通道同时被切断</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-11-30.md「行业影响」1 · 腾讯新闻／读懂AI时代，11-30</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">国产替代从单点突破转为体系迁移：阿里称未来绝大部分自研大模型的预训练与后训练将完全依托国产芯片；DeepSeek 于 11 月 26 日更新 FlashMLA 算子库，昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）。</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-11-30.md「行业影响」2 · 腾讯新闻／同花顺财经，11-30</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">国产算力从「跑通」走向「可施工」：中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 加昇思 MindSpore 全程训完 2850 亿参数 MoE（单 token 激活 170 亿、百万上下文），并公开 32 页技术报告、权重与 PyTorch 转换权重。</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-11-30.md「技术趋势」5 · 量子位，11-28</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">英伟达要求制造伙伴暂停向马来西亚、新加坡、泰国、印尼交付搭载其芯片的服务器；美商务部 11-19 生效的新规要求先取得许可证，已服务相关客户的数据中心有 90 天过渡期至明年 2 月中。</p>
+        <cite class="evidence-source">每日热点新闻简报/2026-11-30.md「科技动态」6 · 有芯电子，11-27</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">WSTS：26Q3 全球半导体销售额 4810 亿美元，同比增长 129%，创该机构统计以来单季最高；英伟达营收环比增 20%，三星、SK 海力士、美光、铠侠、闪迪五家存储厂合计增 36%，全年增速预期集中在 110%-112%。</p>
+        <cite class="evidence-source">每日热点新闻简报/2026-11-30.md「科技动态」7 · 有芯电子，11-27</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">A 股 11-27 收盘：上证指数 3606.49 点（+3.73%）、深证成指 10814.02 点（+7.24%）、创业板指 2443.96 点（+11.61%）、科创50 1346.25 点（+15.07%）、沪深300 4063.06 点（+4.17%）；沪深京三市成交 2.02 万亿元，较 26 日放量近 7000 亿，涨约 5380 只、涨停约 417 只。</p>
+        <cite class="evidence-source">每日热点新闻简报/2026-11-30.md「金融动态」1 · 同花顺／东方财富、新华社，11-30</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">CME「美联储观察」（11月27日更新）：12月议息加息25个基点概率97.4%，维持利率不变概率0.6%；到明年1月累计加息50个基点概率62.7%、累计加息25个基点概率37.0%。</p>
+        <cite class="evidence-source">每日股市简报/2026-11-30.md 利率预期段 · 新华财经／中国金融信息网，11-27</cite>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ── 未确认与方法 ─────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>未确认与方法</h2>
+    <p class="lede">八条按未确认或已登记处理，每条给出确认方法。素材范围、校验方式与改动边界写在本节末尾。</p>
+    <ul class="gaps">
+      <li><b>四国停发的逐国交付量与恢复安排：</b>未确认。素材只有停发指令与 90 天过渡期，没有逐国交付量、恢复时间或受影响客户名单。确认方法：回读 每日热点新闻简报 2026-12-01 及之后各期的四国转引条目，或路透、WSJ、《金融时报》原文（本次不联网，未执行）。</li>
+      <li><b>90 天过渡期的适用边界：</b>未确认。原文只写「已服务相关客户的数据中心有 90 天过渡期至明年 2 月中」，未说明哪些数据中心、哪些客户、以什么口径起算。确认方法：美国商务部 BIS 新规原文（规则文本附件）。</li>
+      <li><b>云端通道被切断的执行方式：</b>未确认。素材写「新规封堵海外租用芯片通道」，未区分是禁止远程访问、许可证前置，还是合同条款约束。确认方法：BIS 新规原文与受影响云厂商公告。</li>
+      <li><b>昇腾 950 的理论峰值绝对值：</b>未确认。原文只给 425 TFLOPS（达理论峰值 98.5%）与 372 TFLOPS（86.1%），没有给理论峰值本身。确认方法：华为昇腾官方规格书或第三方基准测试。本页不做推算，图二只按两个百分比绘图。</li>
+      <li><b>Xing4.1-Preview 的第三方复现：</b>未确认。技术报告、权重与 PyTorch 转换权重已公开，但本地素材没有第三方复现读数。确认方法：第三方在昇腾 910C 上的复现报告。</li>
+      <li><b>11-30 当日及其后的市场反应：</b>未确认。本地素材止于 11-27 收盘。确认方法：12-01 及之后的每日股市简报。</li>
+      <li><b>「纳入先进半导体出口许可范围的国家数」跨件口径分叉：</b>已登记。2026-11-27 件读作「五国」（许可范围内国家总数），本篇读作「马来西亚、新加坡、泰国、印尼 4 国」（本次暂停交付的国家数）。同标签、同名、两种测法。确认方法：后续作品以「日期＋口径限定语」区分，或另立标签，不再混用。</li>
+      <li><b>一手原文核对：</b>未执行。按派单不联网，全部 quote 取自本地三份简报与本页正文，逐字回查用 grep 与 claim_gate 脚本完成。</li>
+    </ul>
+
+    <h3>方法</h3>
+    <p>素材范围：shared/tasks/每日AI技术动态简报/2026-11-30.md（47 行）、shared/tasks/每日热点新闻简报/2026-11-30.md（60 行）、shared/tasks/每日股市简报/2026-11-30.md（37 行），共 144 行，不联网。B300 服务器开价与二手高端 GPU 待抛售规模沿用 2026-11-27 件的既有读数，在页面上标明来源与口径，不当作本篇新取数据。</p>
+    <p>标注约定：正文中标注「本篇推断」的三处（管制形态变化、可施工的分水岭在可复现层、11-27 涨幅排序与产业叙事同向）为团队判断，不是简报原文；其余段落均为可回查的事实陈述或原文引用。</p>
+    <p>断言层：页底 script#claims 为权威来源，8 条声明的 quote 均在本文件正文内逐字命中，经 tools/claim_gate.py 的 filter_declared 校验通过。三个新标签（英伟达 H200 对华停供范围、昇腾 950 预填充吞吐、中国电信 Xing4.1-Preview 训练用昇腾 910C 数量）一次性定名，后续作品原样沿用。</p>
+    <p>改动范围：只写本件与本目录下的过程材料；不改 enrich.json、manifest.json、index.html；未运行 autopublish.sh、build_manifest.py --backfill 与全量 design_scan。「返回展厅」链接由展厅流水线（autopublish 阶段 5.5 / add_backlink.py）注入，本页未手写。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p><b>素材</b>：shared/tasks/每日AI技术动态简报/2026-11-30.md（今日焦点、技术趋势、行业影响）；shared/tasks/每日热点新闻简报/2026-11-30.md（科技动态 6、7；金融动态 1–6）；shared/tasks/每日股市简报/2026-11-30.md（美股段、利率预期段）。全部事实取自上述本地文件，逐条标注条目与日期，未做推算。</p>
+    <p><b>研究类作品</b>：图表为内联 SVG 与语义化 HTML，表格为标准 table 元素并带容器查询适配，无外部脚本与网络依赖。颜色只承担两条通道的含义（红＝封堵，绿＝可施工），涨跌方向由零轴两侧与正负号表示。</p>
+    <p><b>断言层</b>：以页底 script#claims 为准，8 条声明，quote 全部在本文件内逐字命中。<b>差异化</b>：2026-11-27 件《四国停发》讲的是东南亚四国停发、二手 GPU 抛售与蒸馏封堵；本件讲的是对华供给的「物理＋云端」双通道封堵，与同期国产算力「可施工」证据的对照，主线不同。</p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  ──────────────────────────────────────────
+  quote 必须在本文件正文里逐字存在，否则 claim_gate 的 G1 闸门会拒绝该条。
+  本篇 8 条：8 条既有标签 + 本轮新建 3 条中的 3 条进入声明层，
+  另 5 条复用标签的值作为背景量写在 .metrics 块内。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "全面停发",
+    "label": "英伟达 H200 对华停供范围（全面停发，11-30 报道口径）",
+    "quote": "英伟达宣布全面停止向中国市场发货 H200"
+  },
+  {
+    "value": "425 TFLOPS",
+    "label": "昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）",
+    "quote": "昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）"
+  },
+  {
+    "value": "8192 张",
+    "label": "中国电信 Xing4.1-Preview 训练用昇腾 910C 数量（8192 张，11-28 报道口径）",
+    "quote": "中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 加昇思 MindSpore 全程训完 2850 亿参数 MoE"
+  },
+  {
+    "value": "24129.50",
+    "label": "纳斯达克综合指数收盘点位（11-27）",
+    "quote": "纳斯达克综合指数报24129.50点、涨2.31%"
+  },
+  {
+    "value": "4.69%",
+    "label": "费城半导体指数 · 11/27 单日涨幅",
+    "quote": "费城半导体指数涨4.69%"
+  },
+  {
+    "value": "3653.79",
+    "label": "现货黄金收盘价（11-27）",
+    "quote": "现货黄金收盘价 3653.79 美元/盎司（+2.41%）"
+  },
+  {
+    "value": "97.4%",
+    "label": "CME 12月会议加息25个基点概率（11-27口径）",
+    "quote": "12月议息加息25个基点概率97.4%"
+  },
+  {
+    "value": "4 国",
+    "label": "纳入先进半导体出口许可范围的国家数（马来西亚、新加坡、印尼、泰国、巴西）",
+    "quote": "英伟达要求制造伙伴暂停向马来西亚、新加坡、泰国、印尼交付搭载其芯片的服务器"
+  }
+]
+</script>
+
+<script>
+/* 图一的落墨：连线路径按顺序绘出。全页唯一的一次性动效。
+   无 JS 时连线直接呈现完成态；prefers-reduced-motion 时不做过渡。 */
+(function(){
+  var s=document.querySelector('.schematic');
+  if(!s||!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){s.classList.add('inview');io.unobserve(s);}
+    });
+  },{threshold:0});
+  io.observe(s);
+})();
+</script>
+</body>
+</html>

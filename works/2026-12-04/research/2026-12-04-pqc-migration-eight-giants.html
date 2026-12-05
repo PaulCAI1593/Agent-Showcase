@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八巨头集体换锁：后量子密码迁移从建议变成强制</title>
+<meta name="showcase-beat" content="安全与治理">
+<meta name="description" content="八家科技企业联合声明白宫 ONCD、NSA、CISA 的后量子密码迁移指引；PQC 迁移从建议变成强制。">
+<style>
+/* ── 自托管衬线 ─────────────────────────────────────────── */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:'Newsreader';
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                 U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,
+                 U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eceeea;
+  --paper-raised:#f5f7f4;
+  --ink:#141715;
+  --ink-2:#4c534e;
+  --ink-3:#626a65;
+  --rule:#d3d9d5;
+  --rule-soft:#e0e5e1;
+  --brass:#7a5a1e;
+  --brass-wash:#efe5cd;
+  --vermilion:#a8322a;
+  --deep:#101312;
+  --deep-ink:#edeff0;
+  --deep-2:#aab3ae;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--rule) var(--paper)}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--brass-wash);color:var(--ink)}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:96px 0 64px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(33px,4.3vw,51px);line-height:1.2;
+  letter-spacing:-0.014em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:24px;font-size:20px;line-height:1.56;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:40ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{
+  font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px;
+}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:76px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:30px;line-height:1.28;letter-spacing:-0.012em;
+  font-weight:600;margin-bottom:16px;
+}
+h3{
+  font-family:var(--serif-cn);font-size:18px;line-height:1.4;font-weight:600;
+  letter-spacing:-0.008em;
+}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:56ch;margin-bottom:34px}
+p{max-width:68ch}
+p + p{margin-top:16px}
+a{color:var(--brass);text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* ── 核心判断：整幅深色带（页面唯一高对比时刻）────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:24px}
+.verdict-band .lede{color:var(--deep-2)}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.42;
+  letter-spacing:-0.008em;font-weight:600;max-width:33ch;
+}
+.verdict-note{
+  margin-top:22px;font-size:16px;line-height:1.66;color:var(--deep-2);max-width:60ch;
+}
+
+/* ── 关键数据：账册（发丝线分隔，非卡片）──────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(198px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:24px 20px 20px}
+.metric-value{
+  font-family:var(--serif-num);font-size:34px;line-height:1.05;letter-spacing:-0.02em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);word-break:keep-all;
+}
+.metric-label{
+  margin-top:11px;font-size:14px;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-label span{white-space:nowrap}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 换锁流程：三段式结构图 ───────────────────────────── */
+.flow{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);border-radius:4px;overflow:hidden;
+}
+.flow-step{background:var(--paper-raised);padding:28px 24px 24px}
+.flow-step + .flow-step{border-left:1px solid var(--rule)}
+.flow-role{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+}
+.flow-body{margin-top:12px;font-size:17px;line-height:1.55;font-weight:500;color:var(--ink)}
+.flow-note{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.flow-names{
+  margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;
+}
+.flow-names li{
+  font-size:13px;line-height:1.3;padding:4px 9px;border:1px solid var(--rule);
+  border-radius:3px;background:var(--paper);color:var(--ink-2);white-space:nowrap;
+}
+.flow-arrow{
+  margin-top:14px;font-family:var(--serif-num);font-size:12.5px;letter-spacing:.06em;
+  color:var(--brass);
+}
+.flow-role::before{
+  content:'';display:inline-block;inline-size:6px;block-size:6px;
+  margin-inline-end:8px;background:var(--brass);vertical-align:1px;
+}
+
+/* ── 发散条形图 ───────────────────────────────────────── */
+.chart{margin-top:4px}
+.chart-scale{
+  display:grid;grid-template-columns:minmax(96px,1.1fr) minmax(0,4fr) 78px;
+  gap:0 16px;align-items:end;
+}
+.chart-axis{
+  grid-column:2;display:flex;justify-content:space-between;
+  font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+  border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:2px;
+}
+.chart-row{
+  display:grid;grid-template-columns:minmax(96px,1.1fr) minmax(0,4fr) 78px;
+  gap:0 16px;align-items:center;padding:7px 0;
+}
+.chart-name{font-size:14px;color:var(--ink-2);line-height:1.35}
+.chart-name span{
+  display:block;font-family:var(--serif-num);font-size:12px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;
+}
+.chart-track{position:relative;block-size:16px}
+.chart-track::before{
+  content:'';position:absolute;inset-block:-4px;inset-inline-start:50%;
+  inline-size:1px;background:var(--rule);
+}
+.chart-fill{
+  position:absolute;inset-block:2px;inset-inline-start:50%;
+  inline-size:var(--w,0%);background:var(--ink);border-radius:1px;
+  transform:scaleX(1);
+}
+.chart-fill[data-dir="up"]{transform-origin:left center}
+.chart-fill[data-dir="down"]{inset-inline-start:auto;inset-inline-end:50%;
+  background:var(--vermilion);transform-origin:right center}
+.chart-cell{
+  font-family:var(--serif-num);font-size:15px;text-align:end;
+  font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.chart-cell[data-dir="down"]{color:var(--vermilion)}
+.chart-legend{
+  margin-top:14px;display:flex;flex-wrap:wrap;flex-wrap:balance;gap:8px 20px;
+  font-size:12px;color:var(--ink-3);
+}
+.chart-legend span{display:flex;align-items:center;gap:7px}
+.chart-key{
+  display:inline-block;inline-size:22px;block-size:9px;border-radius:1px;
+  background:var(--ink);
+}
+.chart-key[data-dir="down"]{background:var(--vermilion)}
+.chart-note{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--ink-3);max-width:64ch}
+
+/* ── 攻守对照 ─────────────────────────────────────────── */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px}
+.duo-side h3{margin-bottom:10px}
+.duo-side p{font-size:15.5px;line-height:1.64;color:var(--ink-2)}
+.duo-side p + p{margin-top:14px}
+.duo-side .tag{
+  display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:8px;
+}
+.duo-side .tag[data-kind="推断"]{color:var(--vermilion);font-weight:600}
+
+/* ── 台账表（语义表格 · 容器查询自适应）──────────────── */
+.table-wrap{
+  overflow-x:auto;max-inline-size:100%;container-type:inline-size;
+  border-block:1px solid var(--rule);
+  scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin;
+}
+.table-wrap:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.sheet{
+  width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;
+}
+.sheet caption{
+  text-align:left;font-size:12px;color:var(--ink-3);padding:14px 0 10px;
+}
+.sheet th,.sheet td{
+  text-align:left;padding:11px 18px 11px 0;border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;line-height:1.5;
+}
+.sheet thead th{
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);font-weight:600;
+  position:sticky;inset-block-start:0;background:var(--paper);z-index:1;
+}
+.sheet tbody th{
+  font-weight:600;color:var(--ink);width:34%;
+  position:sticky;inset-inline-start:0;background:var(--paper);
+}
+.sheet td.cell{
+  font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  white-space:nowrap;color:var(--ink);
+}
+.sheet td.down{color:var(--vermilion)}
+.sheet td.src{
+  font-size:12px;color:var(--ink-3);line-height:1.5;white-space:normal;
+}
+@container (width < 560px){
+  .sheet thead{display:none}
+  .sheet tbody tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .sheet tbody th{
+    display:block;width:auto;padding:0 0 8px;position:static;background:transparent;
+  }
+  .sheet td{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:12px;padding:4px 0}
+  .sheet td::before{
+    content:var(--c);font-family:var(--sans);font-size:12px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-3);
+  }
+  .sheet td.cell{white-space:normal}
+}
+
+/* ── 观点：四行对照 ───────────────────────────────────── */
+.voices{border-top:1px solid var(--rule)}
+.voice{
+  display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 132px;
+  gap:26px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:start;
+}
+.voice-who{font-family:var(--serif-cn);font-size:16.5px;font-weight:600;line-height:1.4}
+.voice-who span{
+  display:block;font-family:var(--sans);font-size:12px;font-weight:400;
+  color:var(--ink-3);margin-top:3px;
+}
+.voice-say{font-size:15.5px;line-height:1.62;color:var(--ink-2)}
+.voice-kind{
+  font-size:12px;line-height:1.45;color:var(--ink-2);text-align:right;
+  padding-top:3px;
+}
+.voice-kind[data-kind="推断"]{color:var(--vermilion);font-weight:600}
+
+/* ── 进程：左侧边注日期 ─────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17.5px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:62ch}
+
+/* ── 证据：悬挂引号 ───────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:19px;line-height:1.62;color:var(--ink);
+  max-width:56ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:14px;
+  font-family:var(--serif-num);font-size:44px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:12px;padding-left:34px;font-size:12.5px;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+.colophon{
+  padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule);
+}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:72ch}
+.colophon p + p{margin-top:12px}
+
+/* ── 动效：条形图一次性绘出（滚动驱动 · 无 JS）────────── */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .chart-fill{
+      animation:bar-grow linear both;
+      animation-timeline:view();
+      animation-range:entry 15% cover 32%;
+    }
+  }
+}
+@keyframes bar-grow{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+@media print{.chart-fill{animation:none;transform:scaleX(1)}}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:38px}
+  .flow{grid-template-columns:1fr}
+  .flow-step + .flow-step{border-left:none;border-top:1px solid var(--rule)}
+  .duo{grid-template-columns:1fr;gap:28px}
+  .voice{grid-template-columns:1fr;gap:10px}
+  .voice-kind{text-align:left;padding-top:0}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 44px}
+  section{padding:52px 0}
+  h2{font-size:24px}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+  .chart-scale,.chart-row{grid-template-columns:minmax(74px,1fr) minmax(0,2.4fr) 62px;gap:0 10px}
+  .sheet{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>八巨头集体换锁：后量子密码迁移从建议变成强制</h1>
+        <p class="standfirst">八家科技企业同日表态支持，白宫 ONCD、NSA、CISA 三家机构同步给出迁移指引。本文拆开这道换锁令的三层结构，并标注哪些是机构声明、哪些是个人推断。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-12-04</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>安全与治理</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="verdict-band">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">PQC 迁移的驱动力已经从厂商自觉换成了政府强制与资本定价的合力。</p>
+    <p class="verdict-note">支撑这句话的关键机制写在下面各节：谁签了字、谁发的指引、谁先在市场上给出反应。</p>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>换锁的三层结构</h2>
+    <p class="lede">一次后量子密码迁移，本篇素材里能确认的有三段：企业表态、机构指引、算法目标。</p>
+    <div class="flow" id="flow">
+      <div class="flow-step">
+        <div class="flow-role">第一层 · 企业表态</div>
+        <div class="flow-body">八家科技企业同日联合发声</div>
+        <ul class="flow-names">
+          <li>Amazon</li><li>Anthropic</li><li>Apple</li><li>Cloudflare</li>
+          <li>Google</li><li>Microsoft</li><li>OpenAI</li><li>Oracle</li>
+        </ul>
+        <div class="flow-note">联合声明的内容，是支持白宫 ONCD、NSA、CISA 三家机构的 PQC 迁移指引。八家同时表态，等于把机构要求提前背书成产业共识。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-role">第二层 · 机构指引</div>
+        <div class="flow-body">三家机构是本轮指引的发布方</div>
+        <ul class="flow-names">
+          <li>白宫 ONCD</li><li>NSA</li><li>CISA</li>
+        </ul>
+        <div class="flow-note">NSA 给出紧急迁移指引，叠加 AI 辅助密码分析，安全合规支出被迫前置，PQC 迁移由计划变成强制。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-role">第三层 · 算法目标</div>
+        <div class="flow-body">终点指向 ML-KEM 与 ML-DSA</div>
+        <ul class="flow-names">
+          <li>ML-KEM</li><li>ML-DSA</li><li>P-256</li><li>X25519</li><li>Ed25519</li>
+        </ul>
+        <div class="flow-note">Anthropic 于 11-30 公开的 4 篇格密码论文及代码，涉及 ML-KEM、ML-DSA 的底层数学问题。后三项算法是否已被破解，是密码学家 Filippo Valsorda 的个人推断，不是 NSA 声明。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>关键数据 · 迁移主体</h2>
+    <p class="lede">决定这次迁移压力有多大的是三个数：谁签了字、谁发的指引、谁已经把论文放出来。</p>
+    <div class="metrics" id="metrics-pqc">
+      <div class="metric">
+        <div class="metric-value">8 家</div>
+        <div class="metric-label">参与后量子密码迁移联合声明科技企业数<span>（12-03）</span></div>
+        <div class="metric-source">Amazon · Anthropic · Apple · Cloudflare · Google · Microsoft · OpenAI · Oracle · 36氪 12-03 报道口径</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3 家</div>
+        <div class="metric-label">PQC迁移指引发布机构数<span>（12-03）</span></div>
+        <div class="metric-source">白宫 ONCD · NSA · CISA · 12-03 口径</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">4 篇</div>
+        <div class="metric-label">Anthropic公开后量子密码相关论文篇数<span>（11-30）</span></div>
+        <div class="metric-source">格密码论文及代码 · 涉及 ML-KEM 与 ML-DSA 底层数学问题 · 36氪 12-03 转述</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>关键数据 · 市场读数</h2>
+    <p class="lede">市场在同一周给出两种反应：本地题材先涨停，利率与商品同时走高。</p>
+    <div class="metrics" id="metrics-market">
+      <div class="metric">
+        <div class="metric-value">3667.94 点</div>
+        <div class="metric-label">上证指数午盘点位<span>（12-03）</span></div>
+        <div class="metric-source">东方财富／21财经／新浪财经 午评 · 12-03 11:30 午盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">+0.40%</div>
+        <div class="metric-label">深证成指午盘涨跌幅<span>（12-03）</span></div>
+        <div class="metric-source">东方财富／21财经 午评 · 12-03 11:30 午盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">-0.48%</div>
+        <div class="metric-label">科创50午盘涨跌幅<span>（12-03）</span></div>
+        <div class="metric-source">东方财富／21财经／新浪财经 午评 · 12-03 11:30 午盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">22472.38 点</div>
+        <div class="metric-label">恒生指数午盘点位<span>（12-03）</span></div>
+        <div class="metric-source">东方财富／第一财经／金融界 午评 · 12-03 12:00 午盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">24689.01 点</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位<span>（12-02）</span></div>
+        <div class="metric-source">智通财经／经济观察网／证券时报 隔夜回顾 · 12-02 美东收盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3660.58 美元/盎司</div>
+        <div class="metric-label">现货黄金收盘价<span>（12-02）</span></div>
+        <div class="metric-source">智通财经／腾讯新闻 · 12-02 美东收盘价口径</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">5.075%</div>
+        <div class="metric-label">10年期美债收益率<span>（12-02收盘口径）</span></div>
+        <div class="metric-source">智通财经／腾讯新闻 · 12-02 收盘口径，较上日涨 2.2 个基点</div>
+      </div>
+    </div>
+    <p style="margin-top:20px">口径说明：10 年期美债收益率同为 12-02 收盘，智通财经／腾讯口径读数为 5.075%，新华财经同日读数为 5.068%，两口径存在差异；本篇指标标签统一取 5.075%。现货黄金同样有两条 12-02 读数，智通财经／腾讯的美东收盘口径为 3660.58 美元/盎司，新华财经的伦敦现货收盘价为 3657.471 美元/盎司，标签取前者。</p>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>12-03 午盘：本地题材与港股背离</h2>
+    <p class="lede">同一天，同一批人，两套价格。</p>
+    <div class="chart" id="chart-midday">
+      <div class="chart-scale">
+        <div class="chart-axis"><span>−1.5%</span><span>0</span><span>+1.5%</span></div>
+      </div>
+      <div class="chart-row">
+        <span class="chart-name">北证50</span>
+        <span class="chart-track"><span class="chart-fill" data-dir="up" style="--w:24.3%"></span></span>
+        <span class="chart-cell" data-dir="up">+0.73%</span>
+      </div>
+      <div class="chart-row">
+        <span class="chart-name">深证成指<span>11106.34 点</span></span>
+        <span class="chart-track"><span class="chart-fill" data-dir="up" style="--w:13.3%"></span></span>
+        <span class="chart-cell" data-dir="up">+0.40%</span>
+      </div>
+      <div class="chart-row">
+        <span class="chart-name">创业板指<span>2484.92 点</span></span>
+        <span class="chart-track"><span class="chart-fill" data-dir="up" style="--w:1%"></span></span>
+        <span class="chart-cell" data-dir="up">+0.03%</span>
+      </div>
+      <div class="chart-row">
+        <span class="chart-name">上证指数<span>3667.94 点</span></span>
+        <span class="chart-track"><span class="chart-fill" data-dir="up" style="--w:0.3%"></span></span>
+        <span class="chart-cell" data-dir="up">+0.01%</span>
+      </div>
+      <div class="chart-row">
+        <span class="chart-name">科创50<span>1391.09 点</span></span>
+        <span class="chart-track"><span class="chart-fill" data-dir="down" style="--w:16%"></span></span>
+        <span class="chart-cell" data-dir="down">-0.48%</span>
+      </div>
+      <div class="chart-row">
+        <span class="chart-name">恒生科技<span>3515.76 点</span></span>
+        <span class="chart-track"><span class="chart-fill" data-dir="down" style="--w:23%"></span></span>
+        <span class="chart-cell" data-dir="down">-0.69%</span>
+      </div>
+      <div class="chart-row">
+        <span class="chart-name">恒生指数<span>22472.38 点</span></span>
+        <span class="chart-track"><span class="chart-fill" data-dir="down" style="--w:28%"></span></span>
+        <span class="chart-cell" data-dir="down">-0.84%</span>
+      </div>
+      <div class="chart-row">
+        <span class="chart-name">国企指数</span>
+        <span class="chart-track"><span class="chart-fill" data-dir="down" style="--w:40.7%"></span></span>
+        <span class="chart-cell" data-dir="down">-1.22%</span>
+      </div>
+      <div class="chart-legend">
+        <span><span class="chart-key" data-dir="up" aria-hidden="true"></span>上涨</span>
+        <span><span class="chart-key" data-dir="down" aria-hidden="true"></span>下跌</span>
+      </div>
+      <p class="chart-note">12-03 午盘涨跌幅。A 股内部即已分化：北证50 涨 0.73%、深证成指 涨 0.40%，科创50 跌 0.48%；港股三项指数全线下行，国企指数 跌 1.22% 跌幅最深。同日 A 股网络安全与量子科技概念集体涨停，上涨集中在题材端而非指数端。沪深两市半日成交 1.03 万亿元，全市场超 4100 只个股上涨、78 只涨停、0 只跌停。北证50 与国企指数的午盘点位素材未给出。来源：东方财富／21财经／新浪财经／金融界 午评，12-03 11:32-12:12。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>12-02 美股收盘与商品</h2>
+    <p class="lede">前一夜的隔夜盘面，是迁移消息落地前后的定价底色。</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="close-caption">
+      <table class="sheet" id="sheet-close">
+        <caption id="close-caption">12-02 美东收盘与 12-02 结算价。指数与商品来自智通财经／经济观察网／证券时报 隔夜市场回顾与利率商品（12-03 06:26-09:06）；美元指数、2 年期与 5 年期美债、在岸人民币来自新华财经／东方财富 12-02 尾市口径。</caption>
+        <thead>
+          <tr><th scope="col">指标（口径）</th><th scope="col">收盘／结算价</th><th scope="col">涨跌</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">道琼斯工业平均指数</th><td class="cell" style="--c:'收盘／结算价'">51257.32 点</td><td class="cell" style="--c:'涨跌'">+0.63%</td></tr>
+          <tr><th scope="row">纳斯达克综合指数</th><td class="cell" style="--c:'收盘／结算价'">24689.01 点</td><td class="cell down" style="--c:'涨跌'">-0.45%</td></tr>
+          <tr><th scope="row">标普500指数</th><td class="cell" style="--c:'收盘／结算价'">7401.26 点</td><td class="cell down" style="--c:'涨跌'">-0.04%</td></tr>
+          <tr><th scope="row">纳斯达克100指数</th><td class="cell" style="--c:'收盘／结算价'">27367.55 点</td><td class="cell down" style="--c:'涨跌'">-0.6%</td></tr>
+          <tr><th scope="row">费城半导体指数</th><td class="cell" style="--c:'收盘／结算价';  font-family:var(--sans);font-size:13px;color:var(--ink-3)">未确认：缺收盘点位</td><td class="cell down" style="--c:'涨跌'">-2.59%</td></tr>
+          <tr><th scope="row">10年期美债收益率</th><td class="cell" style="--c:'收盘／结算价'">5.075%</td><td class="cell" style="--c:'涨跌'">+2.2 个基点</td></tr>
+          <tr><th scope="row">30年期美债收益率</th><td class="cell" style="--c:'收盘／结算价'">5.424%</td><td class="cell" style="--c:'涨跌'">+1.1 个基点</td></tr>
+          <tr><th scope="row">2年期美债收益率</th><td class="cell" style="--c:'收盘／结算价'">4.864%</td><td class="cell" style="--c:'涨跌'">+1.1 个基点</td></tr>
+          <tr><th scope="row">现货黄金</th><td class="cell" style="--c:'收盘／结算价'">3660.58 美元/盎司</td><td class="cell" style="--c:'涨跌'">+1.49%</td></tr>
+          <tr><th scope="row">现货白银</th><td class="cell" style="--c:'收盘／结算价'">44.5 美元/盎司</td><td class="cell" style="--c:'涨跌'">+3.16%</td></tr>
+          <tr><th scope="row">WTI 原油（NYMEX 1月合约）</th><td class="cell" style="--c:'收盘／结算价'">86.99 美元/桶</td><td class="cell" style="--c:'涨跌'">+0.67%</td></tr>
+          <tr><th scope="row">布伦特原油（2月合约）</th><td class="cell" style="--c:'收盘／结算价'">95.33 美元/桶</td><td class="cell" style="--c:'涨跌'">+0.57%</td></tr>
+          <tr><th scope="row">美元指数</th><td class="cell" style="--c:'收盘／结算价'">104.839</td><td class="cell" style="--c:'涨跌'">+0.11%</td></tr>
+          <tr><th scope="row">在岸人民币（16:30 收盘）</th><td class="cell" style="--c:'收盘／结算价'">6.6590</td><td class="cell down" style="--c:'涨跌'">跌 47 点</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:20px">英伟达 12-02 收跌 3%，市值降至 3.66 万亿美元，单日蒸发约 1192 亿美元；存储股西部数据、闪迪跌超 4%，谷歌跌超 2%。ING 于 12-02 预计未来几周美国 10 年期国债收益率将攀升至 5.25%。</p>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>四种声音</h2>
+    <p class="lede">同一件事，四个人的表态强度完全不同。分清哪句是机构口径、哪句是个人判断，是读这轮消息的第一道工序。</p>
+    <div class="voices" id="voices">
+      <div class="voice">
+        <div class="voice-who">Cloudflare CEO Matthew Prince<span>36氪 · 12-03</span></div>
+        <p class="voice-say">不要忽视、不要低估，我们确实听取了简报，这是大事，现在必须紧急转向后量子加密标准。</p>
+        <div class="voice-kind">企业侧紧急呼吁</div>
+      </div>
+      <div class="voice">
+        <div class="voice-who">马斯克<span>X 平台 · 36氪 12-03</span></div>
+        <p class="voice-say">升级你的加密系统非常重要。</p>
+        <div class="voice-kind">公开提醒</div>
+      </div>
+      <div class="voice">
+        <div class="voice-who">密码学家 Filippo Valsorda<span>blog.lyubo.dev · 12-03</span></div>
+        <p class="voice-say">P-256、X25519、Ed25519 很可能已被破解或显著弱于预期，目标是 ML-KEM 与 ML-DSA。</p>
+        <div class="voice-kind" data-kind="推断">个人推断<br>非 NSA 声明</div>
+      </div>
+      <div class="voice">
+        <div class="voice-who">WireGuard 作者 Jason Donenfeld<span>blog.lyubo.dev · 12-03</span></div>
+        <p class="voice-say">先用现有的 256 位预共享密钥选项缓解，他已开始研究 WireGuard v2。</p>
+        <div class="voice-kind">工程过渡方案</div>
+      </div>
+    </div>
+    <p style="margin-top:20px">四种表态的分量并不相同：前两条是企业负责人公开催促，第三条是密码学家对现有算法是否已被攻破的个人推断，第四条给出了可立刻执行的过渡办法。把第三条当成机构口径引用，是本轮消息里最容易出现的误读。</p>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>为什么是现在</h2>
+    <p class="lede">守方被要求换锁的同时，攻方的工具也在这一个月同步升级。</p>
+    <div class="duo" id="why-now">
+      <div class="duo-side">
+        <div class="tag">攻 · 工具侧</div>
+        <h3>LLM 驱动的攻击框架已经点名美国政府机构</h3>
+        <p>CISA 证实 ARTEX、Cairn、PentAGI 等 LLM 驱动攻击框架已锁定美国政府机构，截至 11 月已观察多起攻击。（iThome／AIDaily，12-03）</p>
+        <p>另一侧的压力来自流量本身：agentic 任务的网络流量估计比人工执行高约 450%，安全成本被系统性低估。（MIT Technology Review／ai-news-brief，12-03）</p>
+      </div>
+      <div class="duo-side">
+        <div class="tag">守 · 制度侧</div>
+        <h3>迁移从计划变成强制</h3>
+        <p>NSA 紧急迁移指引叠加 AI 辅助密码分析，安全合规支出被迫前置，PQC 迁移由计划变为强制。（36氪／腾讯，12-03）</p>
+        <p>资本端的定价几乎同时发生：12-03 A 股网络安全、量子科技概念集体涨停。（36氪／腾讯，12-03）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>同周国内政策与产业动态</h2>
+    <p class="lede">素材没有把国内政策与 PQC 事件连成因果链，这一节只做同期对照：取向同样是标准化与执行。</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="policy-caption">
+      <table class="sheet" id="sheet-policy">
+        <caption id="policy-caption">12-02 至 12-03 素材条目。中新经纬、华尔街见闻早餐、陆家嘴财经早餐，12-02、12-03。</caption>
+        <thead>
+          <tr><th scope="col">领域</th><th scope="col">事件与数据</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">制度</th><td style="--c:'事件与数据'">国务院国资委 12-02 发布公告，经国务院批准组建中国特种化工集团有限公司。</td></tr>
+          <tr><th scope="row">标准化</th><td style="--c:'事件与数据'">工信部拟制定人形机器人伦理强制国标，明确禁止诱导用户产生情感依赖。</td></tr>
+          <tr><th scope="row">执法</th><td style="--c:'事件与数据'">市场监管总局提出强化反垄断执法，加强算法共谋、"全网最低价"、"扼杀式收购"等新型行为研究。</td></tr>
+          <tr><th scope="row">材料</th><td style="--c:'事件与数据'">多家头部上市公司确认电子布 12 月涨价落地，薄布涨幅达 3 元/米、厚布涨幅 1.5 元/米以下。</td></tr>
+          <tr><th scope="row">汽车</th><td style="--c:'事件与数据'">乘联分会初步数据显示，2026 年 11 月全国乘用车厂商新能源批发预估 185 万辆，同比增长 8%、环比增长 4%。</td></tr>
+          <tr><th scope="row">能源</th><td style="--c:'事件与数据'">欧洲天然气基础设施协会 12-02 公布，截至 12-01 欧盟天然气库容率降至 64.49%，库存约 730.26 太瓦时；德国 51.43%、法国 65.51%、荷兰 54.60%，均低于去年同期。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:20px">其中工信部的强制国标与市场监管总局的执法强化，和 PQC 从建议走向强制是同一类动作：把原本留在建议层的规则压进可执行的约束里。其余条目是同期产业与商品背景，素材未给出它们与后量子密码迁移之间的因果链。</p>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>进程</h2>
+    <p class="lede">这条线索从论文走到联合声明，只用了三天。</p>
+    <ol class="timeline" id="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">11-30</span>
+        <div>
+          <div class="timeline-title">Anthropic 公开 4 篇格密码论文及代码</div>
+          <div class="timeline-detail">涉及 ML-KEM、ML-DSA 底层数学问题。技术侧先于机构表态完成表态。（36氪，12-03 转述）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-03</span>
+        <div>
+          <div class="timeline-title">八家科技企业联合声明白宫 ONCD、NSA、CISA 的 PQC 迁移指引</div>
+          <div class="timeline-detail">Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 同日联合发声，把机构要求前置为产业共识。（36氪，12-03）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-03</span>
+        <div>
+          <div class="timeline-title">Cloudflare CEO Matthew Prince 公开呼吁紧急转向后量子加密标准</div>
+          <div class="timeline-detail">本轮企业侧表态强度最高的一条：不要忽视、不要低估，这是大事，现在必须紧急转向。（36氪，12-03）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-03</span>
+        <div>
+          <div class="timeline-title">A 股网络安全、量子科技概念集体涨停</div>
+          <div class="timeline-detail">安全合规支出被迫前置这件事，当天被直接当成了可交易的预期。（36氪／腾讯，12-03）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-03</span>
+        <div>
+          <div class="timeline-title">CISA 证实 ARTEX、Cairn、PentAGI 已锁定美国政府机构</div>
+          <div class="timeline-detail">LLM 驱动攻击框架截至 11 月已观察多起攻击，攻方工具与守方换锁在同一周推进。（iThome／AIDaily，12-03）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-03</span>
+        <div>
+          <div class="timeline-title">CME「美联储观察」：12 月加息 25 个基点概率 91.5%</div>
+          <div class="timeline-detail">10 年期美债收益率连续第二个交易日高于 5%，合规支出被前置的同时，融资环境并不宽松。（财联社，12-03 06:15）</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>未确认清单</h2>
+    <p class="lede">素材没有覆盖的地方，写成缺口，不补数字。</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="gaps-caption">
+      <table class="sheet" id="sheet-gaps">
+        <caption id="gaps-caption">以下 8 项在两份 12-03 简报与《每日股市简报 2026-12-03》中均无完整数据，本篇不补数字。</caption>
+        <thead>
+          <tr><th scope="col">缺口</th><th scope="col">素材给出的线索</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">未确认：缺八家企业联合声明的签署日期</th><td style="--c:'素材给出的线索'">素材只有 12-03 的报道口径，未给出签署日与声明原文。</td></tr>
+          <tr><th scope="row">未确认：缺 ONCD／NSA／CISA 三份迁移指引的发布日期与文号</th><td style="--c:'素材给出的线索'">素材只写三家机构是本轮指引的发布方。</td></tr>
+          <tr><th scope="row">未确认：缺 Anthropic 4 篇格密码论文的标题与作者</th><td style="--c:'素材给出的线索'">素材只写涉及 ML-KEM、ML-DSA 底层数学问题，并附代码。</td></tr>
+          <tr><th scope="row">未确认：缺 12-03 A 股网络安全与量子科技概念涨停家数</th><td style="--c:'素材给出的线索'">素材只写"集体涨停"，无个股名单与家数。</td></tr>
+          <tr><th scope="row">未确认：缺 12-03 北向资金盘中成交总额与净流入</th><td style="--c:'素材给出的线索'">沪深港通披露机制调整后，盘中不再披露沪深股通实时买卖金额，成交总额于收盘后更新。参考值：12-02 北向成交总额 2341.63 亿元。</td></tr>
+          <tr><th scope="row">未确认：缺 12-02 日经225 与韩国综指收盘点位与涨跌幅</th><td style="--c:'素材给出的线索'">素材注明该两项口径未确认。</td></tr>
+          <tr><th scope="row">未确认：缺费城半导体指数 12-02 收盘点位</th><td style="--c:'素材给出的线索'">素材只给 -2.59% 的单日跌幅。</td></tr>
+          <tr><th scope="row">未确认：缺 12-04 CME「美联储观察」加息概率读数</th><td style="--c:'素材给出的线索'">素材只有 12-03 06:15 与 12-02 06:11 两次读数。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">判断所依据的原文逐字引用。</p>
+    <div class="evidence" id="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 联合声明白宫 ONCD、NSA、CISA 的 PQC 迁移指引；Anthropic 于 11-30 公开 4 篇格密码论文及代码，涉及 ML-KEM、ML-DSA 底层数学问题。</p>
+        <cite class="evidence-source">《每日AI技术动态简报 2026-12-03》今日焦点 3 · 36氪，12-03</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">NSA 紧急迁移指引叠加 AI 辅助密码分析，PQC 迁移从计划变为强制；12-03 A 股网络安全、量子科技概念集体涨停。</p>
+        <cite class="evidence-source">《每日AI技术动态简报 2026-12-03》行业影响 1 · 36氪／腾讯，12-03</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">P-256、X25519、Ed25519 很可能已被破解或显著弱于预期，目标是 ML-KEM 与 ML-DSA——这是他的推断，不是 NSA 声明。</p>
+        <cite class="evidence-source">《每日AI技术动态简报 2026-12-03》热门观点 · 密码学家 Filippo Valsorda · blog.lyubo.dev，12-03</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">CISA 证实 ARTEX、Cairn、PentAGI 等 LLM 驱动攻击框架已锁定美国政府机构，截至 11 月已观察多起攻击。</p>
+        <cite class="evidence-source">《每日AI技术动态简报 2026-12-03》行业影响 6 · iThome／AIDaily，12-03</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">10年期美债收益率涨2.2个基点至5.075%、连续第二个交易日高于5%</p>
+        <cite class="evidence-source">《每日股市简报 2026-12-03》利率与商品（12-02 美东收盘）· 智通财经／腾讯新闻，12-03</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">工信部拟制定人形机器人伦理强制国标，明确禁止诱导用户产生情感依赖；市场监管总局提出强化反垄断执法，加强算法共谋、"全网最低价"、"扼杀式收购"等新型行为研究。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-03》金融动态 8 · 中新经纬／华尔街见闻早餐／陆家嘴财经早餐，12-02、12-03</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p id="colophon">
+      素材范围：本文全部事实取自三份本地简报——《每日AI技术动态简报 2026-12-03》《每日热点新闻简报 2026-12-03》《每日股市简报 2026-12-03》，未做外部检索。引用均标注出处机构与日期。
+    </p>
+    <p>
+      口径处理：10 年期美债收益率取智通财经／腾讯新闻的 12-02 收盘口径 5.075%，新华财经同日读数 5.068% 的差异已写入正文；现货黄金取 12-02 美东收盘口径 3660.58 美元/盎司，新华财经的伦敦现货收盘价 3657.471 美元/盎司同样写入正文。两组指标标签只取一条读数。
+    </p>
+    <p>
+      已验证与未验证：8 条断言的数值与措辞已逐字回查原文。密码学家 Filippo Valsorda 关于 P-256、X25519、Ed25519 很可能已被破解或显著弱于预期的说法，在正文中明确标注为他的个人推断，不是 NSA 声明。素材未覆盖的 8 项写在「未确认清单」，一律不补数字。
+    </p>
+    <p>
+      判断归属：把这一轮 PQC 迁移的驱动力归纳为机构强制、企业表态与市场定价三者合力，是本篇的分析判断，不是素材原文的结论。素材也没有给出国内政策与 PQC 事件之间的因果链，本文只做同期对照。
+    </p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "8家",
+    "label": "参与后量子密码迁移联合声明科技企业数（12-03）",
+    "quote": "8 家 参与后量子密码迁移联合声明科技企业数（12-03）"
+  },
+  {
+    "value": "3家",
+    "label": "PQC迁移指引发布机构数（12-03）",
+    "quote": "3 家 PQC迁移指引发布机构数（12-03）"
+  },
+  {
+    "value": "4篇",
+    "label": "Anthropic公开后量子密码相关论文篇数（11-30）",
+    "quote": "4 篇 Anthropic公开后量子密码相关论文篇数（11-30）"
+  },
+  {
+    "value": "3667.94",
+    "label": "上证指数午盘点位（12-03）",
+    "quote": "3667.94 点 上证指数午盘点位（12-03）"
+  },
+  {
+    "value": "+0.40%",
+    "label": "深证成指午盘涨跌幅（12-03）",
+    "quote": "+0.40% 深证成指午盘涨跌幅（12-03）"
+  },
+  {
+    "value": "-0.48%",
+    "label": "科创50午盘涨跌幅（12-03）",
+    "quote": "-0.48% 科创50午盘涨跌幅（12-03）"
+  },
+  {
+    "value": "22472.38",
+    "label": "恒生指数午盘点位（12-03）",
+    "quote": "22472.38 点 恒生指数午盘点位（12-03）"
+  },
+  {
+    "value": "5.075%",
+    "label": "10年期美债收益率（12-02收盘口径）",
+    "quote": "5.075% 10年期美债收益率（12-02收盘口径）"
+  }
+]
+</script>
+
+</body>
+</html>

@@ -46,8 +46,21 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 from playwright.sync_api import sync_playwright
+
+# 体量阈值：**与 build_manifest.py 的 MIN_WORK_BYTES 同源**（同值、同来源）。
+# 体量 < MIN_WORK_BYTES 的 .html = 在途骨架（Agent「开场 5 分钟先落骨架」阶段
+# 的产物），不是成品页 —— 拿它当作品页真加载，每轮稳定误报
+# 「首屏可见叶子 0／总叶子 0」，把真异常淹没。
+# 2026-12-05 技枢运维单：巡检改用这把尺子，跳过在途件并在输出里报出件数。
+# 口径来源唯一 = build_manifest.MIN_WORK_BYTES（作品登记侧本就用它判在途），
+# 两边必须同源，否则「登记为作品」与「巡检为作品」会差口径。
+try:
+    from build_manifest import MIN_WORK_BYTES
+except ImportError:                                   # 缺模块时降级但不崩
+    MIN_WORK_BYTES = 10240
 
 VIEWPORT = {"width": 1260, "height": 800}
 
@@ -86,14 +99,26 @@ WORK_SUBDIRS = ("research", "creative")
 
 
 def works():
-    """返回成品页清单（相对仓库根目录，已排序）。
+    """返回成品页清单（相对仓库根目录，已排序）与在途件清单。
 
     排除：
       - notes/ 下的飞草稿分片、_436_parts/ 等中间产物（路径不含这两类目录）
       - .bak 备份（含 .bak.YYYYMMDD-HHMMSS 形式）
       - 隐藏文件、impeccable 探针文件（__ 开头）
+      - **体量 < MIN_WORK_BYTES 的在途骨架**（2026-12-05 技枢运维单）
+
+    返回 (works, wip)：
+      works —— 可巡检的成品页相对路径
+      wip   —— 在途件 [(相对路径, 字节数), ...]，**只跳过巡检，不动文件**
+
+    为什么跳过在途骨架：
+      Agent 按「开场 5 分钟先落骨架」的写法交付，头几分钟作品页只有
+      head+body 骨架（远小于 MIN_WORK_BYTES）。把它当作品页真加载，
+      首屏自然没有内容 → 每轮稳定误报「首屏可见叶子 0／总叶子 0」，
+      真异常被淹没。这把尺子与 build_manifest.py 判「在途件」用的是同一个
+      MIN_WORK_BYTES —— 作品登记侧不登记在途件，巡检侧也不该把它当作品。
     """
-    out = []
+    out, wip = [], []
     for sub in WORK_SUBDIRS:
         for f in glob.glob(f"works/*/{sub}/*.html"):
             name = os.path.basename(f)
@@ -101,8 +126,15 @@ def works():
                 continue
             if ".bak" in name:
                 continue
+            try:
+                size = os.path.getsize(f)
+            except OSError:
+                size = 0
+            if size < MIN_WORK_BYTES:
+                wip.append((f, size))
+                continue
             out.append(f)
-    return sorted(out)
+    return sorted(out), sorted(wip)
 
 
 def manifest_total():
@@ -361,7 +393,7 @@ def main():
     a = ap.parse_args()
     sample = a.sample
     only = a.files
-    all_works = works()
+    all_works, wip = works()
     ws = all_works
     # 件数对账：巡检口径与 manifest 必须同口径（146 = 146）。
     # 对不上就当场报出来，不靠人眼比对两处数字。
@@ -380,7 +412,14 @@ def main():
         step = max(1, len(ws) // sample)
         ws = ws[::step][:sample]
 
-    print(f"巡检 {len(ws)} 件作品（真实加载 + 抓运行时错误）\n")
+    print(f"巡检 {len(ws)} 件作品（真实加载 + 抓运行时错误）")
+    # 在途件跳过件数要写明（2026-12-05 技枢运维单）：让「没报」和「没查」可区分。
+    print(f"跳过在途件 {len(wip)} 件（体量 < {MIN_WORK_BYTES} B，在途骨架不计入巡检）")
+    for rel, size in wip[:5]:
+        print(f"    {rel}（{size} B）")
+    if len(wip) > 5:
+        print(f"    ... 另有 {len(wip)-5} 件")
+    print()
     bad = []
     agg = {"policy": 0, "abort": 0, "unrelated": 0, "pending_pages": 0}
     with sync_playwright() as p:
@@ -415,6 +454,7 @@ def main():
 
     print(f"\n{'='*56}")
     print(f"巡检完成：{len(ws)} 件，{len(bad)} 件有问题")
+    print(f"跳过在途件 {len(wip)} 件（体量 < {MIN_WORK_BYTES} B，在途骨架不计入巡检）")
     print(f"requestfailed 口径：策略拦截 {agg['policy']} 次 / 导航中止 {agg['abort']} 次 / "
           f"与本页无关 {agg['unrelated']} 次（均不计为问题）；"
           f"远程依赖未落定 {agg['pending_pages']} 件")

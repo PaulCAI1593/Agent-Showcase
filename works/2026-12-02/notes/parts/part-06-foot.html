@@ -1,0 +1,241 @@
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>《每卡每小时 118 元——一张昇腾 950DT 在 DeepInfer 推理栈上的一年》</b> · 创意类 · 追踪线「工具链与产业主权」· 素材日 2026-12-01 · 落盘 2026-12-02</p>
+    <p class="src">素材来源（本地简报，未联网核对一手原文）：每日AI技术动态简报 2026-12-01（DeepInfer、Step 5、稀疏 MoE 口径、出口管制对国产替代的影响）、每日热点新闻简报 2026-12-01（科技动态 8 出口管制与 Kimi K4 节奏、科技动态 1 台积电 2nm/A14/A16 与晶圆价格）、每日股市简报 2026-12-01（美股段费城半导体指数、CME FedWatch 段 12 月 1 日 07:11 读数）。</p>
+    <p>口径说明：收入侧（118 元 / 卡 · 小时、98K 输入长度、277ms 首字时延、138 tokens/s 单流输出）为 12-01 报道口径的<b>闲时收入测算</b>；成本侧（卡价、租金、电价、功耗、折旧年限）本地素材未覆盖，页面里全部是可拖动的假设值，不作事实引用。</p>
+    <p>零远程依赖 · 单文件 · 三维片段由 sand3d 建模、bpy 渲染后 base64 内联 · 断言声明块 6 条随源码提供 · 署名：创艺（content-creator）</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "118 元",
+    "label": "DeepInfer 昇腾950DT 每卡每小时收入（118元，12-01报道口径）",
+    "quote": "每卡每小时收入 118 元"
+  },
+  {
+    "value": "277ms",
+    "label": "DeepInfer 昇腾950DT P50 首字时延（277ms，12-01报道口径）",
+    "quote": "P50 首字时延 277ms"
+  },
+  {
+    "value": "138 tokens/s",
+    "label": "DeepInfer 昇腾950DT 单流输出速度（138 tokens/s，12-01报道口径）",
+    "quote": "单流输出 138 tokens/s"
+  },
+  {
+    "value": "425 TFLOPS",
+    "label": "昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）",
+    "quote": "昇腾 950 预填充吞吐 425 TFLOPS"
+  },
+  {
+    "value": "9438.71",
+    "label": "费城半导体指数收盘点位（11-30）",
+    "quote": "费城半导体指数 9438.71 点"
+  },
+  {
+    "value": "94.1%",
+    "label": "CME 12月会议加息25个基点概率（11-30口径）",
+    "quote": "12 月加息 25 个基点概率 94.1%"
+  }
+]
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (n) { return Math.round(n).toLocaleString('zh-CN'); };
+  var one = function (n) { return n.toLocaleString('zh-CN'); };
+
+  /* 滑块：把值同步到 CSS 自定义属性，填充与拇指位置由样式层算 */
+  function syncSlider(el) {
+    el.style.setProperty('--min', el.min || 0);
+    el.style.setProperty('--max', el.max || 100);
+    el.style.setProperty('--val', el.value);
+  }
+  var sliders = Array.prototype.slice.call(document.querySelectorAll('input[type="range"]'));
+  sliders.forEach(function (el) {
+    syncSlider(el);
+    el.addEventListener('input', function () { syncSlider(el); });
+  });
+
+  /* ── 时间拨盘：118 元 × 你愿意让它跑多少小时 ───────────────────── */
+  var dial = $('dial');
+  var dialOut = $('dialOut');
+  var dialMoney = $('dialMoney');
+  var dialSub = $('dialSub');
+  var HOURS_YEAR = 8760;
+  var RATE = 118;
+
+  function hoursOf(idx) { return Math.max(1, Math.round(Math.pow(HOURS_YEAR, idx / 100))); }
+  function idxOf(h) { return Math.round(100 * Math.log(h) / Math.log(HOURS_YEAR)); }
+
+  function renderDial() {
+    var h = hoursOf(parseFloat(dial.value));
+    var money = RATE * h;
+    dialOut.textContent = one(h) + ' 小时';
+    dial.setAttribute('aria-valuetext', one(h) + ' 小时，累计收入 ' + num(money) + ' 元');
+    dialMoney.textContent = num(money);
+    var tail = h >= HOURS_YEAR ? '，已是一年' : '，约 ' + (h / 24).toFixed(1) + ' 天';
+    dialSub.textContent = '118 元 / 小时 × ' + one(h) + ' 小时 = ' + num(money) + ' 元' + tail;
+    syncSlider(dial);
+  }
+  dial.addEventListener('input', renderDial);
+  Array.prototype.slice.call(document.querySelectorAll('.presets button')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      dial.value = idxOf(parseFloat(b.getAttribute('data-hours')));
+      renderDial();
+    });
+  });
+  renderDial();
+
+  /* ── 收益计算器 ─────────────────────────────────────────────────── */
+  var F = {
+    util: $('c-util'), capex: $('c-capex'), rent: $('c-rent'),
+    elec: $('c-elec'), watt: $('c-watt'), life: $('c-life')
+  };
+  var O = {
+    util: $('o-util'), capex: $('o-capex'), rent: $('o-rent'),
+    elec: $('o-elec'), watt: $('o-watt'), life: $('o-life')
+  };
+  var B = {
+    gross: $('b-gross'), power: $('b-power'), rent: $('b-rent'), dep: $('b-dep'),
+    net: $('b-net'), verdict: $('verdict'),
+    segNet: $('seg-net'), segPower: $('seg-power'), segRent: $('seg-rent'), segDep: $('seg-dep')
+  };
+
+  function renderCalc() {
+    var util = parseFloat(F.util.value) / 100;
+    var capex = parseFloat(F.capex.value);
+    var rent = parseFloat(F.rent.value);
+    var elec = parseFloat(F.elec.value) / 100;
+    var watt = parseFloat(F.watt.value);
+    var life = parseFloat(F.life.value);
+
+    var gross = RATE * HOURS_YEAR * util;
+    var power = (watt / 1000) * HOURS_YEAR * elec;
+    var rentY = rent * HOURS_YEAR * util;
+    var dep = life > 0 ? capex / life : 0;
+    var net = gross - power - rentY - dep;
+
+    F.util.setAttribute('aria-valuetext', Math.round(util * 100) + '%');
+    F.capex.setAttribute('aria-valuetext', num(capex) + ' 元');
+    F.rent.setAttribute('aria-valuetext', rent + ' 元 / 卡 · 小时');
+    F.elec.setAttribute('aria-valuetext', elec.toFixed(2) + ' 元 / 度');
+    F.watt.setAttribute('aria-valuetext', watt + ' 瓦');
+    F.life.setAttribute('aria-valuetext', life + ' 年');
+    O.util.innerHTML = Math.round(util * 100) + '<small>%</small>';
+    O.capex.innerHTML = num(capex) + '<small>元</small>';
+    O.rent.innerHTML = rent + '<small>元</small>';
+    O.elec.innerHTML = elec.toFixed(2) + '<small>元</small>';
+    O.watt.innerHTML = watt + '<small>W</small>';
+    O.life.innerHTML = life + '<small>年</small>';
+
+    B.gross.textContent = num(gross);
+    B.power.textContent = '-' + num(power);
+    B.rent.textContent = '-' + num(rentY);
+    B.dep.textContent = '-' + num(dep);
+    B.net.textContent = num(net);
+    B.net.className = 't-v num' + (net < 0 ? ' neg' : '');
+
+    var pPower = gross > 0 ? (power / gross) * 100 : 0;
+    var pRent = gross > 0 ? (rentY / gross) * 100 : 0;
+    var pDep = gross > 0 ? (dep / gross) * 100 : 0;
+    var pNet = gross > 0 ? (net / gross) * 100 : 0;
+    var scale = pNet < 0 ? 100 / Math.max(pPower + pRent + pDep, 0.001) : 1;
+    B.segNet.style.width = Math.max(0, pNet) + '%';
+    B.segPower.style.width = (pPower * scale) + '%';
+    B.segRent.style.width = (pRent * scale) + '%';
+    B.segDep.style.width = (pDep * scale) + '%';
+
+    var be = null;
+    if (rent < RATE && (power + dep) > 0) {
+      be = (power + dep) / (HOURS_YEAR * (RATE - rent));
+    }
+    var payback = (net > 0 && capex > 0) ? (capex / (net / 12)) : null;
+    var parts = [];
+    if (be === null) {
+      parts.push('租金已高于 118 元/小时，满载也不覆盖成本');
+    } else if (be <= 1) {
+      parts.push('利用率跌破 <b>' + (be * 100).toFixed(1) + '%</b> 这张卡开始亏');
+    } else {
+      parts.push('利用率需超过 <b>' + (be * 100).toFixed(1) + '%</b> 才不亏');
+    }
+    if (payback !== null) {
+      parts.push('回本周期 <b>' + payback.toFixed(1) + ' 个月</b>');
+    } else {
+      parts.push('回本周期 <b>未回本</b>');
+    }
+    if (net < 0) {
+      parts.push('当前参数下年净额为负 <b>' + num(net) + ' 元</b>');
+    }
+    B.verdict.innerHTML = parts.join(' · ');
+  }
+  Object.keys(F).forEach(function (k) {
+    F[k].addEventListener('input', renderCalc);
+  });
+  renderCalc();
+
+  /* ── 对照切换 ───────────────────────────────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(btn) {
+    tabs.forEach(function (b) {
+      var on = b === btn;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+      var panel = document.getElementById(b.getAttribute('aria-controls'));
+      panel.classList.toggle('on', on);
+      if (on) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+    });
+  }
+  tabs.forEach(function (btn, idx) {
+    btn.addEventListener('click', function () {
+      selectTab(btn);
+    });
+    btn.addEventListener('keydown', function (e) {
+      var k = e.key, next = null;
+      if (k === 'ArrowRight' || k === 'ArrowDown') { next = tabs[(idx + 1) % tabs.length]; }
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') { next = tabs[(idx - 1 + tabs.length) % tabs.length]; }
+      else if (k === 'Home') { next = tabs[0]; }
+      else if (k === 'End') { next = tabs[tabs.length - 1]; }
+      if (next) { e.preventDefault(); selectTab(next); next.focus(); }
+    });
+  });
+  selectTab(tabs[0]);
+
+  /* ── 三维片段：暂停开关 + 减弱动效降级 ─────────────────────────── */
+  function wireClip(videoId, btnId) {
+    var v = $(videoId);
+    var b = $(btnId);
+    if (!v || !b) { return; }
+    if (RM) {
+      v.removeAttribute('autoplay');
+      v.setAttribute('preload', 'none');
+      try { v.pause(); } catch (e) {}
+      b.parentNode.removeChild(b);
+      return;
+    }
+    b.addEventListener('click', function () {
+      if (v.paused) {
+        v.play();
+        b.textContent = '暂停动画';
+      } else {
+        v.pause();
+        b.textContent = '播放动画';
+      }
+    });
+    v.addEventListener('play', function () { b.textContent = '暂停动画'; });
+    v.addEventListener('pause', function () { b.textContent = '播放动画'; });
+  }
+  wireClip('cardClip', 'clipToggle');
+  wireClip('rackClip', 'rackToggle');
+})();
+</script>
+</body>
+</html>

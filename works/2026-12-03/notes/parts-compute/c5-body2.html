@@ -1,0 +1,89 @@
+
+<!-- ── 账本一：供给侧单位经济 ──────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>账本一 · 供给侧把算力算成了单价</h2>
+    <p class="lede">12-01 晚，DeepSeek 开源 DeepInfer 在华为昇腾平台的生产级推理代码，系统性优化核心算子、通信与内存管理、推理流程与任务调度。这份代码给出的不是跑分，而是三个可以放进报价单的数字。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>一条生产推理链的四个读数</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>DeepInfer 昇腾 950DT-PC16 UBL128 上的官方线上数据（12-01 报道口径）。四行量纲各不相同，不能画在同一根轴上。</caption>
+          <thead>
+            <tr>
+              <th scope="col">环节</th>
+              <th scope="col">读数</th>
+              <th scope="col">口径</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-h="环节">输入长度</td>
+              <td data-h="读数" class="r">平均 98K tokens</td>
+              <td data-h="口径">生产流量下的线上平均，非人工构造长上下文</td>
+            </tr>
+            <tr>
+              <td data-h="环节">首字时延</td>
+              <td data-h="读数" class="r">P50 首字时延 277ms</td>
+              <td data-h="口径">98K 输入长度下的 P50 分位</td>
+            </tr>
+            <tr>
+              <td data-h="环节">输出速度</td>
+              <td data-h="读数" class="r">单流输出 138 tokens/s</td>
+              <td data-h="口径">单流，不含批处理聚合</td>
+            </tr>
+            <tr>
+              <td data-h="环节">计价</td>
+              <td data-h="读数" class="r">每卡每小时收入 118 元</td>
+              <td data-h="口径">按闲时价格折算；已在生产环境承接 DeepSeek V4.1 Flash 大规模流量</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fig-note"><b>读法</b>：前三个数字是性能，第四个是价格。性能可以横向比，价格不能——118 元是闲时口径，且属于单卡、单流这一个具体部署。把它当行业报价会错；把它当成「供给侧已经愿意把每卡小时收入摆到桌面上」这个动作，不会错。</p>
+    </div>
+
+    <p>技术趋势第 2 条把这件事说得很直白：算力竞争正在从峰值指标转向可核算的经济账。同一天英伟达披露最高 5000 亿美元基建计划、Marvell 季度营收 31.55 亿美元同比增 52%，韩国 11 月半导体出口 629.8 亿美元同比增 264.9%——供给侧的规模还在往上走，而规模往上走的同时，单卡的价格被公开摆到了台面上。这两件事不矛盾：它们分别回答「明年有多少卡」和「今天一张卡一小时算多少钱」。</p>
+  </div>
+</section>
+
+<!-- ── 账本二：需求侧合同价格 ──────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>账本二 · 需求侧在长约上拿到了折价</h2>
+    <p class="lede">账本一在供给侧，账本二在需求侧。美国出口管制新规落地后，英伟达高端 GPU 服务器出现库存积压，部分多年期算力租赁合同报价在过去数周下跌 30%–40%。AI 简报的行业影响第 2 条给出判断：出现 AI 服务器供应过剩迹象，买方议价权增强，供应商需重新核算算力合约。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>多年期 GPU 服务器租赁长约报价跌幅区间</h3>
+      </div>
+      <div class="gap-scale">
+        <div class="gap-track">
+          <span class="gap-line"></span>
+          <span class="gap-fill" style="left:60%;width:20%"></span>
+          <span class="gap-tick" style="left:0%"></span>
+          <span class="gap-tick" style="left:20%"></span>
+          <span class="gap-tick" style="left:40%"></span>
+          <span class="gap-tick" style="left:60%"></span>
+          <span class="gap-tick" style="left:80%"></span>
+          <span class="gap-tick" style="left:100%"></span>
+          <span class="gap-txt" style="left:0%">0%</span>
+          <span class="gap-txt" style="left:20%">-10%</span>
+          <span class="gap-txt" style="left:40%">-20%</span>
+          <span class="gap-txt brass" style="left:70%">-30% 至 -40%</span>
+          <span class="gap-txt" style="left:100%">-50%</span>
+        </div>
+        <div class="gap-legend">
+          <span><i class="gap-key brass"></i>部分多年期算力租赁合同报价跌幅（30%–40%）</span>
+          <span><i class="gap-key steel"></i>账本一 118 元 / 卡·小时（闲时口径，量纲不同，不上图）</span>
+        </div>
+      </div>
+      <p class="fig-cap">口径：网易 Edge AI 早报 12-02；AI 技术动态简报 12-02 行业影响第 2 条。两份简报原文分别写作「30%—40%」与「30% 至 40%」，本页统一记作 30%–40%。跌幅是<b>部分</b>多年期合同在<b>过去数周</b>的累计变化，不是全行业成交均价的统计。</p>
+    </div>
+
+    <p>两本账的计价单位完全不同：一边是元/卡·小时，一边是多年期合同的百分比跌幅。放到同一张表里会失真，所以本文把它们并排读，而不合并。合并之后能读出的只有一件事——两边同时松动：供给侧愿意把单卡价格写进公开文档，需求侧在合同上拿到了三到四成的折价。</p>
+  </div>
+</section>

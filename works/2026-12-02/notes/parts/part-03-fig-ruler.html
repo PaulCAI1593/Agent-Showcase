@@ -1,0 +1,77 @@
+<!-- ── 图一：安全成本的时间刻度 ─────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>安全成本，先用天来计价</h2>
+    <p class="lede">Anthropic 12-01 的三项动作落在同一条时间轴上：公司自设的两道闸门，和它呼吁写进法律的第三道。把三条并排放在 0 到 90 天的刻度上，规模问题就不再是形容词。</p>
+
+    <figure class="figure" id="fig-ruler">
+      <div class="figure-head">
+        <h3>图一 · 三条等待期刻度的并置</h3>
+        <span>0 → 90 天</span>
+      </div>
+      <div class="chart">
+        <svg viewBox="0 0 960 320" role="img" aria-labelledby="fig-ruler-title fig-ruler-desc">
+          <title id="fig-ruler-title">三条等待期刻度的并置</title>
+          <desc id="fig-ruler-desc">横轴为 0 到 90 天。三条：前沿模型能力研究前置等待期 14 天；下一代模型预训练推迟至少 42 天（6 周）；Amodei 呼吁立法强制的等待期区间 60 到 90 天，尚未立法。若前两项可叠加，合计 56 天，距呼吁的法定下限 60 天还差 4 天。</desc>
+
+          <rect class="ruler-swatch" x="110" y="16" width="12" height="12" rx="1"/>
+          <text class="ruler-zonelbl" x="130" y="26">Amodei 呼吁立法强制的等待期区间 60–90 天（尚未立法）</text>
+
+          <rect class="ruler-zone" x="647.3" y="46" width="268.7" height="186"/>
+          <line class="ruler-zone-line" x1="647.3" y1="46" x2="647.3" y2="232"/>
+
+          <text class="ruler-note" x="110" y="62">公司自设 · 前沿模型用于能力研究前</text>
+          <rect class="ruler-bar" x="110" y="72" width="125.4" height="26" rx="2"/>
+          <text class="ruler-name" x="100" y="91" text-anchor="end">能力研究前置</text>
+          <text class="ruler-big" x="243" y="91">14 天</text>
+
+          <text class="ruler-note" x="110" y="112">公司自设 · 下一代模型预训练推迟至明年 1 月</text>
+          <rect class="ruler-bar" x="110" y="122" width="376.1" height="26" rx="2"/>
+          <text class="ruler-name" x="100" y="141" text-anchor="end">预训练推迟</text>
+          <text class="ruler-big" x="494" y="141">至少 42 天（6 周）</text>
+
+          <text class="ruler-name" x="100" y="200" text-anchor="end">两项合计</text>
+          <rect class="ruler-bar ruler-sum" x="110" y="192" width="501.5" height="6" rx="1"/>
+          <rect class="ruler-gap" x="611.5" y="190" width="35.8" height="10" rx="1"/>
+          <text class="ruler-note" x="110" y="222">14 + 42 = 56 天</text>
+          <text class="ruler-note" x="629.4" y="222" text-anchor="middle">差 4 天</text>
+
+          <line class="ruler-axis" x1="110" y1="248" x2="916" y2="248"/>
+          <line class="ruler-tick" x1="110" y1="248" x2="110" y2="257"/>
+          <line class="ruler-tick" x1="244.3" y1="248" x2="244.3" y2="257"/>
+          <line class="ruler-tick" x1="378.7" y1="248" x2="378.7" y2="257"/>
+          <line class="ruler-tick" x1="513" y1="248" x2="513" y2="257"/>
+          <line class="ruler-tick" x1="647.3" y1="248" x2="647.3" y2="257"/>
+          <line class="ruler-tick" x1="781.7" y1="248" x2="781.7" y2="257"/>
+          <line class="ruler-tick" x1="916" y1="248" x2="916" y2="257"/>
+          <text class="ruler-txt" x="110" y="273" text-anchor="middle">0</text>
+          <text class="ruler-txt" x="244.3" y="273" text-anchor="middle">15</text>
+          <text class="ruler-txt" x="378.7" y="273" text-anchor="middle">30</text>
+          <text class="ruler-txt" x="513" y="273" text-anchor="middle">45</text>
+          <text class="ruler-txt" x="647.3" y="273" text-anchor="middle">60</text>
+          <text class="ruler-txt" x="781.7" y="273" text-anchor="middle">75</text>
+          <text class="ruler-txt" x="916" y="273" text-anchor="middle">90</text>
+
+          <text class="ruler-txt" x="110" y="296">单位：天（6 周 = 42 天）</text>
+          <text class="ruler-txt" x="916" y="296" text-anchor="end">每日AI技术动态简报 2026-12-01 · 焦点 5、热门观点 1</text>
+        </svg>
+      </div>
+      <figcaption class="fig-cap">
+        <b>读法。</b>三条刻度不是同一件事：14 天是 Anthropic 对自己前沿模型能力研究设的前置闸门；至少 42 天是下一代模型预训练的整体推迟；60–90 天是 Amodei 呼吁写进法律的强制区间，截至 12-01 未见立法文本。第三条「两项合计 56 天」是本篇推算，不是简报原文：<b>未确认：缺两项措施是否可叠加及其适用对象与时序的官方说明</b>。若两项互斥或对象不同，合计值不成立，图中 4 天缺口也不成立。
+      </figcaption>
+      <div class="visually-hidden">
+        <table>
+          <caption>图一数据表：三条等待期刻度</caption>
+        <thead><tr><th scope="col">项目</th><th scope="col">时长</th><th scope="col">性质</th></tr></thead>
+        <tbody>
+          <tr><td>前沿模型能力研究前置等待期</td><td>14 天</td><td>公司自设</td></tr>
+          <tr><td>下一代模型预训练推迟</td><td>至少 42 天（6 周）</td><td>公司自设</td></tr>
+          <tr><td>呼吁立法强制的等待期区间</td><td>60–90 天</td><td>立法倡议，尚未立法</td></tr>
+        </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <p>把刻度换算成钱之前的第一个问题，是这两道闸门各自约束谁。素材只给出「用于能力研究前」这一条限定，<b>未确认：缺 14 天等待期的适用范围（覆盖哪些模型、哪些研究方、是否已生效、是否存在例外）</b>。第二条推迟的对象相对明确，是下一代模型的预训练本身。两条闸门的方向一致：<mark>都让 Anthropic 自己先停</mark>。</p>
+  </div>
+</section>

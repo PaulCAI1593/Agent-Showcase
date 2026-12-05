@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三张价签 · GB200 5.3 万美元 / Trainium3 2 万–2.5 万美元 / 昇腾 950 425 TFLOPS</title>
+
+<meta name="showcase-beat" content="厂商与算力权力">
+<meta name="description" content="自研芯片上架后的 AI 成本曲线对照：英伟达 GB200 约 5.3 万美元、亚马逊 Trainium3 约 2 万–2.5 万美元（2027 年底首批出货）、昇腾 950 预填充 425 TFLOPS；摩根士丹利换首选博通，目标价 505 美元。">
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  智囊团 · 创意类作品 · 2026-12-01
+  「三张价签」视觉世界：零售货架吊牌 —— 打孔纸卡 + 麻绳 + 压痕边。
+  三张吊牌各有一个颜色，颜色**只**承担"是哪一家"：
+      英伟达 GB200 ＝ 墨黑    亚马逊 Trainium3 ＝ 琥珀    昇腾 950 ＝ 朱砂
+  价格升降不另开色：靠正负号与「倍 / 差」字样承担。
+  媒介做加法：一件可翻的吊牌、一条可拖的并排台、一把可擦的价格尺。
+  文字做减法：正文只留口径与来源，结论交给图与交互。
+
+  本件唯一的一次性动效：三张吊牌落绳（一次，错峰）。
+  翻面与拖拽属交互反馈，不计入一次性动效。
+  prefers-reduced-motion: reduce 时全部动效降级为直接到位。
+
+  零远程依赖：字体走 assets/vendor/fonts 自托管；无外链图片/脚本/样式。
+  ═══════════════════════════════════════════════════════════════════
+-->
+<script>document.documentElement.classList.add('js');</script>
+
+<style>
+/* ── 自托管字体（零远程依赖，离线可开）──────────────────────── */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:"Newsreader";
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DD,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+    U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#e7edee;           /* 冷白货架面 */
+  --paper-2:#dbe2e5;         /* 抬起面 */
+  --paper-3:#cdd6da;         /* 凹陷面 */
+  --paper-4:#f5f8f9;         /* 价签面 */
+  --ink:#121618;             /* 主墨 15.4:1 */
+  --ink-2:#414c52;           /* 次墨 7.5:1 */
+  --ink-3:#56636a;           /* 三级墨 5.2:1 */
+  --rule:#bcc7cc;            /* 发丝线 */
+  --rule-2:#d2dcdf;
+  --nv:#1e2124;              /* 英伟达 墨黑 */
+  --am:#8f4c07;              /* 亚马逊 琥珀 5.5:1 */
+  --hw:#a3322a;              /* 昇腾 朱砂 5.8:1 */
+  --deep:#11171a;            /* 墨底带 */
+  --deep-ink:#e9eef0;
+  --deep-2:#aab8bf;          /* 8.9:1 */
+  --shell:1180px;
+  --serif-cn:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;
+  --serif-num:"Newsreader","Newsreader Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:#c4d3dc;color:var(--ink)}
+:focus-visible{outline:2px solid var(--hw);outline-offset:3px}
+html{
+  scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin;
+  scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--rule);border:3px solid var(--paper)}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.68;letter-spacing:-0.004em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 30px}
+p{max-width:68ch}
+p + p{margin-top:13px}
+h1,h2,h3,h4{font-family:var(--serif-cn);letter-spacing:-0.01em;font-weight:700}
+.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums}
+
+/* ── 抬头：货架横梁 + 价签 ──────────────────────────────── */
+.masthead{padding:68px 0 40px;border-bottom:1px solid var(--ink)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:46px;align-items:start}
+h1{
+  font-size:clamp(34px,4.6vw,56px);line-height:1.12;font-weight:700;
+  text-wrap:balance;max-width:15ch;
+}
+.standfirst{
+  margin-top:18px;font-size:19px;line-height:1.6;color:var(--ink-2);max-width:46ch;
+  text-wrap:balance;
+}
+.scope-note{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);
+  font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:60ch;
+}
+.scope-note b{color:var(--ink-2);font-weight:600}
+
+/* 货架铭牌（货签标签，不在标题上方做眉标） */
+.shelfplate{
+  border:1px solid var(--ink);background:var(--paper-4);
+  box-shadow:2px 3px 0 rgba(25,21,18,.09);
+}
+.sp-head{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:7px 12px;background:var(--ink);color:var(--paper-4);
+  font-size:13px;letter-spacing:.08em;
+}
+.sp-head span:last-child{color:#b6c2cb}
+.shelfplate dl{display:grid;grid-template-columns:1fr 1fr}
+.shelfplate dl > div{padding:9px 12px;border-top:1px solid var(--rule)}
+.shelfplate dl > div:nth-child(odd){border-right:1px solid var(--rule)}
+.shelfplate dt{font-size:13px;letter-spacing:.1em;color:var(--ink-3)}
+.shelfplate dd{margin-top:3px;font-size:13.5px;color:var(--ink);line-height:1.42}
+.shelfplate dd b{font-family:var(--serif-num);font-size:18px;font-weight:600}
+
+/* ── 区块骨架 ──────────────────────────────────────────── */
+section{padding:74px 0;border-top:1px solid var(--rule)}
+section.shell{padding:74px 30px}
+section:first-of-type{border-top:none}
+h2{font-size:clamp(25px,2.7vw,32px);line-height:1.26;max-width:28ch;text-wrap:balance}
+h3{font-size:18.5px;line-height:1.4;margin:32px 0 9px}
+h2.reading-title{font-size:17px;line-height:1.4;margin:0;max-width:none}
+h4{font-size:15.5px;margin:20px 0 7px;color:var(--ink-2)}
+.lede{font-size:17.5px;line-height:1.62;color:var(--ink-2);max-width:60ch;margin-bottom:28px}
+.note{font-size:13.5px;line-height:1.7;color:var(--ink-3);max-width:68ch}
+.note + .note{margin-top:8px}
+
+/* ── 核心判断：墨底带 ───────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink)}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(22px,2.6vw,31px);line-height:1.44;
+  font-weight:700;max-width:32ch;text-wrap:balance;
+}
+.verdict-note{margin-top:20px;font-size:16px;line-height:1.72;color:var(--deep-2);max-width:64ch}
+.verdict-note b{color:var(--deep-ink);font-weight:600}
+.verdict-caveat{
+  margin-top:16px;padding-top:14px;border-top:1px solid #3a332c;
+  font-size:13.5px;line-height:1.7;color:#9fb0bb;max-width:68ch;
+}
+
+/* ── 吊牌（核心媒介）────────────────────────────────────── */
+.rail{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;
+  padding:52px 0 6px;position:relative;
+}
+.rail::before{
+  content:"";position:absolute;left:0;right:0;top:26px;height:2px;
+  background:var(--ink);
+}
+.tag{
+  position:relative;transform-style:preserve-3d;background:none;border:0;
+  text-align:left;color:inherit;font:inherit;cursor:grab;
+  width:min(100%,300px);margin:26px auto 0;
+  transition:transform .62s cubic-bezier(.22,.86,.24,1);
+  touch-action:none;
+}
+.tag.is-dragging{cursor:grabbing;transition:none;z-index:60}
+.tag:focus-visible{outline-offset:6px}
+.tag-face{
+  position:relative;width:100%;min-height:272px;
+  background:var(--paper-4);border:1px solid var(--ink);
+  box-shadow:3px 5px 0 rgba(25,21,18,.10), 0 10px 24px rgba(25,21,18,.07);
+  padding:20px 22px 22px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.tag-back{position:absolute;left:0;top:0;width:100%;margin:0;transform:rotateY(180deg)}
+.tag-hole{
+  position:absolute;left:50%;top:9px;transform:translateX(-50%);
+  width:11px;height:11px;border-radius:50%;
+  background:var(--paper-3);border:1px solid var(--ink);
+}
+.tag-string{
+  position:absolute;left:50%;top:-27px;width:1px;height:27px;
+  background:var(--ink);transform:translateX(-50%);
+}
+.tag-brand{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:12px;
+}
+.tag-swatch{width:9px;height:9px;border:1px solid var(--ink);flex:none}
+.tag-name{font-size:20px;line-height:1.28;margin-bottom:2px}
+.tag-price{
+  font-family:var(--serif-num);font-size:36px;line-height:1.14;
+  font-weight:600;margin-top:8px;letter-spacing:-0.02em;white-space:nowrap;
+}
+.tag-price small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--ink-3);letter-spacing:0}
+.tag-note{margin-top:10px;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.tag-foot{
+  margin-top:14px;padding-top:9px;border-top:1px solid var(--rule-2);
+  font-size:13px;line-height:1.5;color:var(--ink-3);
+}
+.tag[data-maker="nv"]{--maker:var(--nv)}
+.tag[data-maker="am"]{--maker:var(--am)}
+.tag[data-maker="hw"]{--maker:var(--hw)}
+.tag-swatch{background:var(--maker)}
+.tag-name,.tag-price{color:var(--maker)}
+.tag-back .tag-price{font-size:26px}
+.tag-spec{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:12px;font-size:12.5px;line-height:1.5}
+.tag-spec dt{color:var(--ink-3);white-space:nowrap}
+.tag-spec dd{color:var(--ink-2)}
+.tag-flip-hint{
+  margin-top:14px;font-size:13px;color:var(--ink-3);letter-spacing:.02em;
+}
+.tag-flip-hint::before{content:"↻ ";font-size:13px}
+.tag-price.is-word{font-size:29px;line-height:1.22;font-family:var(--serif-cn);font-weight:700;color:var(--ink-2)}
+
+/* 落绳：一次性动效（无 JS / 降级时直接到位） */
+.js .tag{animation:drop .72s cubic-bezier(.16,.9,.3,1) backwards}
+.js .rail .tag:nth-child(2){animation-delay:.09s}
+.js .rail .tag:nth-child(3){animation-delay:.18s}
+@keyframes drop{
+  from{opacity:0;transform:translateY(-26px) rotate(-1.6deg)}
+  to{opacity:1;transform:translateY(0) rotate(0)}
+}
+.tag.is-flipped{transform:rotateY(180deg)}
+.tag.is-flipped .tag-face{box-shadow:none}
+
+/* ── 并排台（可比 + 可拖）──────────────────────────────── */
+.bench{margin-top:38px;border-top:1px solid var(--ink);padding-top:20px}
+.bench-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.bench-head h3{margin:0}
+.bench-head .hint{font-size:13px;color:var(--ink-3)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.slot{
+  min-height:184px;border:1px dashed var(--rule);background:var(--paper-4);
+  padding:14px;display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s ease,background-color .2s ease;
+}
+.slot.is-over{border-color:var(--ink);background:#dbe6ec}
+.slot-empty{font-size:13.5px;color:var(--ink-3);text-align:center;line-height:1.6}
+.slot .tag{width:100%;margin:0}
+.slot .tag-face{min-height:0}
+.slot .tag-string{display:none}
+.readout{
+  margin-top:22px;border:1px solid var(--ink);background:var(--paper-4);
+  padding:22px 24px;display:grid;gap:0;
+}
+.readout-line{display:flex;gap:16px;align-items:baseline;padding:14px 0}
+.readout-line + .readout-line{border-top:1px solid var(--rule-2)}
+.readout-line:last-child{padding-bottom:2px}
+.readout-k{font-size:12.5px;color:var(--ink-3);min-width:7.5em;flex:none}
+.readout-v{font-size:17px;color:var(--ink);line-height:1.5}
+.readout-v b{font-family:var(--serif-num);font-size:22px;font-weight:600}
+.readout-v .up{color:var(--hw);font-weight:600}
+.readout-v .down{color:var(--am);font-weight:600}
+.readout-empty{font-size:14px;color:var(--ink-3);line-height:1.7}
+.btn{
+  font-family:var(--sans);font-size:13px;color:var(--ink);
+  background:var(--paper-4);border:1px solid var(--ink);border-radius:6px;
+  padding:7px 14px;cursor:pointer;transition:background-color .16s ease;
+}
+.btn:hover{background:#e3eaed}
+.btn:active{background:var(--paper-3)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* ── 价格尺（可擦）────────────────────────────────────── */
+.ruler{margin-top:26px}
+.ruler svg{display:block;width:100%;height:auto}
+.ruler text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.ruler .tick{fill:var(--ink-3);font-size:13px}
+.ruler .lane{fill:var(--ink-3);font-size:13px}
+.ruler .mark{font-size:13.5px;font-weight:600}
+.ruler .axis{stroke:var(--ink);stroke-width:1;fill:none}
+.ruler .axline{stroke:var(--rule);stroke-width:1;fill:none}
+.ruler .band{fill:#e7d2ad;stroke:var(--am);stroke-width:1}
+.ruler .stem{stroke:var(--ink);stroke-width:1.5;fill:none}
+.ruler .stem-am{stroke:var(--am);stroke-width:1.5;fill:none}
+.ruler .stem-hw{stroke:var(--hw);stroke-width:1.5;fill:none}
+.ruler .handle{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.ruler-read{
+  margin-top:14px;font-size:15px;color:var(--ink-2);line-height:1.7;max-width:62ch;
+}
+.ruler-read b{font-family:var(--serif-num);font-size:20px;color:var(--ink);font-weight:600;white-space:nowrap}
+input[type="range"].scrub{
+  -webkit-appearance:none;appearance:none;width:100%;max-width:620px;
+  height:26px;background:transparent;cursor:pointer;margin-top:10px;
+}
+input[type="range"].scrub::-webkit-slider-runnable-track{
+  height:3px;background:var(--rule);border-radius:2px;
+}
+input[type="range"].scrub::-moz-range-track{height:3px;background:var(--rule);border-radius:2px}
+input[type="range"].scrub::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-9px;
+  border-radius:50%;background:var(--ink);border:3px solid var(--paper);
+  box-shadow:0 1px 4px rgba(25,21,18,.3);
+}
+input[type="range"].scrub::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:var(--ink);
+  border:3px solid var(--paper);box-shadow:0 1px 4px rgba(25,21,18,.3);
+}
+
+/* ── 账册（指标）──────────────────────────────────────── */
+.ledger{margin-bottom:38px}
+.ledger:last-child{margin-bottom:0}
+.ledger-head{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  padding-bottom:9px;border-bottom:1px solid var(--ink);margin-bottom:14px;
+}
+.ledger-head h3{margin:0;font-size:17px}
+.ledger-head .src{font-size:12.5px;color:var(--ink-3)}
+.ledger-head.is-spaced{margin-top:34px}
+.scrub-label{display:block;margin-top:6px}
+.method.is-spaced{margin-top:34px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0}
+.metric{padding:14px 18px 15px 0;border-top:1px solid var(--rule-2)}
+.metric-value{font-family:var(--serif-num);font-size:26px;font-weight:600;line-height:1.16;letter-spacing:-0.015em}
+.metric-label{margin-top:5px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.metric-source{margin-top:4px;font-size:13px;line-height:1.5;color:var(--ink-3)}
+
+/* ── 方法与来源 ───────────────────────────────────────── */
+.method{border-top:1px solid var(--ink);padding-top:20px;margin-top:8px}
+.method h3{margin-top:0}
+.method ol{margin:12px 0 0;padding-left:20px;max-width:74ch;color:var(--ink-2);font-size:14.5px;line-height:1.72}
+.method ol li{margin-bottom:7px}
+.method ol li::marker{color:var(--ink-3)}
+.srcline{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);
+  font-size:12.5px;line-height:1.75;color:var(--ink-3);max-width:74ch;
+}
+.srcline b{color:var(--ink-2);font-weight:600}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+footer{
+  padding:44px 0 62px;border-top:1px solid var(--ink);
+  font-size:12.5px;color:var(--ink-3);line-height:1.7;
+}
+footer b{color:var(--ink-2);font-weight:600}
+
+/* ── 响应式 ───────────────────────────────────────────── */
+@media (max-width:900px){
+  section.shell{padding:60px 30px}
+  .mast-grid{grid-template-columns:1fr;gap:30px}
+  .rail{grid-template-columns:1fr;gap:34px;padding-top:44px}
+  .rail::before{top:18px;height:auto;bottom:18px;left:calc(50% - 1px);right:auto;width:2px}
+  .slots{grid-template-columns:1fr}
+  .readout-line{flex-direction:column;gap:3px}
+  .readout-k{min-width:0}
+}
+@media (max-width:560px){
+  .shell{padding:0 18px}
+  section.shell{padding:52px 18px}
+  body{font-size:16px}
+  .tag-price{font-size:32px}
+  .tag-price.is-word{font-size:26px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric{padding-right:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .tag{animation:none}
+  .tag,.tag-face,.slot,.btn{transition:none}
+}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>三张价签</h1>
+        <p class="standfirst">同一代 AI 算力，三家给出三种定价法：卖价格、卖时间差、卖吞吐。</p>
+        <p class="scope-note">读数取自本地三份 <b>2026-11-30</b> 简报，不联网。三张吊牌挂在同一根横梁上：<b>可翻面</b>看口径，<b>可拖</b>上并排台，<b>可比</b>出价差；下面还有一把可擦的价格尺。</p>
+      </div>
+      <aside class="shelfplate">
+        <div class="sp-head"><span>货架铭牌</span><span>2026-12-01</span></div>
+        <dl>
+          <div><dt>素材日</dt><dd><b>2026-11-30</b> 三份本地简报</dd></div>
+          <div><dt>追踪线</dt><dd>厂商与算力权力</dd></div>
+          <div><dt>价格口径</dt><dd>SemiAnalysis 估算</dd></div>
+          <div><dt>关键读数</dt><dd><b>4</b> 个</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="shell" id="rail-section">
+  <div class="rail" id="rail">
+
+    <div class="tag" id="tag-gb200" data-tag="gb200" data-maker="nv" data-price="53000"
+         data-price-label="约 5.3 万美元" role="button" tabindex="0" aria-pressed="false"
+         aria-label="英伟达 GB200 价签，约 5.3 万美元，点击翻面">
+      <div class="tag-face">
+        <span class="tag-string" aria-hidden="true"></span>
+        <span class="tag-hole" aria-hidden="true"></span>
+        <div class="tag-brand"><span class="tag-swatch" aria-hidden="true"></span>英伟达 NVIDIA</div>
+        <div class="tag-name">GB200</div>
+        <div class="tag-price">约 5.3 万<small> 美元</small></div>
+        <div class="tag-note">整套系统的单价估算，SemiAnalysis 口径</div>
+        <div class="tag-foot">彭博转引／长桥 · 2026-11-30</div>
+      </div>
+      <div class="tag-face tag-back">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <div class="tag-brand"><span class="tag-swatch" aria-hidden="true"></span>口径卡</div>
+        <dl class="tag-spec">
+          <dt>价格</dt><dd>约 5.3 万美元</dd>
+          <dt>计量</dt><dd>单颗／单套，SemiAnalysis 估算</dd>
+          <dt>出货</dt><dd>在售</dd>
+          <dt>来源</dt><dd>每日AI技术动态简报 2026-11-30 第 5 行</dd>
+        </dl>
+        <div class="tag-flip-hint">再点一次翻回正面</div>
+      </div>
+    </div>
+
+    <div class="tag" id="tag-trainium3" data-tag="trainium3" data-maker="am" data-price-min="20000" data-price-max="25000"
+         data-price-label="约 2 万–2.5 万美元" role="button" tabindex="0" aria-pressed="false"
+         aria-label="亚马逊 Trainium3 价签，约 2 万至 2.5 万美元，点击翻面">
+      <div class="tag-face">
+        <span class="tag-string" aria-hidden="true"></span>
+        <span class="tag-hole" aria-hidden="true"></span>
+        <div class="tag-brand"><span class="tag-swatch" aria-hidden="true"></span>亚马逊 AWS</div>
+        <div class="tag-name">Trainium3</div>
+        <div class="tag-price">约 2 万–2.5 万<small> 美元</small></div>
+        <div class="tag-note">首批出货预计 2027 年底</div>
+        <div class="tag-foot">彭博转引／长桥 · 2026-11-30</div>
+      </div>
+      <div class="tag-face tag-back">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <div class="tag-brand"><span class="tag-swatch" aria-hidden="true"></span>口径卡</div>
+        <dl class="tag-spec">
+          <dt>价格</dt><dd>约 2 万–2.5 万美元</dd>
+          <dt>计量</dt><dd>单价，SemiAnalysis 估算</dd>
+          <dt>出货</dt><dd>2027 年底首批</dd>
+          <dt>渠道</dt><dd>准备直接对外销售</dd>
+          <dt>来源</dt><dd>每日AI技术动态简报 2026-11-30 第 5 行</dd>
+        </dl>
+        <div class="tag-flip-hint">再点一次翻回正面</div>
+      </div>
+    </div>
+
+    <div class="tag" id="tag-ascend950" data-tag="ascend950" data-maker="hw" data-no-price="1"
+         data-price-label="价格未公开" data-metric="预填充 425 TFLOPS" role="button" tabindex="0" aria-pressed="false"
+         aria-label="华为昇腾 950 价签，价格未公开，预填充 425 TFLOPS，点击翻面">
+      <div class="tag-face">
+        <span class="tag-string" aria-hidden="true"></span>
+        <span class="tag-hole" aria-hidden="true"></span>
+        <div class="tag-brand"><span class="tag-swatch" aria-hidden="true"></span>华为 昇腾</div>
+        <div class="tag-name">昇腾 950</div>
+        <div class="tag-price is-word">价格未公开</div>
+        <div class="tag-note">改用吞吐报价：预填充 425 TFLOPS</div>
+        <div class="tag-foot">腾讯新闻／同花顺财经 · 2026-11-30</div>
+      </div>
+      <div class="tag-face tag-back">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <div class="tag-brand"><span class="tag-swatch" aria-hidden="true"></span>口径卡</div>
+        <dl class="tag-spec">
+          <dt>价格</dt><dd>未公开（不作估算）</dd>
+          <dt>读数</dt><dd>预填充 425 TFLOPS</dd>
+          <dt>达成率</dt><dd>达理论峰值 98.5%</dd>
+          <dt>解码</dt><dd>372 TFLOPS（86.1%）</dd>
+          <dt>来源</dt><dd>每日AI技术动态简报 2026-11-30 第 42 行</dd>
+        </dl>
+        <div class="tag-flip-hint">再点一次翻回正面</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ledger-head is-spaced">
+    <h2 class="reading-title">读数原文</h2>
+    <span class="src">每日AI技术动态简报 2026-11-30 第 5 行</span>
+  </div>
+  <p class="note">彭博称亚马逊准备直接对外销售自研芯片，首批出货预计 2027 年底；SemiAnalysis 估算 Trainium3 单价约 2 万–2.5 万美元，不到英伟达 GB200（约 5.3 万美元）的一半。</p>
+  <p class="note">点吊牌翻面看口径卡；把吊牌拖到下面的并排台做比较。</p>
+</section>
+<section class="shell" id="bench">
+  <h2>并排台：把两张吊牌拖上去</h2>
+  <p class="lede">横梁上的距离不算数，只有并排才作数。按住一张吊牌拖进下面的空位，另一张放上去，读数立刻改写。</p>
+
+  <div class="bench">
+    <div class="bench-head">
+      <h3>对比台</h3>
+      <span class="hint">拖动＝换位，点击＝翻面</span>
+    </div>
+
+    <div class="slots">
+      <div class="slot" id="slot-a" data-slot="a">
+        <p class="slot-empty">空位 A<br>拖一张吊牌过来</p>
+      </div>
+      <div class="slot" id="slot-b" data-slot="b">
+        <p class="slot-empty">空位 B<br>拖一张吊牌过来</p>
+      </div>
+    </div>
+
+    <div class="readout" id="readout" aria-live="polite">
+      <div class="readout-line">
+        <span class="readout-k">价差</span>
+        <span class="readout-v"><b>28,000 – 33,000</b> 美元（GB200 减 Trainium3）</span>
+      </div>
+      <div class="readout-line">
+        <span class="readout-k">倍数</span>
+        <span class="readout-v">GB200 贵 <b class="up">约 2.12 – 2.65 倍</b>（按 Trainium3 区间两端算）</span>
+      </div>
+      <div class="readout-line">
+        <span class="readout-k">当量</span>
+        <span class="readout-v">1 张 GB200 约等于 <b>2.12 – 2.65 张</b> Trainium3</span>
+      </div>
+      <div class="readout-line">
+        <span class="readout-k">口径</span>
+        <span class="readout-v" id="readout-basis">两边都取 SemiAnalysis 估算单价；Trainium3 的区间对应 2027 年底首批出货。</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="btn-compare" type="button">并排 GB200 与 Trainium3</button>
+      <button class="btn" id="btn-ascend" type="button">换成昇腾 950 看口径</button>
+      <button class="btn" id="btn-reset" type="button">全部取回</button>
+    </div>
+  </div>
+</section>
+<section class="shell" id="ruler-section">
+  <h2>价格尺：擦到你要的那一档</h2>
+  <p class="lede">Trainium3 的价格是一个区间，不是一个数。把游标擦到区间里任意一档，当量换算就跟着变。</p>
+
+  <div class="ruler">
+    <svg viewBox="0 0 1000 250" role="img" aria-labelledby="ruler-title ruler-desc">
+      <title id="ruler-title">价格轴与预填充吞吐轴上的三张价签位置</title>
+      <desc id="ruler-desc">价格轴自 0 至 6 万美元：Trainium3 落在 2 万至 2.5 万美元区间，GB200 落在约 5.3 万美元。下方吞吐轴自 0 至 500 TFLOPS，昇腾 950 预填充落在 425 TFLOPS。</desc>
+
+      <text class="lane" x="160" y="66" text-anchor="end">价格轴（美元）</text>
+      <line class="axis" x1="170" y1="100" x2="960" y2="100"></line>
+      <g class="axline">
+        <line x1="170" y1="100" x2="170" y2="110"></line>
+        <line x1="302" y1="100" x2="302" y2="110"></line>
+        <line x1="433" y1="100" x2="433" y2="110"></line>
+        <line x1="565" y1="100" x2="565" y2="110"></line>
+        <line x1="697" y1="100" x2="697" y2="110"></line>
+        <line x1="828" y1="100" x2="828" y2="110"></line>
+        <line x1="960" y1="100" x2="960" y2="110"></line>
+      </g>
+      <g class="tick" text-anchor="middle">
+        <text x="170" y="127">0</text>
+        <text x="302" y="127">1 万</text>
+        <text x="433" y="127">2 万</text>
+        <text x="565" y="127">3 万</text>
+        <text x="697" y="127">4 万</text>
+        <text x="828" y="127">5 万</text>
+        <text x="960" y="127">6 万</text>
+      </g>
+
+      <rect class="band" x="433" y="58" width="66" height="22"></rect>
+      <text class="mark" x="466" y="50" text-anchor="middle">Trainium3 约 2 万–2.5 万</text>
+      <line class="stem-am" x1="466" y1="58" x2="466" y2="100"></line>
+
+      <text class="mark" x="860" y="30" text-anchor="end">GB200 约 5.3 万美元</text>
+      <line class="stem" x1="868" y1="38" x2="868" y2="100"></line>
+      <circle cx="868" cy="38" r="4" fill="#232326"></circle>
+
+      <line class="stem" id="scrub-stem" x1="466" y1="66" x2="466" y2="100"></line>
+      <circle class="handle" id="scrub-handle" cx="466" cy="100" r="6"></circle>
+
+      <text class="lane" x="160" y="186" text-anchor="end">预填充吞吐轴（TFLOPS）</text>
+      <line class="axis" x1="170" y1="210" x2="960" y2="210"></line>
+      <g class="axline">
+        <line x1="170" y1="210" x2="170" y2="220"></line>
+        <line x1="328" y1="210" x2="328" y2="220"></line>
+        <line x1="486" y1="210" x2="486" y2="220"></line>
+        <line x1="644" y1="210" x2="644" y2="220"></line>
+        <line x1="802" y1="210" x2="802" y2="220"></line>
+        <line x1="960" y1="210" x2="960" y2="220"></line>
+      </g>
+      <g class="tick" text-anchor="middle">
+        <text x="170" y="237">0</text>
+        <text x="328" y="237">100</text>
+        <text x="486" y="237">200</text>
+        <text x="644" y="237">300</text>
+        <text x="802" y="237">400</text>
+        <text x="960" y="237">500</text>
+      </g>
+
+      <text class="mark" x="833" y="162" text-anchor="end">昇腾 950 预填充 425 TFLOPS</text>
+      <line class="stem-hw" x1="841" y1="170" x2="841" y2="210"></line>
+      <circle cx="841" cy="170" r="4" fill="#a8352a"></circle>
+    </svg>
+
+    <label class="note scrub-label" for="scrub">Trainium3 单价游标（区间两端之间）：</label>
+    <input type="range" class="scrub" id="scrub" min="20000" max="25000" step="100" value="22500"
+           aria-label="Trainium3 单价游标，20000 至 25000 美元">
+    <div class="ruler-read" id="ruler-read" aria-live="polite">
+      按 Trainium3 单价 <b>22,500</b> 美元算：1 张 GB200（53,000 美元）约等于 <b>2.36 张</b> Trainium3；同卡位差价 <b>30,500</b> 美元。
+    </div>
+  </div>
+
+  <div class="method is-spaced">
+    <h3>第三条坐标轴：昇腾 950 不用价格报价</h3>
+    <p class="note">昇腾 950 的价格没有公开读数，本篇不做估算，改用吞吐口径挂到下方轴上：昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）。</p>
+    <p class="note">同一条 AI 成本曲线上，三家用了三种不同的计价单位：英伟达卖美元、亚马逊卖美元加时间差、昇腾卖吞吐。</p>
+  </div>
+</section>
+<section class="verdict-band">
+  <div class="shell">
+    <h2>锚还在，动的是锚点周围的人</h2>
+    <p class="verdict">英伟达的价格仍是标尺，但标尺两头站上了新的人。</p>
+    <p class="verdict-note">摩根士丹利换首选：分析师 Joseph Moore 把博通列为半导体板块新首选、取代英伟达，目标价 505 美元，理由是博通对中国及中国开源权重模型的风险敞口更小。</p>
+    <p class="verdict-note">另一边，亚马逊准备把自研芯片直接摆上货架，用 2 万–2.5 万美元的价格和 2027 年底的时间点，去接同一批还没被满足的算力需求。</p>
+    <p class="verdict-caveat">口径提示：505 美元是摩根士丹利给博通的分析师目标价，不是 Trainium3 或昇腾 950 的定价。本篇不把它和三张吊牌的价格相除，也不把它当作算力成本的读数。</p>
+  </div>
+</section>
+<section class="shell" id="data">
+  <h2>账上读数</h2>
+  <p class="lede">十个数字：四个是本件主角，六个沿用全馆既有标签，同名同口径，才能接成序列。</p>
+  <p class="note">同一时点的市场读数：纳斯达克综合指数报24129.50点、涨2.31%，费城半导体指数涨4.69%；现货黄金收盘价 3653.79 美元/盎司（+2.41%），科创50 1346.25 点（+15.07%）。</p>
+
+  <div class="ledger">
+    <div class="ledger-head">
+      <h3>价签读数</h3>
+      <span class="src">每日AI技术动态简报 2026-11-30 第 3、5、42 行</span>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">约 5.3 万美元</div>
+        <div class="metric-label">GB200 单颗售价（美元，SemiAnalysis 估算口径）</div>
+        <div class="metric-source">新建 · 每日AI技术动态简报 2026-11-30 第 5 行（彭博转引／长桥）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">约 2 万–2.5 万美元</div>
+        <div class="metric-label">Trainium3 单颗售价（美元，SemiAnalysis 估算口径）</div>
+        <div class="metric-source">新建 · 每日AI技术动态简报 2026-11-30 第 5 行（彭博转引／长桥）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">425 TFLOPS</div>
+        <div class="metric-label">昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）</div>
+        <div class="metric-source">既有读数 · 每日AI技术动态简报 2026-11-30 第 42 行（腾讯新闻／同花顺财经）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">505 美元</div>
+        <div class="metric-label">博通目标价（美元，摩根士丹利口径）</div>
+        <div class="metric-source">新建 · 每日AI技术动态简报 2026-11-30 第 3 行（Yahoo Finance／读懂AI时代）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ledger">
+    <div class="ledger-head">
+      <h3>市场与供给读数</h3>
+      <span class="src">每日热点新闻简报 2026-11-30 金融动态 1、6 · 每日股市简报 2026-11-30 美股段、利率预期段 · 每日热点新闻简报 2026-11-27 第 10 行</span>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">24129.50 点</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（11-27）</div>
+        <div class="metric-source">既有读数 · 每日股市简报 2026-11-30 美股段（东方财富／经济观察网，11-27 收盘）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">4.69%</div>
+        <div class="metric-label">费城半导体指数 · 11/27 单日涨幅</div>
+        <div class="metric-source">既有读数 · 每日股市简报 2026-11-30 半导体段（经济观察网／新浪财经，11-27 收盘）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3653.79 美元/盎司</div>
+        <div class="metric-label">现货黄金收盘价（11-27）</div>
+        <div class="metric-source">既有读数 · 每日热点新闻简报 2026-11-30 金融动态 6（金十数据，11-27 收盘）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">97.4%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（11-27口径）</div>
+        <div class="metric-source">既有读数 · 每日股市简报 2026-11-30 利率预期段（新华财经，11-27 更新）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">15.07%</div>
+        <div class="metric-label">科创50收盘涨跌幅（11-27）</div>
+        <div class="metric-source">既有读数 · 每日热点新闻简报 2026-11-30 金融动态 1（同花顺／东方财富、新华社，11-27 收盘）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">约 300 万美元</div>
+        <div class="metric-label">B300服务器中国公开渠道开价（美元，11-27报道口径）</div>
+        <div class="metric-source">既有读数 · 每日热点新闻简报 2026-11-27 第 10 行（cnBeta）· 沿用 2026-11-27 件</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">供给侧还有一条 11-29 的读数，说明价签不只往下挂：英伟达削减游戏GPU供货，2026年11月至2027年1月消费级GPU供货下调20%-30%，B300与GB300交付周期拉长至26-40周，RTX 5090现货价从8月约4万元涨至11月约4.9万元。</p>
+</section>
+<section class="shell" id="method">
+  <h2>未确认与方法</h2>
+  <div class="method">
+    <h3>方法</h3>
+    <ol>
+      <li>素材全部取自本地文件，不联网：每日AI技术动态简报／每日热点新闻简报／每日股市简报的 2026-11-30 三份，加上 2026-11-27 与 2026-11-29 两份补缺。</li>
+      <li>交互三件：价签可翻面、价签可拖上并排台、并排后读价差与倍数；另有一把可擦的价格尺游标。</li>
+      <li>指标标签七条沿用全馆既有标签逐字照抄，三条为本件新建；新建理由写在交付报告里。</li>
+      <li>本件唯一的一次性动效是三张吊牌落绳；翻面与拖拽属交互反馈。prefers-reduced-motion 下动效全部降级为直接到位。</li>
+      <li>三维视频未做：这题的媒介是价签本身，平面吊牌加交互已经够，多加一层三维只会稀释。</li>
+    </ol>
+
+    <h3>未确认</h3>
+    <ol>
+      <li>GB200 约 5.3 万美元与 Trainium3 约 2 万–2.5 万美元都是 SemiAnalysis 的估算值，不是厂商报价，也不是成交价。</li>
+      <li>「不到英伟达 GB200 的一半」是估算口径下的比较结论，不是英伟达或亚马逊的声明。</li>
+      <li>Trainium3 首批出货 2027 年底是彭博口径的预计值，本篇按预计处理，不按已出货处理。</li>
+      <li>昇腾 950 的价格没有公开读数，本篇不做估算，改挂吞吐坐标。</li>
+      <li>505 美元是摩根士丹利分析师目标价，不是博通的定价，也不是算力成本读数。</li>
+      <li>当量换算（1 张 GB200 约等于 2.12–2.65 张 Trainium3）由本件用两个公开读数相除得到，不是原文给出的结论。</li>
+    </ol>
+
+    <h3>素材出处（逐行）</h3>
+    <p class="srcline">
+      <b>每日AI技术动态简报 2026-11-30 第 3 行</b>：摩根士丹利换首选、博通、目标价 505 美元。<br>
+      <b>每日AI技术动态简报 2026-11-30 第 5 行</b>：Trainium3 单价约 2 万–2.5 万美元、GB200 约 5.3 万美元、2027 年底首批出货。<br>
+      <b>每日AI技术动态简报 2026-11-30 第 42 行</b>：昇腾 950 预填充 425 TFLOPS、解码 372 TFLOPS。<br>
+      <b>每日热点新闻简报 2026-11-30 第 22 行</b>：科创50 1346.25 点（+15.07%）。<br>
+      <b>每日热点新闻简报 2026-11-30 第 27 行</b>：现货黄金收盘价 3653.79 美元/盎司。<br>
+      <b>每日股市简报 2026-11-30 第 25 行</b>：纳斯达克综合指数 24129.50 点。<br>
+      <b>每日股市简报 2026-11-30 第 26 行</b>：费城半导体指数涨 4.69%。<br>
+      <b>每日股市简报 2026-11-30 第 35 行</b>：CME 12 月加息 25 个基点概率 97.4%。<br>
+      <b>每日热点新闻简报 2026-11-27 第 10 行</b>：B300 服务器开价约 300 万美元。<br>
+      <b>每日AI技术动态简报 2026-11-29 第 15 行</b>：消费级 GPU 供货下调 20%-30%、交付周期 26-40 周、RTX 5090 现货价 4 万元→4.9 万元。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="shell">
+    <p><b>《三张价签》</b> · 创意类 · 追踪线「厂商与算力权力」 · 素材日 2026-11-30 · 落盘 2026-12-01</p>
+    <p>署名：绘界（creative-designer）｜ 零远程依赖 ｜ 断言声明块 8 条随源码提供 ｜ 本页读数均取自本地简报文件，未联网核对一手原文。</p>
+  </div>
+</footer>
+<script type="application/json" id="claims">
+[
+  {
+    "value": "约 5.3 万美元",
+    "label": "GB200 单颗售价（美元，SemiAnalysis 估算口径）",
+    "quote": "不到英伟达 GB200（约 5.3 万美元）的一半"
+  },
+  {
+    "value": "约 2 万–2.5 万美元",
+    "label": "Trainium3 单颗售价（美元，SemiAnalysis 估算口径）",
+    "quote": "SemiAnalysis 估算 Trainium3 单价约 2 万–2.5 万美元"
+  },
+  {
+    "value": "2027 年底",
+    "label": "Trainium3 首批出货时间（2027 年底，彭博口径）",
+    "quote": "彭博称亚马逊准备直接对外销售自研芯片，首批出货预计 2027 年底"
+  },
+  {
+    "value": "425 TFLOPS",
+    "label": "昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）",
+    "quote": "昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）"
+  },
+  {
+    "value": "505 美元",
+    "label": "博通目标价（美元，摩根士丹利口径）",
+    "quote": "摩根士丹利换首选：分析师 Joseph Moore 把博通列为半导体板块新首选、取代英伟达，目标价 505 美元"
+  },
+  {
+    "value": "24129.50",
+    "label": "纳斯达克综合指数收盘点位（11-27）",
+    "quote": "纳斯达克综合指数报24129.50点、涨2.31%"
+  },
+  {
+    "value": "4.69%",
+    "label": "费城半导体指数 · 11/27 单日涨幅",
+    "quote": "费城半导体指数涨4.69%"
+  },
+  {
+    "value": "3653.79",
+    "label": "现货黄金收盘价（11-27）",
+    "quote": "现货黄金收盘价 3653.79 美元/盎司（+2.41%）"
+  }
+]
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var GB = 53000;
+  var rail = document.getElementById('rail');
+  var slotA = document.getElementById('slot-a');
+  var slotB = document.getElementById('slot-b');
+  var slots = [slotA, slotB];
+  var readout = document.getElementById('readout');
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var byId = {};
+  var order = tags.slice();
+  tags.forEach(function (t) { byId[t.id] = t; });
+
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function priceOf(tag) {
+    if (!tag) return null;
+    if (tag.getAttribute('data-no-price')) return null;
+    var one = tag.getAttribute('data-price');
+    if (one) return { lo: +one, hi: +one, label: tag.getAttribute('data-price-label') };
+    var lo = tag.getAttribute('data-price-min');
+    var hi = tag.getAttribute('data-price-max');
+    if (lo) return { lo: +lo, hi: +hi, label: tag.getAttribute('data-price-label') };
+    return null;
+  }
+  function nameOf(tag) {
+    var n = tag.querySelector('.tag-name');
+    return n ? n.textContent : '';
+  }
+  function metricOf(tag) {
+    return tag.getAttribute('data-metric') || '';
+  }
+  function emptyNote() { return '<p class="slot-empty">空位<br>拖一张吊牌过来</p>'; }
+  function row(k, v) {
+    return '<div class="readout-line"><span class="readout-k">' + k + '</span><span class="readout-v">' + v + '</span></div>';
+  }
+
+  function flip(tag) {
+    var on = tag.classList.toggle('is-flipped');
+    tag.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function sortRail() {
+    order.forEach(function (t) { if (t.parentNode === rail) rail.appendChild(t); });
+  }
+  function toRail(tag) {
+    if (tag.parentNode !== rail) rail.appendChild(tag);
+    tag.style.transform = '';
+    tag.classList.remove('is-dragging');
+    sortRail();
+  }
+  function place(tag, slot) {
+    var other = slots[0] === slot ? slots[1] : slots[0];
+    if (other && other.contains(tag)) other.removeChild(tag);
+    var sitting = slot.querySelector('.tag');
+    if (sitting && sitting !== tag) {
+      slot.removeChild(sitting);
+      toRail(sitting);
+    }
+    var ph = slot.querySelector('.slot-empty');
+    if (ph) slot.removeChild(ph);
+    slot.appendChild(tag);
+    tag.style.transform = '';
+    tag.classList.remove('is-dragging');
+    update();
+  }
+
+  function reset() {
+    slots.forEach(function (s) {
+      var ts = Array.prototype.slice.call(s.querySelectorAll('.tag'));
+      ts.forEach(function (t) {
+        s.removeChild(t);
+        rail.appendChild(t);
+        t.style.transform = '';
+        t.classList.remove('is-dragging');
+      });
+      s.innerHTML = emptyNote();
+    });
+    sortRail();
+    update();
+  }
+
+  function spread(A, B) {
+    var combos = [[A.lo, B.lo], [A.lo, B.hi], [A.hi, B.lo], [A.hi, B.hi]];
+    var ds = [], rs = [];
+    combos.forEach(function (c) { ds.push(c[0] - c[1]); rs.push(c[0] / c[1]); });
+    return {
+      dMin: Math.min.apply(null, ds), dMax: Math.max.apply(null, ds),
+      rMin: Math.min.apply(null, rs), rMax: Math.max.apply(null, rs)
+    };
+  }
+
+  function update() {
+    var a = slotA.querySelector('.tag');
+    var b = slotB.querySelector('.tag');
+    if (!a && !b) return;
+    var rows = [];
+    if (a && !b) {
+      var pa = priceOf(a);
+      rows.push(row('已放上', '<b>' + nameOf(a) + '</b> · ' + (pa ? pa.label : '价格未公开')));
+      rows.push(row('下一步', '再拖一张吊牌到另一个空位'));
+      rows.push(row('口径', '价格标签写明估算来源；没有公开价格的不做估算'));
+      readout.innerHTML = rows.join('');
+      return;
+    }
+    if (!a && b) {
+      var pb = priceOf(b);
+      rows.push(row('已放上', '<b>' + nameOf(b) + '</b> · ' + (pb ? pb.label : '价格未公开')));
+      rows.push(row('下一步', '再拖一张吊牌到另一个空位'));
+      rows.push(row('口径', '价格标签写明估算来源；没有公开价格的不做估算'));
+      readout.innerHTML = rows.join('');
+      return;
+    }
+    var pA = priceOf(a), pB = priceOf(b);
+    if (pA && pB) {
+      var dear = ((pA.lo + pA.hi) >= (pB.lo + pB.hi)) ? a : b;
+      var cheap = (dear === a) ? b : a;
+      var s = spread(dear === a ? pA : pB, dear === a ? pB : pA);
+      rows.push(row('价差', '<b>' + fmt(s.dMin) + ' – ' + fmt(s.dMax) + '</b> 美元（' + nameOf(dear) + ' 减 ' + nameOf(cheap) + '）'));
+      rows.push(row('倍数', nameOf(dear) + ' 贵 <b class="up">约 ' + s.rMin.toFixed(2) + ' – ' + s.rMax.toFixed(2) + ' 倍</b>'));
+      rows.push(row('当量', '1 张 ' + nameOf(dear) + ' 约等于 <b>' + s.rMin.toFixed(2) + ' – ' + s.rMax.toFixed(2) + ' 张</b> ' + nameOf(cheap)));
+      rows.push(row('口径', '两边都取 SemiAnalysis 估算单价；Trainium3 的区间对应 2027 年底首批出货'));
+    } else {
+      var np = pA ? b : a;
+      rows.push(row('价差', '<b>不可比</b> · ' + nameOf(np) + ' 价格未公开'));
+      rows.push(row('读数', nameOf(np) + ' ' + metricOf(np) + '（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）'));
+      rows.push(row('为什么', '价格与吞吐不是同一个单位，不能相除，也不能换算成当量'));
+      rows.push(row('口径', '没有公开价格的价格不估算；改用来源方给出的吞吐读数'));
+    }
+    readout.innerHTML = rows.join('');
+  }
+
+  function slotAt(x, y) {
+    for (var i = 0; i < slots.length; i++) {
+      var b = slots[i].getBoundingClientRect();
+      if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) return slots[i];
+    }
+    return null;
+  }
+
+  var drag = null;
+  var autoRaf = null;
+
+  function paintDrag() {
+    if (!drag || !drag.moved) return;
+    var dx = (drag.lastX + window.scrollX) - drag.sx;
+    var dy = (drag.lastY + window.scrollY) - drag.sy;
+    var flipPart = drag.tag.classList.contains('is-flipped') ? ' rotateY(180deg)' : '';
+    drag.tag.style.transform = 'translate(' + dx + 'px,' + dy + 'px)' + flipPart;
+  }
+
+  function autoScrollStep() {
+    if (!drag || !drag.moved) { autoRaf = null; return; }
+    var h = window.innerHeight;
+    var y = drag.lastY;
+    if (y < 96) window.scrollBy(0, -Math.min(20, (96 - y) / 3));
+    else if (y > h - 96) window.scrollBy(0, Math.min(20, (y - (h - 96)) / 3));
+    paintDrag();
+    autoRaf = requestAnimationFrame(autoScrollStep);
+  }
+
+  function startAutoScroll() {
+    if (autoRaf === null) autoRaf = requestAnimationFrame(autoScrollStep);
+  }
+  function stopAutoScroll() {
+    if (autoRaf !== null) { cancelAnimationFrame(autoRaf); autoRaf = null; }
+  }
+
+  tags.forEach(function (tag) {
+    tag.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      drag = {
+        tag: tag,
+        sx: e.clientX + window.scrollX,
+        sy: e.clientY + window.scrollY,
+        lastX: e.clientX,
+        lastY: e.clientY,
+        moved: false
+      };
+      if (tag.setPointerCapture) { try { tag.setPointerCapture(e.pointerId); } catch (err) { /* 忽略 */ } }
+    });
+    tag.addEventListener('pointermove', function (e) {
+      if (!drag || drag.tag !== tag) return;
+      drag.lastX = e.clientX;
+      drag.lastY = e.clientY;
+      if (!drag.moved && (Math.abs(e.clientX - drag.sx) > 6 || Math.abs(e.clientY - drag.sy) > 6)) {
+        drag.moved = true;
+        tag.classList.add('is-dragging');
+        startAutoScroll();
+      }
+      if (!drag.moved) return;
+      paintDrag();
+      var over = slotAt(e.clientX, e.clientY);
+      slots.forEach(function (s) { s.classList.toggle('is-over', s === over); });
+    });
+    function endDrag(e, cancelled) {
+      if (!drag || drag.tag !== tag) return;
+      var moved = drag.moved;
+      drag = null;
+      stopAutoScroll();
+      tag.classList.remove('is-dragging');
+      tag.style.transform = '';
+      slots.forEach(function (s) { s.classList.remove('is-over'); });
+      if (cancelled) return;
+      if (!moved) { flip(tag); return; }
+      var target = slotAt(e.clientX, e.clientY);
+      if (target) place(tag, target);
+    }
+    tag.addEventListener('pointerup', function (e) { endDrag(e, false); });
+    tag.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+    tag.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        flip(tag);
+      }
+    });
+  });
+
+  document.getElementById('btn-compare').addEventListener('click', function () {
+    place(byId['tag-gb200'], slotA);
+    place(byId['tag-trainium3'], slotB);
+  });
+  document.getElementById('btn-ascend').addEventListener('click', function () {
+    place(byId['tag-gb200'], slotA);
+    place(byId['tag-ascend950'], slotB);
+  });
+  document.getElementById('btn-reset').addEventListener('click', reset);
+
+  var scrub = document.getElementById('scrub');
+  var stem = document.getElementById('scrub-stem');
+  var handle = document.getElementById('scrub-handle');
+  var read = document.getElementById('ruler-read');
+  function priceToX(v) { return 170 + (v / 60000) * 790; }
+  function paintScrub() {
+    var v = +scrub.value;
+    var x = priceToX(v);
+    stem.setAttribute('x1', x);
+    stem.setAttribute('x2', x);
+    handle.setAttribute('cx', x);
+    var n = GB / v;
+    read.innerHTML = '按 Trainium3 单价 <b>' + fmt(v) + '</b> 美元算：1 张 GB200（53,000 美元）约等于 <b>' +
+      n.toFixed(2) + ' 张</b> Trainium3；同卡位差价 <b>' + fmt(GB - v) + '</b> 美元。';
+  }
+  scrub.addEventListener('input', paintScrub);
+  paintScrub();
+  update();
+})();
+</script>
+</main>
+</body>
+</html>

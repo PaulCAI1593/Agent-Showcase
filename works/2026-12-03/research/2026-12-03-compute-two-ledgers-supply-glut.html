@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>算力的两个账本：每卡每小时 118 元，与多年期 GPU 长约报价下跌 30%–40%</title>
+
+<!--
+  智囊团 · 研究类作品 · 「档案卷宗」骨架 + 本篇自排版式
+  视觉身份：档案纸 + 墨色 + 双色语义账。
+    冷钢 steel  = 账本一（单位经济：供给侧把每卡小时收入算清）
+    陈铜 brass  = 账本二（合同价格：需求侧在长约上拿到折价）
+  中性墨色 = 需求侧 / 上游卡口 / 自研替代 / 市场读数
+
+  封闭语义词汇表（承载数据的语义块只用这些）：
+    .metrics > .metric > (.metric-value/.metric-label/.metric-source)
+    .verdict
+    .timeline > .timeline-item > (.timeline-date/.timeline-title/.timeline-detail)
+    .evidence > .evidence-item > (.evidence-quote/.evidence-source)
+-->
+<meta name="showcase-beat" content="成本与普惠">
+<meta name="description" content="同一天的两本账互相印证：DeepInfer 在昇腾 950DT 上把每卡每小时收入核算到 118 元，英伟达高端 GPU 多年期租赁合同报价却在数周内跌了 30%–40%。算力从卖方市场转向买方市场。">
+
+<style>
+/* ── 自托管衬线 ─────────────────────────────────────────
+   字体取自展厅自带 assets/vendor/fonts/，随作品分发，离线可用。 */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:'Newsreader';
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                 U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+                 U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;          /* 档案纸（账簿灰绿） */
+  --paper-raised:#f4f6f4;   /* 抬起面（账册带） */
+  --paper-sunk:#e2e7e3;     /* 凹面（图区底） */
+  --ink:#171a18;
+  --ink-2:#4f5551;          /* 次要文字 6.9:1 */
+  --ink-3:#646b67;          /* 三级文字 5.1:1 */
+  --rule:#d2d8d4;           /* 发丝线 */
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;          /* 账本二 · 陈铜 6.1:1 */
+  --brass-deep:#5d4415;
+  --brass-wash:#efe4cc;
+  --steel:#2f5266;          /* 账本一 · 冷钢 7.1:1 */
+  --steel-wash:#dde5ea;
+  --deep:#121513;           /* 深色带 */
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+  scrollbar-color:var(--rule) var(--paper);
+}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:1.0625rem;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:where(a,button):focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+
+.skip-link{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:20;
+  background:var(--deep);color:var(--deep-ink);
+  padding:12px 18px;font-size:0.875rem;text-decoration:none;
+}
+.skip-link:focus{inset-inline-start:12px;top:12px}
+
+/* ── 抬头：标题 + 边注元信息（不对称双栏）───────────────── */
+.masthead{padding:104px 0 68px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(2rem,1rem + 3.5vw,3.125rem);
+  line-height:1.22;letter-spacing:-0.014em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:1.25rem;line-height:1.58;color:var(--ink-2);
+  max-width:44ch;text-wrap:pretty;
+}
+.mast-meta{font-family:var(--serif-num);font-size:0.8125rem;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:1.375rem;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:84px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:2rem;line-height:1.28;letter-spacing:-0.012em;
+  font-weight:600;margin-bottom:18px;text-wrap:balance;
+}
+h3{font-size:1.0625rem;font-weight:600;letter-spacing:-0.006em;line-height:1.4;margin-bottom:12px}
+p + h3{margin-top:36px}
+.lede{font-size:1.125rem;line-height:1.62;color:var(--ink-2);max-width:58ch;margin-bottom:38px;text-wrap:pretty}
+p{max-width:68ch;text-wrap:pretty}
+p + p{margin-top:16px}
+.fig-note{
+  margin-top:14px;font-size:0.8125rem;line-height:1.6;color:var(--ink-2);
+  max-width:70ch;padding-left:14px;border-left:1px solid var(--rule);
+}
+.fig-note b{color:var(--ink);font-weight:600}
+
+/* ── 核心判断：整幅深色带 ─────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(1.375rem,0.9rem + 1.6vw,1.875rem);
+  line-height:1.46;letter-spacing:-0.008em;font-weight:600;max-width:34ch;text-wrap:pretty;
+}
+.verdict-note{
+  margin-top:26px;font-size:1rem;line-height:1.68;color:var(--deep-2);max-width:62ch;
+}
+
+/* ── 关键数据：账册 ───────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));
+  background:var(--rule-soft);
+  border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:26px 22px 22px}
+.metric-value{
+  font-family:var(--serif-num);font-size:2rem;line-height:1.06;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+  word-break:keep-all;
+}
+.metric-label{
+  margin-top:12px;font-size:0.90625rem;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:0.75rem;line-height:1.5;color:var(--ink-3);
+}
+
+/* ── 进程：左侧边注日期 ───────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:0.84375rem;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;padding-top:3px;
+}
+.timeline-title{font-size:1.09375rem;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:0.96875rem;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据：悬挂引号 ───────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:1.1875rem;line-height:1.64;color:var(--ink);
+  max-width:60ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:2.75rem;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:12px;padding-left:34px;font-size:0.78125rem;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 图：双账对照 ─────────────────────────────────────── */
+.figure{margin-top:8px}
+.figure-head{
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:18px;
+}
+.figure-head h3{margin-bottom:0}
+.figure-cap{
+  margin-top:14px;font-size:0.78125rem;line-height:1.6;color:var(--ink-3);max-width:76ch;
+}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.pair-side + .pair-side{padding-inline-start:34px;border-inline-start:1px solid var(--rule)}
+.pair-kicker{
+  font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:6px;
+}
+.pair-side.steel .pair-kicker{color:var(--steel)}
+.pair-side.brass .pair-kicker{color:var(--brass)}
+.pair-head{
+  font-family:var(--serif-cn);font-size:1.25rem;line-height:1.34;font-weight:600;
+  letter-spacing:-0.008em;margin-bottom:10px;
+}
+.pair-body{font-size:0.9375rem;line-height:1.62;color:var(--ink-2);max-width:42ch}
+.pair-read{
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.pair-num{
+  font-family:var(--serif-num);font-size:2.125rem;line-height:1;
+  font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:-0.018em;
+}
+.pair-side.steel .pair-num{color:var(--steel)}
+.pair-side.brass .pair-num{color:var(--brass)}
+.pair-num-label{font-size:0.875rem;line-height:1.45;color:var(--ink-2)}
+.pair-num-label b{display:block;font-size:0.75rem;color:var(--ink-3);font-weight:500;letter-spacing:.04em}
+
+/* ── 价差标尺：两本账的时间窗对照 ─────────────────────── */
+.gap-scale{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule-soft)}
+.gap-track{position:relative;height:26px}
+.gap-line{position:absolute;inset-block:0;left:0;right:0;top:12px;height:2px;background:var(--rule)}
+.gap-fill{
+  position:absolute;top:5px;height:16px;background:var(--brass-wash);
+  border:1px solid var(--brass);border-radius:2px;
+}
+.gap-fill.steel{background:var(--steel-wash);border-color:var(--steel)}
+.gap-tick{position:absolute;top:9px;width:1px;height:8px;background:var(--ink-3)}
+.gap-txt{
+  position:absolute;top:28px;font-family:var(--serif-num);font-size:0.75rem;
+  color:var(--ink-3);transform:translateX(-50%);white-space:nowrap;
+}
+.gap-txt.steel{color:var(--steel)}
+.gap-txt.brass{color:var(--brass)}
+.gap-legend{
+  display:flex;gap:22px;flex-wrap:wrap;margin-top:40px;
+  font-size:0.8125rem;color:var(--ink-2);
+}
+.gap-legend span{display:inline-flex;align-items:center;gap:8px}
+.gap-key{width:14px;height:10px;border-radius:2px;display:inline-block}
+.gap-key.steel{background:var(--steel-wash);border:1px solid var(--steel)}
+.gap-key.brass{background:var(--brass-wash);border:1px solid var(--brass)}
+
+/* ── 条组 ─────────────────────────────────────────────── */
+.bars{display:flex;flex-direction:column;gap:26px}
+.bar-group + .bar-group{margin-top:24px;padding-top:22px;border-top:1px solid var(--rule-soft)}
+.bar-group-title{
+  font-size:0.9375rem;font-weight:600;color:var(--ink);margin-bottom:14px;
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
+}
+.bar-group-title .bar-scope{font-family:var(--serif-num);font-size:0.78125rem;color:var(--ink-3);font-weight:400}
+.bar-row{
+  display:grid;grid-template-columns:minmax(9rem,14rem) minmax(0,1fr) 4.25rem;
+  gap:14px;align-items:center;padding:6px 0;
+}
+.bar-name{font-size:0.875rem;color:var(--ink-2);line-height:1.4}
+.bar-track{
+  position:relative;height:16px;background:var(--paper-sunk);
+  border-radius:2px;overflow:hidden;
+}
+.bar-fill{display:block;height:100%;background:var(--ink);border-radius:2px}
+.bar-fill.steel{background:var(--steel)}
+.bar-fill.brass{background:var(--brass)}
+.bar-fill.soft{background:var(--ink-3)}
+.bar-val{
+  font-family:var(--serif-num);font-size:0.9375rem;color:var(--ink);
+  font-variant-numeric:tabular-nums;text-align:right;
+}
+.bar-scale{
+  display:grid;grid-template-columns:minmax(9rem,14rem) minmax(0,1fr) 4.25rem;
+  gap:14px;margin-top:10px;font-family:var(--serif-num);font-size:0.75rem;color:var(--ink-3);
+}
+.bar-scale span:last-child{text-align:right}
+.bar-scale .bar-track{background:transparent;height:auto;overflow:visible;position:relative}
+.bar-scale .bar-track::before{
+  content:'';position:absolute;left:0;right:0;top:-4px;height:1px;background:var(--rule);
+}
+.bar-scale i{position:absolute;top:-7px;width:1px;height:7px;background:var(--rule);font-style:normal}
+
+/* ── 表 ───────────────────────────────────────────────── */
+.table-wrap{margin-top:10px;overflow-x:auto;container-type:inline-size}
+table{border-collapse:collapse;width:100%;font-size:0.875rem;min-width:34rem}
+caption{
+  text-align:left;font-size:0.8125rem;color:var(--ink-3);padding-bottom:10px;
+  caption-side:bottom;
+}
+th,td{
+  text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;line-height:1.5;
+}
+th{
+  font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;border-bottom:1px solid var(--ink-3);white-space:nowrap;
+}
+tbody td{color:var(--ink-2)}
+tbody td:first-child{color:var(--ink);font-weight:500}
+td.r{text-align:right;font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ── 页脚 ────────────────────────────────────────────── */
+.colophon{
+  padding:56px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule);
+}
+.colophon h3{margin-bottom:12px}
+.colophon p{font-size:0.84375rem;line-height:1.7;color:var(--ink-2);max-width:72ch}
+.colophon ul{margin:12px 0 0;padding-left:20px;font-size:0.84375rem;line-height:1.7;color:var(--ink-2);max-width:72ch}
+.colophon li{margin-bottom:7px}
+.colophon li b{color:var(--ink);font-weight:600}
+.colophon .colophon-head{
+  font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+  padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:16px;
+}
+
+/* ── 动效：区块分隔发丝线自左绘出（页面唯一的一次性动作）──
+   只在脚本可用时启用初始隐藏态；脚本失效时直接呈现完成态。 */
+section + section{position:relative;border-top:0}
+section + section::before{
+  content:'';position:absolute;inset-inline:0;top:0;height:1px;background:var(--rule);
+  transform-origin:left center;
+}
+html.js section + section::before{transform:scaleX(0);will-change:transform}
+html.js section.drawn::before{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js section + section::before{transform:none!important;transition:none!important}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:38px}
+  .mast-meta dl{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+  .mast-meta dl > div{display:contents}
+  .pair{grid-template-columns:1fr;gap:26px}
+  .pair-side + .pair-side{padding-inline-start:0;border-inline-start:0;border-top:1px solid var(--rule);padding-top:26px}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:64px 0 46px}
+  section{padding:56px 0}
+  h2{font-size:1.5625rem}
+  .metrics{grid-template-columns:1fr}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:2rem}
+  .evidence-source{padding-left:26px}
+  .bar-row{grid-template-columns:minmax(0,1fr) 3.75rem;gap:8px 12px;padding:8px 0}
+  .bar-name{grid-column:1 / -1}
+  .bar-scale{grid-template-columns:minmax(0,1fr);gap:8px}
+  .bar-scale span:last-child{text-align:left}
+}
+
+/* 窄容器时表格改为堆叠：表头隐藏，行首标签用 data-h 注入。
+   用容器查询而非视口查询，表格按自身宽度决定版式。 */
+@container (max-width:640px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{border-bottom:1px solid var(--rule);padding:10px 0}
+  tbody td{border-bottom:none;padding:5px 0}
+  tbody td::before{
+    content:attr(data-h) ' · ';font-size:0.75rem;color:var(--ink-3);
+    letter-spacing:.06em;margin-right:6px;
+  }
+  tbody td.r{text-align:left}
+  tbody td:first-child{font-size:0.9375rem}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<!-- ── 抬头 ────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>算力的两个账本：每卡每小时 118 元，与多年期 GPU 长约报价下跌 30%–40%</h1>
+        <p class="standfirst">同一天，一个供给方把昇腾推理栈的单位经济公开算成「每卡每小时 118 元」，一个需求方在多年期算力租赁合同上拿到 30%–40% 的折价。两本账的计价方式完全不同，却指向同一个方向：算力从卖方市场转向买方市场。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-12-03</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>成本与普惠</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+          <div><dt>素材</dt><dd>三份本地简报（12-01／12-02）<br>未做网络检索</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ── 核心判断 ────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>核心判断</h2>
+    <p class="verdict">12-01 到 12-02 这两天，算力价格同时给出了两个方向相反的读数：一端是单卡每小时 118 元的透明报价，另一端是多年期长约下跌 30%–40% 的折价。两本账合起来说明，算力的定价权正在从卖方手里交回买方手里。</p>
+    <p class="verdict-note">两本账不是同一笔交易的两面，而是同一市场里两处同时松动的接缝。账本一在供给侧：DeepSeek 开源 DeepInfer，把昇腾 950DT 上的生产推理公开成可核算的单位收入：平均 98K 输入长度下 P50 首字时延 277ms、单流输出 138 tokens/s、按闲时价格折合每卡每小时收入 118 元，且已在生产环境承接 DeepSeek V4.1 Flash 的大规模用户流量。账本二在需求侧：美国出口管制新规造成英伟达高端 GPU 服务器库存积压，部分多年期算力租赁合同报价在过去数周下跌 30%–40%，出现 AI 服务器供应过剩迹象，买方议价权增强。一本把价格变成公开数字，一本把合同价格往下压：买方市场正是这样形成的。</p>
+  </div>
+</section>
+
+<!-- ── 关键数据 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">八条读数，五条沿用既有标签、三条本期新建。数值口径以本地简报原文为准；报价区间按「30%–40%」写法统一记录，出处见每格末行。</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">118 元</div>
+        <div class="metric-label">DeepInfer 昇腾950DT 每卡每小时收入（118元，12-01报道口径）</div>
+        <div class="metric-source">闲时价格折算口径 · DeepSeek／新华财经 · 12-02 简报</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">277ms</div>
+        <div class="metric-label">DeepInfer 昇腾950DT P50 首字时延（277ms，12-01报道口径）</div>
+        <div class="metric-source">平均 98K tokens 输入长度 · 官方线上数据 · 12-02 简报</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">138 tokens/s</div>
+        <div class="metric-label">DeepInfer 昇腾950DT 单流输出速度（138 tokens/s，12-01报道口径）</div>
+        <div class="metric-source">平均 98K tokens 输入长度 · 官方线上数据 · 12-02 简报</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">30%–40%</div>
+        <div class="metric-label">多年期GPU服务器租赁长约报价跌幅（30%–40%，数周，12-02报道口径）</div>
+        <div class="metric-source">部分多年期算力租赁合同 · 过去数周累计 · 网易 Edge AI 早报 · 12-02 简报</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">5000 亿美元</div>
+        <div class="metric-label">英伟达美国本土先进计算基础设施投资计划上限（5000亿美元，12-01口径）</div>
+        <div class="metric-source">与伙伴在美国本土生产 · GTC 华盛顿大会 15 篇公告之一 · 钛媒体 · 12-02 简报</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">300 兆瓦</div>
+        <div class="metric-label">OpenAI自研芯片Jalapeño单栋规划电力（300兆瓦，12-02报道口径）</div>
+        <div class="metric-source">奥斯汀 1.2 吉瓦园区两栋楼之一，另一栋 450 兆瓦 · 新浪财经 · 12-02 简报</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">24800.05</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（12-01）</div>
+        <div class="metric-source">美东 12-01 收盘 · 涨 1.31% · 金融界／证券之星 · 12-02 简报</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">9883.19</div>
+        <div class="metric-label">费城半导体指数收盘点位（12-01）</div>
+        <div class="metric-source">美东 12-01 收盘 · 涨 4.71% · 中央社／中新经纬／中国证券网 · 12-02 简报</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 账本一：供给侧单位经济 ──────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>账本一 · 供给侧把算力算成了单价</h2>
+    <p class="lede">12-01 晚，DeepSeek 开源 DeepInfer 在华为昇腾平台的生产级推理代码，系统性优化核心算子、通信与内存管理、推理流程与任务调度。这份代码给出的不是跑分，而是三个可以放进报价单的数字。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>一条生产推理链的四个读数</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>DeepInfer 昇腾 950DT-PC16 UBL128 上的官方线上数据（12-01 报道口径）。四行量纲各不相同，不能画在同一根轴上。</caption>
+          <thead>
+            <tr>
+              <th scope="col">环节</th>
+              <th scope="col">读数</th>
+              <th scope="col">口径</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-h="环节">输入长度</td>
+              <td data-h="读数" class="r">平均 98K tokens</td>
+              <td data-h="口径">生产流量下的线上平均，非人工构造长上下文</td>
+            </tr>
+            <tr>
+              <td data-h="环节">首字时延</td>
+              <td data-h="读数" class="r">P50 首字时延 277ms</td>
+              <td data-h="口径">98K 输入长度下的 P50 分位</td>
+            </tr>
+            <tr>
+              <td data-h="环节">输出速度</td>
+              <td data-h="读数" class="r">单流输出 138 tokens/s</td>
+              <td data-h="口径">单流，不含批处理聚合</td>
+            </tr>
+            <tr>
+              <td data-h="环节">计价</td>
+              <td data-h="读数" class="r">每卡每小时收入 118 元</td>
+              <td data-h="口径">按闲时价格折算；已在生产环境承接 DeepSeek V4.1 Flash 大规模流量</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fig-note"><b>读法</b>：前三个数字是性能，第四个是价格。性能可以横向比，价格不能直接比：118 元是闲时口径，且属于单卡、单流这一个具体部署。把它当行业报价会错；把它当成「供给侧已经愿意把每卡小时收入摆到桌面上」这个动作，不会错。</p>
+    </div>
+
+    <p>技术趋势第 2 条把这件事说得很直白：算力竞争正在从峰值指标转向可核算的经济账。同一天英伟达披露最高 5000 亿美元基建计划、Marvell 季度营收 31.55 亿美元同比增 52%，韩国 11 月半导体出口 629.8 亿美元同比增 264.9%：供给侧的规模还在往上走，而规模往上走的同时，单卡的价格被公开摆到了台面上。这两件事不矛盾：它们分别回答「明年有多少卡」和「今天一张卡一小时算多少钱」。</p>
+  </div>
+</section>
+
+<!-- ── 账本二：需求侧合同价格 ──────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>账本二 · 需求侧在长约上拿到了折价</h2>
+    <p class="lede">账本一在供给侧，账本二在需求侧。美国出口管制新规落地后，英伟达高端 GPU 服务器出现库存积压，部分多年期算力租赁合同报价在过去数周下跌 30%–40%。AI 简报的行业影响第 2 条给出判断：出现 AI 服务器供应过剩迹象，买方议价权增强，供应商需重新核算算力合约。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>多年期 GPU 服务器租赁长约报价跌幅区间</h3>
+      </div>
+      <div class="gap-scale">
+        <div class="gap-track">
+          <span class="gap-line"></span>
+          <span class="gap-fill" style="left:60%;width:20%"></span>
+          <span class="gap-tick" style="left:0%"></span>
+          <span class="gap-tick" style="left:20%"></span>
+          <span class="gap-tick" style="left:40%"></span>
+          <span class="gap-tick" style="left:60%"></span>
+          <span class="gap-tick" style="left:80%"></span>
+          <span class="gap-tick" style="left:100%"></span>
+          <span class="gap-txt" style="left:0%">0%</span>
+          <span class="gap-txt" style="left:20%">-10%</span>
+          <span class="gap-txt" style="left:40%">-20%</span>
+          <span class="gap-txt brass" style="left:70%">-30% 至 -40%</span>
+          <span class="gap-txt" style="left:100%">-50%</span>
+        </div>
+        <div class="gap-legend">
+          <span><i class="gap-key brass"></i>部分多年期算力租赁合同报价跌幅（30%–40%）</span>
+          <span><i class="gap-key steel"></i>账本一 118 元 / 卡·小时（闲时口径，量纲不同，不上图）</span>
+        </div>
+      </div>
+      <p class="fig-cap">口径：网易 Edge AI 早报 12-02；AI 技术动态简报 12-02 行业影响第 2 条。两份简报原文分别写作「30%—40%」与「30% 至 40%」，本页统一记作 30%–40%。跌幅是<b>部分</b>多年期合同在<b>过去数周</b>的累计变化，不是全行业成交均价的统计。</p>
+    </div>
+
+    <p>两本账的计价单位完全不同：一边是元/卡·小时，一边是多年期合同的百分比跌幅。放到同一张表里会失真，所以本文把它们并排读，而不合并。合并之后能读出的只有一件事，两边同时松动：供给侧愿意把单卡价格写进公开文档，需求侧在合同上拿到了三到四成的折价。</p>
+  </div>
+</section>
+
+<!-- ── 需求侧 ──────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>需求侧 · 价格下跌的同时，需求还在往上加</h2>
+    <p class="lede">如果算力已经进入买方市场，最容易被误读成「需求塌了」。同一天的三条材料指向相反方向：GTC 一次连发 15 篇公告、OpenAI 的自研芯片开始谈落地电力、封装基板反而成为新瓶颈。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>12-01 至 12-02 的需求侧读数</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>三条材料同属需求侧，量纲各异，故按条目列出而非合并成一条曲线。</caption>
+          <thead>
+            <tr>
+              <th scope="col">主体</th>
+              <th scope="col">读数</th>
+              <th scope="col">口径与出处</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-h="主体">英伟达 GTC</td>
+              <td data-h="读数" class="r">最高 5000亿美元</td>
+              <td data-h="口径与出处">计划与合作伙伴在美国本土生产价值最高 5000亿美元的先进计算基础设施；一次连发 15 篇公告 · 钛媒体／新华财经 · 12-02 简报</td>
+            </tr>
+            <tr>
+              <td data-h="主体">英伟达 × SpaceX</td>
+              <td data-h="读数" class="r">Kyber Galaxy 轨道计算平台</td>
+              <td data-h="口径与出处">与 SpaceX 共同设计；Vera Rubin NVL72 用 NVLink 把 72 颗 Rubin GPU 与 36 颗 Vera CPU 连成一套系统 · 12-02 简报</td>
+            </tr>
+            <tr>
+              <td data-h="主体">富士康</td>
+              <td data-h="读数" class="r">DSX POD 模块化 AI 工厂集装箱</td>
+              <td data-h="口径与出处">首家生产该集装箱的厂商；休斯敦工厂出厂前预集成并测试 Vera Rubin 架构算力，预计 2027 年初首批交付 · 12-02 简报</td>
+            </tr>
+            <tr>
+              <td data-h="主体">英伟达 × Cerebras</td>
+              <td data-h="读数" class="r">GB300 NVL72 预填充 + CS-3 生成</td>
+              <td data-h="口径与出处">多年战略合作，2026 年内经 Cerebras Cloud 交付 · 12-02 简报</td>
+            </tr>
+            <tr>
+              <td data-h="主体">封装基板</td>
+              <td data-h="读数" class="r">约 19 万亿韩元扩产计划</td>
+              <td data-h="口径与出处">揖斐电推进该计划，三星电机、LG Innotek 同步加码 AI 服务器基板 · 网易 Edge AI 早报 · 12-02 简报</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fig-note"><b>读法</b>：基板同时出现「库存积压」与「扩产计划」，说明过剩是结构性的、发生在服务器整机与长约环节，而不是全链条都缺货。买方把整机合同价压下来的同时，封装基板的产能仍在按计划铺。</p>
+    </div>
+
+    <p>这解释了为什么两本账会同时成立：账本二压的是英伟达高端 GPU 服务器的整机与长约价格，需求侧的钱仍在往本土先进计算基础设施、轨道计算平台和模块化 AI 工厂里投。买方拿到的不是「没人要」，而是「同样的算力有更多来源、可以比价」。</p>
+  </div>
+</section>
+
+<!-- ── 自研替代 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>自研替代 · 买方把电力和芯片写进自己的合同</h2>
+    <p class="lede">供给过剩的另一面，是买方开始绕开市场定价。OpenAI 与软银旗下 SB Energy 就德州奥斯汀 1.2 吉瓦数据中心园区谈判，两栋楼分别规划约 300兆瓦与 450兆瓦；该项目融资利率已被讨论至接近 20%，Jalapeño 预计 2027 年年底才大批量出货。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>奥斯汀园区的三笔账</h3>
+      </div>
+      <div class="bars">
+        <div class="bar-group">
+          <div class="bar-group-title">电力规划 <span class="bar-scope">12-02 报道口径</span></div>
+          <div class="bar-row">
+            <span class="bar-name">园区总量</span>
+            <span class="bar-track"><i class="bar-fill soft" style="width:100%"></i></span>
+            <span class="bar-val">1.2 吉瓦</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">其中一栋楼</span>
+            <span class="bar-track"><i class="bar-fill soft" style="width:25%"></i></span>
+            <span class="bar-val">300兆瓦</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">另一栋楼</span>
+            <span class="bar-track"><i class="bar-fill soft" style="width:37.5%"></i></span>
+            <span class="bar-val">450兆瓦</span>
+          </div>
+          <div class="bar-scale">
+            <span></span>
+            <span class="bar-track"><i style="left:25%"></i><i style="left:37.5%"></i></span>
+            <span>1.2 吉瓦</span>
+          </div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-group-title">资金与交付 <span class="bar-scope">12-02 报道口径</span></div>
+          <div class="bar-row">
+            <span class="bar-name">项目融资利率</span>
+            <span class="bar-track"><i class="bar-fill brass" style="width:20%"></i></span>
+            <span class="bar-val">接近 20%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">Jalapeño 大批量出货</span>
+            <span class="bar-track"><i class="bar-fill brass" style="width:100%"></i></span>
+            <span class="bar-val">2027 年底</span>
+          </div>
+          <div class="bar-scale">
+            <span></span>
+            <span class="bar-track"><i style="left:20%"></i></span>
+            <span>20%</span>
+          </div>
+        </div>
+      </div>
+      <p class="fig-cap">两条进度条量纲不同（左：兆瓦，右：百分比与时间），仅示意各自在轴上的位置，不作同轴比较。出处：新浪财经·环球市场播报 12-02。</p>
+    </div>
+
+    <p>这一段把「供给过剩」改写成一个更准确的说法：过剩的是可租赁的现成算力，不是自建能力。买方在近两年仍要按接近 20% 的融资利率为电力和芯片付出代价，而自研芯片要等到 2027 年年底才大批量出货。也就是说，买方市场今天生效的方式是价格与合同，而供给侧的解药要到 2027 年之后才批量到货。</p>
+  </div>
+</section>
+
+<!-- ── 市场读数 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>市场读数 · 同一天，股票先于合同做出了反应</h2>
+    <p class="lede">12-01 美股收盘的方向和两本账一致：半导体被买，英伟达被买，算力资产重新定价。费城半导体指数涨 4.71%，纳斯达克综合指数涨 1.31%。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>12-01 收盘涨跌幅</h3>
+      </div>
+      <div class="bars">
+        <div class="bar-group">
+          <div class="bar-group-title">指数 <span class="bar-scope">12-01 收盘口径</span></div>
+          <div class="bar-row">
+            <span class="bar-name">费城半导体指数</span>
+            <span class="bar-track"><i class="bar-fill" style="width:94.2%"></i></span>
+            <span class="bar-val">+4.71%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">纳斯达克综合指数</span>
+            <span class="bar-track"><i class="bar-fill" style="width:26.2%"></i></span>
+            <span class="bar-val">+1.31%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">标普500 指数</span>
+            <span class="bar-track"><i class="bar-fill" style="width:16.2%"></i></span>
+            <span class="bar-val">+0.81%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">道琼斯指数</span>
+            <span class="bar-track"><i class="bar-fill" style="width:4.4%"></i></span>
+            <span class="bar-val">+0.22%</span>
+          </div>
+          <div class="bar-scale">
+            <span></span>
+            <span class="bar-track"><i style="left:50%"></i></span>
+            <span>5%</span>
+          </div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-group-title">个股与篮子 <span class="bar-scope">12-01 收盘口径</span></div>
+          <div class="bar-row">
+            <span class="bar-name">AMD</span>
+            <span class="bar-track"><i class="bar-fill" style="width:100%"></i></span>
+            <span class="bar-val">+8.40%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">博通</span>
+            <span class="bar-track"><i class="bar-fill" style="width:64.4%"></i></span>
+            <span class="bar-val">+5.41%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">英伟达</span>
+            <span class="bar-track"><i class="bar-fill" style="width:32.1%"></i></span>
+            <span class="bar-val">+2.70%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">微软</span>
+            <span class="bar-track"><i class="bar-fill soft" style="width:28.7%"></i></span>
+            <span class="bar-val">-2.41%</span>
+          </div>
+          <div class="bar-scale">
+            <span></span>
+            <span class="bar-track"><i style="left:50%"></i></span>
+            <span>8.40%</span>
+          </div>
+        </div>
+      </div>
+      <p class="fig-cap">条长按涨幅绝对值缩放，负值单独标色并保留正负号；两组各自独立标尺。出处：中央社／中新经纬／中国证券网（指数与个股）、金融界／证券之星（美股收盘口径），均为 12-02 简报收录的 12-01 收盘数据。</p>
+    </div>
+
+    <p>需要同时读进来的还有 12-01 的其他读数：存储股集体上扬（美光 +5.96%、希捷 +5.33%、SK 海力士 +5.12%、西部数据 +4.85%、闪迪 +4.5%），光通信全线大涨（Coherent、康宁涨超 9%、8%），燃料电池厂商 Bloom Energy 涨超 18%、成交 93.03 亿美元：市场消息称 SpaceX 计划选用其燃料电池为得州数据中心供电。同一天的另一些价格也在动：WTI 1 月合约结算价 86.41 美元/桶涨 4.87%，布伦特 2 月合约 94.79 美元/桶涨 4.81%，美元指数收 104.719 涨 0.32%，现货黄金 3606.41 美元/盎司跌 0.56%。</p>
+    <p>把这些读数放在一起看：油价涨、美元涨、利率预期偏紧（12-02 06:00 的 CME「美联储观察」给出 12 月加息 25 个基点概率 88.9%、加息 50 个基点概率 11.1%），而算力租金在跌。买方市场不是廉价世界的同义词：它只是把压力从租金挪到了电力、利率和资本开支上。这也是为什么 OpenAI 的奥斯汀园区要谈到接近 20% 的融资利率。</p>
+  </div>
+</section>
+
+<!-- ── 进程 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>进程</h2>
+    <p class="lede">这条线索从 12-01 的开源走到 2027 年底的量产，中间是四个已经落定或已经写明日期的节点。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">12-01</span>
+        <div>
+          <div class="timeline-title">GTC 华盛顿大会一次连发 15 篇公告</div>
+          <div class="timeline-detail">重申与伙伴在美国本土生产价值最高 5000 亿美元的先进计算基础设施；宣布与 SpaceX 共同设计 Kyber Galaxy 轨道计算平台；富士康成为首家生产 DSX POD 模块化 AI 工厂集装箱的厂商。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-01 晚</span>
+        <div>
+          <div class="timeline-title">DeepSeek 开源 DeepInfer 昇腾生产级推理代码</div>
+          <div class="timeline-detail">系统性优化核心算子、通信与内存管理、推理流程与任务调度；官方线上数据显示平均 98K tokens 输入长度下 P50 首字时延 277ms、单流输出 138 tokens/s，按闲时价格折合每卡每小时收入 118 元。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-02</span>
+        <div>
+          <div class="timeline-title">算力租赁报价转弱被记录下来</div>
+          <div class="timeline-detail">受美国出口管制新规影响，英伟达高端 GPU 服务器出现库存积压，部分多年期算力租赁合同报价在过去数周下跌 30%–40%；同期封装基板成为新瓶颈，揖斐电推进约 19 万亿韩元扩产计划。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026 年内</span>
+        <div>
+          <div class="timeline-title">Cerebras 混合交付落地</div>
+          <div class="timeline-detail">英伟达与 Cerebras 的多年战略合作进入交付阶段：GB300 NVL72 负责提示词预填充，CS-3 负责后续词元生成，2026 年内经 Cerebras Cloud 交付。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2027 年初</span>
+        <div>
+          <div class="timeline-title">DSX POD 首批交付</div>
+          <div class="timeline-detail">富士康休斯敦工厂出厂前预集成并测试 Vera Rubin 架构算力，预计 2027 年初交付首批 DSX POD 模块化 AI 工厂集装箱。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2027 年底</span>
+        <div>
+          <div class="timeline-title">Jalapeño 预计大批量出货</div>
+          <div class="timeline-detail">OpenAI 自研芯片 Jalapeño 预计 2027 年年底才大批量出货；在此之前，奥斯汀 1.2 吉瓦园区的两栋楼（约 300兆瓦与 450兆瓦）仍按谈判推进，项目融资利率被讨论至接近 20%。</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── 证据 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">判断所依据的原文，全部来自本地三份简报。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">官方线上数据显示，平均 98K tokens 输入长度下 P50 首字时延 277ms、单流输出 138 tokens/s，按闲时价格折合每卡每小时收入 118 元，已在生产环境承接 DeepSeek V4.1 Flash 的大规模用户流量。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-02 · 科技动态第 3 条（DeepSeek 开源昇腾生产级推理代码）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">受美国出口管制新规影响，英伟达高端 GPU 服务器出现库存积压，部分多年期算力租赁合同报价在过去数周下跌 30%—40%；同期封装基板成新瓶颈，揖斐电推进约 19 万亿韩元扩产计划，三星电机、LG Innotek 同步加码 AI 服务器基板。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-02 · 科技动态第 7 条（算力租赁报价转弱）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">与软银旗下 SB Energy 就德州奥斯汀 1.2 吉瓦数据中心园区谈判，两栋楼分别规划约 300 兆瓦与 450 兆瓦；该项目融资利率已被讨论至接近 20%，Jalapeño 预计 2027 年底才大批量出货。</p>
+        <cite class="evidence-source">每日 AI 技术动态简报 2026-12-02 · 今日焦点第 5 条</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">OpenAI 相关数据中心项目融资利率被讨论至接近 20%，同时英伟达高端 GPU 长期租赁合同价格在数周内下跌 30% 至 40%，出现 AI 服务器供应过剩迹象。买家议价权增强，供应商需重新核算算力合约。</p>
+        <cite class="evidence-source">每日 AI 技术动态简报 2026-12-02 · 行业影响第 2 条</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">纳斯达克综合指数收盘 24800.05 点，涨 1.31%；费城半导体指数收盘 9883.19 点，涨 4.71%。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-02 · 金融动态第 3 条（美股 12-01 收盘）</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 页脚 ────────────────────────────────────────────── -->
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <div class="colophon-head">口径与方法</div>
+    <p><b>素材来源</b>：每日 AI 技术动态简报 2026-12-02（今日焦点第 1、2、5 条；技术趋势第 2 条；行业影响第 2 条）、每日热点新闻简报 2026-12-02（科技动态第 2、7 条；金融动态第 3、4 条）、每日股市简报 2026-12-02（美股与大宗段落）。本文未做网络检索，所有数值与表述以这三份本地简报为准。</p>
+    <ul>
+      <li><b>118 元</b>是闲时价格折算的每卡每小时收入，属 DeepInfer 在昇腾 950DT-PC16 UBL128 上的单卡单流部署口径，不是行业报价，也不是全天均价。</li>
+      <li><b>30%–40%</b>是「部分」多年期算力租赁合同在「过去数周」的累计跌幅，报道未给出样本量与合同期限分布；两份简报原文分别写作「30%—40%」与「30% 至 40%」，本页统一记作 30%–40%。</li>
+      <li><b>两本账不可合并</b>：一边是元/卡·小时，一边是合同价跌幅百分比，量纲不同，只能并读，不能相减或相乘。</li>
+      <li><b>供给过剩是结构性的</b>：库存积压出现在英伟达高端 GPU 服务器整机与长约环节，同期封装基板仍在扩产，不能读成全链条缺货或需求塌陷。</li>
+      <li><b>未验证项</b>：118 元之外，昇腾平台在其他负载下的单位收入未见于本地素材；长约跌幅之外的具体成交案例未见于本地素材；2027 年交付与量产时点均为报道中的预期值，不是已发生事实。</li>
+      <li><b>追踪线</b>：成本与普惠。本篇断言 8 条，逐条回查原文，标签口径沿用既有 5 条、新建 3 条。</li>
+    </ul>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "118 元",
+    "label": "DeepInfer 昇腾950DT 每卡每小时收入（118元，12-01报道口径）",
+    "quote": "按闲时价格折合每卡每小时收入 118 元"
+  },
+  {
+    "value": "277ms",
+    "label": "DeepInfer 昇腾950DT P50 首字时延（277ms，12-01报道口径）",
+    "quote": "平均 98K tokens 输入长度下 P50 首字时延 277ms"
+  },
+  {
+    "value": "138 tokens/s",
+    "label": "DeepInfer 昇腾950DT 单流输出速度（138 tokens/s，12-01报道口径）",
+    "quote": "单流输出 138 tokens/s"
+  },
+  {
+    "value": "30%–40%",
+    "label": "多年期GPU服务器租赁长约报价跌幅（30%–40%，数周，12-02报道口径）",
+    "quote": "部分多年期算力租赁合同报价在过去数周下跌 30%–40%"
+  },
+  {
+    "value": "5000 亿美元",
+    "label": "英伟达美国本土先进计算基础设施投资计划上限（5000亿美元，12-01口径）",
+    "quote": "重申与伙伴在美国本土生产价值最高 5000 亿美元的先进计算基础设施"
+  },
+  {
+    "value": "300 兆瓦",
+    "label": "OpenAI自研芯片Jalapeño单栋规划电力（300兆瓦，12-02报道口径）",
+    "quote": "两栋楼分别规划约 300 兆瓦与 450 兆瓦"
+  },
+  {
+    "value": "24800.05",
+    "label": "纳斯达克综合指数收盘点位（12-01）",
+    "quote": "纳斯达克综合指数收盘 24800.05 点"
+  },
+  {
+    "value": "9883.19",
+    "label": "费城半导体指数收盘点位（12-01）",
+    "quote": "费城半导体指数收盘 9883.19 点"
+  }
+]
+</script>
+</body>
+</html>

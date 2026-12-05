@@ -43,6 +43,7 @@
   python3 tools/claim_label_consistency.py --alias-similarity 0.9
   python3 tools/claim_label_consistency.py --selftest         # 内置自测
   python3 tools/claim_label_consistency.py --gate             # 档① 存在时返回 1
+  python3 tools/claim_label_consistency.py --list-labels      # 只列全库既有标签原文
 """
 
 import argparse
@@ -924,6 +925,50 @@ def selftest():
     return 0 if fail == 0 else 1
 
 
+# ---------------------------------------------------------------- list-labels
+def list_labels(args):
+    """打印全库既有指标标签原文（每行一条，去重、UTF-8、不截断）。
+
+    为什么要有这个参数（2026-12-05 技枢运维单）：
+      AGENTS.md 规则16 写明「派单前必跑 `claim_label_consistency.py --list-labels`
+      并逐条比对；命中同义族逐字抄既有原文，零命中才可新建」，
+      但该参数**从未实现** —— argparse 直接报
+      `unrecognized arguments: --list-labels` 并退出 1，
+      闸门2 的标签预检只能退回人工 grep（11-26 / 11-29 两份交付报告都实测记录了
+      这个报错，见 works/2026-11-29/notes/2026-11-29-hbm-supplier-reshape-交付报告.md §7.4）。
+
+    口径：
+      · 复用 `scan()` —— 与一致性校验**同一套归一**（label_norm.py），
+        不另写一套标签提取逻辑，避免两套口径互相打架。
+      · 输出**原文**（label 字段，未做 base/trunk 归一）——
+        预检要逐字抄的就是原文，不是归一后的残干。
+      · 每行一条、去重、排序 —— 与 notes/476-label-universe.txt 的既有格式一致。
+      · stdout 输出，UTF-8，不截断；退出码 0（空库也返回 0）。
+      · 不写任何输出文件，不碰 enrich.json / manifest.json / index.html。
+    """
+    try:
+        occ = scan(args.works_root, args.source, args.date_window)
+    except Exception as exc:                      # 工具自身错误 -> 1
+        print('错误：扫描失败 %s' % exc, file=sys.stderr)
+        return 1
+    labels = sorted({o['label'] for o in occ if o.get('label')})
+    out = sys.stdout
+    try:
+        for lab in labels:
+            out.write(lab + '\n')
+        out.flush()
+    except BrokenPipeError:
+        # 下游管道提前关闭（`| head -50`）→ 吞掉 SIGPIPE 噪声，
+        # 否则解释器退出时再抛一次「Exception ignored」，退出码变 1，
+        # 验收命令 `... --list-labels | head -50` 就会误判为失败。
+        try:
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, sys.stdout.fileno())
+        except OSError:
+            pass
+    return 0
+
+
 # ---------------------------------------------------------------- main
 def main(argv=None):
     ap = argparse.ArgumentParser(
@@ -931,9 +976,10 @@ def main(argv=None):
     ap.add_argument('--works-root', default=DEFAULT_WORKS,
                     help='作品根目录（默认 %s）' % DEFAULT_WORKS)
     ap.add_argument('--source', choices=['metric', 'claims', 'both'],
-                    default='metric',
+                    default=None,
                     help='断言来源：metric=.metric-label DOM（默认）；'
-                         'claims=<script id="claims">；both=两者并集')
+                         'claims=<script id="claims">；both=两者并集。'
+                         '注：--list-labels 默认取 both（标签预检要看到全库口径）')
     ap.add_argument('--out-dir', default=None,
                     help='输出目录（默认 <showcase>/works/<今天>/notes）')
     ap.add_argument('--format', choices=['json', 'csv', 'md', 'all'],
@@ -957,11 +1003,19 @@ def main(argv=None):
     ap.add_argument('--gate', action='store_true',
                     help='档① 真冲突存在时退出码 1（默认关：本单只出清单）')
     ap.add_argument('--selftest', action='store_true', help='跑内置自测')
+    ap.add_argument('--list-labels', action='store_true',
+                    help='只输出全库既有指标标签原文（每行一条，去重、UTF-8、不截断），'
+                         '不做一致性判定；供派单前的标签预检比对用')
     ap.add_argument('--quiet', action='store_true')
     args = ap.parse_args(argv)
 
     if args.selftest:
         return selftest()
+
+    # --source 未显式指定时的默认：--list-labels 取 both（预检要看到全库口径），
+    # 其余模式保持 metric（原行为不变）。
+    if args.source is None:
+        args.source = 'both' if args.list_labels else 'metric'
 
     if not os.path.isdir(args.works_root):
         print('错误：作品根目录不存在 %s' % args.works_root, file=sys.stderr)
@@ -969,6 +1023,9 @@ def main(argv=None):
     if not 0 < args.alias_similarity <= 1:
         print('错误：--alias-similarity 须在 (0,1] 区间', file=sys.stderr)
         return 2
+
+    if args.list_labels:
+        return list_labels(args)
 
     stamp = args.stamp or today_local().isoformat()
     if not re.match(r'^\d{4}-\d{2}-\d{2}$', stamp):

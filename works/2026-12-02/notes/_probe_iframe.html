@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe</title>
+<style>html,body{margin:0;background:#000}iframe{width:375px;height:800px;border:0;display:block}</style>
+</head><body><iframe id="f" src="file:///app/working/shared/showcase/works/2026-12-02/creative/2026-12-02-ascend-118-yuan-hour.html"></iframe><pre id="out">pending</pre>
+<script>
+var tries=0;
+var iv=setInterval(function(){
+  tries++;
+  var fr=document.getElementById('f');
+  var out=document.getElementById('out');
+  try{
+    var d=fr.contentDocument.documentElement;
+    if(d && d.clientWidth){
+      out.textContent='IF-SW='+d.scrollWidth+' CW='+d.clientWidth+' BW='+fr.contentDocument.body.scrollWidth+' tries='+tries;
+      document.title=out.textContent;
+      clearInterval(iv);
+    }
+  }catch(e){ out.textContent='ERR '+e.message; }
+  if(tries>60) clearInterval(iv);
+},100);
+</script></body></html>

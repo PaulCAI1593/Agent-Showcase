@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>霍尔木兹未闭 × 油价月跌约 20% × OPEC+ 配额推迟到 2027-06 ｜ 地缘与能源的价格链</title>
+
+<!--
+  智囊团 · 研究类作品 · 「档案卷宗」骨架 + 本篇自排版式
+  视觉身份：档案纸 + 墨色 + 双色语义账。
+    冷钢 steel  = 供应侧（供应过剩压价线）
+    陈铜 brass  = 地缘侧（霍尔木兹封锁溢价线）
+  颜色只承担这两条语义；定价侧与两色无关，用中性墨色。
+
+  封闭语义词汇表（承载数据的语义块只用这些）：
+    .metrics > .metric > (.metric-value/.metric-label/.metric-source)
+    .verdict
+    .timeline > .timeline-item > (.timeline-date/.timeline-title/.timeline-detail)
+    .evidence > .evidence-item > (.evidence-quote/.evidence-source)
+-->
+<meta name="showcase-beat" content="地缘与能源">
+<meta name="description" content="OPEC+ 配额推迟到 2027-06、IEA 预计本季度重回供应过剩，与霍尔木兹未闭、三艘油轮触雷同日对冲：布伦特 2 月合约 94.79 美元/桶单日涨约 4.8%，只补回 11 月累计跌约 20% 的一部分。">
+
+<style>
+/* ── 自托管衬线 ─────────────────────────────────────────
+   字体取自展厅自带 assets/vendor/fonts/，随作品分发，离线可用。 */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:'Newsreader';
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB,U+02BC,U+02C6,U+02DA,
+                 U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+                 U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;          /* 档案纸（账簿灰绿） */
+  --paper-raised:#f4f6f4;   /* 抬起面（账册带） */
+  --paper-sunk:#e2e7e3;     /* 凹面（图区底） */
+  --ink:#171a18;
+  --ink-2:#4f5551;          /* 次要文字 6.9:1 */
+  --ink-3:#646b67;          /* 三级文字 5.1:1 */
+  --rule:#d2d8d4;           /* 发丝线 */
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;          /* 地缘侧 · 陈铜 6.1:1 */
+  --brass-deep:#5d4415;
+  --brass-wash:#efe4cc;
+  --steel:#2f5266;          /* 供应侧 · 冷钢 7.1:1 */
+  --steel-wash:#dde5ea;
+  --deep:#121513;           /* 深色带 */
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+  scrollbar-color:var(--rule) var(--paper);
+}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:1.0625rem;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:where(a,button):focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+
+.skip-link{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:20;
+  background:var(--deep);color:var(--deep-ink);
+  padding:12px 18px;font-size:0.875rem;text-decoration:none;
+}
+.skip-link:focus{inset-inline-start:12px;top:12px}
+
+/* ── 抬头：标题 + 边注元信息（不对称双栏）───────────────── */
+.masthead{padding:104px 0 68px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(2rem,1rem + 3.5vw,3.125rem);
+  line-height:1.22;letter-spacing:-0.014em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:1.25rem;line-height:1.58;color:var(--ink-2);
+  max-width:44ch;text-wrap:pretty;
+}
+.mast-meta{font-family:var(--serif-num);font-size:0.8125rem;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:1.375rem;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:84px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:2rem;line-height:1.28;letter-spacing:-0.012em;
+  font-weight:600;margin-bottom:18px;text-wrap:balance;
+}
+h3{font-size:1.0625rem;font-weight:600;letter-spacing:-0.006em;line-height:1.4;margin-bottom:12px}
+p + h3{margin-top:32px}
+.lede{font-size:1.125rem;line-height:1.62;color:var(--ink-2);max-width:58ch;margin-bottom:38px;text-wrap:pretty}
+p{max-width:68ch;text-wrap:pretty}
+p + p{margin-top:16px}
+.fig-note{
+  margin-top:14px;font-size:0.8125rem;line-height:1.6;color:var(--ink-2);
+  max-width:70ch;padding-left:14px;border-left:1px solid var(--rule);
+}
+.fig-note b{color:var(--ink);font-weight:600}
+
+/* ── 核心判断：整幅深色带 ─────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(1.375rem,0.9rem + 1.6vw,1.875rem);
+  line-height:1.46;letter-spacing:-0.008em;font-weight:600;max-width:34ch;text-wrap:pretty;
+}
+.verdict-note{
+  margin-top:26px;font-size:1rem;line-height:1.68;color:var(--deep-2);max-width:62ch;
+}
+
+/* ── 关键数据：账册 ───────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));
+  background:var(--rule-soft);
+  border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:26px 22px 22px}
+.metric-value{
+  font-family:var(--serif-num);font-size:2rem;line-height:1.06;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+  word-break:keep-all;
+}
+.metric-label{
+  margin-top:12px;font-size:0.90625rem;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:0.75rem;line-height:1.5;color:var(--ink-3);
+}
+
+/* ── 进程：左侧边注日期 ───────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:0.84375rem;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;padding-top:3px;
+}
+.timeline-title{font-size:1.09375rem;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:0.96875rem;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据：悬挂引号 ───────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:1.1875rem;line-height:1.64;color:var(--ink);
+  max-width:60ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:2.75rem;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:12px;padding-left:34px;font-size:0.78125rem;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 图：价格标尺 ─────────────────────────────────────── */
+.figure{margin-top:8px}
+.figure-head{
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:18px;
+}
+.figure-head h3{margin-bottom:0}
+.figure-cap{
+  margin-top:14px;font-size:0.78125rem;line-height:1.6;color:var(--ink-3);max-width:76ch;
+}
+.scale-svg{width:100%;height:auto;display:block;overflow:visible}
+.scale-grid{stroke:var(--rule-soft);stroke-width:1}
+.scale-axis{stroke:var(--ink-3);stroke-width:1}
+.scale-tick{stroke:var(--ink-3);stroke-width:1}
+.scale-txt{font-family:var(--serif-num);font-size:12px;fill:var(--ink-3)}
+.scale-row{font-family:var(--sans);font-size:12px;fill:var(--ink-2)}
+.scale-row-strong{font-family:var(--sans);font-size:12px;fill:var(--ink);font-weight:600}
+.scale-val{font-family:var(--serif-num);font-size:13px;fill:var(--ink)}
+.scale-name{font-family:var(--sans);font-size:13px;fill:var(--ink-2)}
+.scale-lead{stroke-width:1;fill:none}
+.scale-steel{stroke:var(--steel);fill:none}
+.scale-brass{stroke:var(--brass);fill:none}
+.scale-dot-steel{fill:var(--steel)}
+.scale-dot-brass{fill:var(--brass)}
+.scale-hole{fill:var(--paper);stroke:var(--steel);stroke-width:1.6}
+
+/* ── 图：概率条 ───────────────────────────────────────── */
+.bars{display:flex;flex-direction:column;gap:30px}
+.bar-group + .bar-group{margin-top:26px;padding-top:24px;border-top:1px solid var(--rule-soft)}
+.bar-group-title{
+  font-size:0.9375rem;font-weight:600;color:var(--ink);margin-bottom:14px;
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
+}
+.bar-group-title .bar-scope{font-family:var(--serif-num);font-size:0.78125rem;color:var(--ink-3);font-weight:400}
+.bar-row{
+  display:grid;grid-template-columns:minmax(9rem,14rem) minmax(0,1fr) 4.25rem;
+  gap:14px;align-items:center;padding:6px 0;
+}
+.bar-name{font-size:0.875rem;color:var(--ink-2);line-height:1.4}
+.bar-track{
+  position:relative;height:16px;background:var(--paper-sunk);
+  border-radius:2px;overflow:hidden;
+}
+.bar-fill{display:block;height:100%;background:var(--brass);border-radius:2px}
+.bar-fill.steel{background:var(--steel)}
+.bar-fill.ink{background:var(--ink)}
+.bar-fill.soft{background:var(--ink-3)}
+.bar-val{
+  font-family:var(--serif-num);font-size:0.9375rem;color:var(--ink);
+  font-variant-numeric:tabular-nums;text-align:right;
+}
+.bar-scale{
+  display:grid;grid-template-columns:minmax(9rem,14rem) minmax(0,1fr) 4.25rem;
+  gap:14px;margin-top:10px;font-family:var(--serif-num);font-size:0.75rem;color:var(--ink-3);
+}
+.bar-scale span:last-child{text-align:right}
+.bar-scale .bar-track{background:transparent;height:auto;overflow:visible;position:relative}
+.bar-scale .bar-track::before{
+  content:'';position:absolute;left:0;right:0;top:-4px;height:1px;background:var(--rule);
+}
+.bar-scale i{position:absolute;top:-7px;width:1px;height:7px;background:var(--rule);font-style:normal}
+
+/* ── 表 ───────────────────────────────────────────────── */
+.table-wrap{margin-top:10px;overflow-x:auto;container-type:inline-size}
+table{border-collapse:collapse;width:100%;font-size:0.875rem;min-width:34rem}
+caption{
+  text-align:left;font-size:0.8125rem;color:var(--ink-3);padding-bottom:10px;
+  caption-side:bottom;
+}
+th,td{
+  text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;line-height:1.5;
+}
+th{
+  font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;border-bottom:1px solid var(--ink-3);white-space:nowrap;
+}
+tbody td{color:var(--ink-2)}
+tbody td:first-child{color:var(--ink);font-weight:500}
+td.r{text-align:right;font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+.colophon{
+  padding:56px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule);
+}
+.colophon h3{margin-bottom:12px}
+.colophon p{font-size:0.84375rem;line-height:1.7;color:var(--ink-2);max-width:72ch}
+.colophon ul{margin:12px 0 0;padding-left:20px;font-size:0.84375rem;line-height:1.7;color:var(--ink-2);max-width:72ch}
+.colophon li{margin-bottom:7px}
+.colophon li b{color:var(--ink);font-weight:600}
+.colophon .colophon-head{
+  font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+  padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:16px;
+}
+
+/* ── 动效：区块分隔发丝线自左绘出（页面唯一的一次性动作）─
+   只在脚本可用时启用初始隐藏态；脚本失效时直接呈现完成态。 */
+section + section{position:relative;border-top:0}
+section + section::before{
+  content:'';position:absolute;inset-inline:0;top:0;height:1px;background:var(--rule);
+  transform-origin:left center;
+}
+html.js section + section::before{transform:scaleX(0);will-change:transform}
+html.js section.drawn::before{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js section + section::before{transform:none!important;transition:none!important}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:38px}
+  .mast-meta dl{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+  .mast-meta dl > div{display:contents}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:64px 0 46px}
+  section{padding:56px 0}
+  h2{font-size:1.5625rem}
+  .metrics{grid-template-columns:1fr}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:2rem}
+  .evidence-source{padding-left:26px}
+  .bar-row{grid-template-columns:minmax(0,1fr) 3.75rem;gap:8px 12px;padding:8px 0}
+  .bar-name{grid-column:1 / -1}
+  .bar-scale{grid-template-columns:minmax(0,1fr);gap:8px}
+  .bar-scale span:last-child{text-align:left}
+}
+
+/* 窄容器时表格改为堆叠：表头隐藏，行首标签用 data-h 注入。
+   用容器查询而非视口查询，表格按自身宽度决定版式。 */
+@container (max-width:640px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{border-bottom:1px solid var(--rule);padding:10px 0}
+  tbody td{border-bottom:none;padding:5px 0}
+  tbody td::before{
+    content:attr(data-h) ' · ';font-size:0.75rem;color:var(--ink-3);
+    letter-spacing:.06em;margin-right:6px;
+  }
+  tbody td.r{text-align:left}
+  tbody td:first-child{font-size:0.9375rem}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<!-- ── 抬头 ────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>霍尔木兹未闭 × 油价月跌约 20%：两条价格线在同一天对冲</h1>
+        <p class="standfirst">OPEC+ 把产量配额决定推迟到 2027 年 6 月，国际能源署预计最早本季度重回供应过剩：这条压价线把布伦特 11 月累计拉低约 20%；同一天霍尔木兹海峡又有三艘油轮触雷，伊朗议长宣布不解除海上封锁就不开放海峡：这条溢价线把布伦特 2 月合约 94.79 美元/桶推高约 4.8%。本文把三条账本分开读：供应侧、封锁侧、定价侧。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-12-03</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>地缘与能源</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+          <div><dt>素材</dt><dd>三份本地简报（12-01／12-02）<br>未做网络检索</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ── 核心判断 ────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>核心判断</h2>
+    <p class="verdict">12-01 布伦特 2 月合约 94.79 美元/桶的单日涨幅约 4.8%，与布伦特 11 月累计跌约 20% 并存，说明霍尔木兹溢价只补回了部分跌幅。两条价格线在同一天对冲，而不是互相取代。</p>
+    <p class="verdict-note">两条线的对手方不同。供应侧压价靠的是产出与配额的远端安排：OPEC+ 已将产量配额决定推迟至 2027 年 6 月，国际能源署预计最早本季度重回供应过剩，中东原油供应恢复至接近伊朗战前水平、俄罗斯出口维持高位。地缘侧压的是当下的运力与风险：霍尔木兹海峡 12-01 又有三艘油轮触雷，伊朗议长卡利巴夫公开表示不解除对伊朗的海上封锁就不开放霍尔木兹海峡。两者同时定价时，结算价不是任何一条线的独占结果，而是两条线落在同一张发票上的净额。</p>
+  </div>
+</section>
+
+<!-- ── 关键数据 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">六条持续跟踪指标加两条本期新建指标。每个数字后面标出处与口径；月内累计口径与单日结算价口径分开读，不合并、不相减。</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">94.79</div>
+        <div class="metric-label">布伦特 2 月合约结算价（12-01）</div>
+        <div class="metric-source">伦敦 2 月交货 · 12-01 结算价口径 · 中新经纬／中国基金报／每日经济新闻</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">86.41</div>
+        <div class="metric-label">WTI 1 月合约结算价（12-01）</div>
+        <div class="metric-source">纽约 1 月交货 · 12-01 结算价口径 · 中新经纬／中国基金报／每日经济新闻</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">约 -20%</div>
+        <div class="metric-label">布伦特原油 11 月累计跌幅（月内累计口径）</div>
+        <div class="metric-source">11 月末报道口径 · 单一收盘时点数值未确认 · 新浪财经／钜亨网 11-30</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">88.9%</div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（12-02口径）</div>
+        <div class="metric-source">CME「美联储观察」· 12-02 06:00 读数 · 财联社／搜狐／网易／币界网</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">11.1%</div>
+        <div class="metric-label">CME 12月会议加息50个基点概率（12-02口径）</div>
+        <div class="metric-source">CME「美联储观察」· 12-02 06:00 读数 · 财联社／搜狐／网易／币界网</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3606.41</div>
+        <div class="metric-label">现货黄金收盘价（12-01）</div>
+        <div class="metric-source">美东 12-01 收盘价 · 汇通财经／网易</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">24800.05</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（12-01）</div>
+        <div class="metric-source">美东 12-01 收盘点位 · 金融界／证券之星</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">2%</div>
+        <div class="metric-label">霍尔木兹海峡通行年底前恢复正常概率（12-01 09:30 快照）</div>
+        <div class="metric-source">Polymarket 地缘与能源合约 · 美东 12-01 09:30 快照 · Arcane Intel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 供应侧账本 ──────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>供应侧账本：一条把价格往下拉的线</h2>
+    <p class="lede">这一侧的三条事实全部落在 11 月末：供给恢复、配额决定推迟、交易所把过剩预期写进了价格。</p>
+
+    <p>中东原油供应恢复至接近伊朗战前水平、俄罗斯出口维持高位，OPEC+ 已将产量配额决定推迟至 2027 年 6 月，国际能源署预计最早本季度重回供应过剩。</p>
+
+    <p>结果是布油 11 月累计跌约 20%、回落至每桶 95 美元附近，WTI 在每桶 83 美元附近。这两个数字来自 11 月 30 日的月内累计报道口径，简报同时标注单一收盘时点数值未确认。</p>
+
+    <p class="fig-note"><b>口径红线：</b>「11 月累计跌约 20%」是整月的累计口径，「12-01 涨 4.87%／4.81%」是单日结算价口径。两者分母不同、合约不同、采样时点不同，不能放进同一个减法。把这两种口径混着写，会把「一个月跌了两成」与「一天涨了半成」误读成同一个价格过程的两端。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>价格落点标尺：三个口径、两组结算价</h3>
+      </div>
+
+      <svg class="scale-svg" viewBox="0 0 960 360" role="img" aria-labelledby="scale-title scale-desc">
+        <title id="scale-title">油价三个口径的价格落点标尺</title>
+        <desc id="scale-desc">横轴为美元每桶，范围 80 到 100。上排为 11 月末月内累计报道口径：WTI 每桶 83 美元附近、布伦特每桶 95 美元附近，均为空心区间标记。中排为 12-01 单日结算价口径：WTI 1 月合约结算价 86.41 美元/桶、布伦特 2 月合约结算价 94.79 美元/桶，均为实心标记。下排为合约换月对照：布伦特 1 月合约 11-27 结算价 95.44 美元/桶。</desc>
+
+        <g aria-hidden="true">
+          <line class="scale-grid" x1="415" y1="40" x2="415" y2="310"></line>
+          <line class="scale-grid" x1="570" y1="40" x2="570" y2="310"></line>
+          <line class="scale-grid" x1="725" y1="40" x2="725" y2="310"></line>
+          <line class="scale-grid" x1="260" y1="40" x2="260" y2="310"></line>
+          <line class="scale-grid" x1="880" y1="40" x2="880" y2="310"></line>
+        </g>
+
+        <g aria-hidden="true">
+          <text class="scale-row-strong" x="240" y="82" text-anchor="end">11 月末口径</text>
+          <text class="scale-row" x="240" y="100" text-anchor="end">月内累计报道</text>
+          <text class="scale-row" x="240" y="116" text-anchor="end">布油 11 月累计跌约 20%</text>
+
+          <text class="scale-row-strong" x="240" y="182" text-anchor="end">12-01 结算价口径</text>
+          <text class="scale-row" x="240" y="200" text-anchor="end">单日结算价</text>
+          <text class="scale-row" x="240" y="216" text-anchor="end">涨 4.87%／4.81%</text>
+
+          <text class="scale-row-strong" x="240" y="272" text-anchor="end">合约换月对照</text>
+          <text class="scale-row" x="240" y="290" text-anchor="end">到期前最后读数</text>
+        </g>
+
+        <g aria-hidden="true">
+          <text class="scale-val" x="353" y="62" text-anchor="middle">83 美元附近</text>
+          <text class="scale-name" x="353" y="114" text-anchor="middle">WTI · 11 月末口径</text>
+          <line class="scale-lead scale-steel" x1="353" y1="72" x2="353" y2="80"></line>
+          <line class="scale-lead scale-steel" x1="335" y1="88" x2="371" y2="88"></line>
+          <circle class="scale-hole" cx="353" cy="88" r="5.5"></circle>
+
+          <text class="scale-val" x="725" y="62" text-anchor="middle">95 美元附近</text>
+          <text class="scale-name" x="725" y="114" text-anchor="middle">布伦特 · 11 月末口径</text>
+          <line class="scale-lead scale-steel" x1="725" y1="72" x2="725" y2="80"></line>
+          <line class="scale-lead scale-steel" x1="707" y1="88" x2="743" y2="88"></line>
+          <circle class="scale-hole" cx="725" cy="88" r="5.5"></circle>
+        </g>
+
+        <g aria-hidden="true">
+          <text class="scale-val" x="459" y="162" text-anchor="middle">86.41 美元/桶</text>
+          <text class="scale-name" x="459" y="214" text-anchor="middle">WTI 1 月合约</text>
+          <line class="scale-lead scale-brass" x1="459" y1="172" x2="459" y2="180"></line>
+          <circle class="scale-dot-brass" cx="459" cy="188" r="5.5"></circle>
+
+          <text class="scale-val" x="718" y="162" text-anchor="middle">94.79 美元/桶</text>
+          <text class="scale-name" x="718" y="214" text-anchor="middle">布伦特 2 月合约</text>
+          <line class="scale-lead scale-brass" x1="718" y1="172" x2="718" y2="180"></line>
+          <circle class="scale-dot-brass" cx="718" cy="188" r="5.5"></circle>
+        </g>
+
+        <g aria-hidden="true">
+          <text class="scale-val" x="739" y="252" text-anchor="middle">95.44 美元/桶</text>
+          <text class="scale-name" x="739" y="304" text-anchor="middle">布伦特 1 月合约 · 11-27 结算价</text>
+          <line class="scale-lead scale-steel" x1="739" y1="262" x2="739" y2="270"></line>
+          <circle class="scale-dot-steel" cx="739" cy="278" r="5.5"></circle>
+        </g>
+
+        <g aria-hidden="true">
+          <line class="scale-axis" x1="260" y1="326" x2="880" y2="326"></line>
+          <line class="scale-tick" x1="260" y1="326" x2="260" y2="333"></line>
+          <line class="scale-tick" x1="415" y1="326" x2="415" y2="333"></line>
+          <line class="scale-tick" x1="570" y1="326" x2="570" y2="333"></line>
+          <line class="scale-tick" x1="725" y1="326" x2="725" y2="333"></line>
+          <line class="scale-tick" x1="880" y1="326" x2="880" y2="333"></line>
+          <text class="scale-txt" x="260" y="350" text-anchor="middle">80</text>
+          <text class="scale-txt" x="415" y="350" text-anchor="middle">85</text>
+          <text class="scale-txt" x="570" y="350" text-anchor="middle">90</text>
+          <text class="scale-txt" x="725" y="350" text-anchor="middle">95</text>
+          <text class="scale-txt" x="880" y="350" text-anchor="middle">100</text>
+          <text class="scale-txt" x="260" y="306" text-anchor="start">美元/桶</text>
+        </g>
+      </svg>
+
+      <p class="fig-cap">图注：空心圆带短横＝报道口径的「附近」区间，非单点结算价；实心圆＝单日结算价单点值。冷钢＝月末口径与合约换月对照，陈铜＝12-01 单日结算价口径。同一行内的两个标记不构成涨跌幅关系，跨行对比才是口径内的比较。</p>
+    </div>
+
+    <h3>合约换月：为什么本期换了两条标签</h3>
+    <p>布伦特 1 月期货合约 11-30 到期，其上一交易日（11-27）结算价 95.44 美元/桶；WTI 12 月合约同样到期。因此本篇起改用布伦特 2 月合约与 WTI 1 月合约的 12-01 结算价。换月意味着新标签与旧标签不是同一个价格序列：95.44 与 94.79 是不同合约月的读数，不能算成下跌 0.65 美元。</p>
+
+    <div class="table-wrap" role="region" aria-labelledby="roll-caption" tabindex="0">
+      <table>
+        <caption id="roll-caption">表：合约换月前后对照。数值与口径逐条照抄本地简报，未做换算。</caption>
+        <thead>
+          <tr>
+            <th scope="col">合约</th>
+            <th scope="col">时点</th>
+            <th scope="col">读数</th>
+            <th scope="col">口径说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-h="合约">布伦特 1 月期货合约</td>
+            <td data-h="时点">11-27 结算价</td>
+            <td data-h="读数" class="r">95.44 美元/桶</td>
+            <td data-h="口径">到期前最后一个交易日的结算价（ACY 周评 11-30）</td>
+          </tr>
+          <tr>
+            <td data-h="合约">布伦特 1 月期货合约</td>
+            <td data-h="时点">11-30</td>
+            <td data-h="读数" class="r">到期</td>
+            <td data-h="口径">合约月滚动，自 12-01 起改用 2 月合约</td>
+          </tr>
+          <tr>
+            <td data-h="合约">布伦特 2 月合约</td>
+            <td data-h="时点">12-01 结算价</td>
+            <td data-h="读数" class="r">94.79 美元/桶</td>
+            <td data-h="口径">涨 4.81%（12-01 结算价口径）</td>
+          </tr>
+          <tr>
+            <td data-h="合约">WTI 12 月合约</td>
+            <td data-h="时点">到期</td>
+            <td data-h="读数" class="r">未确认：缺到期日</td>
+            <td data-h="口径">合约月滚动，自 12-01 起改用 1 月合约</td>
+          </tr>
+          <tr>
+            <td data-h="合约">WTI 1 月合约</td>
+            <td data-h="时点">12-01 结算价</td>
+            <td data-h="读数" class="r">86.41 美元/桶</td>
+            <td data-h="口径">涨 4.87%（12-01 结算价口径）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── 封锁侧账本 ──────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>封锁侧账本：一条把风险溢价推回来的线</h2>
+    <p class="lede">这一侧的时间轴只有三天，但每一天都有事件落地，而且每一次都落在同一片水域。</p>
+
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-29</span>
+        <div>
+          <div class="timeline-title">盖奈姆岛附近一艘油轮触雷起火</div>
+          <div class="timeline-detail">革命卫队海军称一艘油轮在盖奈姆岛附近触雷起火，为当天第三艘触雷油轮。这条记录把后续两周的连续事件接上了头。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-30</span>
+        <div>
+          <div class="timeline-title">英国海上贸易行动办公室通报抛射物击中</div>
+          <div class="timeline-detail">英国海上贸易行动办公室通报，该海域油轮与拖船分别遭不明抛射物击中。同一日，布伦特 1 月期货合约到期，供应侧的压价叙事进入最后一个月度窗口。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-01</span>
+        <div>
+          <div class="timeline-title">霍尔木兹海峡又有三艘油轮触雷</div>
+          <div class="timeline-detail">当天凌晨两艘油轮在阿曼穆桑代姆沿岸、海塞卜港以北海域触雷爆炸，同日稍后又一艘油轮在海峡触雷、剧烈爆炸并起火；伊方称这三艘油轮均试图经未授权航线驶离霍尔木兹海峡，其中两艘获得美军空中掩护。同日的结算价上，纽约 1 月交货 WTI 原油结算价 86.41 美元/桶、涨 4.87%；伦敦 2 月交货布伦特原油结算价 94.79 美元/桶、涨 4.81%。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-01</span>
+        <div>
+          <div class="timeline-title">伊朗议长卡利巴夫：不解除封锁就不开放霍尔木兹海峡</div>
+          <div class="timeline-detail">12-01 伊朗议长卡利巴夫举行今年 2 月美以空袭伊朗以来的首场新闻发布会，称如果美国不接受伊朗提出的条件、不解除对伊朗的海上封锁，伊朗就不会开放霍尔木兹海峡，并强调如果伊朗无法在波斯湾出口石油，那么其他任何国家也无法在波斯湾出口石油。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-01</span>
+        <div>
+          <div class="timeline-title">革命卫队海军副司令称已制定应对封锁的作战计划</div>
+          <div class="timeline-detail">伊朗革命卫队海军政治事务副司令穆罕默迪称已制定应对美国封锁的作战计划、将很快实施，但未披露细节。计划存在但内容未知，这本身是溢价的一部分：市场无法为未披露的军事选项定价，只能为「海峡不会很快恢复通行」定价。</div>
+        </div>
+      </li>
+    </ol>
+
+    <h3>交易者怎么给这条线报价</h3>
+    <p>Polymarket 的地缘与能源合约给出了一份 12-01 09:30 的快照（美东）。其中霍尔木兹海峡通行年底前恢复正常概率 2%、曼德海峡实质关闭概率 4%；解除封锁与霍尔木兹协议这两条「缓和」合约的读数分别是：美国宣布结束对伊朗海上封锁，12 月中前概率 5%、年底前 13%、明年 1 月底前 20%、明年 2 月底前 31%；美伊霍尔木兹协议，年底前 7%、明年 1 月底前 19%、明年 3 月底前 34%、明年 6 月底前 42%；原油年底前再创历史新高概率 2%、明年 3 月底前 12%。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>Polymarket 地缘与能源合约：12 个概率读数</h3>
+        <span class="bar-scope">美东 2026-12-01 09:30 快照 · 横轴 0 到 45%</span>
+      </div>
+
+      <div class="bars">
+        <div class="bar-group">
+          <p class="bar-group-title">美国宣布结束对伊朗海上封锁 <span class="bar-scope">期限越远，概率越高</span></p>
+          <div class="bar-row">
+            <span class="bar-name">12 月中前</span>
+            <span class="bar-track"><span class="bar-fill" style="width:11.1%"></span></span>
+            <span class="bar-val">5%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">年底前</span>
+            <span class="bar-track"><span class="bar-fill" style="width:28.9%"></span></span>
+            <span class="bar-val">13%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">明年 1 月底前</span>
+            <span class="bar-track"><span class="bar-fill" style="width:44.4%"></span></span>
+            <span class="bar-val">20%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">明年 2 月底前</span>
+            <span class="bar-track"><span class="bar-fill" style="width:68.9%"></span></span>
+            <span class="bar-val">31%</span>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <p class="bar-group-title">美伊霍尔木兹协议 <span class="bar-scope">本篇最高的两个读数</span></p>
+          <div class="bar-row">
+            <span class="bar-name">年底前</span>
+            <span class="bar-track"><span class="bar-fill" style="width:15.6%"></span></span>
+            <span class="bar-val">7%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">明年 1 月底前</span>
+            <span class="bar-track"><span class="bar-fill" style="width:42.2%"></span></span>
+            <span class="bar-val">19%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">明年 3 月底前</span>
+            <span class="bar-track"><span class="bar-fill" style="width:75.6%"></span></span>
+            <span class="bar-val">34%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">明年 6 月底前</span>
+            <span class="bar-track"><span class="bar-fill" style="width:93.3%"></span></span>
+            <span class="bar-val">42%</span>
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <p class="bar-group-title">其他地缘与能源合约 <span class="bar-scope">单一期限读数</span></p>
+          <div class="bar-row">
+            <span class="bar-name">霍尔木兹海峡通行年底前恢复正常</span>
+            <span class="bar-track"><span class="bar-fill" style="width:4.4%"></span></span>
+            <span class="bar-val">2%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">曼德海峡实质关闭</span>
+            <span class="bar-track"><span class="bar-fill" style="width:8.9%"></span></span>
+            <span class="bar-val">4%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">原油年底前再创历史新高</span>
+            <span class="bar-track"><span class="bar-fill" style="width:4.4%"></span></span>
+            <span class="bar-val">2%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">原油明年 3 月底前再创历史新高</span>
+            <span class="bar-track"><span class="bar-fill" style="width:26.7%"></span></span>
+            <span class="bar-val">12%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar-scale">
+        <span></span>
+        <span class="bar-track"><i style="left:22.2%"></i><i style="left:44.4%"></i><i style="left:66.7%"></i><i style="left:88.9%"></i></span>
+        <span>0 / 45%</span>
+      </div>
+
+      <p class="fig-cap">图注：横轴统一 0 到 45%，刻度在 10%、20%、30%、40%。合约期限不同，读数不可横向当作同一事件比较；本图只呈现快照本身的分布。</p>
+    </div>
+
+    <p class="fig-note"><b>读法：</b>缓和方向的读数全部偏低：年底前解除封锁 13%、年底前达成霍尔木兹协议 7%、海峡年底前恢复正常 2%；同时原油再创历史新高的读数也低（年底前 2%、明年 3 月底前 12%）。也就是说，交易者对「通道继续关着」与「价格失控」两个方向的定价都不高，而「封锁持续、价格有界」的组合才是这张表的基准情形。这正是 12-01 那 4.8% 单日涨幅的定价逻辑：溢价被买入，但没有按断供定价。</p>
+  </div>
+</section>
+
+<!-- ── 定价侧账本 ──────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>定价侧账本：谁在给这两条线报价</h2>
+    <p class="lede">第三条线是金融条件。12-02 06:00 的 CME 读数、12-01 收盘的黄金与纳指，把地缘与供应的对冲放进了利率与风险偏好里。</p>
+
+    <p>CME「美联储观察」12 月 2 日 06:00 读数：美联储12月加息25个基点的概率88.9%，加息50个基点的概率11.1%。政策背景：联邦基金利率目标区间现为3.75%-4.00%，12月若加息25个基点将升至4.00%-4.25%，FOMC会议定于12月8-9日。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>12 月会议的两个加息档位</h3>
+        <span class="bar-scope">CME「美联储观察」· 12-02 06:00 读数 · 横轴 0 到 100%</span>
+      </div>
+
+      <div class="bars">
+        <div class="bar-group">
+          <div class="bar-row">
+            <span class="bar-name">12 月会议加息 25 个基点</span>
+            <span class="bar-track"><span class="bar-fill ink" style="width:88.9%"></span></span>
+            <span class="bar-val">88.9%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">12 月会议加息 50 个基点</span>
+            <span class="bar-track"><span class="bar-fill soft" style="width:11.1%"></span></span>
+            <span class="bar-val">11.1%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar-scale">
+        <span></span>
+        <span class="bar-track"><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></span>
+        <span>0 / 100%</span>
+      </div>
+
+      <p class="fig-cap">图注：两个档位互斥，合计 100%。本图不使用本文双色语义：加息档位既不属于供应侧，也不属于地缘侧。</p>
+    </div>
+
+    <p>12-01 的收盘数据把同一天的两面摆在同一张表上：现货黄金收盘价 3606.41 美元/盎司、跌0.56%，COMEX黄金12月合约结算价3600.40美元、跌1%；而纳斯达克综合指数报24800.05点、涨1.31%（涨320.84点），同日记载的驱动因素是 AI 概念股集体飙升。油价涨、黄金跌、纳指涨，这个组合说明当日市场定价的紧张点在能源供给侧，而不是全面避险。</p>
+
+    <div class="table-wrap" role="region" aria-labelledby="pricing-caption" tabindex="0">
+      <table>
+        <caption id="pricing-caption">表：定价侧读数。指标标签沿用既有写法，数值与口径逐条照抄本地简报。</caption>
+        <thead>
+          <tr>
+            <th scope="col">指标标签</th>
+            <th scope="col">读数</th>
+            <th scope="col">变动</th>
+            <th scope="col">出处与口径</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-h="指标标签">CME 12月会议加息25个基点概率（12-02口径）</td>
+            <td data-h="读数" class="r">88.9%</td>
+            <td data-h="变动">无变动</td>
+            <td data-h="出处与口径">CME「美联储观察」· 12-02 06:00 读数 · 财联社／搜狐／网易／币界网</td>
+          </tr>
+          <tr>
+            <td data-h="指标标签">CME 12月会议加息50个基点概率（12-02口径）</td>
+            <td data-h="读数" class="r">11.1%</td>
+            <td data-h="变动">无变动</td>
+            <td data-h="出处与口径">CME「美联储观察」· 12-02 06:00 读数 · 财联社／搜狐／网易／币界网</td>
+          </tr>
+          <tr>
+            <td data-h="指标标签">现货黄金收盘价（12-01）</td>
+            <td data-h="读数" class="r">3606.41 美元/盎司</td>
+            <td data-h="变动">跌0.56%</td>
+            <td data-h="出处与口径">美东 12-01 收盘价 · 汇通财经／网易</td>
+          </tr>
+          <tr>
+            <td data-h="指标标签">纳斯达克综合指数收盘点位（12-01）</td>
+            <td data-h="读数" class="r">24800.05 点</td>
+            <td data-h="变动">涨1.31%（涨320.84点）</td>
+            <td data-h="出处与口径">美东 12-01 收盘点位 · 金融界／证券之星</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fig-note"><b>时间线上的下一个窗口：</b>12-04 公布 11 月非农就业报告，12-08 至 12-09 FOMC 议息会议，12-10 美国 11 月 CPI，比决议晚一天。这三件事排在一起，意味着地缘与供应的对冲在下周会被利率决议重新定价一次。</p>
+  </div>
+</section>
+
+<!-- ── 证据 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">判断所依据的原文，逐字引用，不改写。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">中东原油供应恢复至接近伊朗战前水平、俄罗斯出口维持高位，OPEC+ 已将产量配额决定推迟至 2027 年 6 月，国际能源署预计最早本季度重回供应过剩</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-01「金融动态」第 7 条（新浪财经／钜亨网 11-30）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">布油 11 月累计跌约 20%、回落至每桶 95 美元附近，WTI 在每桶 83 美元附近</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-01「金融动态」第 7 条（新浪财经／钜亨网 11-30，月内累计报道口径，单一收盘时点数值未确认）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">纽约 1 月交货 WTI 原油结算价 86.41 美元/桶，涨 4.87%；伦敦 2 月交货布伦特原油结算价 94.79 美元/桶，涨 4.81%</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-02「金融动态」第 4 条（中新经纬、中国基金报、每日经济新闻，12-02、12-01）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">12-01 伊朗议会议长卡利巴夫举行今年 2 月美以空袭伊朗以来的首场新闻发布会，称如果美国不接受伊朗提出的条件、不解除对伊朗的海上封锁，伊朗就不会开放霍尔木兹海峡</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-02「军事动态」第 1 条（央视总台、中华时报，12-01）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">当天凌晨两艘油轮在阿曼穆桑代姆沿岸、海塞卜港以北海域触雷爆炸，同日稍后又一艘油轮在海峡触雷、剧烈爆炸并起火；伊方称这三艘油轮均试图经未授权航线驶离霍尔木兹海峡，其中两艘获得美军空中掩护</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-02「军事动态」第 2 条（央视新闻·腾讯新闻、群益期货、国家安全部，12-01）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">美联储12月加息25个基点的概率88.9%，加息50个基点的概率11.1%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-02「利率预期」（财联社／搜狐／网易／币界网，12月2日 06:00-07:00）</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 持续跟踪指标 ────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>持续跟踪指标</h2>
+    <p class="lede">六条指标沿用既有标签写法，随快照推进日期。两条油价指标本期因合约到期换月，属不同口径，后续作品沿用新月。</p>
+
+    <div class="table-wrap" role="region" aria-labelledby="track-caption" tabindex="0">
+      <table>
+        <caption id="track-caption">表：持续跟踪指标的本期读数与口径。标签逐字沿用，不加后缀、不改写。</caption>
+        <thead>
+          <tr>
+            <th scope="col">指标标签</th>
+            <th scope="col">本期读数</th>
+            <th scope="col">口径</th>
+            <th scope="col">与上期的关系</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-h="指标标签">CME 12月会议加息25个基点概率（12-02口径）</td>
+            <td data-h="本期读数" class="r">88.9%</td>
+            <td data-h="口径">CME「美联储观察」· 12-02 06:00 读数</td>
+            <td data-h="与上期的关系">同族标签，快照日推进至 12-02</td>
+          </tr>
+          <tr>
+            <td data-h="指标标签">CME 12月会议加息50个基点概率（12-02口径）</td>
+            <td data-h="本期读数" class="r">11.1%</td>
+            <td data-h="口径">CME「美联储观察」· 12-02 06:00 读数</td>
+            <td data-h="与上期的关系">同族标签，快照日推进至 12-02</td>
+          </tr>
+          <tr>
+            <td data-h="指标标签">现货黄金收盘价（12-01）</td>
+            <td data-h="本期读数" class="r">3606.41 美元/盎司</td>
+            <td data-h="口径">美东 12-01 收盘价</td>
+            <td data-h="与上期的关系">同族标签，快照日推进至 12-01</td>
+          </tr>
+          <tr>
+            <td data-h="指标标签">纳斯达克综合指数收盘点位（12-01）</td>
+            <td data-h="本期读数" class="r">24800.05 点</td>
+            <td data-h="口径">美东 12-01 收盘点位</td>
+            <td data-h="与上期的关系">同族标签，快照日推进至 12-01</td>
+          </tr>
+          <tr>
+            <td data-h="指标标签">布伦特 2 月合约结算价（12-01）</td>
+            <td data-h="本期读数" class="r">94.79 美元/桶</td>
+            <td data-h="口径">12-01 结算价（涨 4.81%）</td>
+            <td data-h="与上期的关系">口径变更：布伦特 1 月期货合约 11-30 到期，本篇改用 2 月合约；旧标签「布伦特 1 月合约结算价」不再续写</td>
+          </tr>
+          <tr>
+            <td data-h="指标标签">WTI 1 月合约结算价（12-01）</td>
+            <td data-h="本期读数" class="r">86.41 美元/桶</td>
+            <td data-h="口径">12-01 结算价（涨 4.87%）</td>
+            <td data-h="与上期的关系">口径变更：WTI 12 月合约到期，本篇改用 1 月合约；旧标签「WTI 12月合约结算价」不再续写</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p class="colophon-head">方法 · 口径 · 局限</p>
+
+    <h3>素材与口径</h3>
+    <p>全部素材取自三份本地简报文件，未做网络检索：每日热点新闻简报 2026-12-02、每日热点新闻简报 2026-12-01、每日股市简报 2026-12-02。数值、涨跌幅、出处与日期均按原文照抄，未做换算、未做四舍五入、未做跨口径推算。</p>
+    <p>口径分三类，本文分列不混写：<b>月内累计口径</b>（布油 11 月累计跌约 20%、回落至每桶 95 美元附近、WTI 在每桶 83 美元附近，单一收盘时点数值未确认）；<b>单日结算价口径</b>（12-01 布伦特 2 月合约 94.79 美元/桶、WTI 1 月合约 86.41 美元/桶）；<b>预测市场快照口径</b>（Polymarket 美东 12-01 09:30 快照，读数为合约隐含概率，不是事件计数）。</p>
+
+    <h3>未确认项</h3>
+    <ul>
+      <li>未确认：缺 OPEC+ 推迟产量配额决定至 2027 年 6 月的官方公报原文与具体配额数字</li>
+      <li>未确认：缺 国际能源署「最早本季度重回供应过剩」判断的报告名称、发布日期与供需平衡表数字</li>
+      <li>未确认：缺 布伦特与 WTI 11 月全月日度结算价序列，「跌约 20%」只能按月内累计报道口径引用</li>
+      <li>未确认：缺 11 月末 WTI「每桶 83 美元附近」对应的具体收盘时点与合约月</li>
+      <li>未确认：缺 WTI 12 月合约的具体到期日</li>
+      <li>未确认：缺 英国海上贸易行动办公室对 12-01 三艘触雷油轮的独立核实通报</li>
+      <li>未确认：缺 霍尔木兹海峡 12-01 通行量与油轮 AIS 航迹数据</li>
+      <li>未确认：缺 伊朗革命卫队海军所称「未授权航线」的官方定义文本</li>
+      <li>未确认：缺 现货黄金、纳指与原油之间可复核的归因模型</li>
+      <li>未确认：缺 Polymarket 地缘与能源各合约的成交额、盘口深度与做市结构</li>
+    </ul>
+
+    <h3>本文不做的事</h3>
+    <p>本文只呈现快照与口径对照，不做油价预测、不做投资建议、不做情景概率推演。断言层共 8 条，每条只承载一个可在原文逐字命中的数值；解释性判断全部留在正文，由读者自行判断。</p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  quote 必须在本文件正文里逐字存在。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "94.79",
+    "label": "布伦特 2 月合约结算价（12-01）",
+    "quote": "94.79 美元/桶"
+  },
+  {
+    "value": "86.41",
+    "label": "WTI 1 月合约结算价（12-01）",
+    "quote": "86.41 美元/桶"
+  },
+  {
+    "value": "约 -20%",
+    "label": "布伦特原油 11 月累计跌幅（月内累计口径）",
+    "quote": "布油 11 月累计跌约 20%"
+  },
+  {
+    "value": "88.9%",
+    "label": "CME 12月会议加息25个基点概率（12-02口径）",
+    "quote": "88.9%"
+  },
+  {
+    "value": "11.1%",
+    "label": "CME 12月会议加息50个基点概率（12-02口径）",
+    "quote": "11.1%"
+  },
+  {
+    "value": "3606.41",
+    "label": "现货黄金收盘价（12-01）",
+    "quote": "3606.41 美元/盎司"
+  },
+  {
+    "value": "24800.05",
+    "label": "纳斯达克综合指数收盘点位（12-01）",
+    "quote": "24800.05 点"
+  },
+  {
+    "value": "2%",
+    "label": "霍尔木兹海峡通行年底前恢复正常概率（12-01 09:30 快照）",
+    "quote": "霍尔木兹海峡通行年底前恢复正常概率 2%"
+  }
+]
+</script>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){return;}
+  var secs=document.querySelectorAll('main section');
+  var paint=function(el){el.classList.add('drawn');};
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){paint(e.target);io.unobserve(e.target);}
+    });
+  },{threshold:0, rootMargin:'0px 0px -6% 0px'});
+  for(var i=0;i<secs.length;i++){io.observe(secs[i]);}
+  // 兜底：已经滚过的区块一律绘出，快速滚动时不留隐形分隔线。
+  var sweep=function(){
+    for(var j=0;j<secs.length;j++){
+      if(secs[j].getBoundingClientRect().top < window.innerHeight*0.95){paint(secs[j]);}
+    }
+  };
+  window.addEventListener('scroll',sweep,{passive:true});
+  setTimeout(sweep,1200);
+})();
+</script>
+</body>
+</html>

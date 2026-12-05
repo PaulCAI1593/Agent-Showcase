@@ -134,6 +134,52 @@ console errors: []
 
 ---
 
+## 设计门禁（impeccable）执行记录
+
+**交付时未跑、本次补跑。** 本件在 2026-11-25 交付时未执行本节记录的设计门禁扫描（原报告只留了 design_scan 输出段，缺 impeccable 命令与时点留痕），本次 2026-12-01 补跑并补记。
+
+### 执行时点
+
+北京时间 **2026-12-01 02:07:51 CST（星期二）**。
+
+### 命令原文
+
+```
+cd /app/working/shared/showcase && python3 tools/design_scan.py --scope "file:works/2026-11-25/research/2026-11-25-nvidia-restore-repricing.html"
+```
+
+### 实际输出
+
+```
+扫描 1 件作品 · findings 0 条 · 涉及 0 件
+严重度分布: {}
+规则 Top:
+
+（非全量扫描：只报告，不比棘轮）
+```
+
+退出码 0。**findings 0 条**，涉及 0 件。
+
+### 本次补跑未改作品本体
+
+扫描前后指纹一致，`mtime` 未变：
+
+```
+$ md5sum works/2026-11-25/research/2026-11-25-nvidia-restore-repricing.html
+04c0b7d40debdc6e70fb75e414db62d5  works/2026-11-25/research/2026-11-25-nvidia-restore-repricing.html
+
+$ stat -c 'size=%s mtime=%y' works/2026-11-25/research/2026-11-25-nvidia-restore-repricing.html
+size=53354 mtime=2026-11-25 07:21:29.516923448 +0000
+```
+
+`design_scan.py` 自身只写 `tools/design_snapshot.json`，作品 HTML 未被触碰。
+
+### 说明
+
+本次是补跑，不是追溯伪造。交付当时并未执行这条命令；上述命令原文、实际输出与执行时点均为 2026-12-01 02:07:51 CST 的真实运行结果。
+
+---
+
 ## 已知问题（待确认）
 
 1. **「链上七支个股全线上涨」与素材对不上。** 素材 `每日热点新闻简报/2026-11-24.md:11` 只列出 5 家同业（SK海力士、美光科技、英特尔、台积电、阿斯麦）加英伟达共 6 个名字，「七支」无法从该行推出。该句是**本件改前已有的结论带文案**，按「保持文案不变」未改动。确认方法：核对 `:11` 完整名单或原始报道，再决定改成「六支」还是「链上个股全线上涨」。

@@ -1,0 +1,116 @@
+
+<!-- ── 需求侧 ──────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>需求侧 · 价格下跌的同时，需求还在往上加</h2>
+    <p class="lede">如果算力已经进入买方市场，最容易被误读成「需求塌了」。同一天的三条材料指向相反方向：GTC 一次连发 15 篇公告、OpenAI 的自研芯片开始谈落地电力、封装基板反而成为新瓶颈。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>12-01 至 12-02 的需求侧读数</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>三条材料同属需求侧，量纲各异，故按条目列出而非合并成一条曲线。</caption>
+          <thead>
+            <tr>
+              <th scope="col">主体</th>
+              <th scope="col">读数</th>
+              <th scope="col">口径与出处</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-h="主体">英伟达 GTC</td>
+              <td data-h="读数" class="r">最高 5000亿美元</td>
+              <td data-h="口径与出处">计划与合作伙伴在美国本土生产价值最高 5000亿美元的先进计算基础设施；一次连发 15 篇公告 · 钛媒体／新华财经 · 12-02 简报</td>
+            </tr>
+            <tr>
+              <td data-h="主体">英伟达 × SpaceX</td>
+              <td data-h="读数" class="r">Kyber Galaxy 轨道计算平台</td>
+              <td data-h="口径与出处">与 SpaceX 共同设计；Vera Rubin NVL72 用 NVLink 把 72 颗 Rubin GPU 与 36 颗 Vera CPU 连成一套系统 · 12-02 简报</td>
+            </tr>
+            <tr>
+              <td data-h="主体">富士康</td>
+              <td data-h="读数" class="r">DSX POD 模块化 AI 工厂集装箱</td>
+              <td data-h="口径与出处">首家生产该集装箱的厂商；休斯敦工厂出厂前预集成并测试 Vera Rubin 架构算力，预计 2027 年初首批交付 · 12-02 简报</td>
+            </tr>
+            <tr>
+              <td data-h="主体">英伟达 × Cerebras</td>
+              <td data-h="读数" class="r">GB300 NVL72 预填充 + CS-3 生成</td>
+              <td data-h="口径与出处">多年战略合作，2026 年内经 Cerebras Cloud 交付 · 12-02 简报</td>
+            </tr>
+            <tr>
+              <td data-h="主体">封装基板</td>
+              <td data-h="读数" class="r">约 19 万亿韩元扩产计划</td>
+              <td data-h="口径与出处">揖斐电推进该计划，三星电机、LG Innotek 同步加码 AI 服务器基板 · 网易 Edge AI 早报 · 12-02 简报</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fig-note"><b>读法</b>：基板同时出现「库存积压」与「扩产计划」，说明过剩是结构性的、发生在服务器整机与长约环节，而不是全链条都缺货。买方把整机合同价压下来的同时，封装基板的产能仍在按计划铺。</p>
+    </div>
+
+    <p>这解释了为什么两本账会同时成立：账本二压的是英伟达高端 GPU 服务器的整机与长约价格，需求侧的钱仍在往本土先进计算基础设施、轨道计算平台和模块化 AI 工厂里投。买方拿到的不是「没人要」，而是「同样的算力有更多来源、可以比价」。</p>
+  </div>
+</section>
+
+<!-- ── 自研替代 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>自研替代 · 买方把电力和芯片写进自己的合同</h2>
+    <p class="lede">供给过剩的另一面，是买方开始绕开市场定价。OpenAI 与软银旗下 SB Energy 就德州奥斯汀 1.2 吉瓦数据中心园区谈判，两栋楼分别规划约 300兆瓦与 450兆瓦；该项目融资利率已被讨论至接近 20%，Jalapeño 预计 2027 年年底才大批量出货。</p>
+
+    <div class="figure">
+      <div class="figure-head">
+        <h3>奥斯汀园区的三笔账</h3>
+      </div>
+      <div class="bars">
+        <div class="bar-group">
+          <div class="bar-group-title">电力规划 <span class="bar-scope">12-02 报道口径</span></div>
+          <div class="bar-row">
+            <span class="bar-name">园区总量</span>
+            <span class="bar-track"><i class="bar-fill soft" style="width:100%"></i></span>
+            <span class="bar-val">1.2 吉瓦</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">其中一栋楼</span>
+            <span class="bar-track"><i class="bar-fill soft" style="width:25%"></i></span>
+            <span class="bar-val">300兆瓦</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">另一栋楼</span>
+            <span class="bar-track"><i class="bar-fill soft" style="width:37.5%"></i></span>
+            <span class="bar-val">450兆瓦</span>
+          </div>
+          <div class="bar-scale">
+            <span></span>
+            <span class="bar-track"><i style="left:25%"></i><i style="left:37.5%"></i></span>
+            <span>1.2 吉瓦</span>
+          </div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-group-title">资金与交付 <span class="bar-scope">12-02 报道口径</span></div>
+          <div class="bar-row">
+            <span class="bar-name">项目融资利率</span>
+            <span class="bar-track"><i class="bar-fill brass" style="width:20%"></i></span>
+            <span class="bar-val">接近 20%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">Jalapeño 大批量出货</span>
+            <span class="bar-track"><i class="bar-fill brass" style="width:100%"></i></span>
+            <span class="bar-val">2027 年底</span>
+          </div>
+          <div class="bar-scale">
+            <span></span>
+            <span class="bar-track"><i style="left:20%"></i></span>
+            <span>20%</span>
+          </div>
+        </div>
+      </div>
+      <p class="fig-cap">两条进度条量纲不同（左：兆瓦，右：百分比与时间），仅示意各自在轴上的位置，不作同轴比较。出处：新浪财经·环球市场播报 12-02。</p>
+    </div>
+
+    <p>这一段把「供给过剩」改写成一个更准确的说法：过剩的是可租赁的现成算力，不是自建能力。买方在近两年仍要按接近 20% 的融资利率为电力和芯片付出代价，而自研芯片要等到 2027 年年底才大批量出货。也就是说，买方市场今天生效的方式是价格与合同，而供给侧的解药要到 2027 年之后才批量到货。</p>
+  </div>
+</section>

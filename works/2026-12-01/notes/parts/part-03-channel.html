@@ -1,0 +1,149 @@
+<!-- ── 通道封堵 ─────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>通道封堵：规则与断点</h2>
+    <p class="lede">对华算力供给此前由「名单」管理：A100、H100 在禁运名单上，芯片本体走不出去。11-19 生效的新规把管制点前移到许可证与交付环节，11-30 的停发再把它从「卖芯片」改成「管通道」。下图标出两条通道各自的断点，以及同一时间窗内出现的第三条通道。</p>
+
+    <div class="fig">
+      <div class="fig-title"><span>图一 · 对华算力供给三通道与两处断点</span><span class="fid">FIG.1</span></div>
+      <svg class="schematic" viewBox="0 0 400 934" role="img" aria-labelledby="fig1-title fig1-desc">
+        <title id="fig1-title">对华算力供给的物理通道、云端通道与国产替代通道示意</title>
+        <desc id="fig1-desc">物理通道：英伟达 H200 产能经出口许可前置、制造伙伴交付到达中国终端用户，11-19 新规生效后在交付段被切断，11-30 全面停发。云端通道：海外 H200 数据中心经远程算力租用到达中国厂商，11-19 新规封堵租用通道。替代通道：昇腾 950 与 8192 张昇腾 910C 经昇思 MindSpore 全程训练，训完 2850 亿参数 MoE 并公开技术报告与权重。</desc>
+
+        <!-- 区域一：物理通道 -->
+        <rect class="sv-zone sv-zone-cut" x="8" y="8" width="384" height="340" fill-opacity=".45"/>
+        <rect class="sv-dot-cut" x="16" y="26" width="9" height="9"/>
+        <text class="sv-head sv-head-cut" x="32" y="36">物理通道 · 对华芯片与服务器交付</text>
+
+        <rect class="sv-node" x="40" y="46" width="320" height="46"/>
+        <text class="sv-title" x="56" y="68">英伟达 H200 产能</text>
+        <text class="sv-cap" x="56" y="85">对华供货来源</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="92" x2="200" y2="116" style="--d:.05s"/>
+        <path class="sv-arrow head" d="M193,110 L207,110 L200,121 Z" style="--d:.95s"/>
+
+        <rect class="sv-node" x="40" y="120" width="320" height="46"/>
+        <text class="sv-title" x="56" y="142">出口许可前置</text>
+        <text class="sv-cap" x="56" y="159">美商务部新规 11-19 生效</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="166" x2="200" y2="190" style="--d:.25s"/>
+        <path class="sv-arrow head" d="M193,184 L207,184 L200,195 Z" style="--d:1.15s"/>
+
+        <rect class="sv-node" x="40" y="194" width="320" height="46"/>
+        <text class="sv-title" x="56" y="216">制造伙伴交付</text>
+        <text class="sv-cap" x="56" y="233">马来西亚·新加坡·泰国·印尼 11-27 暂停</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="240" x2="200" y2="288" style="--d:.45s"/>
+        <rect class="sv-dot-cut" x="192" y="256" width="16" height="16" opacity=".16"/>
+        <path class="sv-cut" d="M191,255 L209,273"/>
+        <path class="sv-cut" d="M209,255 L191,273"/>
+        <text class="sv-cutcap" x="218" y="269">11-30 全面停发</text>
+
+        <rect class="sv-node" x="40" y="292" width="320" height="46"/>
+        <text class="sv-title" x="56" y="314">中国终端用户</text>
+        <text class="sv-cap" x="56" y="331">H200 全面停发 11-30，物理通道关闭</text>
+
+        <!-- 区域二：云端通道 -->
+        <rect class="sv-zone sv-zone-cut" x="8" y="358" width="384" height="270" fill-opacity=".45"/>
+        <rect class="sv-dot-cut" x="16" y="376" width="9" height="9"/>
+        <text class="sv-head sv-head-cut" x="32" y="386">云端通道 · 对华可远程调用的算力</text>
+
+        <rect class="sv-node" x="40" y="396" width="320" height="46"/>
+        <text class="sv-title" x="56" y="418">海外 H200 数据中心</text>
+        <text class="sv-cap" x="56" y="435">境外算力存量</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="442" x2="200" y2="466" style="--d:.65s"/>
+        <path class="sv-arrow head" d="M193,460 L207,460 L200,471 Z" style="--d:1.55s"/>
+
+        <rect class="sv-node" x="40" y="470" width="320" height="46"/>
+        <text class="sv-title" x="56" y="492">远程算力租用</text>
+        <text class="sv-cap" x="56" y="509">中国厂商采购的境外算力</text>
+
+        <line class="sv-link draw" pathLength="1" x1="200" y1="516" x2="200" y2="564" style="--d:.85s"/>
+        <rect class="sv-dot-cut" x="192" y="532" width="16" height="16" opacity=".16"/>
+        <path class="sv-cut" d="M191,531 L209,549"/>
+        <path class="sv-cut" d="M209,531 L191,549"/>
+        <text class="sv-cutcap" x="218" y="545">新规封堵租用通道</text>
+
+        <rect class="sv-node" x="40" y="568" width="320" height="46"/>
+        <text class="sv-title" x="56" y="590">中国厂商</text>
+        <text class="sv-cap" x="56" y="607">云端通道随新规一并切断</text>
+
+        <!-- 区域三：替代通道 -->
+        <rect class="sv-zone sv-zone-build" x="8" y="638" width="384" height="286"/>
+        <rect class="sv-dot-build" x="16" y="656" width="9" height="9"/>
+        <text class="sv-head sv-head-build" x="32" y="666">替代通道 · 国产算力（可施工）</text>
+
+        <rect class="sv-node sv-node-build" x="40" y="676" width="320" height="46"/>
+        <text class="sv-title" x="56" y="698">昇腾 950</text>
+        <text class="sv-cap sv-cap-build" x="56" y="715">预填充 425 TFLOPS（达理论峰值 98.5%）</text>
+
+        <line class="sv-link-build draw" pathLength="1" x1="200" y1="722" x2="200" y2="746" style="--d:1.05s"/>
+        <path class="sv-arrow-build head" d="M193,740 L207,740 L200,751 Z" style="--d:1.95s"/>
+
+        <rect class="sv-node sv-node-build" x="40" y="750" width="320" height="46"/>
+        <text class="sv-title" x="56" y="772">8192 张昇腾 910C</text>
+        <text class="sv-cap sv-cap-build" x="56" y="789">单 token 激活 170 亿 · 百万上下文</text>
+
+        <line class="sv-link-build draw" pathLength="1" x1="200" y1="796" x2="200" y2="820" style="--d:1.25s"/>
+        <path class="sv-arrow-build head" d="M193,814 L207,814 L200,825 Z" style="--d:2.15s"/>
+
+        <rect class="sv-node sv-node-build" x="40" y="824" width="320" height="46"/>
+        <text class="sv-title" x="56" y="846">昇思 MindSpore 全程训练</text>
+        <text class="sv-cap sv-cap-build" x="56" y="863">训练集群与软件栈一体打通</text>
+
+        <text class="sv-res" x="40" y="894">2850 亿参数 MoE 全程训完</text>
+        <text class="sv-cap sv-cap-build" x="40" y="914">公开 32 页技术报告、权重与转换权重</text>
+      </svg>
+      <p class="fig-cap"><b>读法</b>：红色叉号是本篇的两处断点：11-30 的全面停发落在物理通道的交付段，11-19 的新规落在云端通道的租用段；两处断点相隔十一天，但指向同一件事：对华可获得的算力被从两条路上同时掐断。绿色区的四步是同期出现的替代路径，读数见下一节。<b>图示为本篇对素材的结构化整理，非原文图示</b>；各节点读数均可回查到下文表格与证据段。</p>
+    </div>
+
+    <h3>管制作用点与当前状态</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-cut-caption">
+      <table>
+        <caption id="t-cut-caption">表一 · 四类管制作用点（素材日 2026-11-30；口径逐条标注）</caption>
+        <thead>
+          <tr>
+            <th scope="col">作用点</th>
+            <th scope="col">管制工具</th>
+            <th scope="col">生效时点</th>
+            <th scope="col">本篇读到的状态</th>
+            <th scope="col">出处与日期</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">芯片本体</th>
+            <td data-th="管制工具">出口禁运名单</td>
+            <td data-th="生效时点">早已生效</td>
+            <td data-th="本篇读到的状态"><span class="mark-cut">A100、H100 在列；H200 于 11-30 全面停发</span></td>
+            <td data-th="出处与日期">每日AI技术动态简报 11-30「行业影响」1</td>
+          </tr>
+          <tr>
+            <th scope="row">服务器交付</th>
+            <td data-th="管制工具">出口许可前置</td>
+            <td data-th="生效时点">11-19 新规生效</td>
+            <td data-th="本篇读到的状态"><span class="mark-cut">四国暂停交付；已服务相关客户的数据中心有 90 天过渡期至明年 2 月中</span></td>
+            <td data-th="出处与日期">每日热点新闻简报 11-30「科技动态」6 · 有芯电子 11-27</td>
+          </tr>
+          <tr>
+            <th scope="row">云端租用</th>
+            <td data-th="管制工具">封堵海外租用芯片通道</td>
+            <td data-th="生效时点">11-19 新规生效</td>
+            <td data-th="本篇读到的状态"><span class="mark-cut">与物理通道同时被切断</span></td>
+            <td data-th="出处与日期">每日AI技术动态简报 11-30「行业影响」1</td>
+          </tr>
+          <tr>
+            <th scope="row">存量与二手</th>
+            <td data-th="管制工具">市场出清</td>
+            <td data-th="生效时点">11-27 报道</td>
+            <td data-th="本篇读到的状态">数千颗高端 GPU 待寻买家；B300 服务器公开渠道开价约 300 万美元</td>
+            <td data-th="出处与日期">2026-11-27 件既有读数（背景量）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">两处需要说明。其一，<b>90 天过渡期到明年 2 月中</b>意味着云端通道不是 11-19 当天归零，而是分批到期；11-30 的停发则落在物理通道上，两条通道的时间点不同。其二，<b>二手与公开渠道的读数来自 11-27 件</b>，不是本篇新取的数据，本篇只把它当作供给冲击已传导到二级市场的背景量。</p>
+    <p class="note">本篇推断（非简报原文）：管制形态从「管芯片本体」变为「管交付与调用环节」，意味着规避空间从海关与订单流转移到供应链履约与数据中心使用许可，制度成本上升一档。</p>
+  </div>
+</section>

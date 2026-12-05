@@ -1,0 +1,79 @@
+<section class="shell" id="ruler-section">
+  <h2>价格尺：擦到你要的那一档</h2>
+  <p class="lede">Trainium3 的价格是一个区间，不是一个数。把游标擦到区间里任意一档，当量换算就跟着变。</p>
+
+  <div class="ruler">
+    <svg viewBox="0 0 1000 250" role="img" aria-labelledby="ruler-title ruler-desc">
+      <title id="ruler-title">价格轴与预填充吞吐轴上的三张价签位置</title>
+      <desc id="ruler-desc">价格轴自 0 至 6 万美元：Trainium3 落在 2 万至 2.5 万美元区间，GB200 落在约 5.3 万美元。下方吞吐轴自 0 至 500 TFLOPS，昇腾 950 预填充落在 425 TFLOPS。</desc>
+
+      <text class="lane" x="160" y="66" text-anchor="end">价格轴（美元）</text>
+      <line class="axis" x1="170" y1="100" x2="960" y2="100"></line>
+      <g class="axline">
+        <line x1="170" y1="100" x2="170" y2="110"></line>
+        <line x1="302" y1="100" x2="302" y2="110"></line>
+        <line x1="433" y1="100" x2="433" y2="110"></line>
+        <line x1="565" y1="100" x2="565" y2="110"></line>
+        <line x1="697" y1="100" x2="697" y2="110"></line>
+        <line x1="828" y1="100" x2="828" y2="110"></line>
+        <line x1="960" y1="100" x2="960" y2="110"></line>
+      </g>
+      <g class="tick" text-anchor="middle">
+        <text x="170" y="127">0</text>
+        <text x="302" y="127">1 万</text>
+        <text x="433" y="127">2 万</text>
+        <text x="565" y="127">3 万</text>
+        <text x="697" y="127">4 万</text>
+        <text x="828" y="127">5 万</text>
+        <text x="960" y="127">6 万</text>
+      </g>
+
+      <rect class="band" x="433" y="58" width="66" height="22"></rect>
+      <text class="mark" x="466" y="50" text-anchor="middle">Trainium3 约 2 万–2.5 万</text>
+      <line class="stem-am" x1="466" y1="58" x2="466" y2="100"></line>
+
+      <text class="mark" x="860" y="30" text-anchor="end">GB200 约 5.3 万美元</text>
+      <line class="stem" x1="868" y1="38" x2="868" y2="100"></line>
+      <circle cx="868" cy="38" r="4" fill="#232326"></circle>
+
+      <line class="stem" id="scrub-stem" x1="466" y1="66" x2="466" y2="100"></line>
+      <circle class="handle" id="scrub-handle" cx="466" cy="100" r="6"></circle>
+
+      <text class="lane" x="160" y="186" text-anchor="end">预填充吞吐轴（TFLOPS）</text>
+      <line class="axis" x1="170" y1="210" x2="960" y2="210"></line>
+      <g class="axline">
+        <line x1="170" y1="210" x2="170" y2="220"></line>
+        <line x1="328" y1="210" x2="328" y2="220"></line>
+        <line x1="486" y1="210" x2="486" y2="220"></line>
+        <line x1="644" y1="210" x2="644" y2="220"></line>
+        <line x1="802" y1="210" x2="802" y2="220"></line>
+        <line x1="960" y1="210" x2="960" y2="220"></line>
+      </g>
+      <g class="tick" text-anchor="middle">
+        <text x="170" y="237">0</text>
+        <text x="328" y="237">100</text>
+        <text x="486" y="237">200</text>
+        <text x="644" y="237">300</text>
+        <text x="802" y="237">400</text>
+        <text x="960" y="237">500</text>
+      </g>
+
+      <text class="mark" x="833" y="162" text-anchor="end">昇腾 950 预填充 425 TFLOPS</text>
+      <line class="stem-hw" x1="841" y1="170" x2="841" y2="210"></line>
+      <circle cx="841" cy="170" r="4" fill="#a8352a"></circle>
+    </svg>
+
+    <label class="note scrub-label" for="scrub">Trainium3 单价游标（区间两端之间）：</label>
+    <input type="range" class="scrub" id="scrub" min="20000" max="25000" step="100" value="22500"
+           aria-label="Trainium3 单价游标，20000 至 25000 美元">
+    <div class="ruler-read" id="ruler-read" aria-live="polite">
+      按 Trainium3 单价 <b>22,500</b> 美元算：1 张 GB200（53,000 美元）约等于 <b>2.36 张</b> Trainium3；同卡位差价 <b>30,500</b> 美元。
+    </div>
+  </div>
+
+  <div class="method is-spaced">
+    <h3>第三条坐标轴：昇腾 950 不用价格报价</h3>
+    <p class="note">昇腾 950 的价格没有公开读数，本篇不做估算，改用吞吐口径挂到下方轴上：昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）。</p>
+    <p class="note">同一条 AI 成本曲线上，三家用了三种不同的计价单位：英伟达卖美元、亚马逊卖美元加时间差、昇腾卖吞吐。</p>
+  </div>
+</section>

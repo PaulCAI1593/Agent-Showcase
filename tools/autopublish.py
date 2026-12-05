@@ -956,6 +956,30 @@ def phase_manifest(dry):
             log('  ! ' + line)
 
 
+def stray_work_files(root=None):
+    """扫描作品目录下**非 .html** 的文件（含分片、备份、草稿）。只读，返回相对路径。
+
+    2026-12-01 新增（阶段 7 W4）：作者习惯把 `*.bak.*` 备份写进作品目录，
+    已复发 5 次，靠自觉无效。`notes/` 不在扫描范围内——它本来就是备份该去的地方。
+    """
+    root = root or ROOT
+    out = []
+    base = os.path.join(root, 'works')
+    if not os.path.isdir(base):
+        return out
+    for day in sorted(os.listdir(base)):
+        for sub in ('research', 'creative'):
+            p = os.path.join(base, day, sub)
+            if not os.path.isdir(p):
+                continue
+            for dp, _dns, fns in os.walk(p):
+                for fn in sorted(fns):
+                    if fn.endswith('.html'):
+                        continue
+                    out.append(os.path.relpath(os.path.join(dp, fn), root))
+    return out
+
+
 def phase_validate(pre_manifest, pre_tags, excluded=None, js_bad=None):
     """硬校验：任何一项不达标 → 非零退出码。"""
     rule('阶段 7 · 校验（任一不达标即以非零退出码报错）')
@@ -966,8 +990,13 @@ def phase_validate(pre_manifest, pre_tags, excluded=None, js_bad=None):
     # 产物完整性闸门（2026-11-16 技枢包一）：无 <script id="claims"> 声明块的新作品
     # 不进 manifest（存量作品按基线豁免）。闸门拦下的作品从"磁盘集合"里剔除，
     # 否则它会永远挂在「磁盘未登记」上，让整条流水线为一个坏作品长期失败。
+    # 在途作品体量闸门（2026-12-03 技枢运维单）：体量 < MIN_WORK_BYTES 的 HTML
+    # = Agent 还在写的骨架，**只跳过识别，不移动不删除**。
+    # ⚠️ 口径必须与 build_manifest.py 完全一致：同一函数、同一常量，
+    #    否则在途件会既不进 manifest 又被算成「磁盘未登记」，校验②必然误报。
     _baseline = build_manifest.load_claims_gate_baseline()
-    disk_all = [w for w in build_manifest.scan_works() if not in_quarantine(w, excluded)]
+    _disk_scan, _wip_all = build_manifest.scan_works_with_wip()
+    disk_all = [w for w in _disk_scan if not in_quarantine(w, excluded)]
     blocked = [w for w in disk_all if build_manifest.claims_gate_blocks(w, _baseline)]
     blocked_set = set(blocked)
     disk = [w for w in disk_all if w not in blocked_set]
@@ -1165,6 +1194,7 @@ def phase_validate(pre_manifest, pre_tags, excluded=None, js_bad=None):
         log(f'  {"✗" if (report_strict and d_bad) else "⚠"} W3 交付留痕  近7天 {d_tot["total"]} 件'
             f'：合格 {d_tot["ok"]} · 缺报告 {d_tot["missing"]} · 仅骨架 {d_tot["stub"]}'
             f' · 无impeccable记录 {d_tot["noimp"]}'
+            f' · claims<3 {d_tot.get("claims_bad", 0)} · 占位骨架 {d_tot.get("placeholder_bad", 0)}'
             f'（{"严格模式：判失败" if report_strict else "提示模式：不判失败"}）')
         for _r in [x for x in d_rows if x['state'] != 'ok'][:4]:
             log(f'        ! {_r["state"]:8s} {_r["file"]}')
@@ -1173,6 +1203,34 @@ def phase_validate(pre_manifest, pre_tags, excluded=None, js_bad=None):
     except Exception as _e:
         # 体检自身出错**不得阻断发布**（宁可漏报，不可误伤已合格的收录）
         log(f'  ⚠ W3 交付留痕  体检跳过（{type(_e).__name__}: {_e}）')
+    #  W4 作品目录非 .html 文件（2026-12-01 技枢工具链硬化）。
+    #     作者习惯把 `*.bak.*` 备份写进作品目录，已复发 5 次，靠自觉无效。
+    #     这里**只告警不拦截**（避免再次卡死上架），并给出明确处置：
+    #     备份一律入 `notes/`。
+    stray_works = stray_work_files()
+    if stray_works:
+        log(f'  ⚠ W4 作品目录非 .html 文件 {len(stray_works)} 个（只告警，不拦截）：')
+        for f in stray_works[:8]:
+            log(f'        ! {f}')
+        if len(stray_works) > 8:
+            log(f'        … 另有 {len(stray_works) - 8} 个未列出')
+        log('        → 处置：备份一律入 notes/（例 works/<日>/notes/<作品>.html.bak.<时间戳>）；'
+            '把作品目录里的 *.bak / 分片 / 草稿搬走，避免污染 scan_works 与缩略图重建')
+    #  W5 在途作品（2026-12-03 技枢运维单）：体量 < MIN_WORK_BYTES 的 HTML
+    #     = Agent 还在写的半成品（如「开场 5 分钟先落可开骨架」的骨架）。
+    #     这类文件**只跳过识别**：不登记进 manifest，也不算「磁盘未登记」，
+    #     但**文件原地留在交付路径**（Agent 还在写它，搬走会打断在途交付）——
+    #     因此这里**只告警、不判失败**，也**绝不进隔离清单**（阶段 1.5 是移动式隔离）。
+    wip_files = [(rel, size) for rel, size in _wip_all
+                 if not in_quarantine(rel, excluded)]
+    if wip_files:
+        log(f'  ⚠ W5 在途作品  {len(wip_files)} 件'
+            f'（体量 < {build_manifest.MIN_WORK_BYTES}B，不登记为作品，文件原地保留）：')
+        for rel, size in wip_files[:8]:
+            log(f'        ! {rel} ({size}B)')
+        if len(wip_files) > 8:
+            log(f'        … 另有 {len(wip_files) - 8} 个未列出')
+        log('        → 处置：等 Agent 落完再登记；在此之前不要搬走、不要删除该文件')
     if not c_count:
         fails.append('计数不一致')
     if miss_file:

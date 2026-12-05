@@ -1,0 +1,156 @@
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "3667.94",
+    "label": "上证指数午盘点位（12-03）",
+    "quote": "3667.94 点 上证指数午盘点位（12-03）"
+  },
+  {
+    "value": "+0.40%",
+    "label": "深证成指午盘涨跌幅（12-03）",
+    "quote": "+0.40% 深证成指午盘涨跌幅（12-03）"
+  },
+  {
+    "value": "-0.48%",
+    "label": "科创50午盘涨跌幅（12-03）",
+    "quote": "-0.48% 科创50午盘涨跌幅（12-03）"
+  },
+  {
+    "value": "22472.38",
+    "label": "恒生指数午盘点位（12-03）",
+    "quote": "22472.38 点 恒生指数午盘点位（12-03）"
+  },
+  {
+    "value": "78",
+    "label": "A股单日涨停家数（78只，12-03午盘口径）",
+    "quote": "78 只 A股单日涨停家数（78只，12-03午盘口径）"
+  },
+  {
+    "value": "1",
+    "label": "人形机器人伦理强制国标禁止诱导情感依赖条款数（1类，12-02口径）",
+    "quote": "1 类 人形机器人伦理强制国标禁止诱导情感依赖条款数（1类，12-02口径）"
+  }
+]
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 标签页：边界切换 / 口径切换 ───────────────────── */
+  function setupTabs(listSelector) {
+    var lists = document.querySelectorAll(listSelector);
+    Array.prototype.forEach.call(lists, function (list) {
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      var panels = tabs.map(function (tab) {
+        return document.getElementById(tab.getAttribute('aria-controls'));
+      });
+
+      function select(index, moveFocus) {
+        tabs.forEach(function (tab, i) {
+          var on = i === index;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.setAttribute('tabindex', on ? '0' : '-1');
+          var panel = panels[i];
+          if (!panel) { return; }
+          if (on) { panel.removeAttribute('hidden'); }
+          else { panel.setAttribute('hidden', ''); }
+        });
+        if (moveFocus && tabs[index]) { tabs[index].focus(); }
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(i, false); });
+        tab.addEventListener('keydown', function (event) {
+          var step = 0;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { step = 1; }
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { step = -1; }
+          else if (event.key === 'Home') { event.preventDefault(); select(0, true); return; }
+          else if (event.key === 'End') { event.preventDefault(); select(tabs.length - 1, true); return; }
+          if (!step) { return; }
+          event.preventDefault();
+          select((i + step + tabs.length) % tabs.length, true);
+        });
+      });
+
+      select(0, false);
+    });
+  }
+  setupTabs('[data-tablist="boundary"]');
+  setupTabs('[data-tablist="basis"]');
+
+  /* ── 视频播放控制：按钮文案与真实状态始终对齐 ─────── */
+  var reduceMotion = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false;
+
+  function syncLabel(btn, video) {
+    var playLabel = btn.getAttribute('data-play-label') || '播放画面';
+    var pauseLabel = btn.getAttribute('data-pause-label') || '暂停画面';
+    if (video.paused) {
+      btn.textContent = playLabel;
+      btn.setAttribute('aria-pressed', 'false');
+    } else {
+      btn.textContent = pauseLabel;
+      btn.setAttribute('aria-pressed', 'true');
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-video-toggle]'), function (btn) {
+    var video = document.getElementById(btn.getAttribute('data-video-toggle'));
+    if (!video) { return; }
+    syncLabel(btn, video);
+    btn.addEventListener('click', function () {
+      if (video.paused) {
+        var p = video.play();
+        if (p && typeof p.catch === 'function') { p.catch(function () { syncLabel(btn, video); }); }
+      } else {
+        video.pause();
+      }
+      syncLabel(btn, video);
+    });
+    video.addEventListener('play', function () { syncLabel(btn, video); });
+    video.addEventListener('pause', function () { syncLabel(btn, video); });
+    video.addEventListener('ended', function () { syncLabel(btn, video); });
+  });
+
+  /* ── 抬头动画：静音自动播放；减少动态时只留静帧 ───── */
+  var hero = document.getElementById('hero-video');
+  if (hero && !reduceMotion) {
+    var hp = hero.play();
+    if (hp && typeof hp.catch === 'function') {
+      hp.catch(function () { hero.pause(); });
+    }
+  }
+  window.setTimeout(function () {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-video-toggle]'), function (btn) {
+      var v = document.getElementById(btn.getAttribute('data-video-toggle'));
+      if (v) { syncLabel(btn, v); }
+    });
+  }, 700);
+
+  /* ── 进场动效：只动位移，不动文字透明度 ───────────── */
+  var items = document.querySelectorAll('[data-reveal]');
+  if (items.length) {
+    document.documentElement.classList.add('js-reveal');
+    var show = function (el) { el.classList.add('is-in'); };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -5% 0px' });
+      Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+    } else {
+      Array.prototype.forEach.call(items, show);
+    }
+    window.setTimeout(function () {
+      Array.prototype.forEach.call(items, show);
+    }, 1500);
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -72,16 +72,47 @@ def works():
     return sorted(out)
 
 
-def pick(scope, days=30):
+class ScopeError(ValueError):
+    """--scope 取值非法。"""
+
+
+SCOPE_HELP = """合法取值（必须带前缀，否则报错退出，不回退全量）：
+  all                 全量扫描 + 棘轮比对
+  recent:<天数>       只扫近 N 天改动的作品（正整数，如 recent:30）
+  file:<作品路径>     单件（交付前自检用），如 file:works/2026-11-29/research/x.html"""
+
+
+def validate_scope(scope):
+    """校验 scope。非法即抛 ScopeError（绝不静默回退全量）。"""
+    if scope == 'all':
+        return
     if scope.startswith('file:'):
-        return [scope[5:]]
+        if not scope[5:].strip():
+            raise ScopeError('--scope file: 后面必须给作品路径')
+        return
+    if scope.startswith('recent:'):
+        raw = scope.split(':', 1)[1].strip()
+        if not raw.isdigit() or int(raw) <= 0:
+            raise ScopeError(f'--scope recent: 后面必须是正整数（收到 {raw!r}）')
+        return
+    raise ScopeError(f'--scope 前缀非法：{scope!r}')
+
+
+def pick(scope, days=30):
+    """按 scope 取作品列表。**非法 scope 直接报错退出**，绝不静默回退全量。
+
+    2026-12-01 改：原来任何不认识的 scope 都落到最后一行 `return works()`，
+    于是漏写 `file:` / `all` / `recent:N` 前缀时**静默全量扫描**（实测 7 分钟），
+    调用方以为跑的是单件自检，实际压满了整馆。
+    """
+    validate_scope(scope)
+    if scope.startswith('file:'):
+        return [scope[5:].strip()]
     if scope == 'all':
         return works()
-    if scope.startswith('recent:'):
-        n = int(scope.split(':', 1)[1])
-        cutoff = time.time() - n * 86400
-        return [f for f in works() if os.path.getmtime(os.path.join(ROOT, f)) >= cutoff]
-    return works()
+    n = int(scope.split(':', 1)[1])
+    cutoff = time.time() - n * 86400
+    return [f for f in works() if os.path.getmtime(os.path.join(ROOT, f)) >= cutoff]
 
 
 def run_detect(files):
@@ -142,6 +173,14 @@ def main():
     ap.add_argument('--top', type=int, default=10)
     args = ap.parse_args()
 
+    # 先校验 scope，再扫描：非法前缀必须**在扫描前**报错退出。
+    # （原来漏前缀会静默走全量，实测 7 分钟才出结果。）
+    try:
+        validate_scope(args.scope)
+    except ScopeError as e:
+        print(f'✗ {e}', file=sys.stderr)
+        print(SCOPE_HELP, file=sys.stderr)
+        return 2
     files = pick(args.scope)
     findings, err = run_detect(files)
     if findings is None:

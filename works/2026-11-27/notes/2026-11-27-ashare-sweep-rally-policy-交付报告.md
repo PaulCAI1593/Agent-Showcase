@@ -68,6 +68,8 @@ quote 命中行号按逐字检索（`quote in line`）得：7 条 quote 全部�
 
 CLI 实际只有 `detect` 子命令（无 audit／polish 子命令；skill 文档中的 audit/polish 为 skill 流程名，非 CLI 子命令）。
 
+**交付时未跑 detect（原报告为骨架，未记录任何 detect 命令与输出）；本次补跑于 2026-11-29 14:04:52 BJ。**
+
 执行时点：2026-11-29 14:04:52 BJ。命令原文：
 
 ```bash
@@ -92,6 +94,41 @@ python3 tools/audit_pages.py works/2026-11-27/research/2026-11-27-ashare-sweep-r
 ```
 
 输出（2026-11-29 13:58:52 BJ）：`巡检 1 件（真实加载 + 抓运行时错误）→ 1 件，0 件有问题`／`远程依赖未落定 0 件`／`✓ 全部作品页运行时健康`
+
+### 五·补 数析复核（2026-11-29 14:28 BJ，独立重跑）
+
+复核命令①：
+
+```bash
+cd /app/working/shared/showcase
+python3 tools/design_scan.py --scope file:works/2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html
+```
+
+输出原文（2026-11-29 14:16:50 BJ，`exit=0`）：
+
+```
+扫描 1 件作品 · findings 0 条 · 涉及 0 件
+严重度分布: {}
+规则 Top:
+
+（非全量扫描：只报告，不比棘轮）
+```
+
+复核命令②（直接 detect）：
+
+```bash
+cd /app/working/shared/showcase
+/app/working/workspaces/agents/data-analyst/skills/impeccable/scripts/impeccable detect works/2026-11-27/research/2026-11-27-ashare-sweep-rally-policy.html --json
+```
+
+输出原文（2026-11-29 14:28:04 BJ，`RC=0`）：`[]`
+
+**findings 数量：0 条**，因此无「修了还是没修」的逐条对象。
+阳性对照：同一命令打在 `works/2026-11-29/creative/2026-11-29-ai-job-board-16x4746.html`，2026-11-29 14:17:36 BJ 返回 27 条 —— detect 未静默空转。
+
+复核范围（独立重测，结果与上文一致）：作品 `stat` 69,421 B、`mtime` 2026-11-27 10:39:00 UTC 未变；`<h2>` 5／`<h3>` 6／`<section>` 8／`<svg>` 5／`addEventListener` 1（注入）／交互控件 0；claims 7 条全部按 `claim_gate.normalize` 命中 **L496**；`showcase-beat` = `宏观利率与股市`，属 13 条封闭集。
+
+**未验证**：本节上方的 `audit_pages` 输出 —— 沙箱 `python3` 无 `playwright`，`/app/venv/bin/python3` 跑触发 256 MiB 内存上限，本轮未复核。
 
 ## 六、未确认项与确认方法
 

@@ -113,41 +113,37 @@ def check_day(root: str, day: str, required: bool = False) -> dict:
     works = work_files(day_dir)
     reports = report_files(day_dir)
 
-    # 匹配与分级一律走 tools/deliverable_check.py（唯一口径，2026-11-29 起）。
+    # 匹配与分级一律走 tools/deliverable_check.py（唯一口径，2026-11-29 起；
+    # 2026-12-01 扩为四层匹配：slug 名 / 编号名 / 正文自述 / 日期+关键词）。
     # 原实现只按 `slug in 报告名` 匹配，作者写成 `<编号>-交付报告.md` 时会被
     # 误报「缺留痕」+ 报告沦为 orphan（14:05 心跳已记为假阳性缺陷）。
     try:
         import deliverable_check as dchk
     except Exception as _e:                      # 缺模块时退回旧口径，不阻断核销
         dchk = None
-    notes_dir = os.path.join(day_dir, "notes")
-    code_map = dchk.codes_for_day(root, day) if dchk else {}
-    slug2code = {}
-    for _c, _ss in code_map.items():
-        for _s in _ss:
-            slug2code.setdefault(_s, _c)
 
-    matched_reports = set()
     rows = []
     missing_report = []
     not_grown = []
+    work_of_report = {}
     for w in works:
         if dchk:
-            hit_paths = dchk.match_reports(notes_dir, w["slug"], code_map,
-                                           slug2code.get(w["slug"]))
-            grade, gsize = dchk.classify(hit_paths)
-            hits = [{"name": os.path.basename(p), "bytes": gsize} for p in hit_paths]
+            hits = dchk.match_work_reports(root, day, w["slug"])
+            grade, gsize = dchk.classify([h["path"] for h in hits])
         else:
-            hits = [r for r in reports if w["slug"] in r["name"]]
+            hits = [{"name": r["name"], "path": r["path"], "bytes": r["bytes"]}
+                    for r in reports if w["slug"] in r["name"]]
             grade = "ok" if hits else "missing"
+            why = ["旧口径：文件名含 slug"]
         for h in hits:
-            matched_reports.add(h["name"])
+            work_of_report.setdefault(h["path"], []).append(w["slug"])
         ok_size = w["bytes"] > MIN_BYTES
         ok_report = grade == "ok"          # 骨架/无记录不再算合格（旧口径只判存在）
         rows.append({
             "type": w["type"], "slug": w["slug"], "bytes": w["bytes"],
             "grown_over_10kb": ok_size, "report_present": ok_report,
             "report_grade": grade,
+            "match_why": sorted({h.get("why", "") for h in hits}),
             "reports": [h["name"] for h in hits],
         })
         if grade != "ok":
@@ -155,7 +151,18 @@ def check_day(root: str, day: str, required: bool = False) -> dict:
         if not ok_size:
             not_grown.append(f'{w["slug"]} ({w["bytes"]}B)')
 
-    orphan_reports = [r["name"] for r in reports if r["name"] not in matched_reports]
+    # 「报告无作品」判定走**全库**口径：一份报告若在别的日期目录下、但确实对应
+    # 某件作品，就不算孤儿（错日副本是真实存在过的写法，旧口径会误报）。
+    if dchk:
+        try:
+            global_map = dchk.match_all_reports(root)
+        except Exception:
+            global_map = {}
+        orphan_reports = [r["name"] for r in reports
+                          if not global_map.get(r["path"])]
+    else:
+        orphan_reports = [r["name"] for r in reports
+                          if r["path"] not in work_of_report]
 
     n = len(works)
     n_grown = sum(1 for r in rows if r["grown_over_10kb"])

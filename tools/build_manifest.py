@@ -70,6 +70,15 @@ ENRICH = os.path.join(ROOT, 'enrich.json')
 RECENT_DESC_DAYS = 60      # EMBEDDED 只为最近 N 天保留 description（仅 bento/featured 会显示）
 SIZE_BUDGET_KB = 400       # index.html 体积上限，超出即 FAIL，强制做取舍而不是静默膨胀
 PILLS_BUDGET = 12          # 月份 pill 数量上限提示线
+
+# ── 在途作品体量闸门（2026-12-03 技枢运维单）──
+# 体量 < MIN_WORK_BYTES 的 .html = **在途**（Agent 还在写，如「开场 5 分钟先落可开骨架」）。
+# 这类半成品**只跳过识别，不移动、不删除、不改写** —— 文件原地留在交付路径，
+# 搬走会打断在途交付。缺口只体现在「不登记为作品」这一层。
+# 口径唯一来源 = 本常量 + scan_works_with_wip()；autopublish.py 的
+# 「磁盘未登记 / manifest 悬空」比对复用同一函数，保证两把尺子一致
+# （否则校验②必然把在途件误报成未登记）。
+MIN_WORK_BYTES = 10240
 # 人工类型登记表（key = 文件名去扩展名，跨目录稳定）。
 # 优先级最高：高于 enrich 显式 type、目录结构、缩略图前缀与旧 manifest，
 # 以打破「缩略图名 ↔ 类型判定」的循环误分类。
@@ -151,9 +160,17 @@ def claims_gate_blocks(rel, baseline=None):
     return gate.declared_claims(html) is None
 
 
-def scan_works():
-    """扫描所有作品 HTML（排除归档/备份/工具脚本）。"""
-    out = []
+def scan_works_with_wip():
+    """扫描作品 HTML，同时把**在途件**（体量 < MIN_WORK_BYTES）单独列出。
+
+    返回 (works, wip)：
+      works —— 可登记为作品的相对路径（已排除归档/备份/工具脚本/在途件）
+      wip   —— 在途件列表 [(相对路径, 字节数), ...]，**只跳过识别，不动文件**
+
+    口径说明：在途件在 `scan_works()` 与本函数里用的是同一把尺子，
+    因此 manifest 计数与 autopublish 的「磁盘未登记」比对天然一致。
+    """
+    out, wip = [], []
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in EXCLUDE_DIRS and not d.startswith('.')]
         for fn in filenames:
@@ -170,11 +187,76 @@ def scan_works():
                 continue
             full = os.path.join(dirpath, fn)
             rel = os.path.relpath(full, ROOT)
+            # 在途作品体量闸门：体量过小 = Agent 还在写的骨架，半成品不算作品。
+            # ⚠️ 只跳过登记，文件原地保留（不移动、不删除、不改写）。
+            try:
+                size = os.path.getsize(full)
+            except OSError:
+                size = 0
+            if size < MIN_WORK_BYTES:
+                wip.append((rel, size))
+                continue
             out.append(rel)
     blocked = set(load_json(JS_BLOCKED, []))
     if blocked:
         out = [r for r in out if r not in blocked]
-    return sorted(out)
+        wip = [(r, s) for r, s in wip if r not in blocked]
+    return sorted(out), sorted(wip)
+
+
+def scan_works():
+    """扫描所有作品 HTML（排除归档/备份/工具脚本；在途件 < MIN_WORK_BYTES 不计）。"""
+    return scan_works_with_wip()[0]
+
+
+def _dir_has_registerable_work(sub_dir):
+    """该作品子目录里是否有**可登记**的作品（体量达标即算）。
+
+    判据 = 至少一个 .html 且体量 ≥ MIN_WORK_BYTES。
+    在途骨架（体量 < MIN_WORK_BYTES）不算作品 —— 否则只落骨架的**新日期目录**
+    会被算进 README 的目录树计数，与 README 里已写的数字差 1。
+    """
+    for fn in os.listdir(sub_dir):
+        if not fn.endswith('.html'):
+            continue
+        p = os.path.join(sub_dir, fn)
+        if not os.path.isfile(p):
+            continue
+        try:
+            if os.path.getsize(p) >= MIN_WORK_BYTES:
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def date_dirs_with_works():
+    """日期目录真值：只数「真的有作品」的目录（在途件不算作品）。
+
+    判据 = `works/<date>/{research,creative}/` 下至少有一个**体量达标**的 .html。
+
+    为什么不能直接数 os.listdir：git **不跟踪空目录**。派单时预建的空脚手架
+    （如 `works/2026-11-14/{creative,notes}`）在本地存在，在 CI checkout 后消失，
+    于是本地按磁盘写进 README 的计数比 CI 的校验真值多 1 —— 2026-11-22 CI
+    run 44935646865 就是这么红的（README 76 vs CI 75）。
+    2026-12-03 追加：目录里**只有在途骨架**时也不算「有作品」——
+    同一把尺子（MIN_WORK_BYTES），否则新日期目录会被计进目录树。
+    口径必须与 readme_sync.date_dirs_with_works() 一致 —— 两边都调本函数。
+    """
+    works_root = os.path.join(ROOT, 'works')
+    if not os.path.isdir(works_root):
+        return []
+    out = []
+    for d in sorted(os.listdir(works_root)):
+        full = os.path.join(works_root, d)
+        if not os.path.isdir(full):
+            continue
+        for sub in ('research', 'creative'):
+            sub_dir = os.path.join(full, sub)
+            if os.path.isdir(sub_dir) and _dir_has_registerable_work(sub_dir):
+                out.append(d)
+                break
+    return out
 
 
 def detect_type(rel, old):
@@ -357,15 +439,9 @@ def guardrails(manifest):
         rd = open(rp, encoding='utf-8').read()
         # 口径与 readme_sync.date_dirs_with_works() 必须一致：只数真的有作品的日期目录，
         # 否则本地空脚手架会让 CI（git 不跟踪空目录）与本地差 1。
-        if readme_sync is not None:
-            works_dirs = readme_sync.date_dirs_with_works()
-        else:
-            works_dirs = [d for d in sorted(os.listdir(os.path.join(ROOT, 'works')))
-                          if any(fn.endswith('.html')
-                                 for sub in ('research', 'creative')
-                                 for fn in (os.listdir(os.path.join(ROOT, 'works', d, sub))
-                                            if os.path.isdir(os.path.join(ROOT, 'works', d, sub))
-                                            else []))]
+        # 2026-12-03 追加：在途骨架（体量 < MIN_WORK_BYTES）也不算「有作品」，
+        # 同一把尺子 —— 否则只落骨架的新日期目录会让目录树计数多 1。
+        works_dirs = date_dirs_with_works()
         rd_checks = [
             (r'(\d+)\s*Chinese-language works across\s*(\d+)\s*months',
              (manifest['total'], len({d[:7] for d in works_dirs})), '英文副标题'),
@@ -906,7 +982,7 @@ def main():
     enrich_by_file = {e['file']: e for e in enrich.get('works', [])} if 'works' in enrich else enrich
     TYPE_REGISTRY = load_type_registry()    # 人工类型登记表（stem -> research|creative）
 
-    works = scan_works()
+    works, wip = scan_works_with_wip()
     research, creative, issues = [], [], []
     # 产物完整性闸门：基线（存量豁免）+ 本轮拦下的新作品
     claims_baseline = load_claims_gate_baseline()
@@ -1039,6 +1115,13 @@ def main():
           f'本轮拦下 {len(blocked_claims)} 件（无 <script id="claims"> 声明块）')
     for _rel in blocked_claims[:20]:
         print(f'   ⛔ 不进 manifest: {_rel}')
+    if wip:
+        print(f'⚠ W5 在途作品  {len(wip)} 件（体量 < {MIN_WORK_BYTES}B，不登记为作品；'
+              f'文件原地保留，不移动不删除）：')
+        for _rel, _size in wip[:20]:
+            print(f'   ! {_rel} ({_size}B)')
+        if len(wip) > 20:
+            print(f'   ... 另有 {len(wip)-20} 件未列出')
     if issues:
         print(f'\n提示 {len(issues)} 条：')
         for s in issues[:20]:

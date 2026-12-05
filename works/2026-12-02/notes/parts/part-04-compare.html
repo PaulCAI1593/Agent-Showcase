@@ -1,0 +1,57 @@
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>同口径对照</h2>
+      <p class="sec-note">同一把尺子量三张卡。测不到的地方，写测不到。</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="加速卡对照">
+      <button type="button" role="tab" id="tab-950" aria-controls="panel-950" aria-selected="true">昇腾 950DT · DeepInfer</button>
+      <button type="button" role="tab" id="tab-h100" aria-controls="panel-h100" aria-selected="false">英伟达 H100</button>
+      <button type="button" role="tab" id="tab-h200" aria-controls="panel-h200" aria-selected="false">英伟达 H200</button>
+    </div>
+
+    <div class="panel on" id="panel-950" role="tabpanel" aria-labelledby="tab-950" tabindex="0">
+      <dl class="spec">
+        <div><dt class="k">平均输入长度</dt><dd class="v num">98K</dd></div>
+        <div><dt class="k">P50 首字时延</dt><dd class="v num">277ms</dd></div>
+        <div><dt class="k">单流输出</dt><dd class="v num">138 tokens/s</dd></div>
+        <div><dt class="k">每卡每小时收入</dt><dd class="v num">118 元<em>闲时收入测算</em></dd></div>
+        <div><dt class="k">预填充吞吐</dt><dd class="v num">昇腾 950 预填充吞吐 425 TFLOPS<em>11-30 报道口径</em></dd></div>
+        <div><dt class="k">接入方式</dt><dd class="v">开源生产级推理栈 DeepInfer<em>12-01 报道口径</em></dd></div>
+      </dl>
+      <p class="fine" style="margin-top:18px">报道口径摘录：DeepInfer 在昇腾 950DT 上平均 98K 输入长度，P50 首字时延 277ms，单流输出 138 tokens/s，每卡每小时收入 118 元。</p>
+    </div>
+
+    <div class="panel" id="panel-h100" role="tabpanel" aria-labelledby="tab-h100" tabindex="0" hidden>
+      <dl class="spec">
+        <div><dt class="k">同口径闲时收入测算</dt><dd class="v unknown">未确认<em>确认方法：查 DeepInfer 开源仓库的 benchmark 目录与 DeepSeek 官方说明，本地素材未覆盖 H100 同口径数字</em></dd></div>
+        <div><dt class="k">可获得性</dt><dd class="v">出口马来西亚、新加坡、印尼、泰国、巴西须先取得许可证<em>含 H100，12-01 报道口径</em></dd></div>
+        <div><dt class="k">供给价格</dt><dd class="v">台积电提示晶圆价格明年最高或上涨 20%<em>12-01 报道口径</em></dd></div>
+      </dl>
+      <p class="fine" style="margin-top:18px">同样一小时能赚多少，H100 在本地素材里没有同口径测算；这里不拿别处的数字凑。</p>
+    </div>
+
+    <div class="panel" id="panel-h200" role="tabpanel" aria-labelledby="tab-h200" tabindex="0" hidden>
+      <dl class="spec">
+        <div><dt class="k">同口径闲时收入测算</dt><dd class="v unknown">未确认<em>确认方法：同 H100，本地素材未覆盖 H200 同口径数字</em></dd></div>
+        <div><dt class="k">行业对标判断</dt><dd class="v">国产计算卡明年有机会发展到能对标 H200 的水平<em>联想 黄山，12-01 报道口径</em></dd></div>
+        <div><dt class="k">供给侧进程</dt><dd class="v">台积电 A16 引入背面供电、主攻 AI 芯片，英伟达为首个客户<em>12-01 报道口径</em></dd></div>
+      </dl>
+      <p class="fine" style="margin-top:18px">对标是行业判断，不是同口径实测；本页把它和实测分开摆。</p>
+    </div>
+
+    <figure class="compare-media">
+      <div class="stage">
+        <video id="rackClip" src="data:video/webm;base64,__WEBM_RACK__"
+               poster="data:image/jpeg;base64,__POST_RACK__"
+               width="640" height="360" autoplay loop muted playsinline loading="lazy" preload="metadata"
+               aria-label="一柜六卡三维渲染循环"></video>
+        <img class="stage-still" src="data:image/jpeg;base64,__POST_RACK__" alt="一柜六卡三维渲染静帧">
+        <button class="clip-toggle" id="rackToggle" type="button">暂停动画</button>
+      </div>
+      <figcaption>一柜六卡 · 程序化三维渲染（sand3d 建模 · bpy 渲染）。一台机柜的账，按这张卡乘一遍。</figcaption>
+    </figure>
+  </div>
+</section>

@@ -17,6 +17,7 @@ readme_sync.py — README「现在时」计数的唯一写入器
 
 import os
 import re
+import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
@@ -33,21 +34,16 @@ def date_dirs_with_works():
     于是本地按磁盘写进 README 的计数比 CI 的校验真值多 1 —— 2026-11-22 CI
     run 44935646865 就是这么红的（README 76 vs CI 75）。
     口径必须与 build_manifest.guardrails() 完全一致，两边都调本函数。
+
+    2026-12-03：口径实现收敛到 build_manifest.date_dirs_with_works()，
+    在途骨架（体量 < MIN_WORK_BYTES）不算作品 —— 同一把尺子，
+    避免「写入器写 86 / 校验器判 86，README 里却还是 85」这种双口径漂移。
+    延迟导入 build_manifest（它在本模块之上导入本模块，直接 import 会成环）。
     """
-    works_root = os.path.join(ROOT, 'works')
-    if not os.path.isdir(works_root):
-        return []
-    out = []
-    for d in sorted(os.listdir(works_root)):
-        full = os.path.join(works_root, d)
-        if not os.path.isdir(full):
-            continue
-        if any(os.path.isfile(os.path.join(full, sub, fn)) and fn.endswith('.html')
-               for sub in ('research', 'creative')
-               for fn in (os.listdir(os.path.join(full, sub))
-                          if os.path.isdir(os.path.join(full, sub)) else [])):
-            out.append(d)
-    return out
+    if TOOLS not in sys.path:
+        sys.path.insert(0, TOOLS)
+    import build_manifest
+    return build_manifest.date_dirs_with_works()
 
 
 def sync_readme_counts(manifest):

@@ -1,0 +1,45 @@
+<section class="shell" id="bench">
+  <h2>并排台：把两张吊牌拖上去</h2>
+  <p class="lede">横梁上的距离不算数，只有并排才作数。按住一张吊牌拖进下面的空位，另一张放上去，读数立刻改写。</p>
+
+  <div class="bench">
+    <div class="bench-head">
+      <h3>对比台</h3>
+      <span class="hint">拖动＝换位，点击＝翻面</span>
+    </div>
+
+    <div class="slots">
+      <div class="slot" id="slot-a" data-slot="a">
+        <p class="slot-empty">空位 A<br>拖一张吊牌过来</p>
+      </div>
+      <div class="slot" id="slot-b" data-slot="b">
+        <p class="slot-empty">空位 B<br>拖一张吊牌过来</p>
+      </div>
+    </div>
+
+    <div class="readout" id="readout" aria-live="polite">
+      <div class="readout-line">
+        <span class="readout-k">价差</span>
+        <span class="readout-v"><b>28,000 – 33,000</b> 美元（GB200 减 Trainium3）</span>
+      </div>
+      <div class="readout-line">
+        <span class="readout-k">倍数</span>
+        <span class="readout-v">GB200 贵 <b class="up">约 2.12 – 2.65 倍</b>（按 Trainium3 区间两端算）</span>
+      </div>
+      <div class="readout-line">
+        <span class="readout-k">当量</span>
+        <span class="readout-v">1 张 GB200 约等于 <b>2.12 – 2.65 张</b> Trainium3</span>
+      </div>
+      <div class="readout-line">
+        <span class="readout-k">口径</span>
+        <span class="readout-v" id="readout-basis">两边都取 SemiAnalysis 估算单价；Trainium3 的区间对应 2027 年底首批出货。</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="btn-compare" type="button">并排 GB200 与 Trainium3</button>
+      <button class="btn" id="btn-ascend" type="button">换成昇腾 950 看口径</button>
+      <button class="btn" id="btn-reset" type="button">全部取回</button>
+    </div>
+  </div>
+</section>

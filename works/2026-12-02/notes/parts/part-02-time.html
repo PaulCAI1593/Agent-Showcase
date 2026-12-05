@@ -1,0 +1,37 @@
+<section class="sec" id="time">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>把一小时拨成一年</h2>
+      <p class="sec-note">同一个 118 元，乘以你愿意让它跑多少小时。拖动即出账。</p>
+    </div>
+    <div class="dial">
+      <div>
+        <label class="ctrl-row" for="dial"><span>时间拨盘 · 连续运行时长</span><output id="dialOut" for="dial">1 小时</output></label>
+        <input class="slider amber" type="range" id="dial" min="0" max="100" step="1" value="0"
+               aria-label="连续运行时长（对数刻度，1 小时至 8760 小时）">
+        <div class="ticks" aria-hidden="true">
+          <span style="left:0%">1h</span>
+          <span style="left:23.9%">24h</span>
+          <span style="left:42.2%">168h</span>
+          <span style="left:63.6%">720h</span>
+          <span style="left:100%">8760h</span>
+        </div>
+        <div class="presets">
+          <button type="button" data-hours="1">1 小时</button>
+          <button type="button" data-hours="24">1 天</button>
+          <button type="button" data-hours="168">1 周</button>
+          <button type="button" data-hours="720">1 个月</button>
+          <button type="button" data-hours="8760">1 年</button>
+        </div>
+        <p class="fine" style="margin-top:18px">刻度为对数：左端一小时，右端一年（8760 小时）。</p>
+      </div>
+      <div class="dial-read">
+        <div class="dial-num" id="dialMoney">118</div>
+        <div class="dial-unit">元 · 累计收入</div>
+        <p class="dial-sub" id="dialSub">118 元 / 小时 × 1 小时 = 118 元</p>
+        <p class="fine" style="margin-top:10px">换算到一卡一天 = <b>2,832 元</b>；一卡一年 = <b>1,033,680 元</b>（满载 8760 小时口径）</p>
+      </div>
+    </div>
+  </div>
+</section>

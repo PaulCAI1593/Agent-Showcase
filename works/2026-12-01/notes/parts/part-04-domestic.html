@@ -1,0 +1,86 @@
+<!-- ── 国产算力侧 ───────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>国产算力：从「跑通」走向「可施工」</h2>
+    <p class="lede">「跑通」是单点结论：某张卡、某个算子、某个模型在某次演示里成功。「可施工」是体系结论：算子有人维护、峰值有人逼近、集群有人编排、训练有人跑完、方法与权重有人公开。四项同时成立，替代才从「能不能」变成「交不交得出来」。</p>
+
+    <div class="fig">
+      <div class="fig-title"><span>图二 · 昇腾 950 相对理论峰值的达成率</span><span class="fid">FIG.2</span></div>
+      <div class="meter-list">
+        <div class="meter">
+          <div class="meter-head">
+            <span class="meter-name">预填充（prefill）</span>
+            <span class="meter-read">425 TFLOPS</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" style="width:98.5%"></div></div>
+          <p class="meter-note">达理论峰值 98.5%，口径为 DeepSeek 于 11 月 26 日更新 FlashMLA 算子库之后</p>
+        </div>
+        <div class="meter">
+          <div class="meter-head">
+            <span class="meter-name">解码（decode）</span>
+            <span class="meter-read">372 TFLOPS</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" style="width:86.1%"></div></div>
+          <p class="meter-note">达理论峰值 86.1%，同一口径、同一批次读数</p>
+        </div>
+      </div>
+      <p class="fig-cap"><b>读法</b>：量表满格＝理论峰值，空余部分＝缺口。预填充吃掉峰值的 98.5%，意味着在长输入阶段几乎没有调度余量可让；解码 86.1% 的缺口则落在长输出阶段，这一段是推理成本的主导项，也是国产卡在真实服务里最先被看见的地方。<b>图示为本篇按原文两个百分比绘制的量表</b>；理论峰值绝对值原文未给，本页不做推算。</p>
+    </div>
+
+    <h3>可施工的四层证据</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-build-caption">
+      <table>
+        <caption id="t-build-caption">表二 · 国产算力「可施工」证据链（素材日 2026-11-30；每层给读数与出处）</caption>
+        <thead>
+          <tr>
+            <th scope="col">层</th>
+            <th scope="col">读数</th>
+            <th scope="col">出处与口径</th>
+            <th scope="col">为什么算「可施工」</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">算子层</th>
+            <td data-th="读数">DeepSeek 于 11 月 26 日更新 FlashMLA 算子库</td>
+            <td data-th="出处与口径">腾讯新闻／同花顺财经 · 行业影响段 · 11-30</td>
+            <td data-th="为什么算「可施工」">关键算子有持续维护方，不是一次性调优</td>
+          </tr>
+          <tr>
+            <th scope="row">单卡峰值</th>
+            <td data-th="读数">昇腾 950 预填充 425 TFLOPS（达理论峰值 98.5%）；解码 372 TFLOPS（86.1%）</td>
+            <td data-th="出处与口径">腾讯新闻／同花顺财经 · 行业影响段 · 11-30</td>
+            <td data-th="为什么算「可施工」">预填充几乎吃满理论峰值，长输入阶段可调度余量很小</td>
+          </tr>
+          <tr>
+            <th scope="row">集群规模</th>
+            <td data-th="读数">8192 张昇腾 910C</td>
+            <td data-th="出处与口径">量子位 · 技术趋势段 · 11-28</td>
+            <td data-th="为什么算「可施工」">千卡量级不再是演示规模，调度与容错成为工程量</td>
+          </tr>
+          <tr>
+            <th scope="row">训练闭环</th>
+            <td data-th="读数">全程训完 2850 亿参数 MoE（单 token 激活 170 亿、百万上下文）</td>
+            <td data-th="出处与口径">量子位 · 技术趋势段 · 11-28</td>
+            <td data-th="为什么算「可施工」">端到端训完，不是只跑通推理或单步对齐</td>
+          </tr>
+          <tr>
+            <th scope="row">可复现</th>
+            <td data-th="读数">公开 32 页技术报告、权重与 PyTorch 转换权重</td>
+            <td data-th="出处与口径">量子位 · 技术趋势段 · 11-28</td>
+            <td data-th="为什么算「可施工」">他人能复算；有施工图才谈得上照图施工</td>
+          </tr>
+          <tr>
+            <th scope="row">采购转向</th>
+            <td data-th="读数">阿里称未来绝大部分自研大模型的预训练与后训练将完全依托国产芯片</td>
+            <td data-th="出处与口径">腾讯新闻／读懂AI时代 · 行业影响段 · 11-30</td>
+            <td data-th="为什么算「可施工」">替代从单点突破转为体系迁移，采购口径跟着变</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px"><b>原文</b>：中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 加昇思 MindSpore 全程训完 2850 亿参数 MoE（单 token 激活 170 亿、百万上下文），并公开 32 页技术报告、权重与 PyTorch 转换权重。<b>出处</b>：每日AI技术动态简报 2026-11-30「技术趋势」5 · 量子位 11-28。</p>
+    <p class="note">本篇推断（非简报原文）：「可施工」的分水岭在第五层。前四层说明这套卡与软件栈能被用起来，第五层说明别人能照着复算。没有公开的技术报告与权重，采购方无法自行验收，替代就只能停在「能跑通」的说法上。</p>
+    <p class="note">另一条同期信号：阿里称未来绝大部分自研大模型的预训练与后训练将完全依托国产芯片（同上出处）。这与第四段的封堵互为表里：一端在收紧外部供给，一端在把内部采购口径整体迁过来。本篇不推断两者的因果先后，只做同期并列。</p>
+  </div>
+</section>

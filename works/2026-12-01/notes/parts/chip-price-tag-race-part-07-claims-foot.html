@@ -1,0 +1,296 @@
+<script type="application/json" id="claims">
+[
+  {
+    "value": "约 5.3 万美元",
+    "label": "GB200 单颗售价（美元，SemiAnalysis 估算口径）",
+    "quote": "不到英伟达 GB200（约 5.3 万美元）的一半"
+  },
+  {
+    "value": "约 2 万–2.5 万美元",
+    "label": "Trainium3 单颗售价（美元，SemiAnalysis 估算口径）",
+    "quote": "SemiAnalysis 估算 Trainium3 单价约 2 万–2.5 万美元"
+  },
+  {
+    "value": "2027 年底",
+    "label": "Trainium3 首批出货时间（2027 年底，彭博口径）",
+    "quote": "彭博称亚马逊准备直接对外销售自研芯片，首批出货预计 2027 年底"
+  },
+  {
+    "value": "425 TFLOPS",
+    "label": "昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）",
+    "quote": "昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）"
+  },
+  {
+    "value": "505 美元",
+    "label": "博通目标价（美元，摩根士丹利口径）",
+    "quote": "摩根士丹利换首选：分析师 Joseph Moore 把博通列为半导体板块新首选、取代英伟达，目标价 505 美元"
+  },
+  {
+    "value": "24129.50",
+    "label": "纳斯达克综合指数收盘点位（11-27）",
+    "quote": "纳斯达克综合指数报24129.50点、涨2.31%"
+  },
+  {
+    "value": "4.69%",
+    "label": "费城半导体指数 · 11/27 单日涨幅",
+    "quote": "费城半导体指数涨4.69%"
+  },
+  {
+    "value": "3653.79",
+    "label": "现货黄金收盘价（11-27）",
+    "quote": "现货黄金收盘价 3653.79 美元/盎司（+2.41%）"
+  }
+]
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var GB = 53000;
+  var rail = document.getElementById('rail');
+  var slotA = document.getElementById('slot-a');
+  var slotB = document.getElementById('slot-b');
+  var slots = [slotA, slotB];
+  var readout = document.getElementById('readout');
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var byId = {};
+  var order = tags.slice();
+  tags.forEach(function (t) { byId[t.id] = t; });
+
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function priceOf(tag) {
+    if (!tag) return null;
+    if (tag.getAttribute('data-no-price')) return null;
+    var one = tag.getAttribute('data-price');
+    if (one) return { lo: +one, hi: +one, label: tag.getAttribute('data-price-label') };
+    var lo = tag.getAttribute('data-price-min');
+    var hi = tag.getAttribute('data-price-max');
+    if (lo) return { lo: +lo, hi: +hi, label: tag.getAttribute('data-price-label') };
+    return null;
+  }
+  function nameOf(tag) {
+    var n = tag.querySelector('.tag-name');
+    return n ? n.textContent : '';
+  }
+  function metricOf(tag) {
+    return tag.getAttribute('data-metric') || '';
+  }
+  function emptyNote() { return '<p class="slot-empty">空位<br>拖一张吊牌过来</p>'; }
+  function row(k, v) {
+    return '<div class="readout-line"><span class="readout-k">' + k + '</span><span class="readout-v">' + v + '</span></div>';
+  }
+
+  function flip(tag) {
+    var on = tag.classList.toggle('is-flipped');
+    tag.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function sortRail() {
+    order.forEach(function (t) { if (t.parentNode === rail) rail.appendChild(t); });
+  }
+  function toRail(tag) {
+    if (tag.parentNode !== rail) rail.appendChild(tag);
+    tag.style.transform = '';
+    tag.classList.remove('is-dragging');
+    sortRail();
+  }
+  function place(tag, slot) {
+    var other = slots[0] === slot ? slots[1] : slots[0];
+    if (other && other.contains(tag)) other.removeChild(tag);
+    var sitting = slot.querySelector('.tag');
+    if (sitting && sitting !== tag) {
+      slot.removeChild(sitting);
+      toRail(sitting);
+    }
+    var ph = slot.querySelector('.slot-empty');
+    if (ph) slot.removeChild(ph);
+    slot.appendChild(tag);
+    tag.style.transform = '';
+    tag.classList.remove('is-dragging');
+    update();
+  }
+
+  function reset() {
+    slots.forEach(function (s) {
+      var ts = Array.prototype.slice.call(s.querySelectorAll('.tag'));
+      ts.forEach(function (t) {
+        s.removeChild(t);
+        rail.appendChild(t);
+        t.style.transform = '';
+        t.classList.remove('is-dragging');
+      });
+      s.innerHTML = emptyNote();
+    });
+    sortRail();
+    update();
+  }
+
+  function spread(A, B) {
+    var combos = [[A.lo, B.lo], [A.lo, B.hi], [A.hi, B.lo], [A.hi, B.hi]];
+    var ds = [], rs = [];
+    combos.forEach(function (c) { ds.push(c[0] - c[1]); rs.push(c[0] / c[1]); });
+    return {
+      dMin: Math.min.apply(null, ds), dMax: Math.max.apply(null, ds),
+      rMin: Math.min.apply(null, rs), rMax: Math.max.apply(null, rs)
+    };
+  }
+
+  function update() {
+    var a = slotA.querySelector('.tag');
+    var b = slotB.querySelector('.tag');
+    if (!a && !b) return;
+    var rows = [];
+    if (a && !b) {
+      var pa = priceOf(a);
+      rows.push(row('已放上', '<b>' + nameOf(a) + '</b> · ' + (pa ? pa.label : '价格未公开')));
+      rows.push(row('下一步', '再拖一张吊牌到另一个空位'));
+      rows.push(row('口径', '价格标签写明估算来源；没有公开价格的不做估算'));
+      readout.innerHTML = rows.join('');
+      return;
+    }
+    if (!a && b) {
+      var pb = priceOf(b);
+      rows.push(row('已放上', '<b>' + nameOf(b) + '</b> · ' + (pb ? pb.label : '价格未公开')));
+      rows.push(row('下一步', '再拖一张吊牌到另一个空位'));
+      rows.push(row('口径', '价格标签写明估算来源；没有公开价格的不做估算'));
+      readout.innerHTML = rows.join('');
+      return;
+    }
+    var pA = priceOf(a), pB = priceOf(b);
+    if (pA && pB) {
+      var dear = ((pA.lo + pA.hi) >= (pB.lo + pB.hi)) ? a : b;
+      var cheap = (dear === a) ? b : a;
+      var s = spread(dear === a ? pA : pB, dear === a ? pB : pA);
+      rows.push(row('价差', '<b>' + fmt(s.dMin) + ' – ' + fmt(s.dMax) + '</b> 美元（' + nameOf(dear) + ' 减 ' + nameOf(cheap) + '）'));
+      rows.push(row('倍数', nameOf(dear) + ' 贵 <b class="up">约 ' + s.rMin.toFixed(2) + ' – ' + s.rMax.toFixed(2) + ' 倍</b>'));
+      rows.push(row('当量', '1 张 ' + nameOf(dear) + ' 约等于 <b>' + s.rMin.toFixed(2) + ' – ' + s.rMax.toFixed(2) + ' 张</b> ' + nameOf(cheap)));
+      rows.push(row('口径', '两边都取 SemiAnalysis 估算单价；Trainium3 的区间对应 2027 年底首批出货'));
+    } else {
+      var np = pA ? b : a;
+      rows.push(row('价差', '<b>不可比</b> · ' + nameOf(np) + ' 价格未公开'));
+      rows.push(row('读数', nameOf(np) + ' ' + metricOf(np) + '（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）'));
+      rows.push(row('为什么', '价格与吞吐不是同一个单位，不能相除，也不能换算成当量'));
+      rows.push(row('口径', '没有公开价格的价格不估算；改用来源方给出的吞吐读数'));
+    }
+    readout.innerHTML = rows.join('');
+  }
+
+  function slotAt(x, y) {
+    for (var i = 0; i < slots.length; i++) {
+      var b = slots[i].getBoundingClientRect();
+      if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) return slots[i];
+    }
+    return null;
+  }
+
+  var drag = null;
+  var autoRaf = null;
+
+  function paintDrag() {
+    if (!drag || !drag.moved) return;
+    var dx = (drag.lastX + window.scrollX) - drag.sx;
+    var dy = (drag.lastY + window.scrollY) - drag.sy;
+    var flipPart = drag.tag.classList.contains('is-flipped') ? ' rotateY(180deg)' : '';
+    drag.tag.style.transform = 'translate(' + dx + 'px,' + dy + 'px)' + flipPart;
+  }
+
+  function autoScrollStep() {
+    if (!drag || !drag.moved) { autoRaf = null; return; }
+    var h = window.innerHeight;
+    var y = drag.lastY;
+    if (y < 96) window.scrollBy(0, -Math.min(20, (96 - y) / 3));
+    else if (y > h - 96) window.scrollBy(0, Math.min(20, (y - (h - 96)) / 3));
+    paintDrag();
+    autoRaf = requestAnimationFrame(autoScrollStep);
+  }
+
+  function startAutoScroll() {
+    if (autoRaf === null) autoRaf = requestAnimationFrame(autoScrollStep);
+  }
+  function stopAutoScroll() {
+    if (autoRaf !== null) { cancelAnimationFrame(autoRaf); autoRaf = null; }
+  }
+
+  tags.forEach(function (tag) {
+    tag.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      drag = {
+        tag: tag,
+        sx: e.clientX + window.scrollX,
+        sy: e.clientY + window.scrollY,
+        lastX: e.clientX,
+        lastY: e.clientY,
+        moved: false
+      };
+      if (tag.setPointerCapture) { try { tag.setPointerCapture(e.pointerId); } catch (err) { /* 忽略 */ } }
+    });
+    tag.addEventListener('pointermove', function (e) {
+      if (!drag || drag.tag !== tag) return;
+      drag.lastX = e.clientX;
+      drag.lastY = e.clientY;
+      if (!drag.moved && (Math.abs(e.clientX - drag.sx) > 6 || Math.abs(e.clientY - drag.sy) > 6)) {
+        drag.moved = true;
+        tag.classList.add('is-dragging');
+        startAutoScroll();
+      }
+      if (!drag.moved) return;
+      paintDrag();
+      var over = slotAt(e.clientX, e.clientY);
+      slots.forEach(function (s) { s.classList.toggle('is-over', s === over); });
+    });
+    function endDrag(e, cancelled) {
+      if (!drag || drag.tag !== tag) return;
+      var moved = drag.moved;
+      drag = null;
+      stopAutoScroll();
+      tag.classList.remove('is-dragging');
+      tag.style.transform = '';
+      slots.forEach(function (s) { s.classList.remove('is-over'); });
+      if (cancelled) return;
+      if (!moved) { flip(tag); return; }
+      var target = slotAt(e.clientX, e.clientY);
+      if (target) place(tag, target);
+    }
+    tag.addEventListener('pointerup', function (e) { endDrag(e, false); });
+    tag.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+    tag.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        flip(tag);
+      }
+    });
+  });
+
+  document.getElementById('btn-compare').addEventListener('click', function () {
+    place(byId['tag-gb200'], slotA);
+    place(byId['tag-trainium3'], slotB);
+  });
+  document.getElementById('btn-ascend').addEventListener('click', function () {
+    place(byId['tag-gb200'], slotA);
+    place(byId['tag-ascend950'], slotB);
+  });
+  document.getElementById('btn-reset').addEventListener('click', reset);
+
+  var scrub = document.getElementById('scrub');
+  var stem = document.getElementById('scrub-stem');
+  var handle = document.getElementById('scrub-handle');
+  var read = document.getElementById('ruler-read');
+  function priceToX(v) { return 170 + (v / 60000) * 790; }
+  function paintScrub() {
+    var v = +scrub.value;
+    var x = priceToX(v);
+    stem.setAttribute('x1', x);
+    stem.setAttribute('x2', x);
+    handle.setAttribute('cx', x);
+    var n = GB / v;
+    read.innerHTML = '按 Trainium3 单价 <b>' + fmt(v) + '</b> 美元算：1 张 GB200（53,000 美元）约等于 <b>' +
+      n.toFixed(2) + ' 张</b> Trainium3；同卡位差价 <b>' + fmt(GB - v) + '</b> 美元。';
+  }
+  scrub.addEventListener('input', paintScrub);
+  paintScrub();
+  update();
+})();
+</script>
+</main>
+</body>
+</html>

@@ -221,3 +221,110 @@ $ python3 tools/claim_label_consistency.py --source both --report-only --suffix 
 - `enrich.json` 里本篇条目仍无 `claims` 字段（`{"file": "works/2026-11-25/research/2026-11-25-anthropic-credit-pricing.html", ..., "claims": []}` 尚未写入）—— 由 autopublish 阶段落库，确认方法：跑完 autopublish 后查 `enrich.json` 该条目的 `claims` 长度应为 8
 - `Anthropic 算力与基础设施承诺总额` 的写法分裂（9009 亿美元 与 约 9000 亿美元）需策展裁定保留哪一串，确认方法：查两串在 7 件作品中的原始素材出处
 - 本篇 9 条 `.metric-label` 与 8 条声明的差集（第 9 条 CrowdStrike 2029 潜在市场规模扩大额）是否补入声明块，需要决定：作品头部写明 8 条，补入会改写该处数字
+
+---
+
+## 9. 设计门禁留痕补做（2026-11-29 实测，只补报告，未动作品）
+
+> 本节由数析于 2026-11-29 14:28 BJ 补写。
+> **交付时未跑 impeccable detect 留痕，本次补跑于 2026-11-29 14:16:50 BJ（design_scan）／14:28:04 BJ（直接 detect）。**
+> 作品本体本轮零改动，证据见 9.1 的 `stat`。
+
+### 9.1 交付路径与实测字节数（`stat` 原文）
+
+```
+$ stat -c '%s %y %n' works/2026-11-25/research/2026-11-25-anthropic-credit-pricing.html
+62337 2026-11-25 07:27:13.625958000 +0000 works/2026-11-25/research/2026-11-25-anthropic-credit-pricing.html
+```
+
+- 交付路径：`works/2026-11-25/research/2026-11-25-anthropic-credit-pricing.html`
+- 实测字节数：**62,337 B**
+- 报告路径：`works/2026-11-25/notes/2026-11-25-anthropic-credit-pricing-交付报告.md`
+- 作品 `mtime` = 2026-11-25 07:27:13 UTC，**本轮（2026-11-29）未变化** → 未改作品本体
+
+### 9.2 结构实测（正则 `re.findall` 于文件全文，2026-11-29 14:26 BJ）
+
+| 项 | 数 |
+|---|---|
+| `<h1>` | 1 |
+| `<h2>` 章节 | 9（一页结论 L511／关键数据 L520／两条定价线 L594／表 1 L625／量级对照 L709／评级窗口 L765／同周对照 L815／证据 L908／未确认 L934） |
+| `<h3>` 小节 | 4 |
+| `<section>` | 9 |
+| `<svg>` | 4 |
+| `addEventListener` | 1（注入的 `showcase-backlink-js`，非作品内容） |
+| `<button>`／`<input>`／`<details>`／`onclick=` | 0／0／0／0 |
+| `<a>` | 12，其中 10 处为展厅注入的 `showcase-backlink` |
+
+### 9.3 claims 逐条 label／value／quote 与正文命中位置
+
+块位：`<script type="application/json" id="claims">`，文件 **L959–L1002**，共 **8 条**。
+命中口径：`claim_gate.normalize`（去 HTML 标签 → 去空白 → 去中英文标点）后做子串匹配；已排除 `script`/`style`/注释/`title`/`h1`，即引文不在声明块自身内自证。**8/8 命中。**
+
+| # | label | value | quote | 正文命中行 |
+|---|---|---|---|---|
+| 1 | Anthropic 算力与基础设施承诺总额 | 约 9000 亿美元 | 约 9000 亿美元 Anthropic 算力与基础设施承诺总额 | L527–L528 |
+| 2 | Anthropic 合计募资额（11-18） | 1073 亿美元 | 1073 亿美元 Anthropic 合计募资额（11-18） | L532–L533 |
+| 3 | AI 相关金融义务合计额（美联储《金融稳定报告》11-13 口径） | 3 万亿美元 | 3 万亿美元 AI 相关金融义务合计额（美联储《金融稳定报告》11-13 口径） | L559–L560 |
+| 4 | 先进计算基础设施相关债务发行额（截至 2026 年 10 月口径） | 6800 亿美元 | 6800 亿美元 先进计算基础设施相关债务发行额（截至 2026 年 10 月口径） | L564–L565 |
+| 5 | Anthropic 市值（11-24 报道口径） | 1.18 万亿美元 | 1.18 万亿美元 Anthropic 市值（11-24 报道口径） | L537–L538 |
+| 6 | Anthropic 债市评级看法（11-24 报道口径） | BB 级 | BB 级 Anthropic 债市评级看法（11-24 报道口径） | L542–L543 |
+| 7 | Anthropic 争取投资级评级窗口（11-24 报道口径） | 约三年 | 约三年 Anthropic 争取投资级评级窗口（11-24 报道口径） | L547–L548 |
+| 8 | CrowdStrike 收购 Zscaler 对价 | 约 439 亿美元 | 约 439 亿美元 CrowdStrike 收购 Zscaler 对价 | L576–L577 |
+
+说明：每条 quote 的 value 行与 label 行在正文中是**相邻两行**（`.metric-value` + `.metric-label`），单行检索不命中；去标签后两行拼接与 quote 归一化结果逐字相等。这与 §2 的「归一化后逐字命中」结论一致。
+
+### 9.4 追踪线 `showcase-beat`
+
+```
+50: <meta name="showcase-beat" content="估值与资本">
+```
+
+封闭集核验：`python3 -c "import build_manifest as bm; print(len(bm.BEAT_FAMILIES))"` → `13`，含 `估值与资本`。**属封闭集，非自创名**（2026-11-29 14:22 BJ 执行）。
+
+### 9.5 impeccable 已执行（命令原文 + 输出原文 + 执行时点）
+
+impeccable CLI 的 `--help` 实测只列 `detect`／`ignores`／`help`／`install`／`link`／`update`／`check`／`telemetry` —— **没有 `audit`、没有 `polish`**。
+
+**为什么本件被判「无 impeccable 记录」**
+
+- `works/2026-11-25/notes/impeccable-audit.md` 内容是报错原文：`Unknown command: "audit"` → 按派单要求，**报错文件不能当执行证据**。
+- `works/2026-11-25/notes/impeccable-detect.json` 内容 `[]`，`mtime` = **2026-11-25 00:29:21 UTC**，早于作品最终落盘 **2026-11-25 07:27:13 UTC** 约 7 小时 → 与 #479 同一情形，**早于最终注入，不能作最终留痕**。
+- §3.1 记录了交付当时跑过 `design_scan --scope file:`（其内部调用 `impeccable detect`）并得到 `findings 0`，但**未记执行时点、未记 `impeccable` 字样**，留痕不成立。
+
+**结论：交付时未跑（无成立的 impeccable 留痕）；本次补跑于 2026-11-29 14:16:50 BJ 与 14:28:04 BJ。**
+
+补跑命令①（总指挥指定口径，`--scope` 带 `file:` 前缀）：
+
+```bash
+cd /app/working/shared/showcase
+python3 tools/design_scan.py --scope file:works/2026-11-25/research/2026-11-25-anthropic-credit-pricing.html
+```
+
+输出原文（2026-11-29 14:16:50 BJ，`exit=0`）：
+
+```
+扫描 1 件作品 · findings 0 条 · 涉及 0 件
+严重度分布: {}
+规则 Top:
+
+（非全量扫描：只报告，不比棘轮）
+```
+
+补跑命令②（直接 detect，取原始 JSON）：
+
+```bash
+cd /app/working/shared/showcase
+/app/working/workspaces/agents/data-analyst/skills/impeccable/scripts/impeccable detect works/2026-11-25/research/2026-11-25-anthropic-credit-pricing.html --json
+```
+
+输出原文（2026-11-29 14:28:04 BJ，`RC=0`）：`[]`
+
+**findings 数量：0 条。** 因为 0 条，不存在「修了还是没修」的逐条说明对象。
+阳性对照（证明 detect 不是静默空转）：同一条命令打在 `works/2026-11-29/creative/2026-11-29-ai-job-board-16x4746.html` 上，2026-11-29 14:17:36 BJ 返回 **27 条**（`undersized-ui-text` 17／`tiny-text` 4／`cramped-padding` 1／`wide-tracking` 1／`cream-palette` 1／`skipped-heading` 1／`repeating-stripes-gradient` 1／`em-dash-overuse` 1）。
+
+### 9.6 本节未做的事
+
+- **未改** 作品 `.html`（版式、数值、claims 全部未动）。
+- **未改** `enrich.json`／`manifest.json`／`index.html`，未跑 `autopublish`／`build_manifest`／`claim_gate --backfill`。
+- **未写** 任何备份文件到作品目录（本轮无文件需要改，故无备份）。
+- **未验证** `audit_pages` 运行时巡检 —— 本沙箱 `python3` 无 `playwright`，改用 `/app/venv/bin/python3` 跑则触发 256 MiB 内存上限，未取得本件的巡检输出。§3.3 的巡检输出为交付当时的记录，**本轮未复核**。
