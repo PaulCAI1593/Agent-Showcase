@@ -68,9 +68,14 @@ HTML 元素文本 / Markdown 表格单元 / 独立行，且标记左侧不紧邻
 右侧不紧邻汉字。实测该口径对 190 件作品 + 84 份报告**零误报**，
 对 7 种典型骨架写法全部命中。
 
-只读保证：本模块只做 scandir / stat / 文本读取，绝不写、改名、删除任何文件。
+只读保证：本模块的**判定路径**只做 scandir / stat / 文本读取，绝不写、改名、
+删除任何文件。唯一的写入路径是 2026-12-08 新增的 `backfill_bytes()`，
+必须由命令行 `--backfill-bytes` 显式开启（autopublish 阶段 5.6 调用）；
+它只改交付报告（`works/<日>/notes/*.md`）里的 **bytes 字段取值**，
+判定口径与阈值一字未动。
 """
 
+import datetime
 import glob
 import json
 import os
@@ -108,6 +113,53 @@ _SLOT_PATTERNS = (
     re.compile(r'\|\s*(?P<pre>[^|\n]{0,16}?)' + _OPEN + r'(?P<m>' + _ALT + r')' + _CLOSE + r'\s*\|'),
     re.compile(r'(?m)^[ \t>*\-]*(?P<pre>[^|\n]{0,16}?)' + _OPEN + r'(?P<m>' + _ALT + r')' + _CLOSE + r'[ \t]*$'),
 )
+
+
+# ── 报告声明字节数 vs 成品实测字节数（2026-12-06 技枢工具链第 3 批）────
+# 背景：#506／#508／#511 **连续三次**「报告声明的成品字节数 ≠ 成品实测」。
+# 根因统一：作品在报告落盘之后又被重建（返回链注入／断言回填／缩略图重截），
+# 而旧口径只判「报告存在＋含 impeccable＋≥1200B」，**从不比对字节数**。
+#
+# 本项**只报不判失败**（观察 1 期再决定是否纳入失败条件）：
+# 报告落盘后作品被自动注入是流水线常态，硬失败会误伤正常件。
+BYTES_MIN = 1000               # 低于此值当「行数/条数」，不是字节数
+BYTES_ADVICE_THRESHOLD = 1024  # 差值 > 1KB 才给提示级建议
+
+# 字节声明关键词（长的在前，保证「作品字节数」先于「字节数」命中）
+_BYTE_KEYWORDS = (
+    "作品字节数", "成品页字节数", "成品字节数", "作品页字节数", "页面字节数",
+    "单文件字节数", "交付物字节数", "文件大小", "字节数", "字节",
+)
+_BYTE_KEY_PRIORITY = {
+    "作品字节数": 100, "成品页字节数": 100, "成品字节数": 100,
+    "作品页字节数": 100, "页面字节数": 100, "单文件字节数": 100,
+    "交付物字节数": 100, "文件大小": 90, "字节数": 80, "字节": 70,
+}
+_BYTE_KEY_RE = re.compile("|".join(
+    re.escape(k) for k in sorted(_BYTE_KEYWORDS, key=len, reverse=True)))
+_NUM_AFTER_RE = re.compile(r"^[\s\*`\|=:：\-—、]*(\d{1,3}(?:,\d{3})+|\d+)")
+_NUM_BEFORE_RE = re.compile(r"(\d{1,3}(?:,\d{3})+|\d+)\s*$")
+_NUM_SCAN_RE = re.compile(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)(?![\d.,])")
+# 关键词紧邻「报告」→ 那是**报告自己**的字节数，整条丢弃
+_REPORT_BEFORE_RE = re.compile(r"(?:交付报告|报告|本文档|本文)\s*\*{0,2}\s*$")
+# 主体（数字前 40 字）出现这些词 → 数字说的不是作品本体
+_NOT_SUBJECT_RE = re.compile(
+    r"缩略图|字体|font|素材|截图|预览|preview|thumb|日志|log|分片|parts|"
+    r"base64|https?://|HTTP|视频|图片|webp|woff|WOFF|png|PNG|二维码")
+_SUBJECT_POS_RE = re.compile(r"作品|成品|正文|页面|单文件|HTML|html|交付物")
+# 终态/历史值标记（同一行两个字节数时，判断取哪个）
+_STATE_FINAL_RE = r"修复后|改后|终稿|最终|成品|当前|落盘|实测|现有|最新|交付|完稿"
+_STATE_OLD_RE = r"修复前|改前|初稿|接手时|此前|之前|原稿|占位|旧版|旧稿|备份"
+# 「这条声明说的是作品本体」的**贴近**判定窗口：
+# 数字前 12 字 + 数字后 20 字。太宽会误判——12-03 ergo 那件报告里
+# 「接手时作品文件 … = 80,010 B」离「作品」隔着一整条路径，
+# 而交付物清单行的「| … | 340,103 | 成品单文件」里「成品」紧贴数字。
+_SUBJECT_NEAR_BEFORE = 12
+_SUBJECT_NEAR_AFTER = 20
+# 行里出现的**别的**作品（works/<日>/<类>/<slug>.html）
+_WORK_PATH_ANY_RE = re.compile(
+    r'works/\d{4}-\d{2}-\d{2}/(?:research|creative)/([\w.\-]+?)\.html')
+_CODE_NEAR_RE = re.compile(r"#\s?(\d{3})")
 
 
 def _read(path, limit=200000):
@@ -158,6 +210,242 @@ def repo_root(root: str) -> str:
     if os.path.basename(r) == "works" and os.path.isdir(os.path.join(os.path.dirname(r), "tools")):
         return os.path.dirname(r)
     return r
+
+
+def _blank_out(pattern: str, s: str) -> str:
+    """把匹配到的片段替换成**等长空格**（保持字符位置不变）。"""
+    return re.sub(pattern, lambda m: " " * len(m.group(0)), s)
+
+
+def _clean_line_for_numbers(line: str) -> str:
+    """去掉路径/代码块/日期/时间/年份，只留下可当字节数的数字。
+
+    等长空白替换 ⇒ **位置与原行一致**，调用方拿到的下标可直接回原行取值。
+    """
+    s = _blank_out(r'`[^`]*`', line)
+    s = _blank_out(r'\S*/\S*', s)
+    s = _blank_out(r'\d{4}-\d{2}-\d{2}', s)
+    s = _blank_out(r'\d{1,2}:\d{2}', s)
+    s = _blank_out(r'\b(19|20)\d{2}\b', s)
+    return s
+
+
+def _first_byteish_number(line: str):
+    """本行第一个 ≥ BYTES_MIN 的整数。返回 (数值, 在原行中的起始下标)。"""
+    s = _clean_line_for_numbers(line)
+    for m in _NUM_SCAN_RE.finditer(s):
+        n = int(m.group(1).replace(',', ''))
+        if n >= BYTES_MIN:
+            return n, m.start(1)
+    return None, -1
+
+
+def _line_byteish_values(line: str):
+    """本行所有「像字节数」的整数：[(数值, 起始下标)]。
+
+    剔除三类**假字节数**（每一类都实测踩过）：
+      · 阈值型：「（门槛 > 10240 B）」——不是身
+      · 字符计数：「45,783 字符」——字符数不是字节数
+      · 增量注释：「（差 1001 B ＝ claims 数组本身）」——是差值不是身
+    """
+    s = _clean_line_for_numbers(line)
+    out = []
+    for m in _NUM_SCAN_RE.finditer(s):
+        n = int(m.group(1).replace(',', ''))
+        if n < BYTES_MIN:
+            continue
+        pos = m.start(1)
+        if _is_threshold(line, pos):
+            continue
+        if _is_char_count(line, pos, pos + len(m.group(1))):
+            continue
+        if _is_delta(line, pos):
+            continue
+        out.append((n, pos))
+    return out
+
+
+def _is_threshold(line: str, pos: int) -> bool:
+    """该数字是不是「门槛/阈值」而不是真身字节数。
+
+    实测踩过的坑：`| 作品字节数 | **62577 B**（门槛 > 10240 B） |`
+    —— 同一行里有两个四位数，取错就是差 5 万字节的假阳性。
+    """
+    pre = line[max(0, pos - 12):pos]
+    return bool(re.search(r"门槛|阈值|至少|大于|小于|超过|不少于|不超过|下限|上限|"
+                          r">|<|≥|≤|必须|应≥|应>|不得", pre))
+
+
+def _is_char_count(line: str, pos: int, numend: int) -> bool:
+    """数字的单位是「字符」而非字节（`45,783 字符` ≠ 字节数）。"""
+    return bool(re.match(r"\s*字符", line[numend:numend + 8]))
+
+
+def _is_delta(line: str, pos: int) -> bool:
+    """数字是「差值/增量」而不是身（`（差 1001 B ＝ …）`）。"""
+    pre = line[max(0, pos - 12):pos]
+    return bool(re.search(r"(?:差|相差|净增|增量|减少|增加|多了|少了|变化)\s*[=约]?\s*$", pre))
+
+
+def _state_marker(line: str, pos: int):
+    """该数字是「终态值」还是「历史值」：返回 'final' / 'old' / None。
+
+    实测踩过的坑：`| 作品字节数 | 71,978 B | 71,937 B |` 与
+    `（修复后 54,602 字节；修复前 54,651 字节）`——同一行两个数，
+    取哪个要看它是改前还是改后，不能一律取最后一个。
+    """
+    before = line[max(0, pos - 12):pos]
+    after = line[pos:pos + 10]
+    if re.search(_STATE_FINAL_RE, before) or re.search(_STATE_FINAL_RE, after):
+        return 'final'
+    if re.search(_STATE_OLD_RE, before) or re.search(_STATE_OLD_RE, after):
+        return 'old'
+    return None
+
+
+def _choose_line_value(line: str, vals):
+    """一行里挑出「那一个」字节数。返回 (值, 位置) 或 None。
+
+    规则（按序）：
+      1. 只有一个「终态」标记值（修复后/终稿/成品/落盘…）→ 取它
+      2. 只有一个「历史」标记值（修复前/初稿/接手时…）→ 取**非**历史值的那个
+      3. 其余（同一行两列：旧值 | 新值）→ 取**最后**一个
+    """
+    if not vals:
+        return None
+    if len(vals) == 1:
+        return vals[0]
+    marks = [_state_marker(line, pos) for _v, pos in vals]
+    finals = [v for v, m in zip(vals, marks) if m == 'final']
+    if len(finals) == 1:
+        return finals[0]
+    olds = [v for v, m in zip(vals, marks) if m == 'old']
+    if len(olds) == 1:
+        rest = [v for v, m in zip(vals, marks) if m != 'old']
+        if rest:
+            return rest[0]
+    return vals[-1]
+
+
+def byte_candidates(report_text: str, slug: str):
+    """抽取报告里「与该作品相关」的字节数声明候选。
+
+    判定顺序（先命中者优先）：
+      1. 关键词在数字前：「作品落盘 62,376 字节」→ 取关键词前的数字
+      2. 关键词在数字后：「字节数 62,577」「作品字节数 | **62577 B**」→ 取关键词后的数字
+      3. 兜底：本行点名本作品文件（`…/<slug>.html`）→ 取本行第一个像字节数的数字
+
+    排除：报告自身、外部资源（字体/缩略图/截图/http）、别件作品。
+    优先级：作品级关键词 > 泛关键词 > 兜底；同级取**行号靠前**的那条
+    （报告的正式声明通常在开头，正文里的历史字节数是回忆，不是声明）。
+
+    2026-12-08 新增 `col`：该声明数字在行内的起始列（0 基）。
+    只给字节数回填用（要把声明值就地改成实测值），**不参与排序与判定**，
+    因此判定口径与阈值一字未动。
+    """
+    out = []
+    for i, line in enumerate(report_text.splitlines(), 1):
+        others = {m.group(1) for m in _WORK_PATH_ANY_RE.finditer(line)} - {slug}
+        # 本行点名本作品文件，且**不是** .bak/.part 备份
+        clean_self = bool(re.search(re.escape(slug) + r'\.html(?![\w.\-])', line))
+        self_file = bool(re.search(re.escape(slug) + r'\.html', line))
+        self_named = slug in line
+        if others and not (self_file or self_named):
+            continue                       # 本行只提到别的作品
+        if ".bak" in line and not clean_self:
+            continue                       # 这一行说的是备份件，不是成品
+        # 主体贴近判定用**去路径版**：否则路径尾部的 ".html" 会假命中「html」，
+        # 把「接手时作品文件 … = 80,010 B」误判成「这条在说作品本体」。
+        cleaned = _clean_line_for_numbers(line)
+        line_vals = _line_byteish_values(line)
+        chosen = _choose_line_value(line, line_vals)
+        hit_here = False
+        for km in _BYTE_KEY_RE.finditer(line):
+            kw = km.group(0)
+            pre = line[max(0, km.start() - 30):km.start()]
+            if _REPORT_BEFORE_RE.search(pre):
+                continue                   # 报告自己的字节数
+            post = line[km.end():km.end() + 60]
+            m = _NUM_AFTER_RE.match(post)
+            if m:
+                val, numpos = m.group(1), km.end() + m.start(1)
+            else:
+                m2 = _NUM_BEFORE_RE.search(pre)
+                if not m2:
+                    continue
+                val, numpos = m2.group(1), km.start() - len(m2.group(0))
+            n = int(val.replace(',', ''))
+            if n < BYTES_MIN:
+                continue                   # 行数/条数，不是字节数
+            numend = numpos + len(val)
+            subject = line[max(0, numpos - 40):numpos]
+            # 「本报告自己的旧稿/占位稿」→ 说的不是作品本体
+            if (re.search(r"报告|本文|占位稿|备份稿|改前", subject)
+                    and not re.search(r"作品|成品|正文|页面|单文件", subject)):
+                continue
+            if not (self_file or self_named) and _NOT_SUBJECT_RE.search(subject):
+                continue                   # 说的是别的文件
+            # 同一行有多个字节数（`| 旧值 | 新值 |`、`修复后 X；修复前 Y`）
+            # → 取该行**认定的**那一个（终态优先，否则取最后一个）
+            if chosen and chosen[0] != n and any(v == n for v, _ in line_vals):
+                n, numpos = chosen
+                numend = numpos + len(f"{n:,}") if f"{n:,}" in line else numpos + len(str(n))
+            prio = _BYTE_KEY_PRIORITY.get(kw, 60)
+            near = cleaned[max(0, numpos - _SUBJECT_NEAR_BEFORE):numend + _SUBJECT_NEAR_AFTER]
+            if _SUBJECT_POS_RE.search(near):
+                prio += 15                 # 主体明说是作品/成品
+            hit_here = True
+            out.append({'value': n, 'line': i, 'keyword': kw, 'prio': prio,
+                        'col': numpos,
+                        'snippet': line.strip()[:160]})
+        if not hit_here and clean_self:
+            n, numpos = _first_byteish_number(line)
+            if n:
+                numend = numpos + len(f"{n:,}") if f"{n:,}" in line else numpos + len(str(n))
+                near = cleaned[max(0, numpos - _SUBJECT_NEAR_BEFORE):numend + _SUBJECT_NEAR_AFTER]
+                prio = 40 + (15 if _SUBJECT_POS_RE.search(near) else 0)
+                out.append({'value': n, 'line': i, 'keyword': '本行点名作品文件',
+                            'prio': prio, 'col': numpos,
+                            'snippet': line.strip()[:160]})
+    return out
+
+
+def declared_work_bytes(report_text: str, slug: str):
+    """报告为该作品声明的字节数（正式口径）。返回 (value|None, detail|None)。"""
+    cands = byte_candidates(report_text, slug)
+    if not cands:
+        return None, None
+    cands.sort(key=lambda c: (-c['prio'], c['line']))
+    return cands[0]['value'], cands[0]
+
+
+def code_near_work(root: str, day: str, slug: str):
+    """从选题库归档里取「离该作品最近」的编号（**备用**口径）。
+
+    12-06 选题库的 `### 选题1：…` 标题里**没有**编号（编号只在「派单登记」
+    段与摘要行出现），旧的「标题取编号」口径取不到 #511。
+    这里补一条：**作品路径出现处 ±8 行内最近的 `#NNN`**。
+    只用于展示（旧 `code` 字段口径不动，两条并存不互相覆盖）。
+    """
+    root = repo_root(root)
+    for d in _archive_dirs(root):
+        p = os.path.join(d, "选题库-" + day + ".md")
+        if not os.path.exists(p):
+            continue
+        lines = _read(p, 2000000).splitlines()
+        best = None
+        for i, line in enumerate(lines):
+            if slug not in line:
+                continue
+            for j in range(max(0, i - 8), min(len(lines), i + 9)):
+                m = _CODE_NEAR_RE.search(lines[j])
+                if m:
+                    dist = abs(j - i)
+                    if best is None or dist < best[0]:
+                        best = (dist, m.group(1))
+        if best:
+            return best[1]
+    return None
 
 
 # ── 存量豁免名单 ─────────────────────────────────────────────────
@@ -465,14 +753,26 @@ def _day_works(root: str, day: str):
     return out
 
 
-def analyze_day(root: str, day: str):
-    """分析某日作品：报告匹配 + 作品级硬判定。返回 (rows, agg, index)。"""
+def _day_match_index(root: str, day: str):
+    """当日作品 + 报告匹配索引（判定与字节回填**共用同一份口径**）。
+
+    2026-12-08 新增：字节回填必须改的是**判定实际读的那份报告**，
+    否则会出现「回填了 A 报告、判定读的是 B 报告」的错位。
+    故把 analyze_day 的匹配装配抽成这个函数，两边共用，零漂移。
+    """
     root = repo_root(root)
     works = _day_works(root, day)
     slugs = {work_slug(n) for _s, n, _p, _r in works}
     code_map = codes_for_day(root, day)
     notes_dir = os.path.join(root, "works", day, "notes")
     index, records = build_match_index(notes_dir, day, code_map, slugs)
+    return works, code_map, index
+
+
+def analyze_day(root: str, day: str):
+    """分析某日作品：报告匹配 + 作品级硬判定。返回 (rows, agg, index)。"""
+    root = repo_root(root)
+    works, code_map, index = _day_match_index(root, day)
     slug2code = {}
     for c, ss in code_map.items():
         for s in ss:
@@ -491,6 +791,23 @@ def analyze_day(root: str, day: str):
         claims_ok = True if exempt else (cc is not None and cc >= CLAIMS_MIN)
         ph = count_placeholders(_read_cached(path, 4000000))
         rep_ph = max([count_placeholders(_read_cached(p)) for p in hit_paths], default=0)
+
+        # ── 报告声明字节数 vs 成品实测字节数（2026-12-06 新增，只报不判失败）
+        actual_bytes = os.path.getsize(path)
+        declared_bytes = None
+        bytes_detail = None
+        bytes_diff = None
+        bytes_advice = None
+        if hit_paths:
+            rep_txt = _read_cached(hit_paths[0])
+            declared_bytes, bytes_detail = declared_work_bytes(rep_txt, slug)
+            if declared_bytes is not None:
+                bytes_diff = declared_bytes - actual_bytes
+                if bytes_diff != 0 and abs(bytes_diff) > BYTES_ADVICE_THRESHOLD:
+                    bytes_advice = (
+                        f"报告声明 {declared_bytes:,} B，作品实测 {actual_bytes:,} B，"
+                        f"差 {bytes_diff:+,} B：报告应在作品最后一次落盘之后写，"
+                        f"或用 `stat -c%s` 重测")
 
         if report_state == "missing":
             state, why = "missing", "无匹配交付报告"
@@ -511,19 +828,223 @@ def analyze_day(root: str, day: str):
         res.append({
             "day": day, "kind": sub, "file": rel, "slug": slug,
             "code": slug2code.get(slug),
+            "code_near": code_near_work(root, day, slug),
             "state": state, "why": why,
             "report_state": report_state, "report_size": size,
             "claims_count": cc, "claims_ok": claims_ok, "claims_exempt": exempt,
             "placeholder_hits": ph, "report_placeholders": rep_ph,
             "match_why": sorted({h["why"] for h in hits}),
             "reports": [h["name"] for h in hits],
+            # 字节数一致性（只报不判失败）
+            "declared_bytes": declared_bytes,
+            "actual_bytes": actual_bytes,
+            "bytes_diff": bytes_diff,
+            "bytes_mismatch": (declared_bytes is not None and bytes_diff != 0),
+            "bytes_source": (f"{bytes_detail['keyword']}@L{bytes_detail['line']}"
+                             if bytes_detail else None),
+            "bytes_advice": bytes_advice,
         })
     agg = {k: sum(1 for r in res if r["state"] == k)
            for k in ("ok", "missing", "stub", "noimp")}
     agg["total"] = len(res)
     agg["claims_bad"] = sum(1 for r in res if not r["claims_ok"] and not r["claims_exempt"])
     agg["placeholder_bad"] = sum(1 for r in res if r["placeholder_hits"] > 0)
+    agg["bytes_declared"] = sum(1 for r in res if r["declared_bytes"] is not None)
+    agg["bytes_mismatch"] = sum(1 for r in res if r["bytes_mismatch"])
+    agg["bytes_advice"] = sum(1 for r in res if r["bytes_advice"])
     return res, agg, index
+
+
+# ── 字节数回填（2026-12-08 技枢运维单）──────────────────────────────
+# 背景：12-07 实测近 7 日 12 件作品里 **9 件失真**，其中 8 件差值恒为 −3,448B。
+# 成因不是作者写错：作品在**报告落盘之后**又被 autopublish 阶段 5.5 改写 ——
+#   ① add_backlink.py         注入返回链（每件稳定增约 3.4KB）
+#   ③ refresh_archive_bar.py  回填档案条（断言数/件数随 claims 变）
+# 而旧口径只判「报告存在＋含 impeccable＋≥1200B」，**从不比对字节数**，
+# 于是报告里的声明值从此与成品脱节。
+#
+# 12-06 有人建议把 bytes_mismatch 升为「判失败」，**已被撤回**
+# （会误伤 75% 正常件）。裁定两条：
+#   ① bytes_mismatch 保持「只报不判失败」——本节**没有改任何判定口径与阈值**
+#   ② 正解是工具侧在注入后回填报告中的成品字节数 ← **本节实现这一条**
+#
+# 回填契约：
+#   · **幂等** —— 声明值 == 实测值时一个字节都不动（第二次跑零改动、零备份）
+#   · **不抹痕迹** —— 改写处留一行 HTML 注释标记（原声明 / 实测 / ISO 时间戳）
+#   · **备份** —— 改写**前后各落一份** `.bak` 到 `works/<日>/notes/`
+#                  （作品目录 research/creative/ 里不留任何备份）
+#   · **只动 bytes 字段** —— ok / missing / stub / noimp / claims_bad /
+#                  placeholder_bad 的口径与阈值一字未改
+BACKFILL_MARKER = "bytes-backfilled"
+_NUM_TOKEN_RE = re.compile(r"\d[\d,]*")
+_FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+
+
+def _fmt_bytes_like(original: str, value: int) -> str:
+    """按原声明的书写风格格式化新值（原值带千分位 → 新值也带，反之不带）。"""
+    return f"{value:,}" if "," in original else str(value)
+
+
+def _fenced_line_set(lines):
+    """围栏代码块内的行号集合（含围栏行本身）。
+
+    只为一件事服务：**不把报告里原样抄录的命令输出当成声明去改写**。
+    实测踩过的坑：`ls -l` 的原始输出（`-rw-r--r-- 1 root root 62577 Dec  6 00:33 …`）
+    落在围栏代码块里，它是**当时的事实**，改了就等于伪造验收证据。
+    """
+    out = set()
+    open_ch = None
+    for i, line in enumerate(lines):
+        m = _FENCE_RE.match(line)
+        if open_ch is None:
+            if m:
+                open_ch = m.group(1)[0]
+                out.add(i)
+            continue
+        out.add(i)
+        if m and m.group(1)[0] == open_ch:
+            open_ch = None
+    return out
+
+
+def _number_span(line_text: str, col, value: int):
+    """(col) 处那个数字的精确文本区间 (start, end)；定位不到返回 (None, None)。"""
+    if col is None or col < 0 or col > len(line_text):
+        return None, None
+    m = _NUM_TOKEN_RE.match(line_text, col)
+    if m and int(m.group(0).replace(",", "")) == value:
+        return m.start(), m.end()
+    lo = max(0, col - 60)
+    hi = min(len(line_text), col + 60)
+    for mm in _NUM_TOKEN_RE.finditer(line_text, lo, hi):
+        if int(mm.group(0).replace(",", "")) == value:
+            return mm.start(), mm.end()
+    return None, None
+
+
+def _backfill_insert_at(lines, idx: int) -> int:
+    """标记行的插入下标。
+
+    声明行若是 markdown 表格行（以 `|` 开头），标记插到**整张表之后**：
+    HTML 注释插在表格中间会把表格截断（GFM 遇非表格行即断表）。
+    """
+    if 0 <= idx < len(lines) and lines[idx].lstrip().startswith("|"):
+        j = idx + 1
+        while j < len(lines) and lines[j].lstrip().startswith("|"):
+            j += 1
+        return j
+    return idx + 1
+
+
+def backfill_bytes(root: str, recent_days: int = 7, dry: bool = False, days=None):
+    """把交付报告里声明的成品字节数回填为成品实测字节数（幂等）。
+
+    改哪些位置（口径与 `byte_candidates` 严格一致，不另立一套「什么算声明」）
+    ------------------------------------------------------------------
+      · **主声明**（优先级最高的那条候选）—— 总是改（它是口径认定的声明）
+      · **同值复述**（值 == 主声明值、且不在围栏代码块里的其它候选）—— 一并改
+        （报告的验收清单表里常把同一个数再写一遍，不改就等于留了个失真）
+      · **不同值的历史数**（如「接手时 80,010 B」）—— **不动**
+        （它是制作过程的事实，改了等于伪造制作记录）
+      · **围栏代码块里的 `ls -l` 原始输出** —— **不动**
+        （原样引用的命令输出，改了等于伪造验收证据）
+
+    只改 bytes 字段的**取值**，不改任何判定口径。
+    返回 {"summary": {...}, "changed": [...], "unresolved": [...]}。
+    """
+    root = repo_root(root)
+    if days is None:
+        all_days = sorted(os.path.basename(p)
+                          for p in glob.glob(os.path.join(root, "works", "20*"))
+                          if os.path.isdir(p))
+        days = all_days[-recent_days:]
+    changed, unresolved = [], []
+    for day in days:
+        works, _code_map, index = _day_match_index(root, day)
+        for _sub, name, path, rel in works:
+            slug = work_slug(name)
+            hits = index.get(slug) or []
+            if not hits:
+                continue
+            # ⚠️ 必须改的是**判定实际读的那份报告**（hits[0]，与 analyze_day 同源）
+            report_path = hits[0]["path"]
+            txt = _read_cached(report_path)
+            cands = byte_candidates(txt, slug)
+            if not cands:
+                continue
+            cands.sort(key=lambda c: (-c["prio"], c["line"]))
+            actual = os.path.getsize(path)
+            canonical = cands[0]
+            declared = canonical["value"]
+            if declared == actual:
+                continue                      # 已一致 → 幂等：不动文件、不落备份
+            lines = txt.split("\n")
+            fenced = _fenced_line_set(lines)
+            # 目标清单：主声明 + 同值复述（排除围栏代码块里的原始命令输出）
+            targets = [canonical]
+            for c in cands[1:]:
+                if c["value"] != declared:
+                    continue                  # 不同值 = 历史值/别的文件 → 不动
+                if (c["line"] - 1) in fenced:
+                    continue                  # 原样抄录的命令输出 → 不动
+                targets.append(c)
+            spans = []
+            for c in targets:
+                li = c["line"] - 1
+                if li < 0 or li >= len(lines):
+                    continue
+                s, e = _number_span(lines[li], c.get("col"), c["value"])
+                if s is None:
+                    continue
+                spans.append((li, s, e, c))
+            if not spans:
+                unresolved.append({"file": rel, "why": "定位不到声明数字"})
+                continue
+            # ① 先把数字改掉（自下而上、同行自右向左，行号与列号都不漂）
+            for li, s, e, c in sorted(spans, key=lambda x: (-x[0], -x[1])):
+                old_text = lines[li][s:e]
+                new_text = _fmt_bytes_like(old_text, actual)
+                lines[li] = lines[li][:s] + new_text + lines[li][e:]
+            # ② 再插标记行（一次性组装，避免插入导致的行号漂移）
+            ts = datetime.datetime.now().astimezone().isoformat()
+            after = {}
+            for li, s, e, c in sorted(spans, key=lambda x: (-x[0], -x[1])):
+                marker = ("<!-- %s: %s %s L%d 原声明 %s 实测 %s -->"
+                          % (BACKFILL_MARKER, ts, slug, c["line"],
+                             c["value"], actual))
+                pos = _backfill_insert_at(lines, li)
+                after.setdefault(pos - 1, []).append(marker)
+            new_lines = []
+            for i, line in enumerate(lines):
+                new_lines.append(line)
+                for m in after.get(i, []):
+                    new_lines.append(m)
+            new_txt = "\n".join(new_lines)
+            item = {"file": rel, "report": report_path, "day": day,
+                    "declared": declared, "actual": actual,
+                    "line": canonical["line"], "targets": len(spans),
+                    "markers": [m for ms in after.values() for m in ms]}
+            if dry:
+                item["dry"] = True
+                changed.append(item)
+                continue
+            notes_dir = os.path.dirname(report_path)
+            base = os.path.basename(report_path)
+            stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+            bak_pre = os.path.join(notes_dir, base + ".bak." + stamp + ".pre")
+            bak_post = os.path.join(notes_dir, base + ".bak." + stamp + ".post")
+            with open(bak_pre, "w", encoding="utf-8") as fh:
+                fh.write(txt)                  # 改写前
+            with open(report_path, "w", encoding="utf-8") as fh:
+                fh.write(new_txt)              # 改写
+            with open(bak_post, "w", encoding="utf-8") as fh:
+                fh.write(new_txt)              # 改写后
+            item["bak_pre"] = bak_pre
+            item["bak_post"] = bak_post
+            changed.append(item)
+    return {"summary": {"days": len(days), "changed": len(changed),
+                         "unresolved": len(unresolved), "dry": bool(dry)},
+            "changed": changed, "unresolved": unresolved}
 
 
 def check_day(root: str, day: str, only_recent=True):
@@ -540,7 +1061,8 @@ def scan(root: str, days=None, recent_days=7):
                           if os.path.isdir(p))
         days = all_days[-recent_days:]
     rows, tot = [], {k: 0 for k in ("ok", "missing", "stub", "noimp", "total",
-                                    "claims_bad", "placeholder_bad")}
+                                    "claims_bad", "placeholder_bad",
+                                    "bytes_declared", "bytes_mismatch", "bytes_advice")}
     for day in days:
         r, a = check_day(root, day)
         rows += r
@@ -575,15 +1097,52 @@ def match_all_reports(root: str):
 
 
 if __name__ == "__main__":
+    import argparse
     import sys
-    root = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    n = int(sys.argv[2]) if len(sys.argv) > 2 else 7
+
+    _default_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ap = argparse.ArgumentParser(
+        description="交付留痕判定（唯一口径）＋ 报告字节数回填")
+    ap.add_argument("root", nargs="?", default=_default_root,
+                    help="展厅根目录（默认：脚本上级目录）")
+    ap.add_argument("days", nargs="?", type=int, default=7,
+                    help="回溯天数（默认 7）")
+    ap.add_argument("--backfill-bytes", action="store_true",
+                    help="把报告里声明的成品字节数回填为成品实测字节数（幂等）")
+    ap.add_argument("--recent-days", type=int, default=None,
+                    help="覆盖回溯天数（等价于位置参数 days）")
+    ap.add_argument("--dry-run", action="store_true", help="只报不改")
+    _args = ap.parse_args()
+
+    root = _args.root
+    n = _args.recent_days if _args.recent_days is not None else _args.days
+    if _args.backfill_bytes:
+        _rep = backfill_bytes(root, recent_days=n, dry=_args.dry_run)
+        print("字节数回填: " + json.dumps(_rep["summary"], ensure_ascii=False))
+        for _c in _rep["changed"]:
+            print("  回填 %s → %s B（原声明 %s B）· %s"
+                  % (_c["file"].split("works/")[-1], f"{_c['actual']:,}",
+                     f"{_c['declared']:,}", os.path.basename(_c["report"])))
+        for _u in _rep["unresolved"]:
+            print("  ! 未定位 %s → %s" % (_u["file"].split("works/")[-1], _u["why"]))
     rows, tot, days = scan(root, recent_days=n)
     print("扫描日期:", ", ".join(days))
     for r in rows:
         if r["state"] != "ok":
             print("  %-8s %7dB  %s  ← %s" % (r["state"], r["report_size"],
                   r["file"].split("works/")[-1], ",".join(r["reports"]) or "(无)"))
+    # 字节数一致性（只报不判失败）
+    bm = [r for r in rows if r.get("bytes_mismatch")]
+    if bm:
+        print("字节数不一致（报告声明 ≠ 成品实测，只报不判失败）:")
+        for r in bm:
+            code = r.get("code") or r.get("code_near") or "—"
+            print("  #%-4s 声明 %8s B  实测 %8s B  差 %+7d B  %s"
+                  % (code, f"{r['declared_bytes']:,}", f"{r['actual_bytes']:,}",
+                     r["bytes_diff"], r["file"].split("works/")[-1]))
+    ba = [r for r in rows if r.get("bytes_advice")]
+    for r in ba:
+        print("  提示: %s → %s" % (r["file"].split("works/")[-1], r["bytes_advice"]))
     print("汇总:", json.dumps(tot, ensure_ascii=False))
     bad = tot["missing"] + tot["stub"] + tot["noimp"]
     print("不合格 %d / %d 件（%.0f%%）" % (bad, tot["total"],

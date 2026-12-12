@@ -12,11 +12,12 @@
 
 | 交付物 | 路径 | 字节 | 说明 |
 |---|---|---|---|
-| 成品页 | `works/2026-12-04/creative/2026-12-04-robot-affection-ethics.html` | 129,116 | 单文件，含内联三维素材，无外链 |
+| 成品页 | `works/2026-12-04/creative/2026-12-04-robot-affection-ethics.html` | 132,868 | 单文件，含内联三维素材，无外链 |
 | 交付报告 | `works/2026-12-04/notes/2026-12-04-robot-affection-ethics-交付报告.md` | 本文件 | 六节 |
 | 组装脚本 | `works/2026-12-04/notes/build_robot_ethics.py` | 2,175 | 把素材 base64 内联进成品页，可重跑 |
 | 页面源分片 | `works/2026-12-04/notes/parts/`（3 个 CSS + 5 个 HTML 分片） | — | 组装脚本的输入 |
 | 三维素材（过程件） | `works/2026-12-04/notes/robot/` | — | 沿用上一轮产物，本次未重做三维 |
+<!-- bytes-backfilled: 2026-12-07T18:30:21.412294+00:00 2026-12-04-robot-affection-ethics L15 原声明 129116 实测 132868 -->
 
 作品目录内只有成品页一个文件，没有 `.bak` 备份，没有外链 `.glb`／`.mp4`／CDN 引用。
 

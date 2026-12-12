@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>500 亿美元的年化营收，7500 亿美元的算力承诺 —— OpenAI 的第一张资本账</title>
+<meta name="showcase-beat" content="估值与资本">
+<meta name="description" content="年化营收停在与两个月前持平的位置，算力承诺已经签到 2030 年。12-04 美股 AI 板块的重定价，落在这张资本账的第一行。">
+<style>
+/* ── 自托管衬线（本地相对路径，零远程依赖）──────────────── */
+@import url("../../../assets/vendor/fonts/noto-serif-sc.css");
+@font-face{
+  font-family:'Newsreader';
+  src:url("../../../assets/vendor/fonts/newsreader-latin-300-600.woff2") format("woff2");
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB, U+02C6,U+02DA,
+                 U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,
+                 U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#e9ecea;
+  --paper-raised:#f4f6f3;
+  --ink:#141715;
+  --ink-2:#4c534e;
+  --ink-3:#626a65;
+  --rule:#d3d9d5;
+  --rule-soft:#e0e5e1;
+  --brass:#7a5a1e;
+  --brass-wash:#efe5cd;
+  --vermilion:#a8322a;
+  --teal:#1f6b52;
+  --deep:#101312;
+  --deep-ink:#edeff0;
+  --deep-2:#aab3ae;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--rule) var(--paper)}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
+}
+::selection{background:var(--brass-wash);color:var(--ink)}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:96px 0 64px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(31px,4.1vw,50px);line-height:1.2;
+  letter-spacing:-0.014em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:24px;font-size:19.5px;line-height:1.58;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:46ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{
+  font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px;
+}
+.mast-note{
+  margin-top:26px;padding:16px 18px;border-left:2px solid var(--brass);
+  background:var(--paper-raised);font-size:14.5px;line-height:1.62;color:var(--ink-2);
+}
+.mast-note b{color:var(--ink);font-weight:600}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:76px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:30px;line-height:1.28;letter-spacing:-0.012em;
+  font-weight:600;margin-bottom:16px;
+}
+h3{
+  font-family:var(--serif-cn);font-size:18px;line-height:1.4;font-weight:600;
+  letter-spacing:-0.008em;margin:34px 0 12px;
+}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:58ch;margin-bottom:34px}
+p{max-width:70ch}
+p + p{margin-top:16px}
+a{color:var(--brass);text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* ── 核心判断 ─────────────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:24px}
+.verdict-band .lede{color:var(--deep-2)}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:38ch;
+}
+.verdict-note{
+  margin-top:22px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:64ch;
+}
+.verdict-note b{color:var(--deep-ink);font-weight:600}
+
+/* ── 关键数据：账册 ───────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{
+  background:var(--paper-raised);padding:24px 20px 20px;
+  display:flex;flex-direction:column;
+}
+.metric-value{
+  font-family:var(--serif-num);font-size:34px;line-height:1.05;letter-spacing:-0.02em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-value .unit{font-size:.5em;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+.metric-value.down{color:var(--vermilion)}
+.metric-value.up{color:var(--teal)}
+.metric-label{
+  margin-top:11px;font-size:14px;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:auto;padding-top:13px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 量级条形图（左起基线，非发散）───────────────────── */
+.mchart{margin-top:4px}
+.mchart-axis{
+  display:grid;grid-template-columns:minmax(132px,1.2fr) minmax(0,4fr) 104px;
+  gap:0 16px;align-items:end;
+}
+.mchart-axis-inner{
+  grid-column:2;display:flex;justify-content:space-between;
+  font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+  border-bottom:1px solid var(--rule);padding-bottom:6px;
+}
+.mchart-row{
+  display:grid;grid-template-columns:minmax(132px,1.2fr) minmax(0,4fr) 104px;
+  gap:0 16px;align-items:center;padding:8px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.mchart-name{font-size:14px;color:var(--ink-2);line-height:1.35;min-inline-size:0}
+.mchart-name span{
+  display:block;font-family:var(--serif-num);font-size:11.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;
+}
+.mchart-track{position:relative;block-size:18px;min-inline-size:0}
+.mchart-fill{
+  position:absolute;inset-block:0;inset-inline-start:0;
+  inline-size:var(--w,0%);background:var(--brass);border-radius:1px;
+  min-inline-size:2px;
+}
+.mchart-fill.neg{background:var(--vermilion)}
+.mchart-cell{
+  font-family:var(--serif-num);font-size:14.5px;text-align:end;
+  font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.mchart-cell.neg{color:var(--vermilion)}
+.mchart-note{margin-top:12px;font-size:12.5px;line-height:1.66;color:var(--ink-3);max-width:78ch}
+
+/* ── 发散条形图（零轴居中，负值向左）─────────────────── */
+.dchart{margin-top:4px}
+.dchart-axis{
+  display:grid;grid-template-columns:minmax(132px,1.2fr) minmax(0,4fr) 104px;
+  gap:0 16px;align-items:end;
+}
+.dchart-axis-inner{
+  grid-column:2;position:relative;block-size:24px;
+  border-bottom:1px solid var(--rule);font-size:12px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.dchart-axis-inner span{position:absolute;bottom:6px}
+.dchart-axis-inner span:nth-child(1){inset-inline-start:0}
+.dchart-axis-inner span:nth-child(2){inset-inline-start:50%;transform:translateX(-50%)}
+.dchart-axis-inner span:nth-child(3){inset-inline-end:0}
+.dchart-row{
+  display:grid;grid-template-columns:minmax(132px,1.2fr) minmax(0,4fr) 104px;
+  gap:0 16px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule-soft);
+}
+.dchart-name{font-size:14px;color:var(--ink-2);line-height:1.35;min-inline-size:0}
+.dchart-name span{
+  display:block;font-family:var(--serif-num);font-size:11.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;
+}
+.dchart-track{position:relative;block-size:18px;min-inline-size:0}
+.dchart-track::before{
+  content:'';position:absolute;inset-block:-4px;inset-inline-start:50%;
+  inline-size:1px;background:var(--rule);
+}
+.dchart-fill{
+  position:absolute;inset-block:1px;inset-inline-end:50%;
+  inline-size:var(--w,0%);background:var(--vermilion);border-radius:1px;
+  min-inline-size:2px;transform-origin:right center;
+}
+.dchart-cell{
+  font-family:var(--serif-num);font-size:14.5px;text-align:end;
+  font-variant-numeric:tabular-nums;color:var(--vermilion);
+}
+.dchart-legend{
+  margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--ink-3);
+}
+.dchart-legend span{display:flex;align-items:center;gap:7px}
+.dchart-key{display:inline-block;inline-size:22px;block-size:9px;border-radius:1px;background:var(--vermilion)}
+
+/* ── 超量程条：承诺单独一行，标为图外量程 ───────────── */
+.overbar{margin-top:22px;border:1px solid var(--rule);border-radius:4px;background:var(--paper-raised)}
+.overbar-head{
+  display:grid;grid-template-columns:minmax(132px,1.2fr) minmax(0,4fr) 104px;
+  gap:0 16px;padding:14px 16px 10px;align-items:baseline;
+}
+.overbar-label{font-size:14px;color:var(--ink-2);line-height:1.35}
+.overbar-label span{
+  display:block;font-family:var(--serif-num);font-size:11.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.overbar-track{
+  grid-column:2;align-self:center;block-size:18px;border-radius:1px;
+  background:var(--vermilion);
+}
+.overbar-cell{
+  font-family:var(--serif-num);font-size:14.5px;text-align:end;color:var(--vermilion);
+  font-variant-numeric:tabular-nums;
+}
+.overbar-foot{padding:10px 16px 14px;font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+.overbar-foot b{color:var(--vermilion);font-weight:600}
+
+/* ── 进度条 ───────────────────────────────────────────── */
+.prog{margin-top:26px;max-width:640px}
+.prog-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  font-size:13.5px;color:var(--ink-2);padding-bottom:8px;
+}
+.prog-head b{font-family:var(--serif-num);font-size:19px;color:var(--ink);font-weight:500}
+.prog-track{
+  block-size:14px;border:1px solid var(--rule);border-radius:2px;
+  background:var(--paper-raised);overflow:hidden;
+}
+.prog-fill{display:block;block-size:100%;inline-size:var(--w,0%);background:var(--brass)}
+.prog-fill.neg{background:var(--vermilion)}
+.prog-scale{
+  display:flex;justify-content:space-between;margin-top:7px;
+  font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+}
+.prog-note{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--ink-3);max-width:62ch}
+
+/* ── 台账表 ───────────────────────────────────────────── */
+.table-wrap{
+  overflow-x:auto;max-inline-size:100%;container-type:inline-size;
+  border-block:1px solid var(--rule);
+  scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin;
+  overscroll-behavior-inline:contain;
+}
+.table-wrap:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.sheet{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+.sheet caption{
+  text-align:left;font-size:12px;color:var(--ink-3);padding:14px 0 10px;
+}
+.sheet th,.sheet td{
+  text-align:left;padding:11px 18px 11px 0;border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;line-height:1.55;
+}
+.sheet thead th{
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);font-weight:600;
+  position:sticky;inset-block-start:0;background:var(--paper);z-index:1;
+}
+.sheet tbody th{
+  font-weight:600;color:var(--ink);width:28%;
+  position:sticky;inset-inline-start:0;background:var(--paper);
+}
+.sheet td.cell{
+  font-family:var(--serif-num);font-variant-numeric:tabular-nums;
+  white-space:nowrap;color:var(--ink);
+}
+.sheet td.down{color:var(--vermilion)}
+.sheet td.up{color:var(--teal)}
+.sheet td.src{font-size:12px;color:var(--ink-3);line-height:1.55;white-space:normal}
+@container (width < 620px){
+  .sheet thead{display:none}
+  .sheet tbody tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .sheet tbody th{
+    display:block;width:auto;padding:0 0 8px;position:static;background:transparent;
+  }
+  .sheet td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:4px 0}
+  .sheet td::before{
+    content:var(--c);font-family:var(--sans);font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink-3);
+  }
+  .sheet td.cell{white-space:normal}
+}
+
+/* ── 双栏对照 ─────────────────────────────────────────── */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px}
+.duo-side h3{margin-top:0}
+.duo-side p{font-size:15.5px;line-height:1.66;color:var(--ink-2)}
+.duo-side p + p{margin-top:14px}
+.duo-side .tag{
+  display:inline-block;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:10px;
+}
+.duo-side .tag[data-kind="未解"]{color:var(--vermilion);font-weight:600}
+
+/* ── 进程 ─────────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17.5px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据 ─────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.64;color:var(--ink);
+  max-width:60ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:14px;
+  font-family:var(--serif-num);font-size:44px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:12px;padding-left:34px;font-size:12.5px;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+.colophon{
+  padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule);
+}
+.colophon p{font-size:13.5px;line-height:1.74;color:var(--ink-3);max-width:78ch}
+.colophon p + p{margin-top:12px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+/* ── 动效：条形一次性绘出（滚动驱动 · 无 JS）──────────── */
+.mchart-fill,.prog-fill{transform-origin:left center}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .mchart-fill,.dchart-fill,.prog-fill{
+      animation:bar-grow linear both;
+      animation-timeline:view();
+      animation-range:entry 12% cover 30%;
+    }
+  }
+}
+@keyframes bar-grow{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+@media print{.mchart-fill,.dchart-fill,.prog-fill{animation:none;transform:scaleX(1)}}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:38px}
+  .duo{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 44px}
+  section{padding:52px 0}
+  h2{font-size:24px}
+  h3{font-size:17px}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+  .mchart-axis,.dchart-axis{
+    grid-template-columns:minmax(0,1fr) 72px;gap:4px 10px;
+  }
+  .mchart-axis-inner,.dchart-axis-inner{grid-column:1 / -1}
+  .mchart-row,.dchart-row{
+    grid-template-columns:minmax(0,1fr) 72px;gap:4px 10px;padding:9px 0;
+  }
+  .mchart-row .mchart-cell,.dchart-row .dchart-cell{
+    grid-column:2;grid-row:1;align-self:center;
+  }
+  .mchart-row .mchart-track,.dchart-row .dchart-track{
+    grid-column:1 / -1;grid-row:2;block-size:14px;
+  }
+  .overbar-head{grid-template-columns:minmax(0,1fr) 84px;gap:4px 10px;padding:12px 14px 8px}
+  .overbar-track{grid-column:1 / -1;grid-row:2;block-size:14px}
+  .overbar-cell{grid-column:2;grid-row:1}
+  .overbar-foot{padding:8px 14px 12px}
+  .sheet{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>500 亿美元的年化营收，7500 亿美元的算力承诺 —— OpenAI 的第一张资本账</h1>
+        <p class="standfirst">收入停在两个多月前的位置，承诺已经签到 2030 年。12-04 美股 AI 板块跌的不是一个季度的业绩，是这张账的两端第一次被放在同一张表上算。</p>
+        <p class="mast-note">本文只取两份本地简报：<b>《每日热点新闻简报 2026-12-06》</b>与<b>《每日AI技术动态简报 2026-12-06》</b>。素材只给到 12-06 晨间；素材没有的数字一律不补，本篇换算一律标注，换算不等于事实。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-12-07</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>估值与资本</dd></div>
+          <div><dt>覆盖交易日</dt><dd>2026-12-04</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ──────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>核心判断</h2>
+    <p class="verdict">500 亿美元的年化收入，对上 7500 亿美元的算力承诺，这张资本账的第一行就算不平。12-04 被重新定价的不是 OpenAI 一个季度的营收，是「谁替这 7500 亿美元背书」。</p>
+    <p class="verdict-note">支撑这句话的是三段并列的事实。第一段是<b>收入端</b>：截至 11 月底年化营收约 500 亿美元，与 9 月底基本持平，比公司第四季度内部目标低约 20%。第二段是<b>现金端</b>：今年现金消耗预计 450 亿美元、超年初预算 80%，最新融资目标从 300 亿美元下调至 200 亿美元，截至 11 月 6 日仅筹得约 110 亿美元。第三段是<b>供给端</b>：同一周，摩尔线程 MTT S5000 首次在单体智算集群交付 2 万卡并全部点亮，CoreWeave 敲定 43 亿美元 GPU 抵押贷款、利率 SOFR+300bp。三段事实素材都没有给出彼此的因果，本篇只做同期对照：<b>需求侧的钱在往下走，供给侧的钱还在往前推，而把两边连起来的那张担保，还没签完。</b></p>
+  </div>
+</section>
+
+<!-- ── 一、关键数据 ──────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>一、关键数据 · 这张账上的六个数</h2>
+    <p class="lede">收入、亏损、现金、融资、承诺，再加一个当天的市场读数。它们不是同一个口径，但它们是同一周里同时被摆在桌上的六个数。</p>
+    <div class="metrics" id="metrics-key">
+      <div class="metric">
+        <div class="metric-value">500<span class="unit">亿美元</span></div>
+        <div class="metric-label">OpenAI年化营收（11月底口径）</div>
+        <div class="metric-source">《华尔街日报》via 每日经济新闻 · 12-05（与 9 月底基本持平）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">100<span class="unit">亿美元</span></div>
+        <div class="metric-label">OpenAI季度营收（Q3口径）</div>
+        <div class="metric-source">《华尔街日报》via 每日经济新闻 · 12-05（首次突破口径）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value down">-109<span class="unit">%</span></div>
+        <div class="metric-label">OpenAI调整后营业利润率（Q3口径）</div>
+        <div class="metric-source">《华尔街日报》via 每日经济新闻 · 12-05（由 -150% 收窄）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">450<span class="unit">亿美元</span></div>
+        <div class="metric-label">OpenAI年现金消耗（2026年度口径）</div>
+        <div class="metric-source">钛媒体 · 12-06（预计值，超年初预算 80%）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">200<span class="unit">亿美元</span></div>
+        <div class="metric-label">OpenAI最新融资目标（下调后口径）</div>
+        <div class="metric-source">钛媒体 · 12-06（原 300 亿美元口径）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">7500<span class="unit">亿美元</span></div>
+        <div class="metric-label">OpenAI2030年前算力支出承诺（美元）</div>
+        <div class="metric-source">每日经济新闻 · 12-05；每日AI技术动态简报 · 12-06（同一承诺）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">24186.78<span class="unit">点</span></div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（12-04）</div>
+        <div class="metric-source">新华社 · 12-05 报道 12-04 收盘（跌 586.24 点、跌 2.37%）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value down">-6.4<span class="unit">%</span></div>
+        <div class="metric-label">费城半导体指数 · 12/04 单日跌幅</div>
+        <div class="metric-source">新华社／中金在线 · 12-05 报道 12-04 收盘</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">94.9<span class="unit">%</span></div>
+        <div class="metric-label">CME 12月会议加息25个基点概率（12-04 非农后口径）</div>
+        <div class="metric-source">CME FedWatch · 12-04 22:25 读数（非农公布前 87.5%）</div>
+      </div>
+    </div>
+    <p style="margin-top:22px">六个数里有两个方向相反。收入端，Q3 营收首次突破 100 亿美元、环比增近 50%，调整后营业利润率从 -150% 收窄到 -109%，<b>亏损在收窄，这是改善</b>。资金端，今年现金消耗预计 450 亿美元、超年初预算 80%，融资目标从 300 亿美元下调到 200 亿美元，截至 11 月 6 日只筹到约 110 亿美元。<b>规模在缩小，这也是改善</b>。但两者加起来，等于同一件事：<b>为了继续兑现 2030 年前约 7500 亿美元的算力承诺，公司得一边把亏损压下来，一边把融资盘子改小，同时还得让承诺继续往前走。</b></p>
+  </div>
+</section>
+
+<!-- ── 二、量级差 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>二、量级差 · 当下的四个数，与一条超量程的承诺</h2>
+    <p class="lede">把四个「当下」的数字放在同一根刻度上，刻度只能画到 500 亿美元。因为最大的那个是 7500 亿美元。</p>
+
+    <div class="mchart" id="mchart-scale">
+      <div class="mchart-axis">
+        <div class="mchart-axis-inner"><span>0</span><span>250</span><span>500 亿美元</span></div>
+      </div>
+      <div class="mchart-row">
+        <span class="mchart-name">年化营收<span>11 月底口径</span></span>
+        <span class="mchart-track"><span class="mchart-fill" style="--w:100%"></span></span>
+        <span class="mchart-cell">500 亿美元</span>
+      </div>
+      <div class="mchart-row">
+        <span class="mchart-name">年现金消耗<span>2026 年度预计</span></span>
+        <span class="mchart-track"><span class="mchart-fill neg" style="--w:90%"></span></span>
+        <span class="mchart-cell">450 亿美元</span>
+      </div>
+      <div class="mchart-row">
+        <span class="mchart-name">最新融资目标<span>下调后口径</span></span>
+        <span class="mchart-track"><span class="mchart-fill" style="--w:40%"></span></span>
+        <span class="mchart-cell">200 亿美元</span>
+      </div>
+      <div class="mchart-row">
+        <span class="mchart-name">截至 11-06 已筹<span>融资进度</span></span>
+        <span class="mchart-track"><span class="mchart-fill" style="--w:22%"></span></span>
+        <span class="mchart-cell">110 亿美元</span>
+      </div>
+    </div>
+
+    <div class="overbar" id="overbar-commit">
+      <div class="overbar-head">
+        <span class="overbar-label">2030 年前算力支出承诺<span>图外量程</span></span>
+        <span class="overbar-track" aria-hidden="true"></span>
+        <span class="overbar-cell">7500 亿美元</span>
+      </div>
+      <p class="overbar-foot">这一条画不满，也没有画满的画法：上方刻度到 500 亿美元为止，承诺是刻度上限的 <b>15 倍</b>（7500 ÷ 500，本篇换算）。与已筹到的 110 亿美元相比，是 <b>68 倍</b>（本篇换算）。素材没有给出这份承诺的签约对象、覆盖年份与合同期限，本篇只画它的量级，不替它画时间表。</p>
+    </div>
+    <p class="mchart-note">数值与出处：《华尔街日报》via 每日经济新闻（12-05），钛媒体（12-06）。倍数为本篇换算，未列入断言层。红色条表示净流出方向（现金消耗），非负负值。素材未给出 7500 亿美元承诺的时间分布，因此本图不做年度切分。</p>
+  </div>
+</section>
+
+<!-- ── 三、Q3 的账 ───────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>三、Q3 的账 · 亏损在收窄，速度在放缓</h2>
+    <p class="lede">这份素材里唯一一份带环比的经营数据，是第三季度。把它和 11 月底的年化数字摆在一起，会看到一个需要解释的缺口。</p>
+
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="q3-caption">
+      <table class="sheet" id="sheet-q3">
+        <caption id="q3-caption">OpenAI 第三季度与 11 月底读数。素材原文见《每日热点新闻简报 2026-12-06》科技动态 3（《华尔街日报》，12-04；每日经济新闻，12-05）。标注「本篇换算」的行由素材原数推得，不是素材原文。</caption>
+        <thead>
+          <tr><th scope="col">口径</th><th scope="col">读数</th><th scope="col">素材给出的关系</th><th scope="col">本篇换算</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Q3 营收</th>
+            <td class="cell" style="--c:'读数'">首次突破 100 亿美元</td>
+            <td style="--c:'素材给出的关系'">环比增近 50%</td>
+            <td style="--c:'本篇换算'">Q2 约 67 亿美元（100 ÷ 1.5）</td>
+          </tr>
+          <tr>
+            <th scope="row">Q3 调整后营业利润率</th>
+            <td class="cell down" style="--c:'读数'">-109%</td>
+            <td style="--c:'素材给出的关系'">由 -150% 收窄</td>
+            <td style="--c:'本篇换算'">收窄 41 个百分点</td>
+          </tr>
+          <tr>
+            <th scope="row">11 月底年化营收</th>
+            <td class="cell" style="--c:'读数'">约 500 亿美元</td>
+            <td style="--c:'素材给出的关系'">与 9 月底基本持平</td>
+            <td style="--c:'本篇换算'">按季度折算约 125 亿美元／季</td>
+          </tr>
+          <tr>
+            <th scope="row">第四季度内部目标</th>
+            <td class="cell" style="--c:'读数'">未给出绝对值</td>
+            <td style="--c:'素材给出的关系'">实际值比目标低约 20%</td>
+            <td style="--c:'本篇换算'">约 625 亿美元（500 ÷ 0.8）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>两处需要解释，但素材没有解释</h3>
+    <p>第一处是年化口径。若把「年化营收约 500 亿美元」读作「最新季度 × 4」，那么 Q3 突破 100 亿美元对应年化约 400 亿美元，与 500 亿美元之间差约 100 亿美元；可素材又说 11 月底与 9 月底「基本持平」，而 Q3 环比增近 50%。三个读数放在一起，只有两种读法成立：要么 500 亿美元不是简单的季度年化值，要么 Q4 的季度营收明显高于 Q3。<b>素材没有给出年化营收的计算口径</b>（最新季度年化、前瞻年化，还是合同口径年化），本篇不替它选一种。</p>
+    <p>第二处是目标缺口。「比公司第四季度内部目标低约 20%」是一个相对数，素材没有给出目标的绝对值。按 500 ÷ 0.8 倒推，目标约 625 亿美元，<b>比 11 月底的年化营收高出约 125 亿美元</b>。也就是说，即便把年化口径的口径分歧先放一边，公司自己第四季度的盘子也比现在停住的位置高出一大截。本篇把这个倒推标为换算，不写进断言。</p>
+    <p>这两处合起来指向本篇的第一个判断：<b>OpenAI 的问题不是增长不够快，是增长的斜率在两个季度之间被抹平了</b>。Q2 到 Q3 环比近 50%，到了 11 月底，年化数字回到与 9 月底持平的位置。素材没有解释这个变化来自新签、来自用量、还是来自统计口径，本篇只记下这个形状。</p>
+  </div>
+</section>
+
+<!-- ── 四、现金与融资 ───────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>四、现金与融资 · 三个数在往下走</h2>
+    <p class="lede">这一节的三组数字来自同一份素材、同一个信源（钛媒体，12-06）。它们的共同方向是收缩，而不是扩张。</p>
+
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="cash-caption">
+      <table class="sheet" id="sheet-cash">
+        <caption id="cash-caption">OpenAI 现金与融资三项读数。来源：《每日AI技术动态简报 2026-12-06》行业影响 1 · 钛媒体，12-06。「本篇换算」列由素材原数推得。</caption>
+        <thead>
+          <tr><th scope="col">项目</th><th scope="col">读数</th><th scope="col">素材给出的对照</th><th scope="col">本篇换算</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">2026 年现金消耗</th>
+            <td class="cell" style="--c:'读数'">预计 450 亿美元</td>
+            <td style="--c:'素材给出的对照'">超年初预算 80%</td>
+            <td style="--c:'本篇换算'">年初预算约 250 亿美元（450 ÷ 1.8）</td>
+          </tr>
+          <tr>
+            <th scope="row">最新融资目标</th>
+            <td class="cell" style="--c:'读数'">200 亿美元</td>
+            <td style="--c:'素材给出的对照'">从 300 亿美元下调</td>
+            <td style="--c:'本篇换算'">下调 100 亿美元，幅度约 33%</td>
+          </tr>
+          <tr>
+            <th scope="row">截至 11-06 已筹</th>
+            <td class="cell" style="--c:'读数'">约 110 亿美元</td>
+            <td style="--c:'素材给出的对照'">素材未给时间表与领投方</td>
+            <td style="--c:'本篇换算'">相对下调后目标完成约 55%，相对原目标约 37%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>融资进度：目标改小之后，离目标还有一半</h3>
+    <div class="prog" id="prog-raise">
+      <div class="prog-head">
+        <span>已筹 110 亿美元 ／ 下调后目标 200 亿美元</span>
+        <b>55%</b>
+      </div>
+      <div class="prog-track">
+        <span class="prog-fill" style="--w:55%"></span>
+      </div>
+      <div class="prog-scale"><span>0</span><span>已筹 110 亿美元</span><span>目标 200 亿美元</span></div>
+      <p class="prog-note">完成度为本篇换算（110 ÷ 200），不列入断言层。素材未给出这 110 亿美元的构成未确认：是否含已宣布未到账的承诺，是否含战略投资者出资。</p>
+    </div>
+
+    <h3>这三组数字是在什么利率环境里发生的</h3>
+    <p>同一天的素材给出了另一组对照：美国 11 月非农就业人数减少 6000 人，为 7 月以来首次负增长，远低于市场预期的新增 9 万人。数据公布后，市场预计美联储 12 月 9 日加息 25 个基点的概率升至 94.9%，加息 50 个基点的概率降至 5.1%，12 月加息总概率维持 100%；当前联邦基金利率目标区间为 3.75% 至 4.00%。</p>
+    <p>把两组数字并排放：<b>一个预计全年烧掉 450 亿美元、融资目标刚从 300 亿下调到 200 亿的公司，要在一个加息概率 100% 的市场里完成这轮融资。</b>素材没有给出 OpenAI 这轮融资的定价、期限与投资人结构，也没有把它与利率预期连起来。这是本篇的对照，不是素材的因果。</p>
+  </div>
+</section>
+
+<!-- ── 五、12-04 的传导 ──────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>五、12-04 的传导 · 从一条报道到一层抛售</h2>
+    <p class="lede">素材把因果写得很直接：该报道构成 12-04 美股 AI 板块抛售的直接导火索。接下来要看的，是这一层被抽走的是谁。</p>
+
+    <div class="dchart" id="dchart-1204">
+      <div class="dchart-axis">
+        <div class="dchart-axis-inner"><span>-12%</span><span>0</span><span>+12%</span></div>
+      </div>
+
+      <div class="dchart-row">
+        <span class="dchart-name">ARM<span>个股最深</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:42.29%"></span></span>
+        <span class="dchart-cell">-10.15%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">甲骨文<span>个股</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:39.33%"></span></span>
+        <span class="dchart-cell">-9.44%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">AMD<span>个股</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:33.38%"></span></span>
+        <span class="dchart-cell">-8.01%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">博通<span>个股</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:32.58%"></span></span>
+        <span class="dchart-cell">-7.82%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">英伟达<span>个股</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:32.54%"></span></span>
+        <span class="dchart-cell">-7.81%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">英特尔<span>个股</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:30.08%"></span></span>
+        <span class="dchart-cell">-7.22%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">费城半导体指数<span>板块</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:26.67%"></span></span>
+        <span class="dchart-cell">-6.40%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">美光科技<span>存储</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:18.63%"></span></span>
+        <span class="dchart-cell">-4.47%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">纳斯达克综合指数<span>24186.78 点</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:9.88%"></span></span>
+        <span class="dchart-cell">-2.37%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">标普 500<span>7297.07 点</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:6.13%"></span></span>
+        <span class="dchart-cell">-1.47%</span>
+      </div>
+      <div class="dchart-row">
+        <span class="dchart-name">道琼斯工业平均<span>50760.79 点</span></span>
+        <span class="dchart-track"><span class="dchart-fill" style="--w:3.21%"></span></span>
+        <span class="dchart-cell">-0.77%</span>
+      </div>
+
+      <div class="dchart-legend">
+        <span><span class="dchart-key" aria-hidden="true"></span>12-04 美东收盘跌幅</span>
+        <span>量程 ±12%，条长按跌幅绝对值等比绘制</span>
+      </div>
+      <p class="dchart-note">12-04 美东收盘（北京时间 12-05 凌晨结算）。指数与费半来自《每日热点新闻简报 2026-12-06》金融动态 1（新华社／中金在线，12-05）；ARM、甲骨文、AMD、博通、英特尔、美光科技同源；英伟达来自该简报科技动态 2（中国证券网，12-05 报道 12-04 收盘）。本周道指累跌 0.03%、标普 500 累跌 0.01%、纳指累涨 0.24%。单日跌幅与全周累计方向不一致。</p>
+    </div>
+
+    <p style="margin-top:26px">这张图的关键不在最深的那根，在最浅的那根。跌得最深的不是「算力需求最强的那一类公司」，是<b>对 AI 资本开支最敏感的那一类公司</b>：ARM 是 IP，AMD 与英特尔是替代算力供应商，英伟达是采购方，内存与光模块是交付方。跌得最浅的是道指、标普 500 与纳指：它们是指数，成分股分散在能源、银行、医疗、消费里。<b>被重定价的不是美股，是 AI 资本开支这一层。</b></p>
+    <p>同日还有第二条独立于 OpenAI 的算力链利空：英伟达自 2006 年 9 月以来首次逾期提交季报，12-04 确认推迟提交截至 10 月 25 日的第三季度 10-Q 文件并向 SEC 递交延期通知，同时承认财务报告内部控制存在重大缺陷，披露董事会已于 11 月 8 月就 CEO 黄仁勋相关事项启动独立调查。素材没有给出两条利空各自的贡献比重，也没有把它们分开归因。<b>本篇只确认：12-04 这一层被抽走的钱，落在算力资本开支上。</b></p>
+  </div>
+</section>
+
+<!-- ── 六、供给侧对照 ───────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>六、同一周，供给侧继续加码</h2>
+    <p class="lede">需求侧的账在往下走的那一周，产能、预付款和融资一条没停。这正是「钱没停、账变贵了」这半句的另一半证据。</p>
+
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="supply-caption">
+      <table class="sheet" id="sheet-supply">
+        <caption id="supply-caption">2026-12-03 至 12-06 素材中的供给侧与资本侧动作。来源：《每日AI技术动态简报 2026-12-06》今日焦点 8、行业影响 5；《每日热点新闻简报 2026-12-06》科技动态 1、5。</caption>
+        <thead>
+          <tr><th scope="col">主体</th><th scope="col">动作</th><th scope="col">金额／规模</th><th scope="col">素材原话要点</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">摩尔线程</th>
+            <td style="--c:'动作'">MTT S5000 交付</td>
+            <td class="cell" style="--c:'金额／规模'">2 万卡</td>
+            <td style="--c:'素材原话要点'">首次在单体智算集群交付 2 万卡并全部点亮，用于大模型训练（证券时报／36氪，12-06）</td>
+          </tr>
+          <tr>
+            <th scope="row">CoreWeave</th>
+            <td style="--c:'动作'">GPU 抵押贷款</td>
+            <td class="cell" style="--c:'金额／规模'">43 亿美元</td>
+            <td style="--c:'素材原话要点'">利率 SOFR+300bp（证券时报／36氪，12-06）</td>
+          </tr>
+          <tr>
+            <th scope="row">台积电</th>
+            <td style="--c:'动作'">亚利桑那追加投资</td>
+            <td class="cell" style="--c:'金额／规模'">1,000 亿美元</td>
+            <td style="--c:'素材原话要点'">AI 技术动态简报记总额 2,650 亿美元；热点新闻简报记财联社口径累计承诺升至 3650 亿美元、12-05 台积电澄清总额仍为 2650 亿美元。两口径本篇不合并</td>
+          </tr>
+          <tr>
+            <th scope="row">特斯拉</th>
+            <td style="--c:'动作'">前三季度资本开支</td>
+            <td class="cell" style="--c:'金额／规模'">130.1 亿美元</td>
+            <td style="--c:'素材原话要点'">同比增长约 112%；同期研发支出 70.78 亿美元、同比增长 53%（腾讯新闻，12-04）</td>
+          </tr>
+          <tr>
+            <th scope="row">博通</th>
+            <td style="--c:'动作'">上季 AI 芯片营收</td>
+            <td class="cell" style="--c:'金额／规模'">增 221%</td>
+            <td style="--c:'素材原话要点'">列为「资本与产能两线加码」的一项（KillTheAI／GENZ TECH／财联社，12-06）</td>
+          </tr>
+          <tr>
+            <th scope="row">全球 AI 一级融资</th>
+            <td style="--c:'动作'">12 月至今 14 轮合计</td>
+            <td class="cell" style="--c:'金额／规模'">74.5 亿美元</td>
+            <td style="--c:'素材原话要点'">Cognition 30 亿美元轮、估值 780 亿美元居首（KillTheAI／GENZ TECH／财联社，12-06）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:22px">把这张表和第二节并排看，两件事同时成立：<b>OpenAI 的融资目标从 300 亿下调到 200 亿，而这一周的算力供给侧在同一天敲定了 43 亿美元的 GPU 抵押贷款、交付了 2 万卡国产卡。</b>供给侧的这些钱不靠预测撑着：摩尔线程的卡点亮了，CoreWeave 的贷款有 SOFR+300bp 的定价，台积电的工厂在开工。它们靠的是已经发生的交付和已经签下的合同。</p>
+    <p>所以 12-04 被抽走的不是「AI 会不会继续扩张」这个判断，而是<b>「AI 资本开支的单据最终会由谁来兑付」这个判断</b>。当最大的那个买方把自己的年化营收、现金消耗和融资目标同时摆到桌面上，供给侧每一份带利率的合同，就都需要重新找一个背书。</p>
+  </div>
+</section>
+
+<!-- ── 七、两个未解的问题 ────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>七、两个未解的问题</h2>
+    <p class="lede">素材能支撑到这里。再往后，两个问题必须留给读者与后续跟踪。</p>
+    <div class="duo" id="open-questions">
+      <div class="duo-side">
+        <div class="tag" data-kind="未解">问题一</div>
+        <h3>7500 亿美元由谁背书</h3>
+        <p>一份 2030 年前约 7500 亿美元的算力支出承诺，挂在一个年化营收约 500 亿美元、调整后营业利润率 -109%、全年现金消耗预计 450 亿美元的主体上。这本身不矛盾，长约可以靠多年现金流支撑。但它需要一个明确的兑付来源。</p>
+        <p>素材没有给出：承诺的签约对象、覆盖年份、合同期限、预付比例、取消条款，也没有给出这 7500 亿美元与 450 亿美元年现金消耗之间的对应关系。</p>
+        <p>12-04 的定价说明：市场在等这个来源出来之前，先给整层算力资产降了一次风险溢价。<b>这一层的风险敞口，本篇只能标记，不能量化。</b></p>
+      </div>
+      <div class="duo-side">
+        <div class="tag" data-kind="未解">问题二</div>
+        <h3>北极星指标换掉之后，账按什么记</h3>
+        <p>OpenAI 总裁 Greg Brockman 表示，IPO 前把北极星指标从用户数换成时间折现营收，要求员工优先做短期能增收的事。</p>
+        <p>把这句话与前面两组数字并排：一边是「优先做短期能增收的事」，一边是 7500 亿美元的长约承诺与 -109% 的调整后营业利润率。一家公司同时向两个方向走时，市场先要回答哪一个是真正的约束。</p>
+        <p>素材没有给出时间折现营收的定义、折现率、考核周期，也没有给出 IPO 时间表，「IPO 前」是素材里唯一的表述。<b>本篇只记下这个指标切换本身。</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 八、进程 ──────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>八、进程</h2>
+    <p class="lede">从第三季度到 12-06 晨间，这条线只走了不到一个季度。</p>
+    <ol class="timeline" id="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">Q3</span>
+        <div>
+          <div class="timeline-title">营收首次突破 100 亿美元，环比增近 50%</div>
+          <div class="timeline-detail">调整后营业利润率由 -150% 收窄至 -109%。这是这份素材里唯一带环比的经营数据。（《每日热点新闻简报 2026-12-06》科技动态 3）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">09-30</span>
+        <div>
+          <div class="timeline-title">年化营收约 500 亿美元</div>
+          <div class="timeline-detail">这是 11 月底那个数字的参照点：素材只说「与 9 月底基本持平」，没有给出 9 月底的绝对值与当时的目标完成情况。（同上）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-06</span>
+        <div>
+          <div class="timeline-title">融资截至该日仅筹得约 110 亿美元</div>
+          <div class="timeline-detail">相对于后来下调到 200 亿美元的融资目标，完成度约 55%（本篇换算）。素材未给时间表与领投方。（《每日AI技术动态简报 2026-12-06》行业影响 1）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">11-30</span>
+        <div>
+          <div class="timeline-title">年化营收约 500 亿美元，比第四季度内部目标低约 20%</div>
+          <div class="timeline-detail">与 9 月底基本持平。目标绝对值素材未给，按 500 ÷ 0.8 倒推约 625 亿美元（本篇换算）。（《每日热点新闻简报 2026-12-06》科技动态 3）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-04</span>
+        <div>
+          <div class="timeline-title">《华尔街日报》报道当日，美股 AI 板块抛售</div>
+          <div class="timeline-detail">纳指收 24186.78 点、跌 2.37%，费半跌 6.40%，ARM 跌 10.15%、甲骨文跌 9.44%、AMD 跌 8.01%。同日英伟达确认推迟提交 10-Q 并自认内控存在重大缺陷。（《每日热点新闻简报 2026-12-06》金融动态 1、科技动态 2）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-05</span>
+        <div>
+          <div class="timeline-title">每日经济新闻转述该报道；台积电澄清对美投资总额</div>
+          <div class="timeline-detail">台积电称对美投资总额仍为 2650 亿美元、未新增投资承诺，前一日报道的 3650 亿美元累计口径未获确认。（《每日热点新闻简报 2026-12-06》科技动态 1、3）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-06</span>
+        <div>
+          <div class="timeline-title">现金消耗与融资目标下调曝光；供给侧同周继续加码</div>
+          <div class="timeline-detail">今年现金消耗预计 450 亿美元、超年初预算 80%，融资目标从 300 亿下调至 200 亿。同日摩尔线程交付 2 万卡、CoreWeave 敲定 43 亿美元 GPU 抵押贷款；Brockman 表示 IPO 前把北极星指标从用户数换成时间折现营收。（《每日AI技术动态简报 2026-12-06》今日焦点 8、热门观点 4、行业影响 1）</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── 九、未确认清单 ────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>九、未确认清单</h2>
+    <p class="lede">素材没有覆盖的地方，写成缺口，不补数字。</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="gaps-caption">
+      <table class="sheet" id="sheet-gaps">
+        <caption id="gaps-caption">以下 12 项在两份素材中均无完整数据，本篇不补。</caption>
+        <thead>
+          <tr><th scope="col">缺口</th><th scope="col">素材给出的线索</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">未确认：年化营收 500 亿美元的计算口径</th><td style="--c:'素材给出的线索'">素材只写「截至 11 月底年化营收约 500 亿美元」，未说明是最新季度年化、前瞻年化还是合同口径年化。文中已说明这会改变与 Q3 营收的对照结论。</td></tr>
+          <tr><th scope="row">未确认：第四季度内部目标的绝对值</th><td style="--c:'素材给出的线索'">素材只给「比公司第四季度内部目标低约 20%」。文中倒推的 625 亿美元标注为本篇换算。</td></tr>
+          <tr><th scope="row">未确认：7500 亿美元算力承诺的覆盖口径</th><td style="--c:'素材给出的线索'">素材只写「已承诺 2030 年前约 7500 亿美元算力支出」，未说明是签约金额、预付金额还是实际支出。</td></tr>
+          <tr><th scope="row">未确认：7500 亿美元承诺的签约对象与合同条款</th><td style="--c:'素材给出的线索'">素材未给出对手方、覆盖年份、期限、预付比例与取消条款。</td></tr>
+          <tr><th scope="row">未确认：450 亿美元现金消耗的口径</th><td style="--c:'素材给出的线索'">素材写「今年现金消耗预计 450 亿美元」，未说明是否包含算力预付款、是否含营运资本变动。</td></tr>
+          <tr><th scope="row">未确认：年初现金消耗预算的绝对值</th><td style="--c:'素材给出的线索'">素材只给「超年初预算 80%」。文中倒推的 250 亿美元标注为本篇换算。</td></tr>
+          <tr><th scope="row">未确认：200 亿美元融资目标的时间窗与领投方</th><td style="--c:'素材给出的线索'">素材只给目标数与已筹额，未给时间表、投资人结构、定价与工具类型。</td></tr>
+          <tr><th scope="row">未确认：110 亿美元已筹资金的构成</th><td style="--c:'素材给出的线索'">素材未说明是否包含已宣布未到账的承诺，是否含战略投资者出资。</td></tr>
+          <tr><th scope="row">未确认：Q2 营收绝对值</th><td style="--c:'素材给出的线索'">素材只给「环比增近 50%」，未给 Q2 数字。文中反推的约 67 亿美元标注为本篇换算。</td></tr>
+          <tr><th scope="row">未确认：台积电对美投资总额口径</th><td style="--c:'素材给出的线索'">同一份素材内并存两个数：财联社报道口径累计承诺 3650 亿美元，12-05 台积电澄清总额仍为 2650 亿美元。本篇未合并两者。</td></tr>
+          <tr><th scope="row">未确认：12-04 抛售与该报道的量化归因</th><td style="--c:'素材给出的线索'">素材写「该报道构成 12-04 美股 AI 板块抛售的直接导火索」，未给出贡献比重；同日英伟达 10-Q 延期是第二条独立利空，素材未分开归因。</td></tr>
+          <tr><th scope="row">未确认：OpenAI 估值与 IPO 时间表</th><td style="--c:'素材给出的线索'">两份素材均未给出 OpenAI 当前估值；IPO 相关只有「IPO 前」这一表述，无时间表。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── 十、证据 ──────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>十、证据</h2>
+    <p class="lede">判断所依据的原文逐字引用。</p>
+    <div class="evidence" id="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">据《华尔街日报》报道，OpenAI 截至 11 月底年化营收约 500 亿美元，与 9 月底基本持平，比公司第四季度内部目标低约 20%；三季度营收首次突破 100 亿美元、环比增近 50%，调整后营业利润率由 -150% 收窄至 -109%；公司已承诺 2030 年前约 7500 亿美元算力支出。该报道构成 12-04 美股 AI 板块抛售的直接导火索。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-06》科技动态 3 · 每日经济新闻，12-05；华尔街日报，12-04</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">OpenAI 商业化承压：年化营收停在约 500 亿美元，季度低于内部预期近 20%；今年现金消耗预计 450 亿美元、超年初预算 80%，最新融资目标从 300 亿下调至 200 亿美元，截至 11 月 6 日仅筹得约 110 亿美元。</p>
+        <cite class="evidence-source">《每日AI技术动态简报 2026-12-06》行业影响 1 · 钛媒体，12-06</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">道琼斯工业平均指数收 50760.79 点，跌 396.08 点、跌 0.77%；标普 500 收 7297.07 点，跌 108.91 点、跌 1.47%；纳斯达克综合指数收 24186.78 点，跌 586.24 点、跌 2.37%。费城半导体指数美东 12-04 收盘跌 6.40%；个股收盘 ARM 跌 10.15%、甲骨文跌 9.44%、AMD 跌 8.01%、博通跌 7.82%、英特尔跌 7.22%、美光科技跌 4.47%。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-06》金融动态 1 · 新华社／中金在线，12-05 报道 12-04 收盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">算力两线扩张：摩尔线程 MTT S5000 首次在单体智算集群交付 2 万卡并全部点亮，用于大模型训练；CoreWeave 敲定 43 亿美元 GPU 抵押贷款，利率 SOFR+300bp。</p>
+        <cite class="evidence-source">《每日AI技术动态简报 2026-12-06》今日焦点 8 · 证券时报／36氪，12-06</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">Greg Brockman（OpenAI 总裁）：IPO 前把北极星指标从用户数换成时间折现营收，要求员工优先做短期能增收的事。</p>
+        <cite class="evidence-source">《每日AI技术动态简报 2026-12-06》热门观点 4 · 钛媒体，12-06</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">美国 11 月非农公布后，市场预计美联储 12 月 9 日加息 25 个基点的概率升至 94.9%，加息 50 个基点的概率降至 5.1%；数据公布前两者分别为 87.5% 和 12.5%，各变动 7.4 个百分点。12 月加息总概率维持 100%，维持利率不变概率为 0%，大幅加息押注明显降温。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-06》利率预期 1 · 中国基金报／财联社，12-04 22:25</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">资本与产能两线加码：台积电对亚利桑那追加 1,000 亿美元、总额 2,650 亿美元；Broadcom 上季 AI 芯片营收增 221%；12 月至今全球 14 轮 AI 融资合计 74.5 亿美元，Cognition 30 亿美元轮、估值 780 亿美元居首；国内一级市场本周 138 起、约 134.14 亿元，AI 占 37.05 亿元居首，智元拿下本周最大单笔。</p>
+        <cite class="evidence-source">《每日AI技术动态简报 2026-12-06》行业影响 5 · KillTheAI／GENZ TECH／财联社，12-06</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">英伟达 12-04 确认推迟提交截至 10 月 25 日的第三季度 10-Q 文件，并向 SEC 递交延期通知，同时承认财务报告内部控制存在重大缺陷，披露董事会已于 11 月 8 日就 CEO 黄仁勋相关事项启动独立调查。英伟达美东 12-04 收盘跌 7.81%。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-06》科技动态 2 · 中国证券网，12-05 报道 12-04 收盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">特斯拉前三季度研发支出 70.78 亿美元、同比增长 53%，资本开支 130.1 亿美元、同比增长约 112%；第三季度营收 280.46 亿美元、经营利润 7.18 亿美元。</p>
+        <cite class="evidence-source">《每日热点新闻简报 2026-12-06》科技动态 5 · 腾讯新闻，12-04</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p><b>素材范围</b>：本文全部事实取自两份本地简报：《每日热点新闻简报 2026-12-06》（科技动态 1、2、5；金融动态 1；利率预期 1）与《每日AI技术动态简报 2026-12-06》（今日焦点 8；热门观点 4；行业影响 1、5）。未做外部检索。</p>
+    <p><b>口径处理</b>：12-04 美股读数取美东收盘（北京时间 12-05 凌晨结算）；CME 概率取 12-04 非农公布后 22:25 读数。本篇的换算（倍数、完成度、目标倒推）一律在正文中标为「本篇换算」，不与素材原数混列。</p>
+    <p><b>已验证与未验证</b>：8 条断言的数值与措辞已逐字回查原文。素材未覆盖的部分列在「九、未确认清单」，一律不补数字。</p>
+    <p><b>判断归属</b>：把 12-04 的下跌读作「谁替 7500 亿美元背书」的问题，而不是需求问题，是本篇的分析判断，不是素材原文的结论。</p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  quote 取「一、关键数据」统计块里「数值 + 指标名」连续片段，与正文逐字一致。
+  标签写法：复用既有族（纳斯达克综合指数收盘点位、费城半导体指数 · 单日跌幅），
+  新读数标签按「主体 + 口径」一次性定名，后续作品沿用同一写法。
+  解释性判断不写入断言层。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "500亿美元",
+    "label": "OpenAI年化营收（11月底口径）",
+    "quote": "500亿美元 OpenAI年化营收（11月底口径）"
+  },
+  {
+    "value": "100亿美元",
+    "label": "OpenAI季度营收（Q3口径）",
+    "quote": "100亿美元 OpenAI季度营收（Q3口径）"
+  },
+  {
+    "value": "-109%",
+    "label": "OpenAI调整后营业利润率（Q3口径）",
+    "quote": "-109% OpenAI调整后营业利润率（Q3口径）"
+  },
+  {
+    "value": "450亿美元",
+    "label": "OpenAI年现金消耗（2026年度口径）",
+    "quote": "450亿美元 OpenAI年现金消耗（2026年度口径）"
+  },
+  {
+    "value": "200亿美元",
+    "label": "OpenAI最新融资目标（下调后口径）",
+    "quote": "200亿美元 OpenAI最新融资目标（下调后口径）"
+  },
+  {
+    "value": "7500亿美元",
+    "label": "OpenAI2030年前算力支出承诺（美元）",
+    "quote": "7500亿美元 OpenAI2030年前算力支出承诺（美元）"
+  },
+  {
+    "value": "24186.78点",
+    "label": "纳斯达克综合指数收盘点位（12-04）",
+    "quote": "24186.78点 纳斯达克综合指数收盘点位（12-04）"
+  },
+  {
+    "value": "-6.4%",
+    "label": "费城半导体指数 · 12/04 单日跌幅",
+    "quote": "-6.4% 费城半导体指数 · 12/04 单日跌幅"
+  }
+]
+</script>
+
+</body>
+</html>

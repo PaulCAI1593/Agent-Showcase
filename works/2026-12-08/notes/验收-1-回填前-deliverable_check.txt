@@ -1,0 +1,25 @@
+$ cd /app/working/shared/showcase
+$ python3 tools/deliverable_check.py
+# 执行时点(container-local): 2026-12-07 18:16:10 UTC  | Asia/Shanghai: 2026-12-08 02:16:10 CST
+
+扫描日期: 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-08
+  missing        0B  2026-12-08/creative/2026-12-08-euv-hundred-machines-one-fab.html  ← (无)
+字节数不一致（报告声明 ≠ 成品实测，只报不判失败）:
+  #499  声明   66,385 B  实测   69,833 B  差   -3448 B  2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html
+  #502  声明   49,544 B  实测   52,992 B  差   -3448 B  2026-12-03/research/2026-12-03-compute-two-ledgers-supply-glut.html
+  #—    声明   54,251 B  实测   57,699 B  差   -3448 B  2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html
+  #506  声明  129,116 B  实测  132,868 B  差   -3752 B  2026-12-04/creative/2026-12-04-robot-affection-ethics.html
+  #508  声明   49,445 B  实测   54,340 B  差   -4895 B  2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html
+  #511  声明   62,577 B  实测   66,025 B  差   -3448 B  2026-12-06/research/2026-12-06-nvidia-10q-delay-material-weakness.html
+  #—    声明   61,379 B  实测   64,827 B  差   -3448 B  2026-12-07/research/2026-12-07-openai-revenue-capex-gap.html
+  提示: 2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html → 报告声明 66,385 B，作品实测 69,833 B，差 -3,448 B：报告应在作品最后一次落盘之后写，或用 `stat -c%s` 重测
+  提示: 2026-12-03/research/2026-12-03-compute-two-ledgers-supply-glut.html → 报告声明 49,544 B，作品实测 52,992 B，差 -3,448 B：报告应在作品最后一次落盘之后写，或用 `stat -c%s` 重测
+  提示: 2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html → 报告声明 54,251 B，作品实测 57,699 B，差 -3,448 B：报告应在作品最后一次落盘之后写，或用 `stat -c%s` 重测
+  提示: 2026-12-04/creative/2026-12-04-robot-affection-ethics.html → 报告声明 129,116 B，作品实测 132,868 B，差 -3,752 B：报告应在作品最后一次落盘之后写，或用 `stat -c%s` 重测
+  提示: 2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html → 报告声明 49,445 B，作品实测 54,340 B，差 -4,895 B：报告应在作品最后一次落盘之后写，或用 `stat -c%s` 重测
+  提示: 2026-12-06/research/2026-12-06-nvidia-10q-delay-material-weakness.html → 报告声明 62,577 B，作品实测 66,025 B，差 -3,448 B：报告应在作品最后一次落盘之后写，或用 `stat -c%s` 重测
+  提示: 2026-12-07/research/2026-12-07-openai-revenue-capex-gap.html → 报告声明 61,379 B，作品实测 64,827 B，差 -3,448 B：报告应在作品最后一次落盘之后写，或用 `stat -c%s` 重测
+汇总: {"ok": 10, "missing": 1, "stub": 0, "noimp": 0, "total": 11, "claims_bad": 0, "placeholder_bad": 0, "bytes_declared": 10, "bytes_mismatch": 7, "bytes_advice": 7}
+不合格 1 / 11 件（9%）
+
+# 退出码: 0

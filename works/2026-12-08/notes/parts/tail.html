@@ -1,0 +1,101 @@
+<script>
+(function(){
+  "use strict";
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 机器阵列 + 滑块：台数 → 订单规模 ---------- */
+  var grid  = document.getElementById('mgrid');
+  var slider= document.getElementById('euv-n');
+  var liveOrder = document.getElementById('live-order');
+  var liveCount = document.getElementById('live-count');
+  var out   = document.getElementById('euv-n-out');
+  var cells = [];
+  var i;
+  if (grid) {
+    for (i = 0; i < 100; i++) {
+      var c = document.createElement('span');
+      c.className = 'mcell';
+      grid.appendChild(c);
+      cells.push(c);
+    }
+  }
+  function render(n){
+    n = Math.max(1, Math.min(100, parseInt(n, 10) || 1));
+    if (liveOrder) liveOrder.textContent = String(n * 4);
+    if (liveCount) liveCount.textContent = String(n);
+    if (out) out.textContent = n + ' 台';
+    if (slider) slider.setAttribute('aria-valuetext', n + ' 台，潜在订单规模约 ' + (n * 4) + ' 亿美元');
+    for (var k = 0; k < cells.length; k++) {
+      cells[k].className = (k < n) ? 'mcell on' : 'mcell';
+    }
+    var marker = document.getElementById('cap-marker');
+    if (marker) marker.classList.toggle('on', n >= 100);
+  }
+  if (slider) {
+    slider.addEventListener('input', function(){ render(this.value); });
+    render(slider.value);
+  }
+
+  /* ---------- 两座厂：焦点切换 ---------- */
+  var btnB = document.getElementById('btn-built');
+  var btnP = document.getElementById('btn-plan');
+  var fabB = document.getElementById('fab-built');
+  var fabP = document.getElementById('fab-plan');
+  function play(v){ if (!v) return; if (RM) { v.pause(); return; } var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  function pause(v){ if (v) v.pause(); }
+  function focusFab(which){
+    var b = (which === 'built');
+    if (btnB) btnB.setAttribute('aria-pressed', b ? 'true' : 'false');
+    if (btnP) btnP.setAttribute('aria-pressed', b ? 'false' : 'true');
+    if (fabB) { fabB.classList.toggle('on', b); fabB.classList.toggle('off', !b); }
+    if (fabP) { fabP.classList.toggle('on', !b); fabP.classList.toggle('off', b); }
+    var vB = fabB && fabB.querySelector('video');
+    var vP = fabP && fabP.querySelector('video');
+    if (b) { play(vB); pause(vP); } else { play(vP); pause(vB); }
+  }
+  if (btnB) btnB.addEventListener('click', function(){ focusFab('built'); });
+  if (btnP) btnP.addEventListener('click', function(){ focusFab('plan'); });
+
+  /* ---------- 视频：降级不自动播 ---------- */
+  var vids = document.querySelectorAll('video');
+  for (i = 0; i < vids.length; i++) {
+    if (RM) { vids[i].pause(); vids[i].removeAttribute('autoplay'); }
+    else { play(vids[i]); }
+  }
+
+  /* ---------- 滚动揭示 + 尺度条生长 ---------- */
+  var rises = document.querySelectorAll('.rise');
+  for (i = 0; i < rises.length; i++) {
+    if (RM || !('IntersectionObserver' in window)) rises[i].classList.add('in');
+  }
+  var fills = document.querySelectorAll('.scale-fill');
+  for (i = 0; i < fills.length; i++) {
+    if (RM || !('IntersectionObserver' in window)) fills[i].classList.add('done');
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        if (e.target.classList.contains('rise')) e.target.classList.add('in');
+        if (e.target.classList.contains('scale-fill')) e.target.classList.add('done');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+    for (i = 0; i < rises.length; i++) io.observe(rises[i]);
+    for (i = 0; i < fills.length; i++) io.observe(fills[i]);
+  }
+
+  /* ---------- 标注：键盘可达 ---------- */
+  var callouts = document.querySelectorAll('.callout');
+  for (i = 0; i < callouts.length; i++) {
+    callouts[i].setAttribute('tabindex', '0');
+    callouts[i].setAttribute('role', 'note');
+  }
+})();
+</script>
+
+<script type="application/json" id="claims">
+__CLAIMS__
+</script>
+</body>
+</html>

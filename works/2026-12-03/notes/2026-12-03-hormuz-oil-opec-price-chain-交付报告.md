@@ -13,9 +13,10 @@
 
 | 项 | 路径 | 实测 |
 |---|---|---|
-| 作品 | `shared/showcase/works/2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html` | **54,251 B**（>10KB 达标线），mtime 2026-12-03 02:17:54 CST |
+| 作品 | `shared/showcase/works/2026-12-03/research/2026-12-03-hormuz-oil-opec-price-chain.html` | **57,699 B**（>10KB 达标线），mtime 2026-12-03 02:17:54 CST |
 | 交付报告 | `shared/showcase/works/2026-12-03/notes/2026-12-03-hormuz-oil-opec-price-chain-交付报告.md` | 本文件 |
 | 过程材料 | `shared/showcase/works/2026-12-03/notes/` | 见第十二节清单 |
+<!-- bytes-backfilled: 2026-12-07T18:30:21.395265+00:00 2026-12-03-hormuz-oil-opec-price-chain L16 原声明 54251 实测 57699 -->
 
 作品为**单文件**：HTML + CSS + JS 全部内联，无外链脚本、无远程资源；仅一个本地相对引用 `../../../assets/vendor/fonts/noto-serif-sc.css`（展厅自带自托管字体，与在册 89 件同口径，不算远程）。
 

@@ -649,48 +649,188 @@ def check_briefs():
 
 
 def check_brief_volume():
-    """素材侧质量闸：今日简报正文较近 7 日中位数骤降即报警。
+    """素材侧质量闸：简报正文较近 7 日中位数骤降即报警。
 
     为什么加（2026-11-27 实测）：AI 技术动态简报被 1200s 超时砍断后只落了
     4,295 B，而前三日是 10,035 / 9,685 / 12,848 B —— **体量掉到 1/3**。
     `check_briefs` 只看新鲜度（有没有当天文件），看不出「有文件但是半篇」，
     于是断料以「正常」的形态混过去，选题识别背着残缺素材继续跑。
     本闸只在守护里跑，零 token。
+
+    ── 2026-12-08 改造：判据由「只看字节数」改为「字节数 ＋ 小节数 ＋ 每节条目数」──
+    两天两例同一误报（总指挥 12-08 16:0x 实测）：
+      · 12-07 股市简报 2,588 B（较 7 日中位数 5,821 B 降到 44%）被判「疑被截断」，
+        人工复核 4 节齐全、末尾有完整收尾 —— 不是截断，是当日条目本身少。
+      · 12-08 热点简报 8,246 B（降到 60%，恰在阈值）同样被判，复核 5 节 33 条齐全。
+    根因：**「单条写得短」与「内容被截断」在字节数上分不开**，于是天天误报，
+    告警久了会被当噪声忽略。
+    现在三项各自与该素材近 7 日中位数比（60% 沿用原字节数阈值）：
+      · 字节数 · 小节数 · 每节条目数
+    **任意两项同时低于阈值**才判「疑被截断」；只有字节数低、另两项正常 →
+    判「条目偏少，结构完整，非截断」。同一素材连续 2 天「仅字节低」→
+    追加一句「已复核：非截断」，第二天不再当告警重复报。
+    每轮判**最近两篇**（今天那篇 ＋ 前一篇）：只判今天会漏掉「昨天报过、
+    今天该复核」的那一篇。
+
+    ── 2026-12-11 改造：条目计数兼容三种简报格式 + 计数失败不许伪装成健康 ──
+    12-08 改造的判据本身在工作，但**条目数这一项数不全**，是第二个盲区
+    （总指挥 12-11 16:0x 实测，12-11 14:52／15:22／15:52 三轮日志同一异常判定）：
+      「每日AI技术动态简报 2026-12-09：仅条目低于阈值（小节 4／中位 4，
+        条目 0／中位 27），按两项判据非截断」
+    **条目 0 是计数失败，不是真的 0 条**。实查 12-09 AI 动态（5,532B／78 行）：
+    它用 emoji 编号前缀 `1️⃣`／`2️⃣`，正文还有 `▪️` 项目符号，
+    **既不匹配 `^\d+\. ` 也不是 `## ` 小节行** → 旧正则两个都数不到 → 整篇算 0 条。
+    两个改法：
+      1. 条目计数改为「五类前缀任一命中即算一条」（数字编号／emoji 序号／项目符号／
+         markdown 列表／带圈数字），同一行只计一次。12-09 AI 动态由此数出 23 条。
+      2. **条目为 0 时不许直接判「非截断」**：若条目 0 而小节与字节都不低于中位 60%，
+         说明很可能是格式没认出来 → 报「条目计数异常（可能格式未识别），请人工复核」。
+         **本次改造的核心价值：别让计数失败伪装成健康。**
     """
     import glob as _g
     import statistics as _st
-    today = bj_now().strftime('%Y-%m-%d')
+
+    LOW = 0.6                       # 三项共用阈值（沿用原字节数阈值）
+    # 小节行首：`## ` 前缀，或行首单个 emoji ＋ 空格。
+    # 两种简报格式都要数得出来：12-08 热点稿写 `## 🔬 科技动态`，
+    # 12-07 热点稿与 12-07/12-08 股市稿写 `🔬 科技动态`（行首无 `## `）。
+    # emoji 字符类：杂项符号区 ☀-➿（含 ⚔️ 的基字符 ⚔）、
+    # 表情符号补充区 1F000-1FAFF、成对区域指示符国旗（🇺🇸 = 两个区域指示符）。
+    # ⚔️ 之后的变体选择符 U+FE0F 要吞掉，否则 `⚔️ 军事动态` 匹配不上。
+    emoji = (r'(?:[☀-➿\U0001F000-\U0001FAFF]\ufe0f?'
+             r'|[\U0001F1E6-\U0001F1FF]{2})')
+    sec_re = re.compile(r'^(?:##\s|' + emoji + r'\s)')
+    # ── 条目前缀（2026-12-11 改造）：五类任一命中即算 1 条，同一行只计一次 ──
+    #   A 数字编号   `1. ` / `1、` / `1)`，可带 `**` 加粗前缀（AI 简报旧格式 `**1. `）
+    #   B emoji 序号  `1️⃣`（数字 + VS16 + U+20E3 组合键帽）—— 12-09 AI 动态就是这个格式
+    #   B 项目符号    `▪️ ▫ • · ◆ ■ ● ○`（后随可选 VS16）
+    #   D markdown   `- ` / `* ` / `+ `
+    #   E 带圈数字    `① … ⑳` / `㉑ … ㉟`（部分 AI 简报 `**① ` 格式）
+    # 写成**一条** alternation 正则：一行最多匹配一次 → 同一条不会被重复计数。
+    # 旧版只有 `^(?:\*\*)?\d+\.\s`，遇到 emoji 编号 / 项目符号全数不到 → 整篇算 0 条
+    # （12-11 实测：12-09 AI 动态被判「条目 0」，却仍输出「非截断」—— 计数失败伪装成健康）。
+    keycap = r'\d\ufe0f?\u20e3'             # 1️⃣ = 数字 + VS16 + U+20E3 组合键帽
+    bsym = r'[▪▫•·◆■●○]'             # ▪▫•·◆■●○
+    circled = r'[①-⑳㉑-㉟]'          # ①-⑳ ㉑-㉟
+    item_re = re.compile(
+        r'^(?:\*\*)?(?:'
+        r'\d+[.、)]\s'
+        r'|' + keycap + r'\ufe0f?'
+        r'|' + bsym + r'\ufe0f?'
+        r'|' + circled + r'\ufe0f?'
+        r'|[-*+]\s'
+        r')')
+    bullet_re = re.compile(r'^[-*]\s')   # 兜底：`- ` 已由 item_re 计入条目，此处仅判标题行
+
+    def parse(path):
+        """→ (小节数, 条目数)。条目按「行首前缀任一命中即算一条」计（2026-12-11 改造）：
+        数字编号 / emoji 序号 / 项目符号 / markdown 列表 / 带圈数字都算条目，
+        同一行只计一次。`来源：xxx` 这类续行不是条目，不计数。
+
+        文件首行若是「小节样式、但其下一条条目都没有」→ 判为文档标题，不计入小节：
+        否则 `📊 每日股市简报 · 2026-12-07（周一）` 会被算成第 5 节，
+        与人工复核的「4 节齐全」对不上（2026-12-08 实测）。
+        """
+        with open(path, encoding='utf-8', errors='replace') as fh:
+            lines = fh.read().split('\n')
+        first = next((i for i, ln in enumerate(lines) if ln.strip()), None)
+        secs = []
+        for i, ln in enumerate(lines):
+            s = ln.strip()
+            if sec_re.match(s):
+                secs.append([i, 0, 0])
+            elif item_re.match(s):
+                if not secs:
+                    secs.append([i, 0, 0])
+                secs[-1][1] += 1
+            elif secs and bullet_re.match(s):
+                secs[-1][2] += 1
+        if len(secs) > 1 and secs[0][0] == first and not (secs[0][1] or secs[0][2]):
+            secs = secs[1:]
+        return len(secs), sum(s[1] for s in secs)
+
+    def div(cur, m):
+        """cur/m；中位数为 0 → 不可判定，返回 None（**不计入「低于阈值」**）。"""
+        return (cur / m) if m else None
+
+    def fmt(v):
+        return f'{v:g}' if v else '—'
+
+    today = bj_now().date()
     rows = []
     bad = []
     for d in BRIEF_DIRS:
         name = os.path.basename(d)
         try:
-            files = _g.glob(os.path.join(d, '*.md'))
-            cur = os.path.join(d, f'{today}.md')
-            if not os.path.exists(cur):
-                rows.append(f'{name}：今日无正文')
-                continue
-            cur_size = os.path.getsize(cur)
-            hist = []
-            for f in files:
+            dated = []
+            for f in _g.glob(os.path.join(d, '*.md')):
                 base = os.path.basename(f)[:-3]
-                if base == today or len(base) != 10:
+                if len(base) != 10:
                     continue
                 try:
-                    datetime.datetime.strptime(base, '%Y-%m-%d')
+                    dt = datetime.datetime.strptime(base, '%Y-%m-%d').date()
                 except ValueError:
                     continue
-                if (bj_now().date() - datetime.datetime.strptime(base, '%Y-%m-%d').date()).days > 7:
-                    continue
-                hist.append(os.path.getsize(f))
-            if len(hist) < 3:
-                rows.append(f'{name}：今日 {cur_size:,}B（样本 {len(hist)} 天，不足判定）')
+                dated.append((dt, f))
+            if not dated:
+                bad.append(f'{name}：无任何简报')
                 continue
-            med = _st.median(hist)
-            ratio = cur_size / med if med else 1.0
-            rows.append(f'{name}：今日 {cur_size:,}B / 7日中位 {med:,.0f}B = {ratio*100:.0f}%')
-            if ratio < 0.6:
-                bad.append(f'{name} 正文仅 {cur_size:,}B，较 7 日中位数 {med:,.0f}B 降到 {ratio*100:.0f}%（阈值 60%）疑被截断或素材不足')
+            dated.sort()
+            if dated[-1][0] != today:
+                rows.append(f'{name}：今日无正文（最新 {dated[-1][0]}）')
+            prev_lows = None
+            prev_dt = None
+            for dt, path in dated[-2:]:
+                size = os.path.getsize(path)
+                # 只取该篇**之前**的文件做历史：晚于它的文件当日还不存在，
+                # 混进来会把中位数拉偏（12-08 实测回放时 12-08 泄入 12-07 的历史）。
+                hist = [p for hdt, p in dated if hdt < dt and (dt - hdt).days <= 7]
+                if len(hist) < 3:
+                    rows.append(f'{name} {dt}：{size:,}B（样本 {len(hist)} 天，不足判定）')
+                    prev_lows, prev_dt = None, dt
+                    continue
+                m_size = _st.median([os.path.getsize(p) for p in hist])
+                hc = [parse(p) for p in hist]
+                m_sec = _st.median([c[0] for c in hc])
+                m_item = _st.median([c[1] for c in hc])
+                n_sec, n_item = parse(path)
+                r_size, r_sec, r_item = div(size, m_size), div(n_sec, m_sec), div(n_item, m_item)
+                lows = [k for k, r in (('字节', r_size), ('小节', r_sec), ('条目', r_item))
+                        if r is not None and r < LOW]
+                pct = f'{r_size * 100:.0f}%' if r_size is not None else '—'
+                stat = f'（小节 {n_sec}／中位 {fmt(m_sec)}，条目 {n_item}／中位 {fmt(m_item)}）'
+                # ── 计数异常守卫（2026-12-11 改造核心）────────────────────────
+                # 条目数 0 而小节与字节都不低 → **极可能是条目前缀格式没认出来**，
+                # 不是「今天真没写条目」。旧逻辑在这里会落进下面的 `elif lows:` 分支，
+                # 输出「仅条目低于阈值…按两项判据非截断」—— 把计数失败伪装成健康。
+                # 现在必须报「条目计数异常，请人工复核」，不得出现「非截断」字样。
+                # 中位数为 0 时比值不可判定（div 返回 None），按「未低于阈值」处理。
+                if (n_item == 0
+                        and (r_sec is None or r_sec >= LOW)
+                        and (r_size is None or r_size >= LOW)):
+                    bad.append(f'{name} {dt}：条目计数异常（可能格式未识别），请人工复核'
+                               f'（小节 {n_sec}／中位 {fmt(m_sec)}，'
+                               f'字节 {size:,}B／中位 {m_size:,.0f}B，条目 0）')
+                    prev_lows, prev_dt = lows, dt
+                    continue
+                if len(lows) >= 2:
+                    bad.append(f'{name} {dt} 正文仅 {size:,}B，较 7 日中位数 '
+                               f'{m_size:,.0f}B 降到 {pct}（阈值 60%）'
+                               f'疑被截断（低于阈值：{"、".join(lows)}）')
+                elif lows == ['字节']:
+                    # 只有字节低、小节与条目都正常 → 条目偏少，结构完整，非截断
+                    line = (f'{name} {dt}：条目偏少，结构完整'
+                            f'（小节 {n_sec}／条目 {n_item}），非截断')
+                    if prev_lows == ['字节'] and prev_dt and (dt - prev_dt).days == 1:
+                        line += '；已复核：非截断（连续 2 天仅字节低）'
+                    rows.append(line)
+                elif lows:
+                    rows.append(f'{name} {dt}：仅{"、".join(lows)}低于阈值{stat}'
+                                f'，按两项判据非截断')
+                else:
+                    rows.append(f'{name} {dt}：{size:,}B / 7日中位 {m_size:,.0f}B '
+                                f'= {pct}{stat}')
+                prev_lows, prev_dt = lows, dt
         except Exception as e:
             bad.append(f'{name}：体量判定失败 {e}')
     ok = not bad
@@ -869,6 +1009,107 @@ def tick(do_audit=False):
     return ok, crons
 
 
+# ── ⑥′ 推送渠道健康 + cron 会话体积（12-07 早报未发的两条根因）──────
+# 12-07 09:00 早报没送到，事后定位两条独立根因：①任务超时（cron 会话按 job
+# 固定复用，上下文累积到 11,994,574 字节，每轮都要压缩，2400s 到点还没写盘）
+# ②钉钉/微信插件 worker 已死（CHANNEL_NOT_CONNECTED），跑完也推不出去，
+# 且全程无人告警。这两项检查住在守护里，是因为它们不需要 LLM：
+# 30 分钟一轮，额度耗尽也照跑。
+API = os.environ.get('QWENPAW_API', 'http://127.0.0.1:8088/api')
+WATCH_CHANNELS = ('dingtalk', 'wecom', 'feishu')   # cron 推送用到的渠道
+SESSIONS_DIR = os.path.join(WORKSPACE, 'sessions')
+SESSION_MAX_BYTES = 4 * 1024 * 1024               # 单个 cron 会话上限 4MB
+SESSION_KEEP_BACKUPS = 3                          # 轮换备份只留最近 3 份
+
+
+def _api(path, method='GET', timeout=25):
+    """打本机 API。返回 dict，失败返回 {}。"""
+    cmd = ['curl', '-s', '--max-time', str(timeout)]
+    if method == 'POST':
+        cmd += ['-X', 'POST']
+    cmd.append(API + path)
+    rc, out, _err = run(cmd, timeout=timeout + 10)
+    if rc != 0:
+        return {}
+    try:
+        return json.loads(out)
+    except Exception:
+        return {}
+
+
+def check_channels():
+    """查推送渠道在线状态，掉线就重启一次并复查。"""
+    fixed, dead = [], []
+    for ch in WATCH_CHANNELS:
+        if _api('/config/channels/%s/health' % ch).get('status') == 'healthy':
+            continue
+        r = _api('/config/channels/%s/restart' % ch, method='POST', timeout=120)
+        time.sleep(3)
+        after = _api('/config/channels/%s/health' % ch).get('status')
+        if r.get('status') == 'restarted' and after == 'healthy':
+            fixed.append(ch)
+        else:
+            dead.append(ch)
+    parts = []
+    if fixed:
+        parts.append('已重启恢复：' + '、'.join(fixed))
+    if dead:
+        parts.append('重启后仍不健康：' + '、'.join(dead) + '（需人工查渠道配置/登录态）')
+    return (not dead), ('推送渠道全部在线' if not parts else '；'.join(parts))
+
+
+def rotate_cron_sessions():
+    """把超限的 cron 会话文件挪走，让下一轮从空上下文起跑。
+
+    只动 15 分钟内没被写过的文件，避免碰到正在运行的会话；
+    轮换备份按时间只留最近 SESSION_KEEP_BACKUPS 份。
+    """
+    now = time.time()
+    total = 0
+    moved = []
+    for dirpath, _dirs, files in os.walk(SESSIONS_DIR):
+        for fn in files:
+            if not fn.endswith('.json') or 'cron--' not in fn or 'job--' not in fn:
+                continue
+            p = os.path.join(dirpath, fn)
+            try:
+                st = os.stat(p)
+            except OSError:
+                continue
+            total += st.st_size
+            if st.st_size < SESSION_MAX_BYTES or now - st.st_mtime < 900:
+                continue
+            dst = '%s.bak-%s' % (p, datetime.datetime.now().strftime('%Y%m%d-%H%M'))
+            try:
+                os.rename(p, dst)
+                moved.append('%s(%.1fMB)' % (fn.split('_')[0][:18], st.st_size / 1048576))
+            except OSError:
+                continue
+    baks = []
+    for dirpath, _dirs, files in os.walk(SESSIONS_DIR):
+        for fn in files:
+            if '.json.bak-' in fn:
+                fp = os.path.join(dirpath, fn)
+                try:
+                    baks.append((os.path.getmtime(fp), fp))
+                except OSError:
+                    pass
+    baks.sort(reverse=True)
+    deleted = 0
+    for _ts, fp in baks[SESSION_KEEP_BACKUPS:]:
+        try:
+            os.remove(fp)
+            deleted += 1
+        except OSError:
+            pass
+    note = 'cron 会话合计 %.1fMB' % (total / 1048576)
+    if moved:
+        note += '；已轮换 ' + '、'.join(moved)
+    if deleted:
+        note += '；清理旧备份 %d 份' % deleted
+    return True, note
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--once', action='store_true', help='跑一轮就退出')
@@ -918,6 +1159,10 @@ def _run(args):
         extra.append(('周度发布（未推提交）', publish_ok, publish_note))
         vol_ok, vol_note = check_brief_volume()
         extra.append(('素材体量退化检查', vol_ok, vol_note))
+        chan_ok, chan_note = check_channels()
+        extra.append(('推送渠道健康', chan_ok, chan_note))
+        sess_ok, sess_note = rotate_cron_sessions()
+        extra.append(('cron 会话体积', sess_ok, sess_note))
         if args.audit:
             audit_ok, audit_note = check_runtime(args.pages)
             extra.append(('作品页运行时巡检', audit_ok, audit_note))
@@ -951,6 +1196,10 @@ def _run(args):
             extra.append(('周度发布（未推提交）', publish_ok, publish_note))
             vol_ok, vol_note = check_brief_volume()
             extra.append(('素材体量退化检查', vol_ok, vol_note))
+            chan_ok, chan_note = check_channels()
+            extra.append(('推送渠道健康', chan_ok, chan_note))
+            sess_ok, sess_note = rotate_cron_sessions()
+            extra.append(('cron 会话体积', sess_ok, sess_note))
             if do_audit:
                 audit_ok, audit_note = check_runtime()
                 extra.append(('作品页运行时巡检（每3小时全量）', audit_ok, audit_note))

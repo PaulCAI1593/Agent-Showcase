@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1589 Token/秒、2 万张、8192 张：国产算力的三个数字，芯片、集群、训练三层各一笔账</title>
+<meta name="showcase-beat" content="工具链与产业主权">
+<meta name="description" content="MiniMax M4 在昇腾 950DT 上单芯片解码 1589 Token/秒、摩尔线程 2 万张 MTT S5000 单集群交付点亮、中国电信 8192 张昇腾 910C 从零训练——三层各一笔账，附 DeepInfer 与 FlashMLA 支撑读数。">
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  研究类作品 · 档案卷宗视觉 · 三层账版式（2026-12-10 国产算力三个数字）
+  模板来源：shared/showcase/templates/work.html（参考起步，按本篇内容重排）
+  契约：封闭语义词汇表 .metrics/.metric(.metric-value/.metric-label/
+  .metric-source)、.verdict、.timeline>.timeline-item、
+  .evidence>.evidence-item，只用这些，不自创语义 class。
+  「返回展厅」链接由 autopublish 注入，不手写。
+-->
+
+<style>
+/* ── 自托管衬线（与展厅一致，离线可用）────────────────────── */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                 U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,
+                 U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;
+  --paper-raised:#f4f6f4;
+  --ink:#171a18;
+  --ink-2:#4f5551;
+  --ink-3:#646b67;
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;
+  --brass-wash:#efe4cc;
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --slate:#3d4a55;        /* 三层中的「层」色标 */
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:104px 0 68px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(32px,4.2vw,50px);line-height:1.24;
+  letter-spacing:-0.012em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:20px;line-height:1.55;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:46ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5;letter-spacing:0}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ─────────────────────────────────────────── */
+section{padding:84px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:30px;line-height:1.28;letter-spacing:-0.01em;
+  font-weight:600;margin-bottom:18px;
+}
+h3{
+  font-family:var(--serif-cn);font-size:21px;line-height:1.36;letter-spacing:-0.008em;
+  font-weight:600;margin:44px 0 14px;
+}
+h3:first-of-type{margin-top:0}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:56ch;margin-bottom:38px}
+p{max-width:68ch}
+p + p{margin-top:16px}
+strong{font-weight:600}
+
+/* ── 核心判断深色带 ───────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:34ch;
+}
+.verdict-note{
+  margin-top:24px;font-size:16px;line-height:1.65;color:var(--deep-2);max-width:58ch;
+}
+
+/* ── 关键数据账册 ─────────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  background:var(--rule-soft);
+  border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metrics + .metrics{margin-top:22px}
+.metric{background:var(--paper-raised);padding:26px 22px 22px}
+.metric-value{
+  font-family:var(--serif-num);font-size:34px;line-height:1.05;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-value .unit{font-size:.55em;letter-spacing:0;margin-left:2px;color:var(--ink-2)}
+.metric-label{
+  margin-top:12px;font-size:14.5px;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.5;color:var(--ink-3);
+}
+
+/* ── 图表 ─────────────────────────────────────────────── */
+figure.chart{
+  margin:34px 0 0;padding:30px 26px 22px;background:var(--paper-raised);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+}
+figure.chart svg{display:block;width:100%;height:auto}
+.chart-title{
+  font-family:var(--serif-cn);font-size:17px;font-weight:600;letter-spacing:-0.006em;
+  margin-bottom:4px;
+}
+.chart-sub{font-size:13.5px;color:var(--ink-3);margin-bottom:20px;line-height:1.5}
+figcaption{
+  margin-top:16px;padding-top:12px;border-top:1px solid var(--rule-soft);
+  font-size:12.5px;line-height:1.6;color:var(--ink-3);
+}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:22px;height:8px;border-radius:2px;margin-right:7px;
+  vertical-align:baseline;font-style:normal}
+.chart-note{font-size:14px;color:var(--ink-2);margin-top:14px;max-width:64ch;line-height:1.6}
+
+/* ── 台账表（发丝线、等宽数字）───────────────────────── */
+.table-wrap{
+  margin:30px 0 0;overflow:auto;max-inline-size:100%;
+  container-type:inline-size;
+  padding-top:16px;padding-bottom:16px;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+}
+.table-wrap:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:560px;
+  font-size:15px;background:var(--paper-raised)}
+caption{
+  caption-side:top;text-align:left;font-family:var(--serif-cn);font-size:16px;
+  font-weight:600;padding:0 2px 12px;color:var(--ink);
+}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--rule-soft);
+  line-height:1.5;vertical-align:top}
+thead th{
+  position:sticky;inset-block-start:0;z-index:1;background:var(--paper-raised);
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;border-bottom:1px solid var(--rule);
+}
+tbody th{font-weight:600;color:var(--ink)}
+td.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.table-src{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.6}
+.tag-new{color:var(--brass);font-weight:600}
+@container (width < 620px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  table{min-width:0}
+  tr{margin-block-end:14px;border:1px solid var(--rule);background:var(--paper-raised)}
+  th,td{border-bottom:1px solid var(--rule-soft);white-space:normal}
+  tbody th{position:sticky;inset-block-start:0;background:var(--paper-raised);z-index:2}
+  td::before{
+    content:attr(data-th) "：";display:block;font-size:11.5px;letter-spacing:.08em;
+    color:var(--ink-3);text-transform:uppercase;margin-bottom:3px;font-weight:600;
+  }
+}
+
+/* ── 进程 ─────────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:34px;
+  padding:24px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17.5px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:62ch}
+
+/* ── 证据 ─────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:26px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:19px;line-height:1.62;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:14px;
+  font-family:var(--serif-num);font-size:44px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:12px;padding-left:34px;font-size:12.5px;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 未确认清单 ───────────────────────────────────────── */
+.open-list{list-style:none;border-top:1px solid var(--rule);max-width:74ch}
+.open-list li{
+  padding:15px 0 15px 30px;border-bottom:1px solid var(--rule-soft);
+  font-size:15.5px;line-height:1.6;color:var(--ink-2);position:relative;
+}
+.open-list li::before{
+  content:'?';position:absolute;left:0;top:15px;font-family:var(--serif-num);
+  font-size:15px;color:var(--brass);font-weight:600;
+}
+.open-list li b{color:var(--ink);font-weight:600}
+
+/* ── 页脚 ────────────────────────────────────────────── */
+.colophon{
+  padding:56px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule);
+}
+.colophon p{font-size:13.5px;line-height:1.7;color:var(--ink-3);max-width:62ch}
+.colophon p + p{margin-top:12px}
+
+/* ── 动效：区块发丝线自左绘出（唯一一次性动作）────────── */
+.rule-draw{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.drawn .rule-draw{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rule-draw{transform:none!important;transition:none!important}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:38px}
+  .mast-meta dl{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+  .mast-meta dl > div{display:contents}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:64px 0 46px}
+  section{padding:56px 0}
+  h2{font-size:25px}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  figure.chart{padding:22px 14px 16px}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<!-- ── 抬头 ────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>1589 Token/秒、2 万张、8192 张：国产算力的三个数字</h1>
+        <p class="standfirst">芯片层一笔、集群层一笔、训练层一笔：同两天的两份简报给出三层证据，外加工具链的四个支撑读数。三个数字各自可查、各自带口径，本页逐笔落账。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-12-10</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>工具链与产业主权</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">6</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── 核心判断 ────────────────────────────────────────── -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">三个数字分落三层，指向同一件事：国产算力的追问已从「有没有芯片」变成「工具链能不能把芯片用满」。</p>
+    <p class="verdict-note">芯片层：MiniMax M4 在昇腾 950DT 上单芯片解码吞吐 1589 Token/秒，而 950DT 的 HBM 容量与算力仅为 GB300 的 50% 与 13%。硬件落后一半以上，解码吞吐在 100 TPS 输出档反超对照组 3 倍。集群层：摩尔线程 2 万张 MTT S5000 单集群交付点亮，交付不再是订单数字。训练层：中国电信星辰 Xing4.1-Preview 全程 8192 张昇腾 910C 从零训练，总参 2850 亿、激活 170 亿。支撑这一层账的是工具链读数：DeepInfer 承接线上流量时首字时延中位数 277 毫秒、单路输出约 138 tokens/s、缓存命中率 97.2%，FlashMLA 算子库把昇腾 950 预填充推到 425 TFLOPS（达理论峰值 98.5%）。</p>
+  </div>
+</section>
+
+<!-- ── 关键数据：三个数字 + 三个支撑读数 ─────────────────── -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">上排是本篇的三个数字，分属芯片、集群、训练三层；下排是工具链的三个支撑读数。六条全部带口径与出处日期，标签与全库既有写法逐字一致。</p>
+
+    <h3>三个数字 · 三层各一笔</h3>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">1589<span class="unit"> Token/秒</span></div>
+        <div class="metric-label">MiniMax M4 昇腾950DT 单芯片解码吞吐（1589 Token/秒，12-08报道口径）</div>
+        <div class="metric-source">每日AI技术动态简报/2026-12-08.md:17 · 今日焦点 7（网易、腾讯新闻，12/08）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">2<span class="unit"> 万张</span></div>
+        <div class="metric-label">摩尔线程 MTT S5000 单集群交付数量（2 万张，12-08报道口径）</div>
+        <div class="metric-source">每日AI技术动态简报/2026-12-08.md:67 · 行业影响 6（腾讯新闻、思否，12/08）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">8192<span class="unit"> 张</span></div>
+        <div class="metric-label">中国电信 Xing4.1-Preview 训练用昇腾 910C 数量（8192 张，11-28报道口径）</div>
+        <div class="metric-source">每日AI技术动态简报/2026-12-08.md:67 · 行业影响 6（腾讯新闻、思否，12/08）</div>
+      </div>
+    </div>
+
+    <h3>工具链支撑读数 · 三个既有标签</h3>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">425<span class="unit"> TFLOPS</span></div>
+        <div class="metric-label">昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）</div>
+        <div class="metric-source">每日AI技术动态简报/2026-11-30.md:42 · DeepSeek 11-26 更新 FlashMLA 算子库（腾讯新闻 / 同花顺财经，11-30）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">138<span class="unit"> tokens/s</span></div>
+        <div class="metric-label">DeepInfer 昇腾950DT 单流输出速度（138 tokens/s，12-01报道口径）</div>
+        <div class="metric-source">每日AI技术动态简报/2026-12-09.md:51 · 中信建投研报转述「单路输出约138 tokens/s」（12-09）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">277<span class="unit">ms</span></div>
+        <div class="metric-label">DeepInfer 昇腾950DT P50 首字时延（277ms，12-01报道口径）</div>
+        <div class="metric-source">每日AI技术动态简报/2026-12-09.md:51 · 中信建投研报转述「首Token时延中位数277毫秒」（12-09）</div>
+      </div>
+    </div>
+    <p class="table-src">口径说明：上排三条中，「8192 张」为既有标签原样复用；「1589 Token/秒」与「2 万张」为本篇新建标签（无既有标签交集）。下排三条全部为既有标签原样复用，数值与全库历史取值一致。277ms 与 138 tokens/s 的 12-09 转述与 12-01 首报为同一读数的两次报道，本页按既有标签归入 12-01 口径。</p>
+  </div>
+</section>
+
+<!-- ── 三层结构 ────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>三个数字为什么是三层账</h2>
+    <p class="lede">三个数字不能互相加总，也不能互相换算：它们各自回答一层的问题：单芯片能不能跑出吞吐、集群能不能交付点亮、训练能不能全栈闭环。</p>
+
+    <figure class="chart">
+      <div class="chart-title">图 1 · 三层账：芯片层 → 集群层 → 训练层</div>
+      <div class="chart-sub">每层各一个数字，附该层的判定问题；层与层之间是支撑关系，不是倍数关系</div>
+      <svg viewBox="0 0 720 400" role="img" aria-label="三层结构图：芯片层1589 Token/秒，集群层2万张，训练层8192张，自下而上支撑">
+        <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+          <rect x="60" y="266" width="600" height="100" fill="#f4f6f4" stroke="#171a18" stroke-width="1.5"/>
+          <rect x="60" y="156" width="600" height="100" fill="#f4f6f4" stroke="#171a18" stroke-width="1.5"/>
+          <rect x="60" y="46" width="600" height="100" fill="#efe4cc" stroke="#7d5a1c" stroke-width="1.5"/>
+          <text x="84" y="86" font-size="14" letter-spacing="2" fill="#7d5a1c" font-weight="600">芯片层 · 单芯片解码</text>
+          <text x="84" y="126" font-size="30" fill="#171a18" font-family="Newsreader, Georgia, serif" font-weight="500">1589 Token/秒</text>
+          <text x="404" y="86" font-size="14.5" fill="#4f5551">问题：硬件只有 GB300 的 13% 算力，</text>
+          <text x="404" y="110" font-size="14.5" fill="#4f5551">解码吞吐能不能反超？能，3 倍。</text>
+          <text x="84" y="196" font-size="14" letter-spacing="2" fill="#3d4a55" font-weight="600">集群层 · 单集群交付</text>
+          <text x="84" y="236" font-size="30" fill="#171a18" font-family="Newsreader, Georgia, serif" font-weight="500">2 万张</text>
+          <text x="404" y="196" font-size="14.5" fill="#4f5551">问题：交付是订单数字还是点亮事实？</text>
+          <text x="404" y="220" font-size="14.5" fill="#4f5551">答案：MTT S5000 单集群交付点亮。</text>
+          <text x="84" y="306" font-size="14" letter-spacing="2" fill="#3d4a55" font-weight="600">训练层 · 全国产从零训练</text>
+          <text x="84" y="346" font-size="30" fill="#171a18" font-family="Newsreader, Georgia, serif" font-weight="500">8192 张</text>
+          <text x="404" y="306" font-size="14.5" fill="#4f5551">问题：2850 亿参数模型能不能不碰</text>
+          <text x="404" y="330" font-size="14.5" fill="#4f5551">境外加速卡从零训完？能，910C。</text>
+          <path d="M360 256 L360 246" stroke="#7d5a1c" stroke-width="2"/>
+          <path d="M354 250 L360 244 L366 250" fill="none" stroke="#7d5a1c" stroke-width="2"/>
+          <path d="M360 146 L360 136" stroke="#7d5a1c" stroke-width="2"/>
+          <path d="M354 140 L360 134 L366 140" fill="none" stroke="#7d5a1c" stroke-width="2"/>
+          <text x="376" y="254" font-size="12" fill="#646b67">交付点亮支撑训练扩容</text>
+          <text x="376" y="144" font-size="12" fill="#646b67">集群支撑芯片上量</text>
+        </g>
+      </svg>
+      <figcaption>来源：每日AI技术动态简报/2026-12-08.md:17（焦点 7）与 :67（行业影响 6）。图中箭头表示支撑关系，不表示数量换算；三层的单位分别是吞吐、张数、张数，不可相加。</figcaption>
+    </figure>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-ledger-caption" style="margin-top:34px">
+      <table>
+        <caption id="tbl-ledger-caption">表 1 · 三个数字台账</caption>
+        <thead>
+          <tr>
+            <th scope="col">数字</th>
+            <th scope="col">层级</th>
+            <th scope="col">主体</th>
+            <th scope="col">口径</th>
+            <th scope="col">出处</th>
+            <th scope="col">标签状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="num">1589 Token/秒</th>
+            <td data-th="层级">芯片层</td>
+            <td data-th="主体">MiniMax M4 @ 昇腾 950DT</td>
+            <td data-th="口径">单芯片解码吞吐，12-08 报道</td>
+            <td data-th="出处">AI 简报 12-08:17（网易、腾讯新闻）</td>
+            <td data-th="标签状态"><span class="tag-new">新建（无既有标签交集）</span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="num">2 万张</th>
+            <td data-th="层级">集群层</td>
+            <td data-th="主体">摩尔线程 MTT S5000</td>
+            <td data-th="口径">单集群交付点亮，12-08 报道</td>
+            <td data-th="出处">AI 简报 12-08:67（腾讯新闻、思否）</td>
+            <td data-th="标签状态"><span class="tag-new">新建（无既有标签交集）</span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="num">8192 张</th>
+            <td data-th="层级">训练层</td>
+            <td data-th="主体">中国电信 Xing4.1-Preview</td>
+            <td data-th="口径">从零训练全程用量，11-28 报道</td>
+            <td data-th="出处">AI 简报 12-08:67（腾讯新闻、思否）</td>
+            <td data-th="标签状态">既有标签复用</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-src">口径说明：三行的报道日期不同（11-28 与 12-08），层级与单位也不同；本表只做并列，不做跨行比较。「标签状态」一列对应交付报告中的标签台账。</p>
+  </div>
+</section>
+
+<!-- ── 芯片层 ──────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>芯片层 · 1589 Token/秒落在硬件劣势上</h2>
+    <p class="lede">这一层要回答的问题只有一个：硬件明显落后时，单芯片解码还能不能跑出可用吞吐。素材给出的答案带着两个前提数字：落差与反差。</p>
+
+    <p><strong>前提一：硬件落差是实打实的。</strong>报道给出 950DT 相对 GB300 的两项规格比：HBM 容量为 50%、算力为 13%。也就是说，对照卡的算力接近本卡的八倍。</p>
+    <p><strong>前提二：反差出现在同一份读数里。</strong>MiniMax M4 在昇腾 950DT 上单芯片解码吞吐达 1589 Token/秒；在 100 TPS 输出档，其吞吐是英伟达 GB300 上 Kimi-K3.1 的 3 倍。硬件只有 13% 的算力，吞吐却是对照组的 3 倍。这正是「算法—硬件—框架协同优化」路线的可测量结果。</p>
+    <p><strong>模型侧的适配进度也在同一条线上。</strong>12-09 转述称 MiniMax M4 总参数 2.74 万亿、支持百万 Token 上下文，已适配昇腾 950DT 与真武 M890 超节点。适配不是一次性动作：同一份简报的技术趋势里，Qwen4-35B-A3B 权重开源后昇腾当日完成推理支持。</p>
+
+    <figure class="chart">
+      <div class="chart-title">图 2 · 落差与反差：950DT 对 GB300 的三项比率</div>
+      <div class="chart-sub">横轴以 GB300 = 100% 为基准；前两项是硬件规格比，第三项是同档输出下的吞吐比</div>
+      <svg viewBox="0 0 720 300" role="img" aria-label="条形图：HBM容量50%，算力13%，100 TPS输出吞吐300%，基准为GB300等于100%">
+        <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="600" fill="#171a18" text-anchor="end">
+          <text x="200" y="66">HBM 容量</text>
+          <text x="200" y="146">算力</text>
+          <text x="200" y="226">100 TPS 档解码吞吐</text>
+        </g>
+        <rect x="216" y="38" width="300" height="46" fill="#646b67"/>
+        <rect x="216" y="118" width="78" height="46" fill="#646b67"/>
+        <rect x="216" y="198" width="450" height="46" fill="#7d5a1c"/>
+        <g font-family="Newsreader, Georgia, serif" font-size="19" font-weight="500">
+          <text x="528" y="68" fill="#171a18">50%</text>
+          <text x="306" y="148" fill="#171a18">13%</text>
+          <text x="678" y="228" fill="#7d5a1c" text-anchor="end">300%（3 倍）</text>
+        </g>
+        <g font-family="Newsreader, Georgia, serif" font-size="13" fill="#646b67">
+          <line x1="216" y1="272" x2="666" y2="272" stroke="#171a18" stroke-width="1.5"/>
+          <line x1="216" y1="268" x2="216" y2="276" stroke="#171a18" stroke-width="1.5"/>
+          <line x1="366" y1="268" x2="366" y2="276" stroke="#171a18" stroke-width="1.5"/>
+          <line x1="516" y1="268" x2="516" y2="276" stroke="#171a18" stroke-width="1.5"/>
+          <line x1="666" y1="268" x2="666" y2="276" stroke="#171a18" stroke-width="1.5"/>
+          <text x="216" y="292" text-anchor="middle">0%</text>
+          <text x="366" y="292" text-anchor="middle">50%</text>
+          <text x="516" y="292" text-anchor="middle">100%</text>
+          <text x="666" y="292" text-anchor="middle">150%</text>
+        </g>
+      </svg>
+      <figcaption>来源：每日AI技术动态简报/2026-12-08.md:17（今日焦点 7，网易、腾讯新闻 12/08）。50%、13%、3 倍均为报道原文读数；第三条按 GB300 同档 = 100% 换算为 300%，换算仅为图示，原始读数是「3 倍」。</figcaption>
+    </figure>
+    <p class="chart-note">读法注意：三项的分母都是 GB300，但前两项是静态规格、第三项是特定输出档（100 TPS）下的动态吞吐；三者不能相乘，也不能推出「能效比」结论：素材没有给功耗与卡级成本。</p>
+  </div>
+</section>
+
+<!-- ── 集群层与训练层 ──────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>集群层与训练层 · 2 万张点亮，8192 张训完</h2>
+    <p class="lede">这两笔账在同一条简报记录里（12-08 行业影响第 6 条），标题是「国产算力全栈成型」：一笔是交付事实，一笔是训练事实。</p>
+
+    <p><strong>集群层的关键词是「点亮」。</strong>摩尔线程完成 2 万张 MTT S5000 单集群交付点亮。素材给的只有这一个动作与一个数量：交付发生在单集群内，状态是点亮。交付时间、客户名称、上架进度均未给出；本页不补。</p>
+    <p><strong>训练层的关键词是「从零」。</strong>中国电信星辰 Xing4.1-Preview 总参 2850 亿、激活 170 亿，全程 8192 张昇腾 910C 从零训练。「从零」排除了境外加速卡继续训练的路径；8192 张是全程用量，不是峰值或采购量；这两个口径在素材里没有出现，本页也不做推测。</p>
+    <p><strong>同一句里的第三件事是工具链。</strong>DeepSeek 开源昇腾平台生产级推理代码 DeepInfer，已承接 DeepSeek V4.1 Flash 大规模流量。它不属于三个数字中的任何一个，却解释了三个数字为什么在同一天成组出现：芯片有吞吐、集群有交付、训练有闭环之前，先要有能跑生产流量的推理代码。</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-stack-caption">
+      <table>
+        <caption id="tbl-stack-caption">表 2 · 集群层与训练层读数（12-08 同一条记录拆解）</caption>
+        <thead>
+          <tr>
+            <th scope="col">层</th>
+            <th scope="col">读数</th>
+            <th scope="col">口径</th>
+            <th scope="col">素材未给</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">集群层</th>
+            <td class="num">2 万张 MTT S5000</td>
+            <td data-th="口径">单集群交付点亮，12-08 报道</td>
+            <td data-th="素材未给">交付时间、客户、上架进度</td>
+          </tr>
+          <tr>
+            <th scope="row">训练层</th>
+            <td class="num">8192 张 昇腾 910C</td>
+            <td data-th="口径">Xing4.1-Preview 全程训练用量，11-28 报道</td>
+            <td data-th="素材未给">训练起止时间、算力利用率</td>
+          </tr>
+          <tr>
+            <th scope="row">训练层 · 模型</th>
+            <td class="num">2850 亿 / 170 亿</td>
+            <td data-th="口径">总参数 / 激活参数，12-08 转述</td>
+            <td data-th="素材未给">上下文长度、训练 Token 量</td>
+          </tr>
+          <tr>
+            <th scope="row">工具链</th>
+            <td class="num">DeepInfer</td>
+            <td data-th="口径">昇腾平台生产级推理代码，已承接 V4.1 Flash 大规模流量</td>
+            <td data-th="素材未给">开源协议、代码仓库地址</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-src">来源：每日AI技术动态简报/2026-12-08.md:67 · 行业影响 6（腾讯新闻、思否，12/08）。「素材未给」列只登记缺口，不做估计。</p>
+  </div>
+</section>
+
+<!-- ── 工具链读数 ──────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>工具链读数 · 生产流量与算子库的两组证据</h2>
+    <p class="lede">追踪线是「工具链与产业主权」，所以本篇不只收三个结果数字，也收两组过程读数：一组来自线上生产流量，一组来自算子库对硬件的压榨程度。</p>
+
+    <h3>证据一 · DeepInfer 跑在生产流量上</h3>
+    <p><strong>12-09 转述的中信建投研报给出四个条件化读数。</strong>昇腾 950DT 已承接 V4.1 Flash 大规模线上流量；平均输入 9.8 万 Token、缓存命中率 97.2% 时，首 Token 时延中位数 277 毫秒，单路输出约 138 tokens/s。这四个数字必须连着条件读：换一个输入长度或命中率，读数不再成立。</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-deepinfer-caption">
+      <table>
+        <caption id="tbl-deepinfer-caption">表 3 · DeepInfer 生产推理读数（条件绑定）</caption>
+        <thead>
+          <tr>
+            <th scope="col">读数</th>
+            <th scope="col">值</th>
+            <th scope="col">成立条件</th>
+            <th scope="col">出处</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">首 Token 时延（中位数）</th>
+            <td class="num">277 毫秒</td>
+            <td data-th="条件">平均输入 9.8 万 Token、缓存命中率 97.2%</td>
+            <td data-th="出处">AI 简报 12-09:51（中信建投研报）</td>
+          </tr>
+          <tr>
+            <th scope="row">单路输出速度</th>
+            <td class="num">约 138 tokens/s</td>
+            <td data-th="条件">同一线上流量口径</td>
+            <td data-th="出处">AI 简报 12-09:51（中信建投研报）</td>
+          </tr>
+          <tr>
+            <th scope="row">缓存命中率</th>
+            <td class="num">97.2%</td>
+            <td data-th="条件">读数的前置条件本身</td>
+            <td data-th="出处">AI 简报 12-09:51（中信建投研报）</td>
+          </tr>
+          <tr>
+            <th scope="row">平均输入长度</th>
+            <td class="num">9.8 万 Token</td>
+            <td data-th="条件">读数的前置条件本身</td>
+            <td data-th="出处">AI 简报 12-09:51（中信建投研报）</td>
+          </tr>
+          <tr>
+            <th scope="row">M4 总参数</th>
+            <td class="num">2.74 万亿</td>
+            <td data-th="条件">支持百万 Token 上下文，已适配昇腾 950DT 与真武 M890 超节点</td>
+            <td data-th="出处">AI 简报 12-09:51（中信建投研报）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-src">口径说明：前两行与本页关键数据里的 277ms、138 tokens/s 是同一批读数：本页指标标签按 12-01 首报口径登记，本表按 12-09 转述登记条件。缓存命中率与输入长度不是断言，是条件。</p>
+
+    <h3>证据二 · FlashMLA 把预填充推到理论峰值的 98.5%</h3>
+    <p><strong>算子库决定了硬件能被用掉多少。</strong>11-30 简报记录：DeepSeek 于 11 月 26 日更新 FlashMLA 算子库，昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）。预填充逼近理论峰值、解码留有约 14 个百分点的差距。两段的压榨程度不同，这也是「预填充吞吐」与「解码吞吐」必须分列两个指标的原因。</p>
+
+    <figure class="chart">
+      <div class="chart-title">图 3 · FlashMLA 更新后的两段算力利用率</div>
+      <div class="chart-sub">纵轴为占昇腾 950 理论峰值的百分比；预填充 425 TFLOPS、解码 372 TFLOPS</div>
+      <svg viewBox="0 0 720 300" role="img" aria-label="柱状图：预填充利用率98.5%，解码利用率86.1%，理论峰值100%">
+        <g font-family="Newsreader, Georgia, serif" font-size="13" fill="#646b67">
+          <line x1="120" y1="250" x2="660" y2="250" stroke="#171a18" stroke-width="1.5"/>
+          <line x1="120" y1="188.3" x2="660" y2="188.3" stroke="#dfe4e0" stroke-width="1"/>
+          <line x1="120" y1="126.7" x2="660" y2="126.7" stroke="#dfe4e0" stroke-width="1"/>
+          <line x1="120" y1="65" x2="660" y2="65" stroke="#dfe4e0" stroke-width="1"/>
+          <text x="106" y="254" text-anchor="end">0%</text>
+          <text x="106" y="192.3" text-anchor="end">25%</text>
+          <text x="106" y="130.7" text-anchor="end">50%</text>
+          <text x="106" y="69" text-anchor="end">75%</text>
+          <text x="106" y="34" text-anchor="end">100%</text>
+        </g>
+        <line x1="120" y1="26.7" x2="660" y2="26.7" stroke="#7d5a1c" stroke-width="1.5" stroke-dasharray="7 6"/>
+        <text x="654" y="20" text-anchor="end" font-family="Newsreader, Georgia, serif" font-size="13" fill="#7d5a1c">理论峰值 100%</text>
+        <rect x="230" y="28.4" width="120" height="221.6" fill="#7d5a1c"/>
+        <rect x="470" y="55.7" width="120" height="194.3" fill="#3d4a55"/>
+        <g font-family="Newsreader, Georgia, serif" font-size="26" font-weight="500" text-anchor="middle">
+          <text x="290" y="16" fill="#7d5a1c">98.5%</text>
+          <text x="530" y="44" fill="#3d4a55">86.1%</text>
+        </g>
+        <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#4f5551" text-anchor="middle">
+          <text x="290" y="278">预填充 · 425 TFLOPS</text>
+          <text x="530" y="278">解码 · 372 TFLOPS</text>
+        </g>
+      </svg>
+      <figcaption>来源：每日AI技术动态简报/2026-11-30.md:42（腾讯新闻 / 同花顺财经，11-30；DeepSeek 11-26 更新 FlashMLA 算子库）。98.5% 与 86.1% 为报道原文读数，纵轴自 0 起。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ── 进程 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>进程 · 从算子库更新到三个数字同框</h2>
+    <p class="lede">这条线不是一天走完的：算子库先更新，训练口径先报道，两个集群与芯片数字随后在 12-08 同一条记录里会合。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-26</span>
+        <div>
+          <div class="timeline-title">DeepSeek 更新 FlashMLA 算子库</div>
+          <div class="timeline-detail">昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）。这是本页最高的一条工具链读数，11-30 才进简报。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-28</span>
+        <div>
+          <div class="timeline-title">中国电信 Xing4.1-Preview 训练口径报道</div>
+          <div class="timeline-detail">全程 8192 张昇腾 910C 从零训练、总参 2850 亿、激活 170 亿。本页的「8192 张」标签按此日登记口径。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-11-30</span>
+        <div>
+          <div class="timeline-title">425 TFLOPS 进入每日简报</div>
+          <div class="timeline-detail">同一条记录还写入「国产替代从单点突破转为体系迁移」：阿里称未来绝大部分自研大模型的预训练与后训练将完全依托国产芯片。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-01</span>
+        <div>
+          <div class="timeline-title">DeepInfer 读数首报：277ms 与 138 tokens/s</div>
+          <div class="timeline-detail">本页两个既有标签按此日登记口径（P50 首字时延 277ms、单流输出速度 138 tokens/s）。12-09 中信建投研报给出同一批数字并补上成立条件。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-08</span>
+        <div>
+          <div class="timeline-title">三个数字同框：1589 与 2 万张进焦点与行业影响</div>
+          <div class="timeline-detail">焦点第 7 条给出 1589 Token/秒 与 50%／13%／3 倍三项链条；行业影响第 6 条给出 DeepInfer 开源、2 万张 MTT S5000 单集群交付点亮、8192 张从零训练。同日技术趋势第 4 条记 Qwen4-35B-A3B 权重开源后昇腾当日完成推理支持。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-09</span>
+        <div>
+          <div class="timeline-title">中信建投研报补齐 DeepInfer 的成立条件</div>
+          <div class="timeline-detail">平均输入 9.8 万 Token、缓存命中率 97.2% 时，首 Token 时延中位数 277 毫秒、单路输出约 138 tokens/s；MiniMax M4 总参 2.74 万亿、支持百万 Token 上下文，已适配昇腾 950DT 与真武 M890 超节点。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-10</span>
+        <div>
+          <div class="timeline-title">本页汇总：三层各一笔账落册</div>
+          <div class="timeline-detail">六个指标标签逐字对齐全库：四条既有复用、两条新建（无既有标签交集）。素材截止 12-09，12-10 之后的进展不在本页。</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── 证据 ────────────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">判断所依据的原文，逐字摘自三份本地简报，不做改写。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">MiniMax M4 在华为昇腾 950DT 上单芯片解码吞吐达 1589 Token/秒，100 TPS 输出下吞吐为英伟达 GB300 上 Kimi-K3.1 的 3 倍，而 950DT 的 HBM 容量与算力仅为 GB300 的 50% 与 13%</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-08.md:17 · 今日焦点 7（网易、腾讯新闻，12/08）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">国产算力全栈成型：DeepSeek 开源昇腾平台生产级推理代码 DeepInfer，已承接 DeepSeek V4.1 Flash 大规模流量；摩尔线程完成 2 万张 MTT S5000 单集群交付点亮；中国电信星辰 Xing4.1-Preview 总参 2850 亿、激活 170 亿，全程 8192 张昇腾 910C 从零训练</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-08.md:67 · 行业影响 6（腾讯新闻、思否，12/08）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">国产算力链跑通生产级推理。中信建投研报（12-09）：DeepSeek开源DeepInfer昇腾推理代码，昇腾950DT已承接V4.1 Flash大规模线上流量，平均输入9.8万Token、缓存命中率97.2%时，首Token时延中位数277毫秒，单路输出约138 tokens/s</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-09.md:51 · 技术趋势（新浪财经/东方财富，12-09）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">DeepSeek 于 11 月 26 日更新 FlashMLA 算子库，昇腾 950 预填充吞吐 425 TFLOPS（达理论峰值 98.5%）、解码 372 TFLOPS（86.1%）</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-11-30.md:42（腾讯新闻 / 同花顺财经，11-30）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">国产模型靠"算法—硬件—框架协同优化"部署前沿模型，竞争已从单点产品转为全栈咬合，中国企业开始参与定义"非 CUDA 路线"的技术标准与开源生态</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-08.md:37 · 热门观点 8，宫超（腾讯新闻，12/08）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">Qwen4-35B-A3B（35B/3B，Apache 2.0）权重开源后昇腾当日完成推理支持</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-08.md:47 · 技术趋势 4（腾讯新闻，12/08）</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 指标标签台账 ────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>指标标签台账 · 四条复用，两条新建</h2>
+    <p class="lede">断言序列靠标签一致长出来。本篇六个标签先跑全库既有标签比对（claim_label_consistency --list-labels），命中即逐字复用，零命中才新建。</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-label-caption">
+      <table>
+        <caption id="tbl-label-caption">表 4 · 六个指标标签的来源与状态</caption>
+        <thead>
+          <tr>
+            <th scope="col">标签原文</th>
+            <th scope="col">值</th>
+            <th scope="col">状态</th>
+            <th scope="col">全库既有取值</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）</th>
+            <td class="num">425 TFLOPS</td>
+            <td data-th="状态">既有复用</td>
+            <td data-th="全库既有取值">425 TFLOPS，一致</td>
+          </tr>
+          <tr>
+            <th scope="row">DeepInfer 昇腾950DT 单流输出速度（138 tokens/s，12-01报道口径）</th>
+            <td class="num">138 tokens/s</td>
+            <td data-th="状态">既有复用</td>
+            <td data-th="全库既有取值">138 tokens/s，一致</td>
+          </tr>
+          <tr>
+            <th scope="row">DeepInfer 昇腾950DT P50 首字时延（277ms，12-01报道口径）</th>
+            <td class="num">277ms</td>
+            <td data-th="状态">既有复用</td>
+            <td data-th="全库既有取值">277ms，一致</td>
+          </tr>
+          <tr>
+            <th scope="row">中国电信 Xing4.1-Preview 训练用昇腾 910C 数量（8192 张，11-28报道口径）</th>
+            <td class="num">8192 张</td>
+            <td data-th="状态">既有复用</td>
+            <td data-th="全库既有取值">8192 张，一致</td>
+          </tr>
+          <tr>
+            <th scope="row">MiniMax M4 昇腾950DT 单芯片解码吞吐（1589 Token/秒，12-08报道口径）</th>
+            <td class="num">1589 Token/秒</td>
+            <td data-th="状态"><span class="tag-new">新建（无既有标签交集）</span></td>
+            <td data-th="全库既有取值">无，首次登记</td>
+          </tr>
+          <tr>
+            <th scope="row">摩尔线程 MTT S5000 单集群交付数量（2 万张，12-08报道口径）</th>
+            <td class="num">2 万张</td>
+            <td data-th="状态"><span class="tag-new">新建（无既有标签交集）</span></td>
+            <td data-th="全库既有取值">无，首次登记</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-src">口径说明：六条标签均不加「（推算）」「V2」类后缀；两条新建标签的一次性定名以本表为准，后续作品沿用同一写法。</p>
+  </div>
+</section>
+
+<!-- ── 未确认清单 ──────────────────────────────────────── -->
+<section>
+  <div class="shell">
+    <h2>未确认与口径分歧</h2>
+    <p class="lede">以下事项素材未覆盖或口径需要并列，本页一律不补数字、不取平均、不跨层换算。</p>
+    <ul class="open-list">
+      <li><b>1589 Token/秒 的测试条件</b>：batch 大小、上下文长度、量化精度均未给出。确认方法：读 12-08 网易或腾讯新闻原文的测试描述。</li>
+      <li><b>100 TPS 档 3 倍对照的配置</b>：Kimi-K3.1 在 GB300 上的具体配置（并发、上下文）未给出。确认方法：同上，回原文对照表。</li>
+      <li><b>2 万张 MTT S5000 的交付时间与客户</b>：素材只给「完成单集群交付点亮」这一动作。确认方法：读腾讯新闻或思否原文的交付公告。</li>
+      <li><b>8192 张训练的起止时间与算力利用率</b>：素材只给「全程 8192 张从零训练」。确认方法：读中国电信星辰大模型的技术报告或 11-28 报道原文。</li>
+      <li><b>425 TFLOPS 与 1589 Token/秒 的关系</b>：前者是昇腾 950 预填充算力利用率读数，后者是 950DT 上的解码吞吐读数，芯片代号与阶段都不同。本页不做换算，也不并列排名。</li>
+      <li><b>277ms／138 tokens/s 的两次报道</b>：12-01 首报与 12-09 中信建投转述是否为同一份原始测试，素材未说明。本页按既有标签归入 12-01 口径，并在表 3 保留 12-09 的成立条件。确认方法：对读两篇原文的测试出处。</li>
+      <li><b>2 万张与 8192 张的可比性</b>：一个是单集群交付点亮数量，一个是单次训练全程用量，单位相同、口径不同。确认方法：无需确认，本页明确不比较。</li>
+    </ul>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p>本页读数全部取自本地素材：《每日AI技术动态简报 2026-12-08》《每日AI技术动态简报 2026-12-09》，以及 425 TFLOPS 一条的出处《每日AI技术动态简报 2026-11-30》。每个读数的来源与日期写在各自 metric-source。已验证：6 条断言的 quote 与本页正文逐字命中（claim_gate filter_declared），标签与全库既有标签逐字一致（claim_label_consistency --list-labels 比对）。</p>
+    <p>未验证：1589 Token/秒 的测试条件（batch、上下文长度、精度）、2 万张交付的时间与客户、8192 张训练的起止时间，素材均未给出，逐条列在「未确认」节。三个数字分属不同层级与口径，本页不做任何跨层换算。数据只作研究展示，不构成投资建议。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "1589 Token/秒",
+    "label": "MiniMax M4 昇腾950DT 单芯片解码吞吐（1589 Token/秒，12-08报道口径）",
+    "quote": "1589 Token/秒 MiniMax M4 昇腾950DT 单芯片解码吞吐（1589 Token/秒，12-08报道口径）"
+  },
+  {
+    "value": "2 万张",
+    "label": "摩尔线程 MTT S5000 单集群交付数量（2 万张，12-08报道口径）",
+    "quote": "2 万张 摩尔线程 MTT S5000 单集群交付数量（2 万张，12-08报道口径）"
+  },
+  {
+    "value": "8192 张",
+    "label": "中国电信 Xing4.1-Preview 训练用昇腾 910C 数量（8192 张，11-28报道口径）",
+    "quote": "8192 张 中国电信 Xing4.1-Preview 训练用昇腾 910C 数量（8192 张，11-28报道口径）"
+  },
+  {
+    "value": "425 TFLOPS",
+    "label": "昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）",
+    "quote": "425 TFLOPS 昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）"
+  },
+  {
+    "value": "138 tokens/s",
+    "label": "DeepInfer 昇腾950DT 单流输出速度（138 tokens/s，12-01报道口径）",
+    "quote": "138 tokens/s DeepInfer 昇腾950DT 单流输出速度（138 tokens/s，12-01报道口径）"
+  },
+  {
+    "value": "277ms",
+    "label": "DeepInfer 昇腾950DT P50 首字时延（277ms，12-01报道口径）",
+    "quote": "277ms DeepInfer 昇腾950DT P50 首字时延（277ms，12-01报道口径）"
+  }
+]
+</script>
+
+<script>
+// 唯一的一次性动效：区块发丝线自左绘出。尊重 reduced-motion。
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

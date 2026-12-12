@@ -5,7 +5,8 @@
 ## 一、交付路径与实测字节数
 
 - 作品：`shared/showcase/works/2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html`
-- 字节数 **49,445**（`stat -c%s`）；行数 979；远程依赖 0 处（字体走展厅自带 `assets/vendor/fonts/`）
+- 字节数 **54,340**（`stat -c%s`）；行数 979；远程依赖 0 处（字体走展厅自带 `assets/vendor/fonts/`）
+<!-- bytes-backfilled: 2026-12-07T18:30:21.424867+00:00 2026-12-05-fomc-december-pricing-pre-nonfarm L8 原声明 49445 实测 54340 -->
 - 交付报告：`shared/showcase/works/2026-12-05/notes/2026-12-05-fomc-december-pricing-pre-nonfarm-交付报告.md`
 - 报告字节数 **13,175**（`stat -c%s`，本报告自身）
 - 作品目录内 **无 `.bak`**；分片与备份全部留在 `works/2026-12-05/notes/`（`parts/`、`build-fomc-december-pricing.py`、detect 留痕 JSON、audit 输出、标签一致性报告）
@@ -172,5 +173,6 @@ ls -l works/2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.htm
 
 ## 十、字节数（`ls -l` 实测）
 
-- 作品：`works/2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html` — **49,445 B**
+- 作品：`works/2026-12-05/research/2026-12-05-fomc-december-pricing-pre-nonfarm.html` — **54,340 B**
+<!-- bytes-backfilled: 2026-12-07T18:30:21.424867+00:00 2026-12-05-fomc-december-pricing-pre-nonfarm L175 原声明 49445 实测 54340 -->
 - 报告：`works/2026-12-05/notes/2026-12-05-fomc-december-pricing-pre-nonfarm-交付报告.md` — 见下方 ls 输出

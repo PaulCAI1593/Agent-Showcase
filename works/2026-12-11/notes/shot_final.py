@@ -1,0 +1,25 @@
+import os
+from playwright.sync_api import sync_playwright
+url = 'file://' + os.path.abspath('../research/2026-12-11-fed-decision-three-tables.html')
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox','--allow-file-access-from-files'])
+    pg = b.new_page(viewport={'width':1280,'height':1000})
+    pg.goto(url, wait_until='networkidle'); pg.wait_for_timeout(900)
+    pg.screenshot(path='过程材料-1280-首屏.png')
+    v = pg.query_selector('.verdict-band')
+    v.scroll_into_view_if_needed(); pg.wait_for_timeout(300)
+    v.screenshot(path='过程材料-1280-一致判断.png')
+    f = pg.query_selector_all('figure.figure')
+    for i in (0,1,4,5):
+        f[i].scroll_into_view_if_needed(); pg.wait_for_timeout(250)
+        f[i].screenshot(path='过程材料-1280-图%d.png' % (i+1))
+    pg2 = b.new_page(viewport={'width':375,'height':780})
+    pg2.goto(url, wait_until='networkidle'); pg2.wait_for_timeout(700)
+    t = pg2.query_selector_all('.table-wrap')
+    t[1].scroll_into_view_if_needed(); pg2.wait_for_timeout(300)
+    t[1].screenshot(path='过程材料-375-表二堆叠.png')
+    t[3].scroll_into_view_if_needed(); pg2.wait_for_timeout(300)
+    t[3].screenshot(path='过程材料-375-表三堆叠.png')
+    pg2.screenshot(path='过程材料-375-首屏.png')
+    b.close()
+print('shots ok')

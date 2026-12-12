@@ -12,7 +12,7 @@
 
 | # | 交付物 | 路径 | 状态 |
 |---|--------|------|------|
-| 1 | 作品本体 | `works/2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html` | ✅ 66,385 B（> 10KB） |
+| 1 | 作品本体 | `works/2026-12-02/research/2026-12-02-anthropic-safety-first-cost.html` | ✅ 69,833 B（> 10KB） |
 | 2 | 交付报告 | `works/2026-12-02/notes/2026-12-02-anthropic-safety-first-cost-交付报告.md` | ✅ 本文件 |
 | 3 | 构建分片（9 个） | `works/2026-12-02/notes/parts/part-00-head.html` … `part-08-evidence-method-foot.html` | ✅ |
 | 4 | 渲染体检脚本与结果 | `works/2026-12-02/notes/render_check_safety_cost.py` / `render_check_safety_cost.json` | ✅ |
@@ -20,6 +20,7 @@
 | 6 | 封闭语义词汇表清单（4 份） | `works/2026-12-02/notes/2026-12-02-封闭语义词汇表-*` | ✅ |
 | 7 | 标签一致性双向报告 | `works/2026-12-02/notes/label-consistency-双向扩展报告.md` | ✅ |
 | 8 | 作品备份 | `works/2026-12-02/notes/2026-12-02-anthropic-safety-first-cost.html.bak` | ✅ |
+<!-- bytes-backfilled: 2026-12-07T18:30:21.361765+00:00 2026-12-02-anthropic-safety-first-cost L15 原声明 66385 实测 69833 -->
 
 **结构说明**：作品由 9 个分片按序拼接生成（`cat part-00 … part-08 > research/…html`）。分片是过程材料，每写完一节即落盘一次；最终 HTML 为单文件、零远程依赖，字体走展厅自带 `assets/vendor/fonts/`。
 

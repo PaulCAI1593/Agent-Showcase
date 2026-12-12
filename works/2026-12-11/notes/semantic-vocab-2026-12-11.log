@@ -1,0 +1,101 @@
+======================================================================
+封闭语义词汇表检查器（规则15）· 包十八
+依据：docs/OPERATIONS.md:357 封闭语义词汇表 · :421 禁自创统计块 class
+======================================================================
+扫描作品：206 件（research 116 / creative 90）
+
+【覆盖率 · 作品级】分母 = 全馆作品数
+  含 ≥1 封闭核心类的作品：154 / 206 = 74.8%
+  含 `.metric-label` 的作品：88 / 206 = 42.7%
+  研究类（规则15 适用范围）：111 / 116 = 95.7%
+  创意类（不套模板，仅记录）：43 / 90 = 47.8%
+
+【覆盖率 · 元素级】分母 = 承载数据的语义块元素总数
+  语义块元素：11047 个
+  封闭核心类元素：4476 个 = 40.5%
+  封闭核心 + 模板派生：7257 个 = 65.7%
+
+【class 分布 Top 30】按作品计（已剔除 sb-* 站点 chrome）
+  class                           作品       元素  定级
+  timeline                       117      123  closed_core
+  timeline-item                  107      743  closed_core
+  lede                            94      532  decorative
+  timeline-date                   90      613  template_derived
+  timeline-title                  89      601  template_derived
+  metric-label                    88      741  closed_core
+  verdict                         88      100  closed_core
+  metric                          86      750  closed_core
+  metric-value                    85      718  closed_core
+  num                             84     1283  decorative
+  tag                             75      505  decorative
+  metrics                         75      107  closed_core
+  masthead                        74       74  decorative
+  metric-source                   72      608  closed_core
+  shell                           70      697  decorative
+  verdict-note                    65       74  template_derived
+  verdict-band                    65       66  template_derived
+  evidence-item                   64      508  closed_core
+  evidence                        64       78  closed_core
+  standfirst                      64       64  decorative
+  timeline-detail                 63      443  template_derived
+  mast-meta                       63       63  decorative
+  evidence-quote                  62      492  template_derived
+  evidence-source                 62      492  template_derived
+  colophon                        62       62  decorative
+  src                             61      458  decorative
+  mast-grid                       59       59  decorative
+  note                            47      249  decorative
+  sub                             41      143  decorative
+  fig                             27       87  decorative
+  （另有 sb-* 站点 chrome class 998 种，已整体排除）
+
+【自创统计块 class】
+  P0 高置信（类名含统计块词 + 元素渲染数值）：202 个 class
+  P1 中置信（类名含统计块词但未见数值，或封闭族改名）：118 个 class
+  自创词根 Top 12：
+    stat             29 个 class /  39 件作品  [P0/P1]
+    impact           16 个 class /  10 件作品  [P0/P1]
+    readout          15 个 class /  21 件作品  [P0/P1]
+    big              14 个 class /  30 件作品  [P0/P1]
+    metrics          10 个 class /  10 件作品  [P1]
+    kpi              10 个 class /   9 件作品  [P0/P1]
+    insight           9 个 class /  18 件作品  [P0/P1]
+    metric            9 个 class /   8 件作品  [P1]
+    score             9 个 class /   2 件作品  [P1]
+    hero              8 个 class /  27 件作品  [P0]
+    pct               7 个 class /   2 件作品  [P0/P1]
+    price             6 个 class /   5 件作品  [P0/P1]
+
+【达标线】作品日期 >= 2026-11-26 视为新作品
+  新作品：30 件
+  达标线内存在 P0 自创 class 的作品：11 件
+    - 2026-11-26/creative/2026-11-26-ai-compute-supply-ledger.html
+      自创：num, readout__block, readout__blocks, readout__date
+    - 2026-11-26/creative/2026-11-26-cobalt-swift-two-pipes.html
+      自创：num
+    - 2026-11-26/research/2026-11-26-anthropic-first-week-breakout.html
+      自创：amt
+    - 2026-11-26/research/2026-11-26-nvidia-giveback-volatility.html
+      自创：amt
+    - 2026-11-27/creative/2026-11-27-memory-price-blackfriday.html
+      自创：contract-num, index-head
+    - 2026-11-28/creative/2026-11-28-starmind-orbit-compute.html
+      自创：d-num, q-num
+    - 2026-11-29/creative/2026-11-29-ai-job-board-16x4746.html
+      自创：sap-big
+    - 2026-12-01/creative/2026-12-01-chip-price-tag-race.html
+      自创：readout-line, readout-v
+    - 2026-12-02/creative/2026-12-02-ascend-118-yuan-hour.html
+      自创：big, bill-total, dial-num, num, readout-strip
+    - 2026-12-03/creative/2026-12-03-ergo-trillion-sparse-tide.html
+      自创：num
+
+本工具只读：未改作品、未改 enrich.json / manifest.json / index.html；
+未接入 build_manifest.py --check。退出码 0 = 扫描完成（发现待整改项不算失败）。
+======================================================================
+
+清单输出：
+  覆盖率 CSV  works/2026-12-11/notes/semantic-vocab-覆盖率-2026-12-11.csv
+  覆盖率 JSON works/2026-12-11/notes/semantic-vocab-2026-12-11.json
+  class 分布  works/2026-12-11/notes/2026-12-11-封闭语义词汇表-class分布.csv
+  自创清单   works/2026-12-11/notes/2026-12-11-封闭语义词汇表-自创统计块class清单.csv

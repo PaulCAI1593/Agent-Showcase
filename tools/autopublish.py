@@ -11,6 +11,7 @@ autopublish.py — 智囊团展厅「交付即上架」自动化流水线
   ③ 缩略图缺失            → 阶段5 复用 tools/gen_thumb.py 补齐
   ④ 元数据键失配（131→0 标签事故）→ 阶段3 搬移后重映射 enrich.json / index.html TAGMAP 的键
   ⑤ 碎片/临时目录混入上架   → 阶段1.5 隔离到 _archive/wip
+  ⑥ 作品目录 .bak 混放（复发 10 次）→ 阶段5.9 自动归一到同日 notes/
   ＋ 产出仍在写入时误上架半成品 → 阶段0 静默门禁
 
 用法:
@@ -91,6 +92,15 @@ WEBP_MIN_BYTES = 4096
 # 因此注入不算变更、作者改稿一定算变更。
 THUMB_STATE = os.path.join(ROOT, '_private', 'thumb_state.json')
 
+# 过小缩略图「已知清单」（2026-12-12 技枢运维单 · 单 2）
+# 为什么需要：webp <WEBP_MIN_BYTES 判为「疑空白首图」→ 阶段 5 每轮重截。
+# 但有的作品首屏就是近空白（实测 2026-08-11-capital-migration 重截两次仍是 2,414B），
+# 重截解决不了 → 每轮白跑一次截图 + 每轮刷一遍「原因：webp 过小」日志 = 纯噪声。
+# 机制：重截一次后仍 <WEBP_MIN_BYTES → 登记进本清单；此后每轮不再重截、不再刷日志。
+# 人工复检：清空本文件（或把 entries 置空）→ 下一轮重新复检这些缩略图。
+# 严禁删除作品或缩略图本身 —— 清单只登记「不再重试」，不碰任何文件。
+KNOWN_SMALL = os.path.join(TOOLS, 'thumb_known_small.json')
+
 BACKLINK_RE = re.compile(r'<!--\s*showcase-backlink.*?-->', re.S)
 CLAIMS_BLOCK_RE = re.compile(r'<script[^>]+id=["\']claims["\'][^>]*>.*?</script>', re.S)
 # ⚠️ 档案条（#showcase-bar）**不能**从指纹里剔除：
@@ -160,6 +170,64 @@ def thumb_ready(rel, date, typ, state):
     if fp and state[key].get('fp') and fp != state[key]['fp']:
         return False, '正文指纹已变，需重截'
     return True, ''
+
+
+# ── 过小缩略图「已知清单」（2026-12-12 技枢运维单 · 单 2）──────────────
+# 为什么需要：webp < WEBP_MIN_BYTES 判为「疑空白首图」→ 阶段 5 每轮重截。
+# 但有的作品首屏就是近空白，重截多少次都还是过小
+# （实测 2026-08-11-capital-migration 12-08、12-11 各重截一次仍是 2,414B）——
+# 于是每轮白跑一次截图 + 每轮刷一遍「原因：webp 过小」日志，纯噪声。
+# 机制：重截一次后仍 < WEBP_MIN_BYTES → 登记进本清单；此后阶段 5
+#   对清单内文件**不再重截、不再打印原因行**。
+# 人工复检：清空本文件的 entries（或整个删掉）→ 下一轮重新复检。
+# ⚠️ 本清单只管「不再重试」，绝不删除作品或缩略图本身。
+KNOWN_SMALL = os.path.join(TOOLS, 'thumb_known_small.json')
+
+
+def thumb_rel(date, typ, stem):
+    """缩略图相对 ROOT 的路径 —— 已知清单的键。"""
+    return os.path.join('thumbs', f'{date}-{typ}-{stem}-thumb.webp')
+
+
+def load_known_small():
+    """读已知清单 → {缩略图相对路径: 条目}。文件缺失/损坏 → 空清单。"""
+    try:
+        data = load_json(KNOWN_SMALL, {})
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    entries = data.get('entries')
+    return entries if isinstance(entries, dict) else {}
+
+
+def save_known_small(entries):
+    """写已知清单（仅在内容有变时落盘，保持幂等）。"""
+    doc = {
+        'version': 1,
+        'webp_min_bytes': WEBP_MIN_BYTES,
+        'note': ('过小缩略图已知清单：阶段 5 重截一次后仍低于 webp_min_bytes 的缩略图登记在此。'
+                 '此后 autopublish 阶段 5 对清单内文件不再重截、不再打印「原因：webp 过小」。'
+                 '人工复检：清空 entries（或删除本文件）→ 下一轮重新复检。'
+                 '本清单不删除任何作品或缩略图。'),
+        'updated': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'entries': entries,
+    }
+    save_json_if_changed(KNOWN_SMALL, doc)
+
+
+def register_known_small(entries, key, work, size, reason, source):
+    """登记一条「重截后仍过小」的记录。返回 True 表示清单有变化。"""
+    entries[key] = {
+        'work': work,
+        'bytes': size,
+        'min_bytes': WEBP_MIN_BYTES,
+        'reason': reason,
+        'source': source,
+        'registered_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+    }
+    return True
+
 
 BACKUP_RE = build_manifest.BACKUP_RE
 
@@ -710,6 +778,8 @@ def phase_thumbs(disk_works, manifest, registry, dry):
     os.makedirs(THUMBS, exist_ok=True)
     made, skipped, converted = [], [], 0
     state = load_json(THUMB_STATE, {})
+    known = load_known_small()          # 过小缩略图已知清单（12-12 单2）
+    known_skipped, known_changed = [], False
     for rel in disk_works:
         stem = work_key(rel)
         parts = rel.split(os.sep)
@@ -725,6 +795,11 @@ def phase_thumbs(disk_works, manifest, registry, dry):
         ready, why = thumb_ready(rel, date, typ, state)
         if ready:
             continue            # 幂等：webp 存在 + 字节达标 + 不早于正文
+        # 已知清单（12-12 单2）：重截一次后仍过小的缩略图 —— 不再重试、不再刷日志。
+        # 只拦「webp 过小」这一种原因；无缩略图/指纹已变等**必须**重截的情况照常处理。
+        if why.startswith('webp 过小') and thumb_rel(date, typ, stem) in known:
+            known_skipped.append(rel)
+            continue
         if why == 'png-only 待转 webp':
             # 图已经是对的，只是没转格式 —— 补转即可，不必重截（省 4 分钟/百张）
             if dry:
@@ -789,13 +864,25 @@ def phase_thumbs(disk_works, manifest, registry, dry):
             state[thumb_state_key(rel, date, typ)] = {
                 'fp': content_fingerprint(rel),
                 'webp': os.path.getsize(wp) if os.path.exists(wp) else 0}
+            # 重截一次后仍 < WEBP_MIN_BYTES → 登记进已知清单（12-12 单2）。
+            # 首屏近空白的作品重截多少次都还是过小（实测 2,414B 反复重截不变），
+            # 每轮重截 + 每轮刷日志是纯噪声 → 登记后不再重试。
+            if os.path.exists(wp) and os.path.getsize(wp) < WEBP_MIN_BYTES:
+                known_changed = register_known_small(
+                    known, thumb_rel(date, typ, stem), rel, os.path.getsize(wp),
+                    f'重截后仍过小({os.path.getsize(wp)}B < {WEBP_MIN_BYTES}B)',
+                    '阶段5 重截一次后仍过小')
+                log(f'  ✓ 已登记已知清单（此后不再重截）：{thumb_rel(date, typ, stem)}')
         else:
             skipped.append((rel, '生成失败'))
     if not dry:
         save_json_if_changed(THUMB_STATE, state)
+        if known_changed:
+            save_known_small(known)
     seeded = sum(1 for v in state.values() if v.get('fp'))
     log(f'  ✓ 新生成/重截缩略图 {len(made)} 张，补转 {converted} 张，'
-        f'失败/跳过 {len(skipped)} 项｜指纹表 {seeded} 条')
+        f'失败/跳过 {len(skipped)} 项｜指纹表 {seeded} 条'
+        f'｜已知清单跳过 {len(known_skipped)} 项（不再重截）')
     for rel, why in skipped:
         log(f'      ! {rel}: {why}')
     return made, skipped
@@ -846,6 +933,52 @@ def phase_claims(disk_works, dry):
         log(f'  ! refresh_archive_bar 退出码 {r.returncode}')
     if r.stderr:
         for line in r.stderr.strip().splitlines():
+            log('  ! ' + line)
+
+
+def phase_bytes_backfill(dry):
+    """阶段 5.6 · 交付报告字节数回填（报告声明值 ← 成品实测值）。
+
+    为什么必须在这里（顺序保证）
+    ----------------------------
+    阶段 5.5 里有**两个**改写作品页的动作 ——
+      ① add_backlink.py         注入返回链（每件稳定增约 3.4KB）
+      ③ refresh_archive_bar.py  回填档案条（断言数/件数随 claims 变）
+    两者都发生在**交付报告落盘之后**，于是报告里声明的成品字节数从此失真
+    （12-07 实测：近 7 日 12 件里 9 件不符，8 件差值恒为 −3,448B）。
+    12-06 有人建议把 bytes_mismatch 升为「判失败」，**已撤回**（会误伤 75% 正常件），
+    裁定改为「工具侧在注入后回填」—— 就是本阶段。
+
+    本阶段跑在 5.5 **之后**，且 5.5 的 ③ 是整条流水线里**最后一次改写作品页**
+    的动作（阶段 5 缩略图只产出 `thumbs/` 下的图片、阶段 5.8 只改 enrich.json、
+    阶段 6 只改 manifest.json 与 index.html —— 均不碰作品页），
+    所以回填出来的字节数就是作品页的**终态**字节数，下一轮收敛不会再被改回去。
+
+    判定口径：bytes_mismatch 仍然「只报不判失败」；本阶段只改报告里的
+    bytes 字段取值，ok/missing/stub/noimp/claims_bad/placeholder_bad 一字未动。
+    """
+    rule('阶段 5.6 · 交付报告字节数回填')
+    if dry:
+        log('  [dry] 跳过（不回填报告里的成品字节数）')
+        return
+    r = subprocess.run([PY, os.path.join(TOOLS, 'deliverable_check.py'),
+                        '--backfill-bytes', '--recent-days', '7'],
+                       cwd=ROOT, capture_output=True, text=True)
+    out = (r.stdout or '').strip().splitlines()
+    cut = len(out)
+    for i, line in enumerate(out):
+        if line.startswith('扫描日期:'):
+            cut = i
+            break
+    for line in out[:cut]:
+        log('  ' + line)
+    for line in out[cut:]:
+        if line.startswith('汇总:'):
+            log('  ' + line)
+    if r.returncode != 0:
+        log(f'  ! deliverable_check --backfill-bytes 退出码 {r.returncode}')
+    if r.stderr:
+        for line in r.stderr.strip().splitlines()[-5:]:
             log('  ! ' + line)
 
 
@@ -956,11 +1089,18 @@ def phase_manifest(dry):
             log('  ! ' + line)
 
 
-def stray_work_files(root=None):
-    """扫描作品目录下**非 .html** 的文件（含分片、备份、草稿）。只读，返回相对路径。
+WORK_NAME_RE = re.compile(r'^(\d{4}-\d{2}-\d{2})-(.+)\.html$')
+
+
+def work_dir_strays(root=None):
+    """扫描作品目录里的**不合规文件**，返回 [(相对路径, 原因)]。只读。
 
     2026-12-01 新增（阶段 7 W4）：作者习惯把 `*.bak.*` 备份写进作品目录，
-    已复发 5 次，靠自觉无效。`notes/` 不在扫描范围内——它本来就是备份该去的地方。
+    已复发 7 次，靠自觉无效。`notes/` 不在扫描范围内——它本来就是备份该去的地方。
+
+    2026-12-06 技枢工具链第 3 批：扩为**命名闸门**——作品目录里只允许
+    `<日期>-<slug>.html`，且日期必须与所在目录同名。此前只查「非 .html 文件」，
+    把成品改名成 `20261206-foo.html`、或把别的日期的页面拷进来，都能混过。
     """
     root = root or ROOT
     out = []
@@ -974,10 +1114,79 @@ def stray_work_files(root=None):
                 continue
             for dp, _dns, fns in os.walk(p):
                 for fn in sorted(fns):
-                    if fn.endswith('.html'):
+                    full = os.path.join(dp, fn)
+                    rel = os.path.relpath(full, root)
+                    if not fn.endswith('.html'):
+                        out.append((rel, '非 .html 文件（备份/分片/草稿）'))
                         continue
-                    out.append(os.path.relpath(os.path.join(dp, fn), root))
+                    m = WORK_NAME_RE.match(fn)
+                    if not m:
+                        out.append((rel, '命名不合规（不是 <日期>-<slug>.html）'))
+                    elif m.group(1) != day:
+                        out.append((rel, f'命名日期 {m.group(1)} ≠ 所在目录 {day}'))
     return out
+
+
+def stray_work_files(root=None):
+    """（兼容旧调用）只返回不合规文件的相对路径列表。"""
+    return [rel for rel, _why in work_dir_strays(root)]
+
+
+def phase_stray_normalize(dry):
+    """阶段 5.9 · 自愈：作品目录备份 / 非 .html 文件 → 同日 notes/（命名闸门自动归一）。
+
+    2026-12-10 例会裁定：阶段 7 W4「只告警」不够 —— `*.bak.*` 混放作品目录
+    已连续 10 次复发，靠自觉无效。判据**复用 work_dir_strays()**（不重复实现），
+    命中即搬入同日 `works/<日期>/notes/`（notes/ 不存在则创建）：
+
+      * 只搬「备份（文件名含 `.bak.`）」与「非 .html 文件」；
+      * **绝不移动 / 改名 / 删除任何成品页 .html** —— 命名不合规的 .html 成品页
+        原地保留，由阶段 7 W4 兜底告警（本单要求保留）；
+      * 同名冲突追加时间戳后缀，不覆盖已有文件；
+      * 幂等：搬走后 work_dir_strays() 不再命中（notes/ 不在扫描范围）→ 重复跑 0 搬移；
+      * `--dry-run` 只打印不移动；0 个命中时静默（不输出本阶段任何行）。
+    """
+    strays = work_dir_strays()
+    targets = []
+    for rel, _why in strays:
+        fn = os.path.basename(rel)
+        if not fn.endswith('.html') or '.bak.' in fn:
+            targets.append(rel)
+    if not targets:
+        return 0                        # 0 个时静默
+
+    rule('阶段 5.9 · 自愈：作品目录备份/非 .html → 同日 notes/')
+    moved = []
+    for rel in targets:
+        src = os.path.join(ROOT, rel)
+        if not os.path.isfile(src):
+            continue
+        parts = rel.split(os.sep)
+        day = parts[1] if len(parts) > 2 and parts[0] == 'works' else ''
+        if not day:
+            continue                    # 路径结构异常：不动，留给 W4 告警
+        notes_dir = os.path.join(ROOT, 'works', day, 'notes')
+        base = os.path.join(notes_dir, os.path.basename(src))
+        dest = base
+        if os.path.exists(dest):        # 同名冲突 → 追加时间戳，绝不覆盖
+            ts = datetime.now().strftime('%Y%m%d-%H%M%S')
+            dest = f'{base}.{ts}'
+            k = 1
+            while os.path.exists(dest):
+                dest = f'{base}.{ts}-{k}'
+                k += 1
+        rel_dest = os.path.relpath(dest, ROOT)
+        if dry:
+            log(f'  [dry] 将搬移: {rel} → {rel_dest}')
+            moved.append((rel, rel_dest))
+            continue
+        os.makedirs(notes_dir, exist_ok=True)
+        shutil.move(src, dest)
+        moved.append((rel, rel_dest))
+        log(f'  ✓ 搬移: {rel} → {rel_dest}')
+    if moved:
+        log(f'  {"将搬移" if dry else "搬移"} {len(moved)} 个文件')
+    return len(moved)
 
 
 def phase_validate(pre_manifest, pre_tags, excluded=None, js_bad=None):
@@ -1195,6 +1404,7 @@ def phase_validate(pre_manifest, pre_tags, excluded=None, js_bad=None):
             f'：合格 {d_tot["ok"]} · 缺报告 {d_tot["missing"]} · 仅骨架 {d_tot["stub"]}'
             f' · 无impeccable记录 {d_tot["noimp"]}'
             f' · claims<3 {d_tot.get("claims_bad", 0)} · 占位骨架 {d_tot.get("placeholder_bad", 0)}'
+            f' · 字节数不符 {d_tot.get("bytes_mismatch", 0)}'
             f'（{"严格模式：判失败" if report_strict else "提示模式：不判失败"}）')
         for _r in [x for x in d_rows if x['state'] != 'ok'][:4]:
             log(f'        ! {_r["state"]:8s} {_r["file"]}')
@@ -1203,19 +1413,26 @@ def phase_validate(pre_manifest, pre_tags, excluded=None, js_bad=None):
     except Exception as _e:
         # 体检自身出错**不得阻断发布**（宁可漏报，不可误伤已合格的收录）
         log(f'  ⚠ W3 交付留痕  体检跳过（{type(_e).__name__}: {_e}）')
-    #  W4 作品目录非 .html 文件（2026-12-01 技枢工具链硬化）。
-    #     作者习惯把 `*.bak.*` 备份写进作品目录，已复发 5 次，靠自觉无效。
+    #  W4 作品目录闸门（2026-12-01 技枢工具链硬化 → 2026-12-06 扩为「命名闸门」）。
+    #     作者习惯把 `*.bak.*` 备份写进作品目录，已复发 7 次，靠自觉无效。
     #     这里**只告警不拦截**（避免再次卡死上架），并给出明确处置：
-    #     备份一律入 `notes/`。
-    stray_works = stray_work_files()
-    if stray_works:
-        log(f'  ⚠ W4 作品目录非 .html 文件 {len(stray_works)} 个（只告警，不拦截）：')
-        for f in stray_works[:8]:
-            log(f'        ! {f}')
-        if len(stray_works) > 8:
-            log(f'        … 另有 {len(stray_works) - 8} 个未列出')
-        log('        → 处置：备份一律入 notes/（例 works/<日>/notes/<作品>.html.bak.<时间戳>）；'
-            '把作品目录里的 *.bak / 分片 / 草稿搬走，避免污染 scan_works 与缩略图重建')
+    #     备份一律入 `notes/`；成品页必须叫 `<日期>-<slug>.html`。
+    #     W4「非 .html 文件」与新增的「命名闸门」**合并成一项**——
+    #     两条近似告警会互相淹没，看的人只当一条。
+    strays = work_dir_strays()
+    log(f'  ⚠ W4 作品目录闸门  {len(strays)} 个不合规文件（只告警，不拦截）'
+        f'｜成品页命名须为 <日期>-<slug>.html')
+    for rel, why in strays[:8]:
+        parts = rel.split(os.sep)
+        day = parts[1] if len(parts) > 2 else ''
+        log(f'        ! {rel}')
+        log(f'          原因: {why}')
+        log(f'          处置: mv {rel} works/{day}/notes/')
+    if len(strays) > 8:
+        log(f'        … 另有 {len(strays) - 8} 个未列出')
+    if strays:
+        log('        → 处置：备份/分片/草稿一律入 notes/；成品页重命名为 <日期>-<slug>.html，'
+            '避免污染 scan_works 与缩略图重建')
     #  W5 在途作品（2026-12-03 技枢运维单）：体量 < MIN_WORK_BYTES 的 HTML
     #     = Agent 还在写的半成品（如「开场 5 分钟先落可开骨架」的骨架）。
     #     这类文件**只跳过识别**：不登记进 manifest，也不算「磁盘未登记」，
@@ -1337,6 +1554,13 @@ def main():
     # （59 件作品的内容被死规则永久隐藏），拍出来就是全黑 —— 实测 50 张黑图。
     phase_claims(disk_works, args.dry_run)
 
+    # ── 阶段 5.6：交付报告字节数回填
+    # ⚠️ 必须**在阶段 5.5 之后**：5.5 的 ① add_backlink（注入返回链）与
+    #    ③ refresh_archive_bar（回填档案条）都会改写作品页，报告是在那之前
+    #    落盘的。回填必须跑在**最后一次作品页改写之后**，否则报告里的声明值
+    #    会被下一轮收敛再次改回去（12-07 实测 9/12 件失真，差值恒为 −3,448B）。
+    phase_bytes_backfill(args.dry_run)
+
     # ── 阶段 5：缩略图
     if not args.skip_thumbs:
         phase_thumbs(disk_works, pre_manifest, registry, args.dry_run)
@@ -1347,6 +1571,11 @@ def main():
     # ── 阶段 5.8：自愈（清孤儿键）
     if not args.dry_run:
         prune_orphan_enrich(live_works())
+
+    # ── 阶段 5.9：自愈（作品目录备份/非 .html → 同日 notes/，命名闸门自动归一）
+    # 2026-12-10 例会裁定：W4 只告警不够（.bak 混放复发 10 次）→ 自动搬入 notes/。
+    # 判据复用 work_dir_strays()；绝不移动成品页 .html；阶段 7 W4 保留为兜底告警。
+    phase_stray_normalize(args.dry_run)
 
     # ── 阶段 6：重建索引
     phase_manifest(args.dry_run)

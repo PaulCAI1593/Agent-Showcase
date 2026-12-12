@@ -10,13 +10,15 @@
 
 | 项目 | 路径 | 实测字节数 |
 |---|---|---|
-| 作品页（唯一成品） | `works/2026-12-03/research/2026-12-03-compute-two-ledgers-supply-glut.html` | **49,544 B** |
+| 作品页（唯一成品） | `works/2026-12-03/research/2026-12-03-compute-two-ledgers-supply-glut.html` | **52,992 B** |
 | 交付报告（本文件） | `works/2026-12-03/notes/2026-12-03-compute-two-ledgers-supply-glut-交付报告.md` | 16,138 B（`ls -l` 实测；派单阈值 1,200 B → 通过） |
 | 骨架备份（原件留存） | `works/2026-12-03/notes/2026-12-03-compute-two-ledgers-supply-glut.html.bak-skeleton-20261203-1612` | 1,574 B |
 | 构建脚本（可复现） | `works/2026-12-03/notes/build-compute-two-ledgers.py` | — |
+<!-- bytes-backfilled: 2026-12-07T18:30:21.379878+00:00 2026-12-03-compute-two-ledgers-supply-glut L13 原声明 49544 实测 52992 -->
 
 作品目录内**无 `.bak` 残留**：骨架备份按纪律落在 `notes/` 下。
-作品字节数 **49,544 B > 10,240 B**（`build_manifest.py` 的 `MIN_WORK_BYTES` 阈值），**通过**。
+作品字节数 **52,992 B > 10,240 B**（`build_manifest.py` 的 `MIN_WORK_BYTES` 阈值），**通过**。
+<!-- bytes-backfilled: 2026-12-07T18:30:21.379878+00:00 2026-12-03-compute-two-ledgers-supply-glut L19 原声明 49544 实测 52992 -->
 
 ### 分片 → 成品对照（实测）
 

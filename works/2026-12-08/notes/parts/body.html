@@ -1,0 +1,229 @@
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <h1 class="display">一百台<em>光刻机</em><br>与一座新厂</h1>
+    <p class="standfirst">{{Q:q_teracount}}。同一天在凤凰城，另一座厂刚刚举行动工仪式。</p>
+    <div class="hero-meta">
+      <span>工具链与产业主权</span>
+      <span>2026-12-04 / 2026-12-05</span>
+      <span>凤凰城 · 得州</span>
+    </div>
+
+    <div class="stage">
+      <div class="stage-frame">
+        <video src="{{VIDEO_HERO}}" poster="{{POSTER_HERO}}" width="960" height="540"
+               autoplay loop muted playsinline preload="metadata"
+               aria-label="极紫外光刻机三维渲染片段：一台光刻机在洁净室地面上缓慢转动，紫色光束自灯塔射向晶圆台"></video>
+        <img class="still" src="{{POSTER_HERO}}" width="960" height="540"
+             alt="静态帧：一台极紫外光刻机的三维渲染，紫色光束自灯塔射向晶圆台">
+      </div>
+      <div class="stage-callouts">
+        <div class="callout" style="left:13%;top:22%">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="k">最多约 <em>100 台</em></span>
+          <span class="reveal">{{Q:q_full}}</span>
+        </div>
+        <div class="callout" style="left:78%;top:41%">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="k">约 <em>4 亿美元</em> / 台</span>
+          <span class="reveal">{{Q:q_unit}}</span>
+        </div>
+        <div class="callout" style="left:60%;top:78%">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="k">潜在订单 约 <em>400 亿美元</em></span>
+          <span class="reveal">{{Q:q_order}}</span>
+        </div>
+      </div>
+      <div class="stage-note">
+        <span><b>Hover / 聚焦标注</b>可展开原始报道口径</span>
+        <span>三维片段由 sand3d 建模 · bpy 渲染 · base64 内联</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="act-order">
+  <div class="wrap">
+    <div class="act-head">
+      <h2>四亿美元一台</h2>
+      <p class="act-lede">拖动滑块，看这笔订单怎么长。每亮起一格，就是一台还在跟阿斯麦谈的机器。</p>
+    </div>
+    <div class="order">
+      <div class="mgrid" id="mgrid" aria-hidden="true"></div>
+      <div class="order-panel">
+        <div class="live">
+          <span class="big" id="live-order">400</span>
+          <span class="unit">亿美元</span>
+        </div>
+        <p class="live-sub"><b id="live-count">100</b> 台 × 约 4 亿美元 / 台 = 潜在订单规模</p>
+        <p class="cap-note" id="cap-marker">报道口径：最多约 100 台，尚未签约</p>
+        <div class="ctrl">
+          <div class="ctrl-row">
+            <label for="euv-n">EUV 光刻机台数</label>
+            <span id="euv-n-out">100 台</span>
+          </div>
+          <input type="range" id="euv-n" min="1" max="100" value="100" step="1"
+                 aria-describedby="live-order">
+        </div>
+        <p class="act-note">{{Q:q_tw}}，{{Q:q_stack}}。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="act-fabs">
+  <div class="wrap">
+    <div class="act-head">
+      <h2>两座厂</h2>
+      <p class="act-lede">一座已经浇筑，另一座还在纸上。切换焦点，看两种截然不同的确定性。</p>
+    </div>
+    <div class="switch" role="group" aria-label="对比焦点切换">
+      <button type="button" id="btn-built" aria-pressed="true">台积电 亚利桑那 P5</button>
+      <button type="button" id="btn-plan" aria-pressed="false">特斯拉 Terafab</button>
+    </div>
+    <div class="fabs">
+      <article class="fab built on" id="fab-built">
+        <span class="badge">已动工</span>
+        <figure>
+          <video src="{{VIDEO_BUILT}}" poster="{{POSTER_BUILT}}" width="800" height="500"
+                 autoplay loop muted playsinline preload="metadata"
+                 aria-label="三维渲染片段：一座正在施工的晶圆厂，混凝土框架与塔吊，工地灯打亮"></video>
+          <img class="still" src="{{POSTER_BUILT}}" width="800" height="500"
+               alt="静态帧：一座正在施工的晶圆厂三维渲染">
+        </figure>
+        <div class="fab-body">
+          <h3>台积电 · 凤凰城园区 P5</h3>
+          <p>{{Q:q_ground}}。{{Q:q_invest}}。</p>
+          <div class="state">
+            <span>状态 <b>施工中</b></span>
+            <span>园区规划 <b>{{Q:q_plan}}</b></span>
+            <span>第二座 <b>{{Q:q_fab2}}</b></span>
+          </div>
+        </div>
+      </article>
+      <article class="fab plan off" id="fab-plan">
+        <span class="badge">洽购中</span>
+        <figure>
+          <video src="{{VIDEO_PLAN}}" poster="{{POSTER_PLAN}}" width="800" height="500"
+                 autoplay loop muted playsinline preload="metadata"
+                 aria-label="三维渲染片段：一块平整的空地，紫色线框标出拟建厂房轮廓"></video>
+          <img class="still" src="{{POSTER_PLAN}}" width="800" height="500"
+               alt="静态帧：一块空地与紫色线框厂房轮廓的三维渲染">
+        </figure>
+        <div class="fab-body">
+          <h3>特斯拉 · Terafab</h3>
+          <p>{{Q:q_full}}。</p>
+          <div class="state">
+            <span>状态 <b>洽谈中</b></span>
+            <span>设备 <b>最多约 100 台 EUV</b></span>
+            <span>配套 <b>{{Q:q_stack}}</b></span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="act-note">{{Q:q_wafers}}。产能已经分完，新厂还要再排队。</p>
+  </div>
+</section>
+
+<section class="act" id="act-scale">
+  <div class="wrap">
+    <div class="act-head">
+      <h2>谁的芯片</h2>
+      <p class="act-lede">同一把尺子，三笔账：一张还没签的订单，一座已经投下去的钱，和一个本土算力投资的上限。</p>
+    </div>
+    <div class="scales">
+      <div class="scale-row draft" style="--w:8%">
+        <div class="scale-head">
+          <span class="scale-name">Terafab 潜在订单规模</span>
+          <span class="scale-val">约 400 亿美元</span>
+        </div>
+        <div class="scale-track"><div class="scale-fill"></div></div>
+        <p class="scale-reveal"><b>洽谈中，非已签合同。</b>{{Q:q_order}}；{{Q:q_teracount}}。</p>
+      </div>
+      <div class="scale-row settled" style="--w:53%">
+        <div class="scale-head">
+          <span class="scale-name">台积电对美投资总额</span>
+          <span class="scale-val">2650 亿美元</span>
+        </div>
+        <div class="scale-track"><div class="scale-fill"></div></div>
+        <p class="scale-reveal"><b>已澄清口径。</b>{{Q:q_invest}}；{{Q:q_plan}}。</p>
+      </div>
+      <div class="scale-row ceiling" style="--w:100%">
+        <div class="scale-head">
+          <span class="scale-name">英伟达美国本土先进计算基础设施投资计划上限</span>
+          <span class="scale-val">5000 亿美元</span>
+        </div>
+        <div class="scale-track"><div class="scale-fill"></div></div>
+        <p class="scale-reveal"><b>既有标签沿用，12-01 口径。</b>与伙伴在美国本土生产先进计算基础设施的投资上限。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="act-readout">
+  <div class="wrap">
+    <div class="act-head">
+      <h2>读数表</h2>
+      <p class="act-lede">八个数，每条写清口径与日期。同一标签才接得上序列。</p>
+    </div>
+    <table class="readout">
+      <caption>每日热点新闻简报 2026-12-06 第 6、16 行 · 2026-12-05 第 17 行</caption>
+      <thead>
+        <tr><th scope="col">值</th><th scope="col">指标口径</th><th scope="col">出处</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="v" data-th="值">5000 亿美元</td>
+          <td class="l" data-th="指标口径">英伟达美国本土先进计算基础设施投资计划上限（5000亿美元，12-01口径）</td>
+          <td class="s" data-th="出处">沿用既有标签 · 12-01 口径</td>
+        </tr>
+        <tr>
+          <td class="v" data-th="值">最多约 100 台</td>
+          <td class="l" data-th="指标口径">Terafab 洽购 EUV 光刻机台数（最多约100台，12-04报道口径）</td>
+          <td class="s" data-th="出处">每日热点新闻简报 2026-12-06 第 16 行 · 央视财经 12-04</td>
+        </tr>
+        <tr>
+          <td class="v" data-th="值">约 4 亿美元</td>
+          <td class="l" data-th="指标口径">EUV 光刻机单台价格（约4亿美元，12-04报道口径）</td>
+          <td class="s" data-th="出处">每日热点新闻简报 2026-12-06 第 16 行 · 央视财经 12-04</td>
+        </tr>
+        <tr>
+          <td class="v" data-th="值">约 400 亿美元</td>
+          <td class="l" data-th="指标口径">Terafab 潜在订单规模（约400亿美元，12-04报道口径）</td>
+          <td class="s" data-th="出处">每日热点新闻简报 2026-12-06 第 16 行 · 央视财经 12-04</td>
+        </tr>
+        <tr>
+          <td class="v" data-th="值">1 太瓦</td>
+          <td class="l" data-th="指标口径">Terafab 目标 AI 算力年产能（1太瓦，12-04报道口径）</td>
+          <td class="s" data-th="出处">每日热点新闻简报 2026-12-06 第 16 行 · 央视财经 12-04</td>
+        </tr>
+        <tr>
+          <td class="v" data-th="值">2650 亿美元</td>
+          <td class="l" data-th="指标口径">台积电对美投资总额（2650亿美元，12-05澄清口径）</td>
+          <td class="s" data-th="出处">每日热点新闻简报 2026-12-06 第 6 行 · 财联社／新浪财经 12-05</td>
+        </tr>
+        <tr>
+          <td class="v" data-th="值">12 座</td>
+          <td class="l" data-th="指标口径">台积电亚利桑那园区规划晶圆制造及封装设施数量（12座另加一座研发中心，12-05报道口径）</td>
+          <td class="s" data-th="出处">每日热点新闻简报 2026-12-06 第 6 行 · 财联社／新浪财经 12-05</td>
+        </tr>
+        <tr>
+          <td class="v" data-th="值">2027 年第三季度</td>
+          <td class="l" data-th="指标口径">台积电亚利桑那第二座工厂量产时间（2027年第三季度，12-05报道口径）</td>
+          <td class="s" data-th="出处">每日热点新闻简报 2026-12-06 第 6 行 · 财联社／新浪财经 12-05</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>主权不在订单簿上，在产线上</h2>
+    <p>100 台机器、400 亿美元的规模和一座仍在浇筑的厂房，量的差别不是重点。区别在于：一边已经有厂房、有良率、有客户名单，另一边还停在与供应商谈判的第一页纸。{{Q:q_ai45}}，{{Q:q_ai5}}，{{Q:q_2nm}}。当制造的每一个环节都收进同一个厂，芯片是谁的，最后就由谁按下的开关决定。</p>
+    <div class="sig">
+      <span>追踪线：工具链与产业主权</span>
+      <span>素材：每日热点新闻简报 2026-12-06 第 6、16 行 · 2026-12-05 第 17 行</span>
+      <span>三维：sand3d → bpy → base64 内联</span>
+    </div>
+  </div>
+</section>
