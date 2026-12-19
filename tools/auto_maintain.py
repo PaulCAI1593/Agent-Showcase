@@ -94,6 +94,304 @@ CRON_INTERVAL_HINT = {
     '0 2 * * sun': 10080,
 }
 
+# ── cron 表达式解析：判「今天是否应跑」（2026-12-13 技枢补）────────────
+# 为什么加这一层（总指挥 12-13 16:0x 实测）：
+#   守护 15:39 把「cron『智囊团例会v6.2』异常｜TimeoutError: timed out after 5400s」
+#   写进状态文件，但那是 **12-12 的旧账**。例会 cron 是 `0 2 * * tue,thu,sat`，
+#   12-13 是周日 → 当天不该跑。老口径只看「最近一次运行的状态 + 距上次多久」，
+#   不看「今天是否应跑」→ 周日白报一次；等下周二真该跑时又被这条旧 error 淹没。
+# 修法：先按 cron 表达式算出**应跑日**与**应跑时刻**，再判当前异常。
+#   ① 今天不应跑      → 上次的 error 不算当前异常（最多记一句，不报警）
+#   ② 今天应跑 + 过了应跑时刻 1 小时 + 最近一次是 error → 当前异常
+#   ③ 今天应跑 + 最近一次 success → 正常
+#   ④ 应跑日清单按表达式算（每周几 / 工作日 / 每月几号），节假日不特殊处理
+CRON_DOW_NAMES = {'sun': 0, 'mon': 1, 'tue': 2, 'wed': 3,
+                  'thu': 4, 'fri': 5, 'sat': 6}
+CRON_MON_NAMES = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6,
+                  'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12}
+# 判定期：应跑时刻 + 1 小时（规格口径）
+CRON_GRACE_MIN = 60
+# 覆盖容差：运行起点早于应跑时刻 15 分钟内，仍算这次应跑已被覆盖
+# （qwenpaw 起跑有排队抖动，实测例会应跑 02:00、实起 02:05~02:48）
+CRON_COVER_TOL_MIN = 15
+WEEKDAY_CN = ('周一', '周二', '周三', '周四', '周五', '周六', '周日')
+
+
+def _cron_tok(tok, names=None):
+    """cron 字段里的单个记号 → 数值；不认识返回 None。"""
+    tok = (tok or '').strip().lower()
+    if not tok:
+        return None
+    if tok.isdigit():
+        return int(tok)
+    if names and tok in names:
+        return names[tok]
+    return None
+
+
+def _cron_field_values(field, lo, hi, names=None):
+    """展开 cron 单字段 → 数值集合；解析不了返回 None。
+
+    支持：'*' '*/2' '5' '1,2' '1-5' 'mon-fri' 'tue,thu,sat' '1-5/2' '3/2'。
+    """
+    out = set()
+    for part in (field or '').split(','):
+        part = part.strip().lower()
+        if not part:
+            return None
+        step = 1
+        if '/' in part:
+            part, _, st = part.partition('/')
+            try:
+                step = int(st)
+            except ValueError:
+                return None
+            if step <= 0:
+                return None
+        if part == '*':
+            a, b = lo, hi
+        elif '-' in part:
+            a_s, _, b_s = part.partition('-')
+            a = _cron_tok(a_s, names)
+            b = _cron_tok(b_s, names)
+            if a is None or b is None:
+                return None
+        else:
+            a = _cron_tok(part, names)
+            if a is None:
+                return None
+            b = a if step == 1 else hi
+        if a < lo or b > hi or a > b:
+            return None
+        out.update(range(a, b + 1, step))
+    return out
+
+
+def parse_cron(expr):
+    """解析 5 段 cron 表达式 → spec dict；解析不了返回 None。
+
+    spec = {'minutes','hours','doms','months','dows','dom_restricted',
+            'dow_restricted'}
+    """
+    fields = (expr or '').split()
+    if len(fields) != 5:
+        return None
+    minute, hour, dom, month, dow = fields
+    mins = _cron_field_values(minute, 0, 59)
+    hrs = _cron_field_values(hour, 0, 23)
+    doms = _cron_field_values(dom, 1, 31)
+    mons = _cron_field_values(month, 1, 12, CRON_MON_NAMES)
+    dows = _cron_field_values(dow, 0, 7, CRON_DOW_NAMES)
+    if None in (mins, hrs, doms, mons, dows):
+        return None
+    dows = {0 if d == 7 else d for d in dows}
+    return {
+        'expr': expr,
+        'minutes': mins, 'hours': hrs, 'doms': doms, 'months': mons, 'dows': dows,
+        'dom_restricted': doms != set(range(1, 32)),
+        'dow_restricted': dows != set(range(0, 7)),
+    }
+
+
+def cron_day_matches(spec, d):
+    """该 cron 在这一天（datetime.date）是否触发。
+
+    cron 标准语义：日(day-of-month)与周(day-of-week)都限定时取**并集**；
+    只有一个限定时按它判；都不限定 → 每天都触发。
+    """
+    if d.month not in spec['months']:
+        return False
+    dom_hit = d.day in spec['doms']
+    dow_hit = ((d.weekday() + 1) % 7) in spec['dows']   # python 周一=0 → cron 周日=0
+    if spec['dom_restricted'] and spec['dow_restricted']:
+        return dom_hit or dow_hit
+    if spec['dom_restricted']:
+        return dom_hit
+    if spec['dow_restricted']:
+        return dow_hit
+    return True
+
+
+def cron_fire_times_on(spec, d):
+    """该 cron 在 date d 的全部触发时刻 → [(hour, minute), ...]（升序）。"""
+    if not cron_day_matches(spec, d):
+        return []
+    return [(h, mi) for h in sorted(spec['hours'])
+            for mi in sorted(spec['minutes'])]
+
+
+def cron_fires_between(spec, start_dt, end_dt):
+    """(start_dt, end_dt] 区间内的全部触发时刻 → [datetime, ...]（升序）。"""
+    if start_dt is None or end_dt is None or end_dt <= start_dt:
+        return []
+    out = []
+    d = start_dt.date() - datetime.timedelta(days=1)
+    last = end_dt.date()
+    while d <= last:
+        for (h, mi) in cron_fire_times_on(spec, d):
+            t = datetime.datetime.combine(
+                d, datetime.time(h, mi), tzinfo=start_dt.tzinfo)
+            if start_dt < t <= end_dt:
+                out.append(t)
+        d += datetime.timedelta(days=1)
+    return out
+
+
+def cron_schedule_label(spec):
+    """应跑日清单的人话描述：'每周二四六 02:00' / '每周一二三四五 14:00'。"""
+    times = ['%02d:%02d' % (h, mi) for h in sorted(spec['hours'])
+             for mi in sorted(spec['minutes'])]
+    hh = '/'.join(times[:3]) + ('…' if len(times) > 3 else '')
+    if spec['dow_restricted'] and not spec['dom_restricted']:
+        days = ''.join('日一二三四五六'[d] for d in sorted(spec['dows']))
+        return '每周%s %s' % (days, hh)
+    if spec['dom_restricted'] and not spec['dow_restricted']:
+        return '每月 %s 日 %s' % ('、'.join(str(d) for d in sorted(spec['doms'])), hh)
+    return '每天 %s' % hh
+
+
+def cron_schedule_info(cron_expr, now_local):
+    """该 cron 在 now_local 那天是否应跑 + 今天的触发时刻。"""
+    spec = parse_cron(cron_expr)
+    if spec is None:
+        return {'parsed': False, 'spec': None, 'should_run_today': None,
+                'today_first': None, 'today_last': None,
+                'label': '表达式无法解析（沿用旧口径）'}
+    today = now_local.date()
+    times = cron_fire_times_on(spec, today)
+    first = last = None
+    if times:
+        first = datetime.datetime.combine(
+            today, datetime.time(times[0][0], times[0][1]), tzinfo=now_local.tzinfo)
+        last = datetime.datetime.combine(
+            today, datetime.time(times[-1][0], times[-1][1]), tzinfo=now_local.tzinfo)
+    return {'parsed': True, 'spec': spec, 'should_run_today': bool(times),
+            'today_first': first, 'today_last': last,
+            'label': cron_schedule_label(spec)}
+
+
+# ── 2026-12-19 技枢运维单 · 第 3 项：「应跑未跑」无当日记录信号 ──────────
+# 背景：哨兵只盯「未推提交 > 0 且最老 > 24h」，而 cron 长时间挂住或整轮
+# 没落记录时 cron_bad 仍是空数组 —— 11-28 / 12-10 / 12-12 三次 5400s 超时
+# 都是事后才发现，纪要空窗最长 3 天。
+# 判据（三条件全满足才报）：
+#   ① cron 表达式在监视清单内（例会 0 2 * * tue,thu,sat / 识别轮 0 8 * * *）
+#   ② 当天**应跑**（沿用 12-13 的 cron_schedule_info.should_run_today）
+#   ③ 过计划时刻 90 分钟，jobs_history 里仍没有**当天**的新记录
+# ⚠️ 不用 run_at 推断「正在跑」：jobs_history 的 run_at 是**上一次结束时间**
+#    （qwenpaw manager.py:1309 在 finally 里写），拿它当开始时间会把
+#    12-17 的 success 记录误报成「running 47.6h」。
+# ⚠️ 非应跑日一律不报警（否则周日会把上周六的旧账再报一遍）。
+NO_RECORD_WATCH = ('0 2 * * tue,thu,sat',   # 智囊团例会v6.2
+                   '0 8 * * *')             # 每日热点选题识别v7.3
+NO_RECORD_GRACE_MIN = 90                    # 过计划时刻 90 分钟仍无当日记录才报
+
+
+def missing_record_today(cron_expr, jid, now_bj):
+    """应跑日过点 90 分钟却没有任何当日运行记录 → 返回告警文案；否则 None。"""
+    if cron_expr not in NO_RECORD_WATCH:
+        return None
+    info = cron_schedule_info(cron_expr, now_bj)
+    if not info['parsed'] or not info['should_run_today'] \
+            or info['today_first'] is None:
+        return None                          # 今天不该跑 → 不报警
+    due = info['today_first'] + datetime.timedelta(
+        minutes=NO_RECORD_GRACE_MIN)
+    if now_bj < due:
+        return None                          # 还没到 90 分钟判定期
+    today = now_bj.date()
+    runs = last_history_entries(jid, 0)      # 全量，按 run_at 升序
+    for e in runs:
+        dt = _parse_ts(e.get('run_at'))
+        if dt and dt.astimezone(now_bj.tzinfo).date() == today:
+            return None                      # 当天已有记录（成功/失败都算跑了）
+    last = runs[-1] if runs else None
+    last_txt = (str(last.get('run_at')).replace('T', ' ')[:16]
+                if last else '无记录')
+    return ('应跑未跑：%s %s 过计划时刻 %s 已 %d 分钟，'
+            'jobs_history 无当日新记录；最近一次记录 %s'
+            % (now_bj.strftime('%Y-%m-%d'), info['label'],
+               info['today_first'].strftime('%H:%M'),
+               NO_RECORD_GRACE_MIN, last_txt))
+
+
+def judge_cron_run(cron_expr, status, last_dt, now_local, err_note='',
+                   timeout_sec=None):
+    """按 cron 表达式的「应跑日」判 cron 当前状态。
+
+    返回 {'parsed','ok','note','suppressed','info','missed'}。
+      · parsed=False → 调用方退回旧口径（状态 + 2.5 倍间隔）
+      · ok=True 且 suppressed=True → 「非应跑日/未到判定期」，不报警
+    """
+    info = cron_schedule_info(cron_expr, now_local)
+    out = {'parsed': info['parsed'], 'ok': True, 'note': '',
+           'suppressed': False, 'info': info, 'missed': []}
+    if not info['parsed']:
+        return out
+    spec = info['spec']
+    grace = datetime.timedelta(minutes=CRON_GRACE_MIN)
+    status_bad = status not in HEALTHY_STATUS
+    last_local = last_dt.astimezone(now_local.tzinfo) if last_dt else None
+    last_txt = last_local.strftime('%Y-%m-%d %H:%M') if last_local else '无记录'
+    label = info['label']
+    today_first = info['today_first']
+
+    # ① 该跑而没跑：上次运行之后、判定期之前有应跑时刻，却没有任何运行记录覆盖
+    if last_local is not None and status != 'running':
+        horizon = now_local - grace
+        missed = cron_fires_between(
+            spec, last_local + datetime.timedelta(minutes=CRON_COVER_TOL_MIN),
+            horizon)
+        out['missed'] = missed
+        if missed:
+            fire = missed[-1]
+            out['ok'] = False
+            out['note'] = ('应跑未跑：%s（%s）无运行记录；最近一次运行 %s %s'
+                           % (fire.strftime('%Y-%m-%d %H:%M'), label,
+                              last_txt, status))
+            return out
+
+    if status_bad:
+        # 今天这一轮可能还在执行（例会超时长 90 分钟）→ 不判当前异常
+        if (last_local is not None and timeout_sec
+                and last_local.date() == now_local.date()
+                and now_local < last_local
+                + datetime.timedelta(seconds=int(timeout_sec) + 300)):
+            out['ok'] = True
+            out['suppressed'] = True
+            out['note'] = ('今天 %s 应跑（%s），最近一次 %s 仍在执行窗口内，暂不判定'
+                           % (today_first.strftime('%H:%M') if today_first else '?',
+                              label, last_txt))
+            return out
+        # ② 今天应跑 + 已过应跑时刻 1 小时 + 最近一次是 error → 当前异常
+        if info['should_run_today'] and today_first is not None \
+                and now_local >= today_first + grace:
+            out['ok'] = False
+            out['note'] = ('今天 %s 应跑未成功（%s）；最近一次运行 %s 状态 %s%s'
+                           % (today_first.strftime('%H:%M'), label, last_txt, status,
+                              ('：' + err_note) if err_note else ''))
+            return out
+        # 今天应跑但没过判定期 → 不报警（任务可能正在跑）
+        if info['should_run_today'] and today_first is not None:
+            out['ok'] = True
+            out['suppressed'] = True
+            out['note'] = ('今天 %s 应跑（%s），尚未过 %d 分钟判定期；'
+                           '最近一次 error 于 %s'
+                           % (today_first.strftime('%H:%M'), label,
+                              CRON_GRACE_MIN, last_txt))
+            return out
+        # ③ 今天不应跑 → 上次的 error 不是当前异常
+        out['ok'] = True
+        out['suppressed'] = True
+        out['note'] = ('上次 error 于 %s，今天（%s %s）非应跑日（%s），不报警'
+                       % (last_txt, now_local.strftime('%Y-%m-%d'),
+                          WEEKDAY_CN[now_local.weekday()], label))
+        return out
+
+    # ④ 最近一次 success → 正常
+    out['ok'] = True
+    return out
+
 # 老板 2026-11-22 21:1x 裁定「不用管」的 cron：仍按原排程跑（不修、不停用、
 # 不手工触发），但不再计入健康判定、不再往「🩺 心跳检查TODO」写待处理行。
 # 只在这一处静音；若老板之后要重新跟进，删掉本集合即可。
@@ -336,6 +634,7 @@ def check_crons():
                  'note': f'{e}｜输出前120字: {out[:120]}'}]
 
     now = datetime.datetime.now(datetime.timezone.utc)
+    now_bj = bj_now()      # cron 排程按北京时间算（schedule.timezone=Asia/Shanghai）
     results = []
     for j in jobs:
         jid = j.get('id')
@@ -369,24 +668,23 @@ def check_crons():
             # 「还没到点」不是故障，判为正常，等它第一次触发。
             status = '未首次运行'
         age_min = None
+        last_dt = None
         if last:
             try:
                 dt = datetime.datetime.fromisoformat(last.replace('Z', '+00:00'))
                 age_min = (now - dt).total_seconds() / 60
+                last_dt = dt
             except Exception:
                 pass
         err = (st.get('last_error') or '')
         mm = re.search(r"'message':\s*'([^']+)'", err)
         err = mm.group(1) if mm else err[:110]
-        # 判定：失败，或超过 2.5 倍间隔还没跑
+        # 旧口径（保留：表达式解析不了时兜底）：失败，或超过 2.5 倍间隔还没跑
         interval = CRON_INTERVAL_HINT.get(cron, 1440)
         late = age_min is not None and age_min > interval * 2.5
         # running = 此刻正在执行。它会被**自己**判成 🔴 —— 例会跑起来时
         # 守护同时在记「例会 cron 异常」，每 30 分钟污染一次 TODO 表。
         ok = (status in HEALTHY_STATUS) and not late
-        # 自愈信号：上一轮是失败、这一轮是成功 → 该 cron 已经好了，
-        # 它此前留在 TODO 表里的待处理行是陈旧残留，必须清掉。
-        self_healed = ok and prev_status not in (None, 'success', 'ok')
         note = ''
         if status not in HEALTHY_STATUS:
             note = err or f'上次状态 {status}'
@@ -400,6 +698,35 @@ def check_crons():
                             f'正文已落盘 {today}.md，内容链正常，属频道侧故障')
         elif late:
             note = f'已 {age_min/60:.0f} 小时未跑（应每 {interval/60:.0f} 小时）'
+        # ── 新口径（2026-12-13 技枢补）：按 cron 表达式的「应跑日」判 ──
+        # 老口径只看「最近一次状态 + 距上次多久」→ 12-13 周日把 12-12 的
+        # 旧 error 报成当前异常（白报），下周二真该跑时又被旧账淹没。
+        # 新口径：今天应跑吗？过了应跑时刻 1 小时了吗？应跑日清单算对了吗？
+        timeout_sec = (j.get('runtime') or {}).get('timeout_seconds')
+        verdict = judge_cron_run(cron, status, last_dt, now_bj,
+                                 err_note=note, timeout_sec=timeout_sec)
+        suppressed = bool(verdict.get('suppressed'))
+        if verdict['parsed']:
+            ok = verdict['ok']
+            note = verdict['note']
+            if verdict.get('missed'):
+                log(f'cron「{name}」应跑未跑：{note}')
+            elif suppressed:
+                log(f'cron「{name}」不报警：{note}')
+        # ── 第 3 项（2026-12-19 技枢运维单）：应跑未跑 · 无当日记录 ──
+        # judge_cron_run 的 missed 分支只在 status != 'running' 时判，而
+        # 「挂住但状态一直 running / 整轮没落记录」正是它的盲区 —— 由这条补上。
+        norec = missing_record_today(cron, jid, now_bj)
+        if norec:
+            ok = False
+            note = norec
+            log(f'cron「{name}」应跑未跑：{norec}')
+        # 自愈信号：上一轮是失败、这一轮是成功 → 该 cron 已经好了，
+        # 它此前留在 TODO 表里的待处理行是陈旧残留，必须清掉。
+        # ⚠️ 只有**最近一次真的成功**才算自愈；「非应跑日所以不报警」
+        # 不是恢复（2026-12-13 补：否则例会旧 error 会写一条假的「已自愈」）。
+        self_healed = (ok and status in HEALTHY_STATUS
+                       and prev_status not in (None, 'success', 'ok'))
         if name in QUIET_CRONS:
             # 静音项（老板 2026-11-22 裁定）：判为健康且不写待处理行。
             # 必须放在 note 计算之后，否则会被上面的 note='' 复位覆盖。
@@ -408,6 +735,9 @@ def check_crons():
             note = '老板 2026-11-22 裁定不跟进（原样保留排程，不修不停用）'
         results.append({'name': name, 'status': status, 'age_min': age_min,
                         'ok': ok, 'note': note,
+                        'suppressed': suppressed,
+                        'cron_expr': cron,
+                        'schedule': verdict.get('info', {}).get('label', ''),
                         'state_status': state_status, 'state_run_at': state_run,
                         'hist_status': hist_status, 'hist_run_at': hist_run,
                         'prev_status': prev_status, 'self_healed': self_healed,
@@ -923,6 +1253,10 @@ def write_heartbeat(crons, showcase_ok, showcase_detail, extra=None):
         when = str(c.get('run_at') or c.get('hist_run_at') or '')
         when = when.replace('T', ' ')[:16]
         why = '陈旧待处理行已清除' if nm in healed_seen else '上一轮失败已恢复'
+        # 「非应跑日所以不报警」不是恢复 —— 说明行要写清真实原因，
+        # 否则表里会出现「最近一次运行 error + 已自愈」的自相矛盾行（12-13 补）
+        if c.get('suppressed') and c.get('note'):
+            why = f'{c["note"]}；{why}'
         healed_rows.append(
             f'| {ts} | 🟢 | cron「{nm}」已自愈 | '
             f'最近一次运行 {c.get("status")}'

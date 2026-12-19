@@ -1,0 +1,68 @@
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  ──────────────────────────────────────
+  quote 必须在本文件里逐字存在，否则 claim_gate 会拒绝该条。
+  本篇 8 条：5 条沿用既有标签族原样，3 条本期一次性定名。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "1200 万 TPP",
+    "label": "BIS 逐案许可算力门槛（1200 万 TPP 聚合算力）",
+    "quote": "1200 万 TPP BIS 逐案许可算力门槛（1200 万 TPP 聚合算力）"
+  },
+  {
+    "value": "23334.34 点",
+    "label": "纳斯达克综合指数收盘点位（12-10）",
+    "quote": "23334.34 点 纳斯达克综合指数收盘点位（12-10）"
+  },
+  {
+    "value": "涨 4.24%",
+    "label": "费城半导体指数 · 12/11 单日涨幅",
+    "quote": "涨 4.24% 费城半导体指数 · 12/11 单日涨幅"
+  },
+  {
+    "value": "8192 张",
+    "label": "中国电信 Xing4.1-Preview 训练用昇腾 910C 数量（8192 张，11-28 报道口径）",
+    "quote": "8192 张 中国电信 Xing4.1-Preview 训练用昇腾 910C 数量（8192 张，11-28 报道口径）"
+  },
+  {
+    "value": "425 TFLOPS",
+    "label": "昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）",
+    "quote": "425 TFLOPS 昇腾 950 预填充吞吐（425 TFLOPS，11-30 报道口径）"
+  },
+  {
+    "value": "100 万颗",
+    "label": "华为昇腾 AI 芯片 2026 年出货量（破 100 万颗，12-12 报道口径）",
+    "quote": "100 万颗 华为昇腾 AI 芯片 2026 年出货量（破 100 万颗，12-12 报道口径）"
+  },
+  {
+    "value": "3 倍",
+    "label": "昇腾 950DT 相对 GB300 Kimi-K3.1 吞吐倍数（3 倍，100 TPS 输出时，12-12 报道口径）",
+    "quote": "3 倍 昇腾 950DT 相对 GB300 Kimi-K3.1 吞吐倍数（3 倍，100 TPS 输出时，12-12 报道口径）"
+  },
+  {
+    "value": "50%",
+    "label": "昇腾 950DT HBM 容量相对 GB300 占比（50%，12-12 报道口径）",
+    "quote": "50% 昇腾 950DT HBM 容量相对 GB300 占比（50%，12-12 报道口径）"
+  }
+]
+</script>
+
+<script>
+/* 唯一的一次性动效：各区块标题下的发丝线自左绘出。
+   只过渡 transform，指数缓出；无 JS 时线保持可见；
+   prefers-reduced-motion 下完全降级为静态。 */
+(function(){
+  if(!('IntersectionObserver' in window)){return;}
+  var targets=document.querySelectorAll('section');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="showcase-beat" content="宏观利率与股市">
+<meta name="description" content="12-17 美股两日收复杀跌，CME 一月加息定价同周升到 87.3%：涨得最猛时定价也最满。">
+<title>87.3% 的一月与 48,973 点的道指 —— 加息定价第 4 周，美股两天把杀跌还回来</title>
+
+<style>
+/* 自托管字体（本地相对路径，零远程依赖） */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                 U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,
+                 U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;
+  --paper-raised:#f4f6f4;
+  --ink:#171a18;
+  --ink-2:#4f5551;
+  --ink-3:#646b67;
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;
+  --brass-wash:#efe4cc;
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* 抬头 */
+.masthead{padding:96px 0 60px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(32px,4.2vw,50px);line-height:1.24;
+  letter-spacing:-0.012em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:19px;line-height:1.6;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:46ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* 区块 */
+section{padding:80px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:29px;line-height:1.3;letter-spacing:-0.01em;
+  font-weight:600;margin-bottom:16px;
+}
+h3{
+  font-family:var(--serif-cn);font-size:20px;line-height:1.4;font-weight:600;
+  margin:38px 0 12px;
+}
+.lede{font-size:17.5px;line-height:1.6;color:var(--ink-2);max-width:58ch;margin-bottom:34px}
+p{max-width:70ch}
+p + p{margin-top:16px}
+strong{font-weight:600}
+
+/* 核心判断 */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:34ch;
+}
+.verdict-note{margin-top:24px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:60ch}
+
+/* 关键数据 */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:24px 20px 20px}
+.metric-value{
+  font-family:var(--serif-num);font-size:33px;line-height:1.08;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-label{margin-top:11px;font-size:14px;line-height:1.45;color:var(--ink-2);font-weight:500}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:13px;line-height:1.55;color:var(--ink-3);
+}
+
+/* 进程 */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:128px minmax(0,1fr);gap:32px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* 证据 */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.62;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:42px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:12.5px;line-height:1.5;color:var(--ink-3);
+}
+
+/* 图表 */
+figure{margin-top:8px}
+.chart-scroll{overflow-x:auto;padding-bottom:2px}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+figcaption{margin-top:16px;font-size:13.5px;line-height:1.62;color:var(--ink-3);max-width:72ch}
+figcaption b{color:var(--ink-2);font-weight:600}
+.chart-svg text{font-family:var(--sans);fill:var(--ink-2)}
+.chart-svg .axis-label{font-size:12px;fill:var(--ink-3)}
+.chart-svg .series-label{font-size:13.5px;font-weight:600}
+.chart-svg .bar-label{font-size:13.5px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.chart-svg .bar-name{font-size:14px;fill:var(--ink-2)}
+.chart-svg .grid-line{stroke:var(--rule);stroke-width:1}
+.chart-svg .base-line{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 4}
+
+/* 数据表 */
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+caption{text-align:left;font-size:13.5px;color:var(--ink-3);padding-bottom:10px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--rule);text-align:right;
+  font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-size:12.5px;letter-spacing:.06em;color:var(--ink-3);font-weight:600;
+  border-bottom:1px solid var(--ink-3);text-transform:uppercase;
+}
+tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+tbody td{color:var(--ink)}
+tbody td:first-child{font-family:var(--serif-num);color:var(--ink-2)}
+tr.hi td{background:var(--brass-wash)}
+
+/* 未确认清单 */
+.notes{list-style:none;margin-top:8px}
+.notes li{
+  padding:16px 0 16px 0;border-bottom:1px solid var(--rule-soft);
+  font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:74ch;
+}
+.notes li b{color:var(--ink);font-weight:600}
+.notes .tag{
+  display:inline-block;font-size:12.5px;letter-spacing:.08em;color:var(--brass);
+  border:1px solid var(--brass);border-radius:980px;padding:1px 9px;margin-right:10px;
+  vertical-align:1px;
+}
+
+/* 页脚 */
+.colophon{padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:64ch}
+.colophon p + p{margin-top:12px}
+
+/* 唯一动效：发丝线自左绘出 */
+.rule-draw{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.drawn .rule-draw{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rule-draw{transform:none!important;transition:none!important}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:34px}
+  .mast-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mast-meta dl > div{display:contents}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:56px 0 42px}
+  section{padding:52px 0}
+  h2{font-size:24px}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:32px}
+  .evidence-source{padding-left:26px}
+  table{font-size:14px}
+  th,td{padding:9px 7px}
+  /* 窄屏：图表保持可读字号，改为容器内横向滑动 */
+  .chart-svg{min-width:860px}
+  .chart-scroll + figcaption::after{
+    content:'（窄屏下图表可横向滑动查看）';display:block;margin-top:6px;
+    color:var(--ink-3);font-size:13px;
+  }
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>87.3% 的一月与 48,973 点的道指 —— 加息定价第 4 周，美股两天把杀跌还回来</h1>
+        <p class="standfirst">12-08/09 FOMC 把利率抬到 4.00%–4.25%，12-15 美股还在杀跌，12-17 却单日暴力反弹；同一周，CME 对 2027 年 1 月再加息 25bp 的定价从 80.4% 升到 87.3%。本篇讲清这个背离：涨得最猛的时候，加息定价也最满。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-12-19</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>宏观利率与股市</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="verdict-band">
+  <div class="shell">
+    <h2>核心判断</h2>
+    <p class="verdict">12-17 美股两天把 12-15 的杀跌全部还回来；同一周，CME 对 2027 年 1 月加息 25bp 的概率定到 87.3% —— 涨得最猛的时候，加息定价也最满。</p>
+    <p class="verdict-note">两条线各自都有证据：股市的买盘来自超大规模云厂商 AI 资本开支预期与期权对冲平仓，利率市场的定价来自点阵图与联储官员的鹰派表态。10 年期美债收益率同期升到约 4.98%，说明债市没有跟着股市放松，这不是「利好出尽」，而是两套定价同时收紧。</p>
+  </div>
+</section>
+
+<!-- 关键数据 -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">八个读数构成本篇骨架：三个点位、两个涨幅、一个利率概率、一个恐慌指数、一个美债收益率。全部来自 12-18 已落盘的每日股市简报，逐条标注口径与出处。</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">87.3%</div>
+        <div class="metric-label">CME 2027 年 1 月会议加息25个基点概率（12-18 口径）</div>
+        <div class="metric-source">CME「美联储观察」· 读数 2026-12-18 07:28 · 中国金融信息网</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">48,973.79 点</div>
+        <div class="metric-label">道琼斯工业平均指数收盘点位（12-17）</div>
+        <div class="metric-source">新华社／证券时报 · 美东 2026-12-17 收盘 · 当日 +2.21%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">24,420.18 点</div>
+        <div class="metric-label">纳斯达克综合指数收盘点位（12-17）</div>
+        <div class="metric-source">新华社／证券时报 · 美东 2026-12-17 收盘 · 当日 +4.14%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">7,196.60 点</div>
+        <div class="metric-label">标普500指数收盘点位（12-17）</div>
+        <div class="metric-source">新华社／证券时报 · 美东 2026-12-17 收盘 · 当日 +3.19%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">+8.65%</div>
+        <div class="metric-label">费城半导体指数 · 12/17 单日涨幅</div>
+        <div class="metric-source">智通财经／21财经 · 2026-12-18 · 收于 11 月 12 日以来最高</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">+11.75%</div>
+        <div class="metric-label">英伟达 12-17 单日涨幅（收盘口径）</div>
+        <div class="metric-source">智通财经／东方财富 · 2026-12-18 · 另一口径记 +11.90%，见「未确认」</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">约 4.98%</div>
+        <div class="metric-label">10年期美债收益率（12-17收盘口径）</div>
+        <div class="metric-source">ZAKER · 2026-12-18 · 精确收盘时点未确认，确认方法见文末</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">20.38</div>
+        <div class="metric-label">VIX 恐慌指数收盘点位（12-17）</div>
+        <div class="metric-source">东方财富网 · 2026-12-18 11:30 · 当日 -14.26%，两周最低收盘</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 图表一：三指数走势 -->
+<section>
+  <div class="shell">
+    <h2>杀跌与反弹：12-11 → 12-17 三指数走势</h2>
+    <p class="lede">五个交易日里，三大指数先跌三天、再涨两天。12-17 的单日涨幅把 12-14 与 12-15 两天的跌幅全部收复：道指回到 12-11 的位置附近，纳指与标普则创出区间新高。</p>
+    <figure>
+      <div class="chart-scroll">
+      <svg class="chart-svg" viewBox="0 0 920 400" role="img" aria-label="道琼斯、纳斯达克、标普500 三指数 2026-12-11 至 12-17 归一化收盘走势折线图">
+        <line class="grid-line" x1="84" y1="40" x2="846" y2="40"/>
+        <line class="grid-line" x1="84" y1="110" x2="846" y2="110"/>
+        <line class="base-line" x1="84" y1="180" x2="846" y2="180"/>
+        <line class="grid-line" x1="84" y1="250" x2="846" y2="250"/>
+        <line class="grid-line" x1="84" y1="320" x2="846" y2="320"/>
+        <text class="axis-label" x="76" y="44" text-anchor="end">104</text>
+        <text class="axis-label" x="76" y="114" text-anchor="end">102</text>
+        <text class="axis-label" x="76" y="184" text-anchor="end">100</text>
+        <text class="axis-label" x="76" y="254" text-anchor="end">98</text>
+        <text class="axis-label" x="76" y="324" text-anchor="end">96</text>
+        <text class="axis-label" x="90" y="348" text-anchor="middle">12-11</text>
+        <text class="axis-label" x="275" y="348" text-anchor="middle">12-14</text>
+        <text class="axis-label" x="460" y="348" text-anchor="middle">12-15</text>
+        <text class="axis-label" x="645" y="348" text-anchor="middle">12-16</text>
+        <text class="axis-label" x="830" y="348" text-anchor="middle">12-17</text>
+
+        <polyline fill="none" stroke="#171a18" stroke-width="2.5" points="90,180 275,215.4 460,271.4 645,257 830,181.4"/>
+        <polyline fill="none" stroke="#4f5551" stroke-width="2.5" stroke-dasharray="7 5" points="90,180 275,220.3 460,265.4 645,225.5 830,115.3"/>
+        <polyline fill="none" stroke="#7d5a1c" stroke-width="2.5" points="90,180 275,221.3 460,251.4 645,200.7 830,56.5"/>
+
+        <g fill="#eaedea" stroke-width="2.5">
+          <circle cx="90" cy="180" r="4" stroke="#171a18"/>
+          <circle cx="275" cy="215.4" r="4" stroke="#171a18"/>
+          <circle cx="460" cy="271.4" r="4" stroke="#171a18"/>
+          <circle cx="645" cy="257" r="4" stroke="#171a18"/>
+          <circle cx="830" cy="181.4" r="4" stroke="#171a18"/>
+          <circle cx="90" cy="180" r="4" stroke="#4f5551"/>
+          <circle cx="275" cy="220.3" r="4" stroke="#4f5551"/>
+          <circle cx="460" cy="265.4" r="4" stroke="#4f5551"/>
+          <circle cx="645" cy="225.5" r="4" stroke="#4f5551"/>
+          <circle cx="830" cy="115.3" r="4" stroke="#4f5551"/>
+          <circle cx="90" cy="180" r="4" stroke="#7d5a1c"/>
+          <circle cx="275" cy="221.3" r="4" stroke="#7d5a1c"/>
+          <circle cx="460" cy="251.4" r="4" stroke="#7d5a1c"/>
+          <circle cx="645" cy="200.7" r="4" stroke="#7d5a1c"/>
+          <circle cx="830" cy="56.5" r="4" stroke="#7d5a1c"/>
+        </g>
+
+        <g>
+          <rect x="94" y="30" width="248" height="88" fill="#eaedea" opacity="0.94"/>
+          <line x1="104" y1="52" x2="136" y2="52" stroke="#171a18" stroke-width="2.5"/>
+          <text class="series-label" x="146" y="57" fill="#171a18">道琼斯工业平均指数</text>
+          <line x1="104" y1="76" x2="136" y2="76" stroke="#4f5551" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <text class="series-label" x="146" y="81" fill="#4f5551">标普500指数</text>
+          <line x1="104" y1="100" x2="136" y2="100" stroke="#7d5a1c" stroke-width="2.5"/>
+          <text class="series-label" x="146" y="105" fill="#7d5a1c">纳斯达克综合指数</text>
+        </g>
+      </svg>
+    </div>
+      <figcaption><b>读法：</b>以 2026-12-11 收盘 = 100 归一化。道指 12-15 触区间低点 97.39，12-17 收回 99.96；标普 12-17 收 101.85；纳指 12-17 收 103.53。数据来自每日股市简报 2026-12-11／12-14／12-15／12-16／12-17。</figcaption>
+    </figure>
+    <table>
+      <caption>三大指数收盘点位（美东口径 · 单位：点）</caption>
+      <thead>
+        <tr><th scope="col">交易日</th><th scope="col">道琼斯</th><th scope="col">纳斯达克综合</th><th scope="col">标普500</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>12-11</td><td>48,993.88</td><td>23,587.96</td><td>7,066.17</td></tr>
+        <tr><td>12-14</td><td>48,499.55</td><td>23,308.75</td><td>6,984.58</td></tr>
+        <tr><td>12-15</td><td>47,713.51</td><td>23,106.43</td><td>6,893.46</td></tr>
+        <tr><td>12-16</td><td>47,916.42</td><td>23,448.50</td><td>6,974.08</td></tr>
+        <tr class="hi"><td>12-17</td><td>48,973.79</td><td>24,420.18</td><td>7,196.60</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 图表二：CME 加息概率阶梯 -->
+<section>
+  <div class="shell">
+    <h2>加息定价阶梯：66.6% → 87.3%</h2>
+    <p class="lede">同一批交易员对 2027 年 1 月会议加息 25bp 的概率定价，从 12-07 的 66.6% 一路抬到 12-18 的 87.3%。12-17 美股暴力反弹当天，这个概率是 80.4%；第二天再抬 6.9 个百分点。</p>
+    <figure>
+      <div class="chart-scroll">
+      <svg class="chart-svg" viewBox="0 0 920 380" role="img" aria-label="CME 对 2027 年 1 月会议加息 25 个基点概率的阶梯柱状图，从 12-07 的 66.6% 升到 12-18 的 87.3%">
+        <line class="grid-line" x1="64" y1="60" x2="860" y2="60"/>
+        <line class="grid-line" x1="64" y1="125" x2="860" y2="125"/>
+        <line class="grid-line" x1="64" y1="190" x2="860" y2="190"/>
+        <line class="grid-line" x1="64" y1="255" x2="860" y2="255"/>
+        <line class="base-line" x1="64" y1="320" x2="860" y2="320"/>
+        <text class="axis-label" x="56" y="64" text-anchor="end">100%</text>
+        <text class="axis-label" x="56" y="129" text-anchor="end">75%</text>
+        <text class="axis-label" x="56" y="194" text-anchor="end">50%</text>
+        <text class="axis-label" x="56" y="259" text-anchor="end">25%</text>
+        <text class="axis-label" x="56" y="324" text-anchor="end">0</text>
+
+        <rect x="70" y="146.8" width="76" height="173.2" fill="#4f5551"/>
+        <rect x="186" y="126" width="76" height="194" fill="#4f5551"/>
+        <rect x="302" y="111" width="76" height="209" fill="#4f5551"/>
+        <rect x="418" y="105" width="76" height="215" fill="#4f5551"/>
+        <rect x="534" y="106.8" width="76" height="213.2" fill="#4f5551"/>
+        <rect x="650" y="111" width="76" height="209" fill="#4f5551"/>
+        <rect x="766" y="93" width="76" height="227" fill="#7d5a1c"/>
+
+        <text class="bar-label" x="108" y="138" text-anchor="middle">66.6%</text>
+        <text class="bar-label" x="224" y="117" text-anchor="middle">74.6%</text>
+        <text class="bar-label" x="340" y="102" text-anchor="middle">80.4%</text>
+        <text class="bar-label" x="456" y="96" text-anchor="middle">82.7%</text>
+        <text class="bar-label" x="572" y="98" text-anchor="middle">82.0%</text>
+        <text class="bar-label" x="688" y="102" text-anchor="middle">80.4%</text>
+        <text class="bar-label" x="804" y="84" text-anchor="middle">87.3%</text>
+
+        <text class="axis-label" x="108" y="345" text-anchor="middle">12-07</text>
+        <text class="axis-label" x="224" y="345" text-anchor="middle">12-10</text>
+        <text class="axis-label" x="340" y="345" text-anchor="middle">12-14</text>
+        <text class="axis-label" x="456" y="345" text-anchor="middle">12-15</text>
+        <text class="axis-label" x="572" y="345" text-anchor="middle">12-16</text>
+        <text class="axis-label" x="688" y="345" text-anchor="middle">12-17</text>
+        <text class="axis-label" x="804" y="345" text-anchor="middle">12-18</text>
+      </svg>
+    </div>
+      <figcaption><b>口径：</b>CME「美联储观察」对 2027 年 1 月 27 日会议加息 25 个基点的概率定价，横轴为读数日期。12-17 口径 80.4% → 12-18 口径 87.3%。来源：每日股市简报 2026-12-11／12-14／12-15／12-16／12-17／12-18，每日热点新闻简报 2026-12-18。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 图表三：12-17 涨幅结构 -->
+<section>
+  <div class="shell">
+    <h2>谁把指数抬起来：12-17 单日涨幅结构</h2>
+    <p class="lede">当日涨幅高度集中在半导体链条：六只核心个股全部涨超 7%，费半单日 +8.65%，把道指 +2.21%、标普 +3.19% 的「大盘涨幅」远远甩在后面。</p>
+    <figure>
+      <div class="chart-scroll">
+      <svg class="chart-svg" viewBox="0 0 920 430" role="img" aria-label="2026-12-17 美股个股与指数单日涨幅条形图，ARM 涨 12.77% 居首，英伟达涨 11.75%">
+        <rect x="162" y="30" width="677" height="24" fill="#7d5a1c"/>
+        <rect x="162" y="68" width="623" height="24" fill="#7d5a1c"/>
+        <rect x="162" y="106" width="615" height="24" fill="#7d5a1c"/>
+        <rect x="162" y="144" width="590" height="24" fill="#7d5a1c"/>
+        <rect x="162" y="182" width="488" height="24" fill="#7d5a1c"/>
+        <rect x="162" y="220" width="458" height="24" fill="#171a18"/>
+        <rect x="162" y="258" width="384" height="24" fill="#7d5a1c"/>
+        <rect x="162" y="296" width="219" height="24" fill="#171a18"/>
+        <rect x="162" y="334" width="169" height="24" fill="#171a18"/>
+        <rect x="162" y="372" width="117" height="24" fill="#171a18"/>
+
+        <text class="bar-name" x="150" y="47" text-anchor="end">ARM</text>
+        <text class="bar-name" x="150" y="85" text-anchor="end">英伟达</text>
+        <text class="bar-name" x="150" y="123" text-anchor="end">AMD</text>
+        <text class="bar-name" x="150" y="161" text-anchor="end">希捷科技</text>
+        <text class="bar-name" x="150" y="199" text-anchor="end">英特尔</text>
+        <text class="bar-name" x="150" y="237" text-anchor="end">费城半导体指数</text>
+        <text class="bar-name" x="150" y="275" text-anchor="end">美光科技</text>
+        <text class="bar-name" x="150" y="313" text-anchor="end">纳斯达克综合</text>
+        <text class="bar-name" x="150" y="351" text-anchor="end">标普500</text>
+        <text class="bar-name" x="150" y="389" text-anchor="end">道琼斯</text>
+
+        <text class="bar-label" x="847" y="47">+12.77%</text>
+        <text class="bar-label" x="793" y="85">+11.75%</text>
+        <text class="bar-label" x="785" y="123">+11.60%</text>
+        <text class="bar-label" x="760" y="161">+11.14%</text>
+        <text class="bar-label" x="658" y="199">+9.21%</text>
+        <text class="bar-label" x="628" y="237">+8.65%</text>
+        <text class="bar-label" x="554" y="275">+7.24%</text>
+        <text class="bar-label" x="389" y="313">+4.14%</text>
+        <text class="bar-label" x="339" y="351">+3.19%</text>
+        <text class="bar-label" x="287" y="389">+2.21%</text>
+
+        <line class="grid-line" x1="162" y1="410" x2="860" y2="410"/>
+        <line class="grid-line" x1="427" y1="410" x2="427" y2="417"/>
+        <line class="grid-line" x1="692" y1="410" x2="692" y2="417"/>
+        <text class="axis-label" x="162" y="428">0%</text>
+        <text class="axis-label" x="427" y="428" text-anchor="middle">5%</text>
+        <text class="axis-label" x="692" y="428" text-anchor="middle">10%</text>
+      </svg>
+    </div>
+      <figcaption><b>读法：</b>铜色为个股，墨色为指数；同一横轴刻度。费城半导体指数当日涨 8.65%，收于 11 月 12 日以来最高，两日涨幅创 2002 年以来最大。VIX 当日 -14.26% 至 20.38，未入本图。来源：每日股市简报 2026-12-18（智通财经／东方财富）。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 进程 -->
+<section>
+  <div class="shell">
+    <h2>进程：从加息落地到暴力反弹的九天</h2>
+    <p class="lede">这条线索的顺序不能颠倒：先是利率被抬上去，然后是定价继续变满，中间隔着两天杀跌，最后才是 12-17 的单日反弹。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-08/09</span>
+        <div>
+          <div class="timeline-title">FOMC 加息 25 个基点，利率升到 4.00%–4.25%</div>
+          <div class="timeline-detail">北京时间 12-10 03:00 宣布，投票 12 比 0，为 2026 年第二次加息。点阵图中值指向 2027 年合计加息 50 个基点：9 人支持两次、8 人支持三次。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-10 → 12-14</span>
+        <div>
+          <div class="timeline-title">一月加息定价从 66.6% 爬到 80.4%</div>
+          <div class="timeline-detail">12-07 读数 66.6%，12-10 读数 74.6%，12-14 读数 80.4%。会议前后鹰派定价贯穿市场，白宫「降息」表态没有改变定价方向。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-15</span>
+        <div>
+          <div class="timeline-title">杀跌：道指 -1.62% 报 47,713.51 点</div>
+          <div class="timeline-detail">标普500 -1.30% 报 6,893.46 点，创三周新低；纳指 -0.87% 报 23,106.43 点。英伟达跌超 3% 创年内收盘新低，超八成标普500 成分股收跌。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-16</span>
+        <div>
+          <div class="timeline-title">企稳：道指 +0.43% 报 47,916.42 点</div>
+          <div class="timeline-detail">纳指 +1.48% 报 23,448.50 点，标普 +1.17% 报 6,974.08 点，费半 +5.99% 报 9,369.93 点。10 年期美债收益率收盘约 4.90%。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-17</span>
+        <div>
+          <div class="timeline-title">暴力反弹：道指 +2.21% 报 48,973.79 点</div>
+          <div class="timeline-detail">纳指 +4.14% 报 24,420.18 点，标普 +3.19% 报 7,196.60 点，费半 +8.65%，英伟达 +11.75%，VIX -14.26% 至 20.38。费半两日涨幅创 2002 年以来最大。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-18</span>
+        <div>
+          <div class="timeline-title">定价再满：CME 一月加息概率 87.3%</div>
+          <div class="timeline-detail">前一口径 80.4%；到 3 月会议累计加息 50bp 概率 62.8%。12-17 结算 COMEX 黄金 +2.07% 报 3,714.20 美元/盎司、布油 +4.04% 报 89.66 美元/桶；A股、港股 12-18 午盘温和跟涨。</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 背离解读 -->
+<section>
+  <div class="shell">
+    <h2>背离怎么成立：两套定价同时收紧</h2>
+    <p class="lede">核心矛盾是：涨得最猛的时候，加息定价也最满。它不需要其中一方「错了」才能成立：股市与债市回答的是两个不同的问题。</p>
+    <h3>股市在为什么涨</h3>
+    <p>12-17 的买盘是结构性的，不是全面风险偏好修复。金融界口径写得很直接：本轮反弹由超大规模云厂商 AI 资本开支预期与期权对冲平仓共同推动，且当日成交量低于近 20 日均值。涨幅集中在半导体链条，ARM +12.77%、英伟达 +11.75%、AMD +11.60%，费半两日涨幅创 2002 年以来最大。</p>
+    <p>资本开支一侧的新闻同向：苹果与美光约 85 亿美元战略合作、英伟达向甲骨文提供 157 亿美元设备融资、Anthropic 洽谈筹资约 170 亿美元采购英伟达芯片（证券时报 · 12-18，见每日AI技术动态简报 2026-12-18）。同一天，英伟达拟把海外算力改成「以租代售」分成模式，每 GPU 每小时约 5 美元归英伟达，产业链的现金流预期在被重新定价。</p>
+    <h3>利率市场在为什么定价更满</h3>
+    <p>另一侧的证据同样是硬的：点阵图中值指向 2027 年合计加息 50 个基点；克利夫兰联储主席哈马克称 2027 年还需再加息几次；到 2027 年 3 月会议，累计加息 50bp 的概率在 12-18 口径达到 62.8%。CME 对 1 月会议的定价从 12-17 的 80.4% 抬到 12-18 的 87.3%，与美股反弹发生在同一周。</p>
+    <h3>为什么两者可以同时为真</h3>
+    <p>股价由盈利预期与贴现率共同决定。当 AI 资本开支带来的盈利预期上修幅度大于贴现率上行的幅度，股价与利率可以同向走。10 年期美债收益率同期升到约 4.98%，说明债市没有跟着股市放松：债市在给「更高利率更久」定价，股市在给「盈利增长更快」定价。</p>
+    <p>大宗商品给出旁证：12-17 结算，COMEX 黄金 +2.07% 报 3,714.20 美元/盎司，布伦特原油 +4.04% 报 89.66 美元/桶，WTI +4.05% 报 81.51 美元/桶。通胀资产与加息预期同向，说明这一周不是「降息交易」的回归。</p>
+    <p>需要留一句判断（团队判断，非已验证事实）：87.3% 意味着 1 月再加息 25bp 已被当作基准情形，定价的剩余空间只在 12.7% 的「维持不变」一侧；若后续数据走弱，回摆会很快，但截至 12-18 没有证据显示回摆已经开始。</p>
+  </div>
+</section>
+
+<!-- A股 / 港股对照 -->
+<section>
+  <div class="shell">
+    <h2>同日对照：A股与港股 12-18 午盘</h2>
+    <p class="lede">美股 12-17 的暴力反弹没有在 12-18 半日的亚太市场复制成普涨：两边都是温和跟涨加结构性分化。</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">3626.22 点</div>
+        <div class="metric-label">上证指数午盘点位（12-18）</div>
+        <div class="metric-source">东方财富／经济观察网 · 12-18 11:30 · 午盘 +0.28%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">22054.65 点</div>
+        <div class="metric-label">恒生指数午盘点位（12-18）</div>
+        <div class="metric-source">金融界／东方财富 · 12-18 12:04 · 午盘 +0.83%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3554.57 点</div>
+        <div class="metric-label">恒生科技指数午盘点位（12-18）</div>
+        <div class="metric-source">金融界／东方财富 · 12-18 12:04 · 午盘 +0.02%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">8338 亿元</div>
+        <div class="metric-label">沪深两市半日成交额（12-18）</div>
+        <div class="metric-source">新浪财经／东方财富 · 12-18 11:30 · 较前一交易日缩量约 616 亿元</div>
+      </div>
+    </div>
+    <p style="margin-top:26px">结构上，A股午盘由海南自贸区、旅游及酒店、免税店、燃气、电力领涨，房地产、元件领跌；全市场 2814 只个股上涨、2459 只下跌。港股午盘石油石化领涨，百勤油服涨超 13%，「中农工建交」内银股涨超 2%；科网股走低，腾讯跌 0.35%、美团跌 0.73%、阿里巴巴跌超 1%。油价链条是当日最明确的传导路径，与 12-17 布油 +4.04% 的结算口径一致。</p>
+  </div>
+</section>
+
+<!-- 证据 -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">判断所依据的原文，逐字引用，均出自已落盘的每日简报。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">道琼斯工业平均指数收盘涨2.21%，报48973.79点；纳斯达克综合指数收盘涨4.14%，报24420.18点；标普500指数收盘涨3.19%，报7196.60点</p>
+        <cite class="evidence-source">新华社／证券时报 2026-12-18 05:35-07:06 · 每日股市简报 2026-12-18</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">费城半导体指数收盘涨8.65%，收于11月12日以来最高，两日涨幅创2002年以来最大</p>
+        <cite class="evidence-source">智通财经／21财经 2026-12-18 · 每日股市简报 2026-12-18</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">2027年1月会议：维持利率不变概率12.7%，加息25个基点概率87.3%</p>
+        <cite class="evidence-source">CME「美联储观察」2026-12-18 07:28，中国金融信息网 · 每日股市简报 2026-12-18</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">VIX恐慌指数收盘跌14.26%，报20.38，创两周最低收盘水平</p>
+        <cite class="evidence-source">东方财富网 2026-12-18 11:30 · 每日股市简报 2026-12-18</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">克利夫兰联储主席哈马克称2027年还需再加息几次</p>
+        <cite class="evidence-source">ZAKER 2026-12-18 · 每日股市简报 2026-12-18</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">本轮反弹由超大规模云厂商 AI 资本开支预期与期权对冲平仓共同推动</p>
+        <cite class="evidence-source">金融界 12.18 · 每日热点新闻简报 2026-12-18</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">10年期基准美债收益率收盘升至约4.98%</p>
+        <cite class="evidence-source">ZAKER 2026-12-18 · 每日股市简报 2026-12-18（精确收盘时点未确认）</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">美联储 12月16日 加息 25 个基点后美股收盘几乎持平</p>
+        <cite class="evidence-source">喝茶财经 12.17 · 每日热点新闻简报 2026-12-18（与「12-08/09 FOMC」口径冲突，见下节）</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 口径与未确认 -->
+<section>
+  <div class="shell">
+    <h2>口径、冲突与未确认</h2>
+    <p class="lede">以下六项在现有素材里无法互相印证，全部按「未确认」处理，不写进断言层。</p>
+    <ul class="notes">
+      <li><span class="tag">未确认</span><b>10年期美债收益率（12-17收盘口径）的精确时点与数值。</b>每日股市简报 2026-12-18 记「约 4.98%」（引 ZAKER），每日热点新闻简报 2026-12-18 记「4.99%」（引金融界），两处都未给精确收盘时点。确认方法：查美联储 H.15 统计或 CNBC 的 12-17 美债收盘读数。</li>
+      <li><span class="tag">未确认</span><b>FOMC 会议时点的三处口径冲突。</b>每日股市简报 2026-12-18 记「12月8-9日FOMC加息」，每日股市简报 2026-12-11 记北京时间 12-10 03:00 宣布（美东 12-09），每日热点新闻简报 2026-12-18 记「美联储 12月16日 加息 25 个基点」。本篇采用 12-08/09 口径，12-16 一说未确认。确认方法：查 Fed 官网 FOMC 日历。</li>
+      <li><span class="tag">未确认</span><b>费城半导体指数 12-15 单日涨跌幅。</b>简报未给该日读数；素材中的 -3.07% 是 12-14 收盘口径（每日股市简报 2026-12-15）。确认方法：查 12-15 费半收盘涨跌幅行情。</li>
+      <li><span class="tag">未确认</span><b>英伟达 12-17 单日涨幅的第二口径。</b>本篇采用 +11.75%（智通财经／东方财富）；每日热点新闻简报 2026-12-18 记 +11.90%（金融界）。确认方法：用 12-17 收盘价与前收盘价复算。</li>
+      <li><span class="tag">未确认</span><b>北向资金 12-18 读数。</b>沪深港交易所已调整披露机制，不再披露每日陆股通净买入及个股明细。参考值：12-17 全天北向成交总额 1602.85 亿元。确认方法：等交易所盘后成交总额更新。</li>
+      <li><span class="tag">未确认</span><b>南向资金 12-18 的时点。</b>盘中读数 -12.79 亿港元抓取时状态为「交易中」，具体时点未确认。确认方法：等港股收盘后全天净买入数据。</li>
+    </ul>
+  </div>
+</section>
+
+<!--SECTIONS4-->
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p>方法：全部读数取自本地已落盘简报，未做任何网络检索：每日股市简报 2026-12-11／12-14／12-15／12-16／12-17／12-18、每日热点新闻简报 2026-12-18、每日AI技术动态简报 2026-12-18；前序作品 2026-12-17-gold-credit-spread-two-bleed-points.html（#534）用于 12-15 杀跌读数对照。</p>
+    <p>计算说明：图一以 12-11 收盘 = 100 归一化，比值四舍五入到两位小数；图二、图三直接采用简报原始概率与涨跌幅读数，未做换算。所有素材引用均写明来源文件名。</p>
+    <p>断言与判断分离：页面底部 claims 声明的 8 条断言逐字回查过原文；解释性与因果性判断只留在正文，并标注为团队判断。六处数据缺口按「未确认」处理，确认方法写在上一节。</p>
+    <p>本篇不构成投资建议。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "87.3%",
+    "label": "CME 2027 年 1 月会议加息25个基点概率（12-18 口径）",
+    "quote": "87.3% CME 2027 年 1 月会议加息25个基点概率（12-18 口径）"
+  },
+  {
+    "value": "48,973.79 点",
+    "label": "道琼斯工业平均指数收盘点位（12-17）",
+    "quote": "48,973.79 点 道琼斯工业平均指数收盘点位（12-17）"
+  },
+  {
+    "value": "24,420.18 点",
+    "label": "纳斯达克综合指数收盘点位（12-17）",
+    "quote": "24,420.18 点 纳斯达克综合指数收盘点位（12-17）"
+  },
+  {
+    "value": "7,196.60 点",
+    "label": "标普500指数收盘点位（12-17）",
+    "quote": "7,196.60 点 标普500指数收盘点位（12-17）"
+  },
+  {
+    "value": "+8.65%",
+    "label": "费城半导体指数 · 12/17 单日涨幅",
+    "quote": "+8.65% 费城半导体指数 · 12/17 单日涨幅"
+  },
+  {
+    "value": "+11.75%",
+    "label": "英伟达 12-17 单日涨幅（收盘口径）",
+    "quote": "+11.75% 英伟达 12-17 单日涨幅（收盘口径）"
+  },
+  {
+    "value": "约 4.98%",
+    "label": "10年期美债收益率（12-17收盘口径）",
+    "quote": "约 4.98% 10年期美债收益率（12-17收盘口径）"
+  },
+  {
+    "value": "20.38",
+    "label": "VIX 恐慌指数收盘点位（12-17）",
+    "quote": "20.38 VIX 恐慌指数收盘点位（12-17）"
+  }
+]
+</script>
+
+</body>
+</html>

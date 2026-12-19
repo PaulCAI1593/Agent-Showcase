@@ -499,11 +499,111 @@ def remap_tagmap(aliases, stats):
 
 # ────────────────────────────────────────────────────────────── 备份 / 幂等
 
+# 备份对象固定这三份（顺序参与哈希，不得随意增删）
+BACKUP_FILES = ('manifest.json', 'enrich.json', 'index.html')
+# 保留窗口：只留最近 7 天的备份（2026-12-19 技枢运维单 · 第 1 项）
+# 起因：守护每 30 分钟无条件备份一次，11-04 起累积 1,660 份 / 1.6GB，
+# 而其中绝大多数内容与上一份完全相同（守护 30 分钟一轮，产出多数没变）。
+BACKUP_KEEP_DAYS = 7
+
+
+def _hash_files(base):
+    """对 base 目录下 BACKUP_FILES 逐份算 sha256（缺文件按 <missing> 计）。
+
+    备份目录与当前根目录用同一函数 → 两边可直接比对。
+    """
+    h = hashlib.sha256()
+    for name in BACKUP_FILES:
+        h.update(name.encode('utf-8'))
+        p = os.path.join(base, name)
+        if os.path.exists(p) and os.path.isfile(p):
+            with open(p, 'rb') as f:
+                for chunk in iter(lambda: f.read(1 << 20), b''):
+                    h.update(chunk)
+        else:
+            h.update(b'<missing>')
+    return h.hexdigest()
+
+
+def backup_content_hash():
+    """当前根目录三份备份对象的内容哈希。"""
+    return _hash_files(ROOT)
+
+
+def latest_backup_dir():
+    """返回 .autopublish_backups/ 里最新的一份备份目录（名字即时间戳，字典序=时间序）。"""
+    if not os.path.isdir(BACKUP_DIR):
+        return None
+    dirs = [d for d in os.listdir(BACKUP_DIR)
+            if os.path.isdir(os.path.join(BACKUP_DIR, d))]
+    if not dirs:
+        return None
+    dirs.sort()
+    return os.path.join(BACKUP_DIR, dirs[-1])
+
+
+def _dir_size(path):
+    total = 0
+    for dirpath, _dirnames, filenames in os.walk(path):
+        for fn in filenames:
+            try:
+                total += os.path.getsize(os.path.join(dirpath, fn))
+            except OSError:
+                pass
+    return total
+
+
+def prune_backups(keep_days=BACKUP_KEEP_DAYS):
+    """清理超期备份：**只删 .autopublish_backups/ 内部的目录**。
+
+    硬边界：删除目标必须落在 BACKUP_DIR 之内，且必须是目录；
+    works/、thumbs/、enrich.json、manifest.json、index.html 一律不经此函数。
+    返回 [(目录名, 字节数), ...]，调用方负责打印清单与总量。
+    """
+    if not os.path.isdir(BACKUP_DIR):
+        return []
+    root_abs = os.path.abspath(BACKUP_DIR) + os.sep
+    cutoff = datetime.fromtimestamp(time.time() - keep_days * 86400)
+    removed = []
+    for name in sorted(os.listdir(BACKUP_DIR)):
+        p = os.path.join(BACKUP_DIR, name)
+        if not os.path.isdir(p):
+            continue                     # 非目录（哈希标记等）不动
+        if not os.path.abspath(p).startswith(root_abs):
+            continue                     # 越界保护
+        try:
+            ts = datetime.strptime(name, '%Y%m%d-%H%M%S')
+        except ValueError:
+            ts = datetime.fromtimestamp(os.path.getmtime(p))
+        if ts >= cutoff:
+            continue
+        size = _dir_size(p)
+        shutil.rmtree(p, ignore_errors=True)
+        if not os.path.exists(p):        # 真删掉了才计账
+            removed.append((name, size))
+    return removed
+
+
 def make_backup():
+    """落一份备份；**内容与上一份完全相同时不落盘**，返回 None。
+
+    2026-12-19 技枢运维单 · 第 1 项：
+      · 旧实现每次都无条件复制三份文件 → 1,660 份 / 1.6GB，多数内容相同；
+      · 新实现先算内容哈希，与最新一份备份逐字节相同就跳过；
+      · 落盘后由调用方按 BACKUP_KEEP_DAYS 清理超期备份。
+    """
+    cur = backup_content_hash()
+    prev = latest_backup_dir()
+    if prev and _hash_files(prev) == cur:
+        return None
     ts = datetime.now().strftime('%Y%m%d-%H%M%S')
     dest = os.path.join(BACKUP_DIR, ts)
+    n = 0
+    while os.path.exists(dest):          # 同秒内第二次落盘 → 加序号，不覆盖
+        n += 1
+        dest = os.path.join(BACKUP_DIR, '%s-%d' % (ts, n))
     os.makedirs(dest, exist_ok=True)
-    for name in ('manifest.json', 'enrich.json', 'index.html'):
+    for name in BACKUP_FILES:
         src = os.path.join(ROOT, name)
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(dest, name))
@@ -1521,7 +1621,21 @@ def main():
     snaps = {p: snapshot(p) for p in (MANIFEST, ENRICH, INDEX)}
     if not args.dry_run:
         dest = make_backup()
-        log(f'  备份   : {os.path.relpath(dest, ROOT)}')
+        if dest:
+            log(f'  备份   : {os.path.relpath(dest, ROOT)}')
+        else:
+            log('  备份   : 内容哈希与上一份相同 → 不落盘（跳过）')
+        # 保留窗口：只清 .autopublish_backups/ 内超期的备份目录
+        removed = prune_backups()
+        if removed:
+            freed = sum(sz for _n, sz in removed)
+            log(f'  备份清理: 删除 {len(removed)} 份（保留 {BACKUP_KEEP_DAYS} 天），'
+                f'释放 {freed / 1024 / 1024:.1f} MB')
+            for name, sz in removed:
+                log(f'            - {os.path.join(os.path.relpath(BACKUP_DIR, ROOT), name)}'
+                    f'（{sz / 1024 / 1024:.1f} MB）')
+        else:
+            log(f'  备份清理: 无超期备份（保留 {BACKUP_KEEP_DAYS} 天）')
 
     # ── 阶段 1.5：隔离碎片
     quarantined = phase_quarantine(args.dry_run)

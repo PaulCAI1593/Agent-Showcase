@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1200 万 TPP、100 万颗、3 倍 —— 出口许可、337 调查与国产全栈</title>
+<meta name="showcase-beat" content="工具链与产业主权">
+<meta name="description" content="管制侧：BIS 1200 万 TPP 逐案许可与 90 天申请期、337 调查与金士顿联想、十五五 22 项任务；产业侧：昇腾破 100 万颗、950DT 对 GB300 的 3 倍吞吐、Xing4.1-Preview 用 8192 张昇腾预训练；西方侧：博通 354.4 亿美元与 1250 亿美元指引。">
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  研究类作品 · 档案卷宗视觉 · 三张表版式（2026-12-13）
+  模板来源：shared/showcase/templates/work.html（参考起步，按本篇内容重排）
+  契约：封闭语义词汇表 .metrics/.metric(.metric-value/.metric-label/
+  .metric-source)、.verdict、.timeline>.timeline-item、
+  .evidence>.evidence-item，只用这些，不自创语义 class。
+  「返回展厅」链接由 autopublish 注入，不手写。
+
+  本篇结构：
+    表一 管制侧 · 表二 国产全栈 · 表三 西方定制路线
+    图 1 管制层级 · 图 2 950DT 对 GB300 · 图 3 昇腾全栈闭环
+    图 4 博通读数与 XPU 路线 · 图 5 12-10 与 12-11 两个收盘
+  ═══════════════════════════════════════════════════════════════════
+-->
+
+<style>
+/* ── 自托管衬线（展厅资产，离线可用）────────────────────────── */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                 U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,
+                 U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;          /* 档案纸（账簿灰绿） */
+  --paper-raised:#f4f6f4;   /* 抬起面 */
+  --ink:#171a18;
+  --ink-2:#4f5551;          /* 次要文字 6.9:1 */
+  --ink-3:#646b67;          /* 三级文字 5.1:1 */
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;          /* 陈铜强调（国产侧）6.1:1 */
+  --brass-wash:#efe4cc;
+  --slate:#3d4a55;          /* 第二色标（管制侧） */
+  --slate-wash:#e1e7ec;
+  --up:#2d5016;             /* 涨 7.8:1 on paper */
+  --up-wash:#e2ebdd;
+  --down:#a8382b;           /* 跌 5.4:1 on paper */
+  --down-wash:#f4e2df;
+  --deep:#121513;           /* 深色带 */
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头：标题 + 边注元信息（不对称双栏）───────────────── */
+.masthead{padding:96px 0 62px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(28px,3.6vw,44px);line-height:1.2;
+  letter-spacing:-0.012em;font-weight:600;
+}
+.h1-head{display:block;text-wrap:balance}
+.h1-sub{display:block;font-size:clamp(20px,2.66vw,32px);line-height:1.3;color:var(--ink-2);letter-spacing:-0.004em;margin-top:10px}
+.standfirst{
+  margin-top:24px;font-size:19px;line-height:1.56;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:44ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5;letter-spacing:0}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:13px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:13px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.mast-meta .claim-n{font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块 ────────────────────────────────────────────────────── */
+section{padding:80px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:29px;line-height:1.28;letter-spacing:-0.01em;
+  font-weight:600;margin-bottom:16px;
+}
+h3{font-family:var(--serif-cn);font-size:20px;line-height:1.4;font-weight:600;margin:34px 0 10px}
+.lede{font-size:17.5px;line-height:1.62;color:var(--ink-2);max-width:60ch;margin-bottom:32px}
+p{max-width:70ch}
+p + p{margin-top:15px}
+.block-note{
+  font-size:13.5px;line-height:1.6;color:var(--ink-3);max-width:78ch;
+  margin:0 0 16px;
+}
+
+/* ── 阵营色标：三张表各带一个色块，读者一眼分面 ───────────── */
+.key-mark{position:relative;padding-inline-start:20px}
+.key-mark::before{
+  content:'';position:absolute;left:0;top:.42em;
+  inline-size:9px;block-size:9px;background:var(--sec,var(--brass));
+}
+.sec-a{--sec:var(--slate);--sec-wash:var(--slate-wash)}
+.sec-b{--sec:var(--brass);--sec-wash:var(--brass-wash)}
+.sec-c{--sec:var(--up);--sec-wash:var(--up-wash)}
+
+/* ── 一句话结论 ─────────────────────────────────────────────── */
+.lead-line{
+  font-family:var(--serif-cn);font-size:clamp(21px,2.4vw,27px);line-height:1.48;
+  letter-spacing:-0.008em;font-weight:600;max-width:44ch;
+}
+.lead-note{margin-top:22px;font-size:16px;line-height:1.68;color:var(--ink-2);max-width:64ch}
+
+/* ── 关键数据：账册（发丝线分隔，非卡片）──────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;margin-bottom:26px;
+}
+.metric{background:var(--paper-raised);padding:24px 20px 20px}
+.metric-value{
+  font-family:var(--serif-num);font-size:28px;line-height:1.1;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-value.wd{font-size:23px;line-height:1.2}
+.metric-label{
+  margin-top:11px;font-size:13.5px;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12.5px;line-height:1.5;color:var(--ink-3);
+}
+
+/* ── 核心判断：深色带 ───────────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:24px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:40ch;
+}
+.verdict-note{
+  margin-top:22px;font-size:15.5px;line-height:1.7;color:var(--deep-2);max-width:66ch;
+}
+
+/* ── 进程 ────────────────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:32px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:6px;font-size:15px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 证据：悬挂引号 ─────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18px;line-height:1.64;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:42px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:12.5px;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 表格 ────────────────────────────────────────────────────── */
+.table-wrap{
+  overflow-x:auto;max-inline-size:100%;
+  container-type:inline-size;
+  padding:16px 16px 16px;
+  border:1px solid var(--rule);border-radius:4px;background:var(--paper-raised);
+}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+caption{
+  caption-side:top;text-align:left;font-family:var(--serif-cn);font-size:14.5px;
+  font-weight:600;color:var(--ink);padding-bottom:10px;
+}
+thead th{
+  text-align:left;font-size:12px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;padding:0 12px 9px 0;border-bottom:1px solid var(--rule);
+  white-space:nowrap;
+}
+tbody th{
+  text-align:left;font-weight:500;color:var(--ink);padding:11px 12px 11px 0;
+  border-bottom:1px solid var(--rule-soft);vertical-align:top;
+}
+tbody td{
+  padding:11px 12px 11px 0;border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;color:var(--ink-2);line-height:1.55;
+}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td.n{font-family:var(--serif-num);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+td.q{font-size:13.5px;color:var(--ink-2)}
+td.up{color:var(--up);font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.dn{color:var(--down);font-family:var(--serif-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.sec-mark{color:var(--sec,var(--ink));font-weight:600}
+.cell-label{display:none}
+tbody th.grp{
+  font-family:var(--serif-cn);font-size:12.5px;font-weight:600;letter-spacing:.06em;
+  color:var(--sec,var(--brass));background:var(--paper);padding:13px 0 9px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* ── 图表 ────────────────────────────────────────────────────── */
+.figure{margin:36px 0 0}
+.figure-title{font-family:var(--serif-cn);font-size:16px;font-weight:600;letter-spacing:-0.006em;margin:0 0 5px}
+.figure-sub{font-size:13.5px;line-height:1.55;color:var(--ink-3);margin:0 0 14px;max-width:72ch}
+.chart-scroll{overflow-x:auto;max-inline-size:100%}
+.chart{display:block;width:100%;min-width:760px;height:auto}
+.chart text{font-family:var(--sans);font-size:12px;fill:var(--ink-2)}
+.chart text.lbl{font-size:12.5px;fill:var(--ink)}
+.chart text.val{font-size:13px;fill:var(--ink);font-weight:600}
+.chart text.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums}
+.chart text.tick{font-size:12px;fill:var(--ink-3)}
+.chart text.note{font-size:12px;fill:var(--ink-3)}
+.chart text.big{font-family:var(--serif-num);font-size:19px;fill:var(--ink);font-weight:500}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .axis{stroke:var(--ink-3);stroke-width:1}
+.chart .zero{stroke:var(--ink-2);stroke-width:1}
+.chart .bar-up{fill:var(--up)}
+.chart .bar-dn{fill:var(--down)}
+.chart .bar-c{fill:var(--brass)}
+.chart .bar-s{fill:var(--slate)}
+.chart .bar-g{fill:var(--up)}
+.chart .ln{stroke:var(--brass);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.chart .ln2{stroke:var(--slate);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.chart .dot{fill:var(--brass)}
+.chart .dot2{fill:var(--slate)}
+.chart .ring{fill:none;stroke:var(--ink-3);stroke-width:1.5}
+.chart .wash-c{fill:var(--brass-wash);stroke:var(--brass);stroke-width:1}
+.chart .wash-s{fill:var(--slate-wash);stroke:var(--slate);stroke-width:1}
+.chart .wash-g{fill:var(--up-wash);stroke:var(--up);stroke-width:1}
+.chart .wash-t{fill:#e8eae8;stroke:var(--ink-3);stroke-width:1}
+.chart text.t-brass{fill:var(--brass)}
+.chart text.t-slate{fill:var(--slate)}
+.chart text.t-ink3{fill:var(--ink-3)}
+.chart text.t-up{fill:var(--up)}
+.chart text.t-down{fill:var(--down)}
+.chart text.on-brass{fill:var(--brass-wash)}
+.chart text.on-slate{fill:var(--slate-wash)}
+.chart text.on-up{fill:var(--up-wash)}
+.chart .arr{stroke:var(--ink-3);stroke-width:1.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chart .dash{stroke-dasharray:5 4;fill:none;stroke-width:1.5}
+figcaption{
+  font-size:12.5px;line-height:1.62;color:var(--ink-3);
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);max-width:76ch;
+}
+
+/* ── 旁证读数：紧凑列表（非语义块，额外 class）───────────── */
+.read-list{list-style:none;border-top:1px solid var(--rule)}
+.read-list li{
+  padding:16px 0;border-bottom:1px solid var(--rule-soft);
+  font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:78ch;
+}
+.read-list li b{color:var(--ink);font-weight:600}
+.read-list .k{font-family:var(--serif-num);font-variant-numeric:tabular-nums;color:var(--brass);font-weight:500}
+
+/* ── 未确认清单 ──────────────────────────────────────────────── */
+.open-list{list-style:none;border-top:1px solid var(--rule)}
+.open-list li{
+  padding:15px 0;border-bottom:1px solid var(--rule-soft);
+  font-size:15px;line-height:1.62;color:var(--ink-2);max-width:78ch;
+}
+.open-list li b{color:var(--ink);font-weight:600}
+.open-list .tag{
+  display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--down);
+  border:1px solid var(--down);border-radius:2px;padding:1px 5px;margin-right:8px;
+  vertical-align:1px;
+}
+
+/* ── 页脚 ────────────────────────────────────────────────────── */
+.colophon{
+  padding:52px 0 72px;background:var(--paper-raised);border-top:1px solid var(--rule);
+}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:74ch}
+.colophon p + p{margin-top:12px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+/* ── 动效：发丝线自左绘出（页面唯一的一次性动作）──────────── */
+/* 无 JS 时发丝线默认可见；仅在 html.js 下才先收拢，再由观察器展开 */
+h2::after{
+  content:'';display:block;height:1px;background:var(--rule);
+  margin-top:14px;transform:scaleX(1);transform-origin:left center;
+}
+.verdict-band h2::after{background:rgba(238,240,238,.16)}
+html.js h2::after{transform:scaleX(0);will-change:transform}
+html.js .drawn h2::after{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js h2::after{transform:none!important;transition:none!important}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:34px}
+  .mast-meta{
+    border-bottom:1px solid var(--rule);padding-bottom:13px;
+  }
+  .mast-meta dl{
+    grid-template-columns:104px minmax(0,1fr);display:grid;gap:0;
+  }
+  .mast-meta dl > div{display:contents}
+  /* 两列并排时 dt/dd 各起一条通栏发丝线，文字顶端对齐 */
+  .mast-meta dt{padding-top:13px;border-top:1px solid var(--rule);align-self:start}
+  .mast-meta dd{padding-top:13px;padding-bottom:13px;border-top:1px solid var(--rule);border-bottom:0;align-self:start}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 44px}
+  section{padding:54px 0}
+  h2{font-size:24px}
+  h3{font-size:18px}
+  .timeline-item{grid-template-columns:1fr;gap:6px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+  table{min-width:0}
+}
+
+/* 窄屏表格堆叠：列名注入 DOM 内的真实文本，不用生成内容 */
+@container (width < 620px){
+  table,caption,thead,tbody,tr,th,td{display:block;min-width:0}
+  thead{display:none}
+  tbody tr{border-bottom:1px solid var(--rule);padding:4px 0}
+  tbody th{padding:12px 0 4px;border-bottom:0}
+  tbody td{
+    display:flex;justify-content:space-between;gap:18px;
+    padding:5px 0;border-bottom:0;text-align:right;
+  }
+  tbody td::after{content:''}
+  .cell-label{
+    display:block;flex:0 0 auto;text-align:left;
+    font-size:12px;letter-spacing:.06em;color:var(--ink-3);font-weight:500;
+  }
+  tbody td > .cell-v{text-align:right}
+  td.n,td.up,td.dn{white-space:normal}
+}
+</style>
+<script>
+/* 先标记 JS 可用：发丝线只在 JS 能展开时才先收拢，避免无脚本时线消失 */
+document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+<!-- showcase-backlink -->

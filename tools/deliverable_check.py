@@ -35,11 +35,23 @@
 报告级（留痕本身）：
   missing  无匹配报告
   stub     匹配到，但 < STUB_BYTES（默认 1200B）——多为「待填」骨架
-  noimp    匹配到且非骨架，但全文不含 "impeccable"
+  noimp    匹配到且非骨架，但全文不含 "impeccable"，
+           **或**留痕段落里是报错文本（见 REPORT_ERROR_MARKERS）
   ok       合格
 作品级（作品本体，2026-12-01 新增两条硬判定）：
   claims   `<script type="application/json" id="claims">` 声明块条数 < 3 → 不合格
   占位     正文出现「待填充」「占位」且次数 > 0 → 不合格（半成品骨架）
+
+留痕段落含报错文本 → noimp（2026-12-19 技枢运维单 · 第 2 项）
+------------------------------------------------------------
+旧口径只查「报告里有没有 'impeccable' 字样」，于是把**报错原文**当成合格留痕：
+AGENTS.md v6.16 记录的 `notes/impeccable-audit.md` 实为
+`Unknown command: "audit"` 的报错文本，照样判 ok。
+新口径：留痕段落（按空行切分的段落，其中含 "impeccable" 的段落）里出现
+`Unknown command` / `usage:` / `error:` / `Traceback` 任一 → 判 noimp，
+并在汇总里单列计数 `report_error_text` 供复查。
+**只改判定，不切闸门**：autopublish 的 `REPORT_GATE` 仍是默认提示模式
+（strict 会让缺留痕作品不被收录，可能触发「标签总数不得下降」而整轮失败）。
 
 作品级判定的优先级（**状态与原因分开记录，不丢信息**）：
   1. 报告缺失            → missing
@@ -92,6 +104,31 @@ CLAIMS_BASELINE_FILE = "claims_gate_baseline.json"  # 存量 138 件豁免名单
 # 「（待填）」（auto_maintain 落的 461B 骨架即如此），故一并纳入。
 # 三词用**一条交替正则**匹配（长的在前），「待填充」只算 1 次，不与「待填」重复计数。
 PLACEHOLDER_WORDS = ("待填充", "待填", "占位")
+
+# ── 留痕段落里的报错文本（2026-12-19 技枢运维单 · 第 2 项）──────────────
+# 旧口径只查报告里有没有 "impeccable" 字样 → **报错原文**也算合格留痕
+# （AGENTS.md v6.16 实证：`notes/impeccable-audit.md` 实为
+#   `Unknown command: "audit"` 的报错文本，却判 ok）。
+REPORT_ERROR_MARKERS = ("unknown command", "usage:", "error:", "traceback")
+# 「留痕段落」= 按空行切分出的段落中、含 "impeccable" 的那一段（大小写不敏感）。
+# 为什么限定在段落内而不是扫全文：全文扫描会误伤**与留痕无关**的报错引用
+# （实测 139 份含 impeccable 且 ≥1200B 的报告：全文口径命中 25 份，
+#   段落口径命中 17 份；多出的 8 份是 playwright / CLI 参数报错的环境说明）。
+_PARA_SPLIT_RE = re.compile(r"\n[ \t]*\n")
+
+
+def report_error_marker(txt):
+    """留痕段落里命中的报错标记；没有命中返回 None。"""
+    if not txt:
+        return None
+    for block in _PARA_SPLIT_RE.split(txt):
+        if "impeccable" not in block.lower():
+            continue
+        low = block.lower()
+        for m in REPORT_ERROR_MARKERS:
+            if m in low:
+                return m
+    return None
 
 # ── 正则 ─────────────────────────────────────────────────────────
 _CJK = r"[㐀-䶿一-鿿]"
@@ -707,7 +744,8 @@ def classify(paths):
     报告级不合格有三种：
       missing  没有匹配报告
       stub     字节数不足（< STUB_BYTES）**或** 正文仍是占位骨架
-      noimp    够长且不是骨架，但全文不含 "impeccable"
+      noimp    够长且不是骨架，但全文不含 "impeccable"，
+               **或**留痕段落里是报错文本（REPORT_ERROR_MARKERS）
     """
     if not paths:
         return "missing", 0
@@ -722,13 +760,14 @@ def classify(paths):
         txt = _read_cached(p)
         low = txt.lower()
         ph = count_placeholders(txt)
-        if sz >= STUB_BYTES and "impeccable" in low and ph == 0:
+        err = report_error_marker(txt)
+        if sz >= STUB_BYTES and "impeccable" in low and ph == 0 and not err:
             best = "ok"
             break
         if sz < STUB_BYTES or ph > 0:
             if best == "missing":
                 best = "stub"
-        elif "impeccable" not in low:
+        elif "impeccable" not in low or err:
             if best != "ok":
                 best = "noimp"
     return best, mx
@@ -785,6 +824,15 @@ def analyze_day(root: str, day: str):
         hits = index.get(slug) or []
         hit_paths = [h["path"] for h in hits]
         report_state, size = classify(hit_paths)
+        # 留痕段落是否为报错文本（2026-12-19 第 2 项）—— 供 why 与汇总计数用
+        rep_err = None
+        for _p in hit_paths:
+            _m = report_error_marker(_read_cached(_p))
+            if _m:
+                rep_err = _m
+                break
+        if report_state != "noimp":
+            rep_err = None          # 只在被判 noimp 时计账，避免把 ok 件算进去
 
         cc = claims_count(path)
         exempt = claims_exempt(rel, day, exempt_set)
@@ -821,7 +869,9 @@ def analyze_day(root: str, day: str):
             state, why = "stub", (f"交付报告仅 {size}B < {STUB_BYTES}B" if rep_ph == 0
                                   else f"交付报告仍是占位骨架（占位标记 {rep_ph} 处）")
         elif report_state == "noimp":
-            state, why = "noimp", "交付报告无 impeccable 记录"
+            state = "noimp"
+            why = (f"交付报告留痕段落含报错文本（{rep_err}）" if rep_err
+                   else "交付报告无 impeccable 记录")
         else:
             state, why = "ok", "合格"
 
@@ -831,6 +881,7 @@ def analyze_day(root: str, day: str):
             "code_near": code_near_work(root, day, slug),
             "state": state, "why": why,
             "report_state": report_state, "report_size": size,
+            "report_error_text": rep_err,
             "claims_count": cc, "claims_ok": claims_ok, "claims_exempt": exempt,
             "placeholder_hits": ph, "report_placeholders": rep_ph,
             "match_why": sorted({h["why"] for h in hits}),
@@ -848,6 +899,8 @@ def analyze_day(root: str, day: str):
            for k in ("ok", "missing", "stub", "noimp")}
     agg["total"] = len(res)
     agg["claims_bad"] = sum(1 for r in res if not r["claims_ok"] and not r["claims_exempt"])
+    # 留痕段落是报错文本而被判 noimp 的件数（2026-12-19 第 2 项，供复查）
+    agg["report_error_text"] = sum(1 for r in res if r.get("report_error_text"))
     agg["placeholder_bad"] = sum(1 for r in res if r["placeholder_hits"] > 0)
     agg["bytes_declared"] = sum(1 for r in res if r["declared_bytes"] is not None)
     agg["bytes_mismatch"] = sum(1 for r in res if r["bytes_mismatch"])
@@ -1062,6 +1115,7 @@ def scan(root: str, days=None, recent_days=7):
         days = all_days[-recent_days:]
     rows, tot = [], {k: 0 for k in ("ok", "missing", "stub", "noimp", "total",
                                     "claims_bad", "placeholder_bad",
+                                    "report_error_text",
                                     "bytes_declared", "bytes_mismatch", "bytes_advice")}
     for day in days:
         r, a = check_day(root, day)
@@ -1144,6 +1198,8 @@ if __name__ == "__main__":
     for r in ba:
         print("  提示: %s → %s" % (r["file"].split("works/")[-1], r["bytes_advice"]))
     print("汇总:", json.dumps(tot, ensure_ascii=False))
+    if tot.get("report_error_text"):
+        print("留痕段落含报错文本（据此判 noimp）: %d 件" % tot["report_error_text"])
     bad = tot["missing"] + tot["stub"] + tot["noimp"]
     print("不合格 %d / %d 件（%.0f%%）" % (bad, tot["total"],
           (bad / tot["total"] * 100) if tot["total"] else 0))
