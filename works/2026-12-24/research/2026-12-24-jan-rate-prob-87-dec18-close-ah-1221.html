@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="showcase-beat" content="宏观利率与股市">
+<meta name="description" content="12-18 美股三大指数同步收高 1.23% 到 1.92%，同日 CME 一月加息概率定价 87%；12-21 A/H 午盘续涨且成长领涨。">
+<title>87% 的一月：12-18 美股三大指数同步收高，12-21 A/H 午盘成长领涨</title>
+
+<style>
+/* ── 自托管字体（本地相对路径，零远程依赖）──────────────── */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB,U+02BC,U+02C6,U+02DA,U+02DC,
+                 U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;          /* 冷调档案纸 */
+  --paper-raised:#f4f6f4;   /* 抬起面（账册带） */
+  --ink:#171a18;
+  --ink-2:#4f5551;
+  --ink-3:#646b67;
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;
+  --brass-wash:#efe4cc;
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头 ───────────────────────────────────────────────── */
+.masthead{padding:100px 0 62px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(32px,4.2vw,50px);line-height:1.22;
+  letter-spacing:-0.012em;font-weight:600;text-wrap:balance;
+}
+.standfirst{
+  margin-top:26px;font-size:19.5px;line-height:1.6;letter-spacing:-0.010em;
+  color:var(--ink-2);max-width:44ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5;letter-spacing:0}
+.mast-meta dl{display:grid;gap:0}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.mast-meta dd b{font-weight:600}
+.claim-n{font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 区块骨架 ───────────────────────────────────────────── */
+section{padding:80px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:29px;line-height:1.28;letter-spacing:-0.01em;
+  font-weight:600;padding-bottom:16px;border-bottom:1px solid var(--rule);
+}
+h3{
+  font-family:var(--serif-cn);font-size:18px;line-height:1.4;font-weight:600;
+  letter-spacing:-0.006em;margin-bottom:14px;
+}
+.lede{font-size:17.5px;line-height:1.6;color:var(--ink-2);max-width:60ch;margin:22px 0 34px}
+p{max-width:68ch}
+p + p{margin-top:15px}
+.tag{
+  display:inline-block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--brass);border:1px solid var(--rule);padding:3px 9px;border-radius:2px;
+  background:var(--paper-raised);
+}
+
+/* ── 核心判断：深色带 ───────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);border-bottom-color:#2b322e}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.44;
+  letter-spacing:-0.008em;font-weight:600;max-width:34ch;margin-top:26px;
+}
+.verdict-note{
+  margin-top:26px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:66ch;
+}
+.verdict-note p{max-width:66ch}
+.verdict-note p + p{margin-top:14px}
+
+/* ── 关键数据：账册 ─────────────────────────────────────── */
+.cluster{margin-top:34px}
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:24px 22px 20px}
+.metric-value{
+  font-family:var(--serif-num);font-size:34px;line-height:1.05;letter-spacing:-0.018em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-label{
+  margin-top:11px;font-size:14.5px;line-height:1.45;color:var(--ink-2);font-weight:500;
+}
+.metric-source{
+  margin-top:13px;padding-top:11px;border-top:1px solid var(--rule-soft);
+  font-size:12px;line-height:1.5;color:var(--ink-3);
+}
+
+/* ── 图 ─────────────────────────────────────────────────── */
+figure{margin-top:8px}
+figcaption{margin-top:16px;font-size:13.5px;line-height:1.64;color:var(--ink-3);max-width:74ch}
+figcaption b{color:var(--ink-2);font-weight:600}
+.chart-scroll{overflow-x:auto;padding-bottom:2px}
+.chart-scroll:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible;min-width:860px}
+.axis-label{font-size:12px;fill:var(--ink-3)}
+.grid-line{stroke:var(--rule);stroke-width:1}
+.bar-name{font-size:14px;fill:var(--ink-2)}
+.bar-label{font-size:13.5px;fill:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.base-line{stroke:var(--ink-3);stroke-width:1}
+.stem{stroke:var(--rule);stroke-width:1}
+
+/* ── 表 ─────────────────────────────────────────────────── */
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14.5px}
+caption{
+  text-align:left;font-size:13.5px;color:var(--ink-3);padding-bottom:10px;
+  margin-top:18px;max-width:76ch;
+}
+th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{
+  font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:1px solid var(--ink-3);font-weight:600;padding-bottom:8px;
+}
+tbody th{font-weight:600;font-size:14.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--serif-num)}
+.tbl-note{margin-top:12px;font-size:13px;line-height:1.62;color:var(--ink-3);max-width:76ch}
+
+/* ── 名单 ───────────────────────────────────────────────── */
+.list{text-align:left;font-family:var(--sans);color:var(--ink-2);font-size:14.5px;line-height:1.55;letter-spacing:0}
+.notes{list-style:none;margin-top:8px}
+.notes li{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+
+/* ── 进程 ───────────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule);margin-top:8px}
+.timeline-item{
+  display:grid;grid-template-columns:140px minmax(0,1fr);gap:32px;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-0.006em}
+.timeline-detail{margin-top:6px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
+
+/* ── 机制 ───────────────────────────────────────────────── */
+.mech{margin-top:30px;padding-top:26px;border-top:1px solid var(--rule)}
+.mech:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.mech p{margin-top:10px;color:var(--ink-2);font-size:16px;line-height:1.66;max-width:64ch}
+.mech p strong{color:var(--ink);font-weight:600}
+.flag{
+  display:block;margin-top:26px;padding:15px 18px;background:var(--paper-raised);
+  border:1px solid var(--rule);font-size:14px;line-height:1.62;color:var(--ink-2);max-width:68ch;
+}
+.flag b{color:var(--brass);font-weight:600}
+
+/* ── 证据 ───────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule);margin-top:8px}
+.evidence-item{padding:24px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18px;line-height:1.6;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:12px;
+  font-family:var(--serif-num);font-size:44px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:12.5px;line-height:1.55;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 页脚 ───────────────────────────────────────────────── */
+.colophon{padding:52px 0 74px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:72ch}
+.colophon p + p{margin-top:12px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+/* ── 唯一的一次性动效：图一柱条自零线生长 ───────────────
+   默认静态；仅在用户没有提出减少动效时启用。
+   特性检测用 @supports 双条件，避免只有部分支持的浏览器。 */
+@media (prefers-reduced-motion: no-preference){
+  @supports ((animation-timeline: view()) and (animation-range: entry)){
+    @keyframes bar-grow{
+      from{transform:scaleX(0)}
+      to{transform:scaleX(1)}
+    }
+    figure{view-timeline:--ladder block}
+    #ladder rect.bar{
+      transform-box:fill-box;transform-origin:left center;
+      animation:bar-grow auto linear both;
+      animation-timeline:--ladder;
+      animation-range:entry calc(0% + var(--i,0) * 4%) entry calc(56% + var(--i,0) * 4%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}
+/* 打印与无动效场景下，柱条必须停在最终态，不能留成不可见 */
+@media print{
+  #ladder rect.bar{transform:none !important;animation:none !important}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:36px}
+  .mast-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mast-meta dl > div{display:contents}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:62px 0 44px}
+  section{padding:54px 0}
+  h2{font-size:24px}
+  .timeline-item{grid-template-columns:1fr;gap:7px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+  .verdict{max-width:none}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>87% 的一月：<span style="white-space:nowrap">12-18 美股</span>三大指数同步收高，<span style="white-space:nowrap">12-21 A/H</span> 午盘成长领涨</h1>
+        <p class="standfirst">12-18 美股收盘，道琼斯 +1.23%、纳斯达克 +1.92%、标普500 +1.46%，三大指数同日收高。同一天，CME FedWatch 把 2027 年 1 月会议加息 25 个基点的概率定价到 87%。三天后的 12-21 午盘，A 股与港股继续普涨，涨得最猛的是久期最长的成长资产。本篇把利率端和股市端的读数放进同一套坐标里对齐。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-12-24</dd></div>
+          <div><dt>主责</dt><dd>数析</dd></div>
+          <div><dt>追踪线</dt><dd>宏观利率与股市</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">8</span>条 · 逐字回查过原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 核心判断 -->
+<section class="verdict-band">
+  <div class="shell">
+    <h2>核心判断</h2>
+    <p class="verdict">加息概率被抬到 87% 的那一天，美股三大指数同步收高 1.23% 到 1.92%；三天后 A 股与港股午盘继续普涨。两个市场的涨幅排序都把高久期的成长资产排在前面，而利率端同时在给 2027 年 1 月再加 25 个基点定价。</p>
+    <div class="verdict-note">
+      <p>把 87% 读成「风险事件要来了」，与 12-18 和 12-21 两天的股市读数对不上。CME 定价的是<b>再一次</b>加息 25 个基点的概率，而 12 月 8 日到 9 日的 FOMC 已经把利率抬到 4.00% 至 4.25% 区间，加息本身已是既成事实，剩下的只是幅度与节奏。更关键的是定价的形态：12-17 口径读 80.4%，12-18 口径读 87%，一天抬升约 6.6 个百分点，但 12-19 读 85%、12-21 口径读 83.8%，这是一条在 83% 到 87% 之间来回摆动的带，不是一条单边上行的曲线。</p>
+      <p>股市端的排序同样有结构。12-18 美股内部是纳斯达克 +1.92% 高于标普500 +1.46% 高于道琼斯 +1.23%，久期越长涨得越多；12-21 午盘内部是恒生科技 +2.86% 高于创业板指 +1.65% 高于深证成指 +1.30% 高于恒生指数 +0.88% 高于上证指数 +0.35%，唯一的例外是科创50 只涨 0.19%，且其点位未确认。</p>
+      <p>团队判断：这两个方向并不矛盾。贴现率约束是真实的，同一份简报记录 12-21 午盘贵金属领跌，而利率上行预期会压制金价；但市场把加息当成已落地的存量事实后，把边际定价权交给了增长与叙事，于是高久期资产继续领涨。因果关系为团队判断，非已验证事实。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 关键数据 -->
+<section>
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">八个读数构成本篇骨架，分三组排列：利率定价 1 条、12-18 美股收盘 3 条、12-21 A/H 午盘 4 条。全部取自已落盘的本地简报，逐条标注口径与出处。</p>
+
+    <div class="cluster">
+      <h3>利率定价</h3>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value">87%</div>
+          <div class="metric-label">CME 2027 年 1 月会议加息25个基点概率（12-18 口径）</div>
+          <div class="metric-source">Morningstar 引 CME FedWatch · 2026-12-18 · 同日中国金融信息网 07:28 读 87.3%，两源并存</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cluster">
+      <h3>12-18 美股收盘</h3>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value">7301.33</div>
+          <div class="metric-label">标普500指数收盘点位（12-18）</div>
+          <div class="metric-source">Google Finance／MarketWatch · 美东 2026-12-18 收盘 · 当日 +1.46%</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">24888.18</div>
+          <div class="metric-label">纳斯达克综合指数收盘点位（12-18）</div>
+          <div class="metric-source">Yahoo Finance · 美东 2026-12-18 收盘 · 当日 +1.92%</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">49574.63</div>
+          <div class="metric-label">道琼斯工业平均指数收盘点位（12-18）</div>
+          <div class="metric-source">Google Finance／Yahoo Finance · 美东 2026-12-18 收盘 · 当日 +1.23%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cluster">
+      <h3>12-21 A/H 午盘</h3>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value">3632.42</div>
+          <div class="metric-label">上证指数午盘点位（12-21）</div>
+          <div class="metric-source">中国经济网 · 2026-12-21 11:30 午间收盘 · 当日 +0.35%</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">22201.26</div>
+          <div class="metric-label">恒生指数午盘点位（12-21）</div>
+          <div class="metric-source">东方财富 Choice 数据 · 2026-12-21 12:10 · 当日 +0.88%（+194.62 点）</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">3654.23</div>
+          <div class="metric-label">恒生科技指数午盘点位（12-21）</div>
+          <div class="metric-source">东方财富 Choice 数据 · 2026-12-21 12:10 · 当日 +2.86%（+101.49 点）</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">8998.69 亿元</div>
+          <div class="metric-label">沪深两市半日成交额（12-21）</div>
+          <div class="metric-source">界面新闻 · 2026-12-21 午盘 · 较前一交易日放量约 660.73 亿元</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 图一：九个涨幅读数的阶梯 -->
+<section>
+  <div class="shell">
+    <h2>九个涨幅读数排成一条阶梯</h2>
+    <p class="lede">把 12-18 美股收盘的三个读数和 12-21 A/H 午盘的六个读数放进同一把标尺，按涨幅从高到低排列。铜色是 12-18 美股收盘，黑色是 12-21 午盘。两色在阶梯上交替出现，这正是本篇要说明的事：两个市场在同一天之后的三天里，给出了同一个排序。</p>
+
+    <figure>
+      <div class="chart-scroll" role="region" tabindex="0" aria-label="图一：九个涨幅读数的降序阶梯条形图，可横向滚动">
+      <svg id="ladder" class="chart-svg" viewBox="0 0 920 500" role="img" aria-label="九个涨幅读数的降序阶梯条形图：恒生科技指数 +2.86%、纳斯达克综合指数 +1.92%、创业板指 +1.65%、标普500指数 +1.46%、深证成指 +1.30%、道琼斯工业平均指数 +1.23%、恒生指数 +0.88%、上证指数 +0.35%、科创50 +0.19%">
+        <rect x="210" y="14" width="13" height="13" fill="#7d5a1c"/>
+        <text class="axis-label" x="231" y="25">12-18 美股收盘</text>
+        <rect x="352" y="14" width="13" height="13" fill="#171a18"/>
+        <text class="axis-label" x="373" y="25">12-21 A／H 午盘</text>
+
+        <line class="grid-line" x1="210" y1="44" x2="210" y2="444"/>
+        <line class="grid-line" x1="400" y1="44" x2="400" y2="444"/>
+        <line class="grid-line" x1="590" y1="44" x2="590" y2="444"/>
+        <line class="grid-line" x1="780" y1="44" x2="780" y2="444"/>
+
+        <rect class="bar" style="--i:0" x="210" y="60" width="543" height="30" fill="#171a18"/>
+        <rect class="bar" style="--i:1" x="210" y="104" width="365" height="30" fill="#7d5a1c"/>
+        <rect class="bar" style="--i:2" x="210" y="148" width="314" height="30" fill="#171a18"/>
+        <rect class="bar" style="--i:3" x="210" y="192" width="277" height="30" fill="#7d5a1c"/>
+        <rect class="bar" style="--i:4" x="210" y="236" width="247" height="30" fill="#171a18"/>
+        <rect class="bar" style="--i:5" x="210" y="280" width="234" height="30" fill="#7d5a1c"/>
+        <rect class="bar" style="--i:6" x="210" y="324" width="167" height="30" fill="#171a18"/>
+        <rect class="bar" style="--i:7" x="210" y="368" width="67" height="30" fill="#171a18"/>
+        <rect class="bar" style="--i:8" x="210" y="412" width="36" height="30" fill="#171a18"/>
+
+        <text class="bar-name" x="186" y="72" text-anchor="end">恒生科技指数</text>
+        <text class="axis-label" x="186" y="87" text-anchor="end">12-21 午盘</text>
+        <text class="bar-name" x="186" y="116" text-anchor="end">纳斯达克综合指数</text>
+        <text class="axis-label" x="186" y="131" text-anchor="end">12-18 收盘</text>
+        <text class="bar-name" x="186" y="160" text-anchor="end">创业板指</text>
+        <text class="axis-label" x="186" y="175" text-anchor="end">12-21 午盘</text>
+        <text class="bar-name" x="186" y="204" text-anchor="end">标普500指数</text>
+        <text class="axis-label" x="186" y="219" text-anchor="end">12-18 收盘</text>
+        <text class="bar-name" x="186" y="248" text-anchor="end">深证成指</text>
+        <text class="axis-label" x="186" y="263" text-anchor="end">12-21 午盘</text>
+        <text class="bar-name" x="186" y="292" text-anchor="end">道琼斯工业平均指数</text>
+        <text class="axis-label" x="186" y="307" text-anchor="end">12-18 收盘</text>
+        <text class="bar-name" x="186" y="336" text-anchor="end">恒生指数</text>
+        <text class="axis-label" x="186" y="351" text-anchor="end">12-21 午盘</text>
+        <text class="bar-name" x="186" y="380" text-anchor="end">上证指数</text>
+        <text class="axis-label" x="186" y="395" text-anchor="end">12-21 午盘</text>
+        <text class="bar-name" x="186" y="424" text-anchor="end">科创50</text>
+        <text class="axis-label" x="186" y="439" text-anchor="end">12-21 午盘</text>
+
+        <text class="bar-label" x="763" y="80">+2.86%</text>
+        <text class="bar-label" x="585" y="124">+1.92%</text>
+        <text class="bar-label" x="534" y="168">+1.65%</text>
+        <text class="bar-label" x="497" y="212">+1.46%</text>
+        <text class="bar-label" x="467" y="256">+1.30%</text>
+        <text class="bar-label" x="454" y="300">+1.23%</text>
+        <text class="bar-label" x="387" y="344">+0.88%</text>
+        <text class="bar-label" x="287" y="388">+0.35%</text>
+        <text class="bar-label" x="256" y="432">+0.19%</text>
+
+        <text class="axis-label" x="905" y="80" text-anchor="end">港股</text>
+        <text class="axis-label" x="905" y="124" text-anchor="end">美股</text>
+        <text class="axis-label" x="905" y="168" text-anchor="end">A 股</text>
+        <text class="axis-label" x="905" y="212" text-anchor="end">美股</text>
+        <text class="axis-label" x="905" y="256" text-anchor="end">A 股</text>
+        <text class="axis-label" x="905" y="300" text-anchor="end">美股</text>
+        <text class="axis-label" x="905" y="344" text-anchor="end">港股</text>
+        <text class="axis-label" x="905" y="388" text-anchor="end">A 股</text>
+        <text class="axis-label" x="905" y="432" text-anchor="end">A 股</text>
+
+        <line class="base-line" x1="210" y1="452" x2="780" y2="452"/>
+        <text class="axis-label" x="210" y="470" text-anchor="middle">0%</text>
+        <text class="axis-label" x="400" y="470" text-anchor="middle">1%</text>
+        <text class="axis-label" x="590" y="470" text-anchor="middle">2%</text>
+        <text class="axis-label" x="780" y="470" text-anchor="middle">3%</text>
+      </svg>
+      </div>
+      <figcaption><b>读法：</b>横轴是当日涨幅，两种颜色代表两个不同的交易时段，不是同一天的内部对比。12-18 是美股全天收盘，12-21 是 A 股 11:30 午间收盘与港股 12:00 午盘，两者量纲不同，横向比较只说明「涨幅幅度」，不构成跨市场的涨跌归因。科创50 只有涨跌幅，点位未确认，故该柱最短。来源：每日股市简报 2026-12-21。</figcaption>
+    </figure>
+
+    <table>
+      <caption>表一 · 12-18 美股收盘（美东口径，点位单位为点）</caption>
+      <thead>
+        <tr><th scope="col">指数</th><th scope="col">收盘点位</th><th scope="col">单日涨跌幅</th><th scope="col">来源</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">道琼斯工业平均指数</th><td class="num">49574.63</td><td class="num">+1.23%</td><td>Google Finance／Yahoo Finance</td></tr>
+        <tr><th scope="row">纳斯达克综合指数</th><td class="num">24888.18</td><td class="num">+1.92%</td><td>Yahoo Finance</td></tr>
+        <tr><th scope="row">标普500指数</th><td class="num">7301.33</td><td class="num">+1.46%</td><td>Google Finance／MarketWatch</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">读数顺序按点位从高到低排列不代表当日表现排序，当日涨幅排序见上文阶梯图。</p>
+
+    <table>
+      <caption>表二 · 12-21 A/H 午盘（A 股 11:30，港股 12:00）</caption>
+      <thead>
+        <tr><th scope="col">指数</th><th scope="col">午盘点位</th><th scope="col">午盘涨跌幅</th><th scope="col">来源</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">上证指数</th><td class="num">3632.42</td><td class="num">+0.35%</td><td>中国经济网</td></tr>
+        <tr><th scope="row">深证成指</th><td class="num">10862.37</td><td class="num">+1.30%</td><td>中国经济网</td></tr>
+        <tr><th scope="row">创业板指</th><td class="num">2376.97</td><td class="num">+1.65%</td><td>中国经济网</td></tr>
+        <tr><th scope="row">科创50</th><td class="num">点位未确认</td><td class="num">+0.19%</td><td>格隆汇</td></tr>
+        <tr><th scope="row">恒生指数</th><td class="num">22201.26</td><td class="num">+0.88%（+194.62 点）</td><td>东方财富 Choice 数据</td></tr>
+        <tr><th scope="row">恒生科技指数</th><td class="num">3654.23</td><td class="num">+2.86%（+101.49 点）</td><td>东方财富 Choice 数据</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">沪深两市半日成交额 8998.69 亿元，较前一交易日放量约 660.73 亿元，来源界面新闻 2026-12-21 午盘。午盘读数不是全天收盘读数。</p>
+  </div>
+</section>
+
+<!-- 图二：CME 多源读数 -->
+<section>
+  <div class="shell">
+    <h2>87% 在多源读数里的位置</h2>
+    <p class="lede">同族多个来源在同一周给出的读数并不一致。把这六个读数画在一条概率轴上，本篇的 87% 落在最右端，与同日中国金融信息网的 87.3% 几乎重合；而四个较早或较晚的读数散在 80.4% 到 85% 之间。</p>
+
+    <figure>
+      <div class="chart-scroll" role="region" tabindex="0" aria-label="图二：CME 一月加息概率的多源读数点图，可横向滚动">
+      <svg class="chart-svg" viewBox="0 0 920 330" role="img" aria-label="CME 一月加息概率多源读数点图：12-16 汇通财经 82%、12-17 中国金融信息网 80.4%、12-18 Morningstar 87%、12-18 中国金融信息网 87.3%、12-19 MacroMicro 85%、12-21 口径 83.8%">
+        <rect x="551" y="36" width="177" height="228" fill="#efe4cc"/>
+        <text class="bar-label" x="639" y="26" text-anchor="middle">83% 至 87% 定价带</text>
+
+        <circle cx="507" cy="60" r="6" fill="#4f5551"/>
+        <circle cx="436" cy="98" r="6" fill="#4f5551"/>
+        <circle cx="728" cy="136" r="9" fill="#7d5a1c"/>
+        <circle cx="728" cy="136" r="14" fill="none" stroke="#7d5a1c" stroke-width="1"/>
+        <circle cx="741" cy="174" r="6" fill="#4f5551"/>
+        <circle cx="639" cy="212" r="6" fill="#4f5551"/>
+        <circle cx="586" cy="250" r="6" fill="#4f5551"/>
+
+        <text class="bar-name" x="300" y="64" text-anchor="end">汇通财经 · 12-16</text>
+        <text class="bar-name" x="300" y="102" text-anchor="end">中国金融信息网 · 12-17</text>
+        <text class="bar-name" x="300" y="140" text-anchor="end">Morningstar · 12-18</text>
+        <text class="bar-name" x="300" y="178" text-anchor="end">中国金融信息网 · 12-18</text>
+        <text class="bar-name" x="300" y="216" text-anchor="end">MacroMicro · 12-19</text>
+        <text class="bar-name" x="300" y="254" text-anchor="end">12-21 口径 · 已上展</text>
+
+        <text class="bar-label" x="521" y="64">82%</text>
+        <text class="bar-label" x="450" y="102">80.4%</text>
+        <text class="bar-label" x="746" y="140">87%</text>
+        <text class="bar-label" x="759" y="178">87.3%</text>
+        <text class="bar-label" x="653" y="216">85%</text>
+        <text class="bar-label" x="600" y="254">83.8%</text>
+
+        <line class="base-line" x1="330" y1="280" x2="860" y2="280"/>
+        <line class="grid-line" x1="330" y1="274" x2="330" y2="286"/>
+        <line class="grid-line" x1="418" y1="274" x2="418" y2="286"/>
+        <line class="grid-line" x1="507" y1="274" x2="507" y2="286"/>
+        <line class="grid-line" x1="595" y1="274" x2="595" y2="286"/>
+        <line class="grid-line" x1="683" y1="274" x2="683" y2="286"/>
+        <line class="grid-line" x1="771" y1="274" x2="771" y2="286"/>
+        <line class="grid-line" x1="860" y1="274" x2="860" y2="286"/>
+        <text class="axis-label" x="330" y="304" text-anchor="middle">78%</text>
+        <text class="axis-label" x="418" y="304" text-anchor="middle">80%</text>
+        <text class="axis-label" x="507" y="304" text-anchor="middle">82%</text>
+        <text class="axis-label" x="595" y="304" text-anchor="middle">84%</text>
+        <text class="axis-label" x="683" y="304" text-anchor="middle">86%</text>
+        <text class="axis-label" x="771" y="304" text-anchor="middle">88%</text>
+        <text class="axis-label" x="860" y="304" text-anchor="middle">90%</text>
+      </svg>
+      </div>
+      <figcaption><b>读法：</b>每个点是一个独立来源在各自日期读到的「2027 年 1 月会议加息 25 个基点概率」。铜色大点是本篇口径 87%。点图不用面积编码，因此横轴可以从 78% 起步而不会夸大差异。12-19 的 MacroMicro 原文写的是「下次会议」，是否就是 2027 年 1 月会议未确认；12-21 口径读数由已上展的 #558 作品提供，此处只作时间线锚点。来源：每日股市简报 2026-12-21、每日热点新闻简报 2026-12-21、每日股市简报 2026-12-18、#558 交付报告。</figcaption>
+    </figure>
+
+    <table>
+      <caption>表三 · CME 一月加息概率的多源读数</caption>
+      <thead>
+        <tr><th scope="col">口径日期</th><th scope="col">读数</th><th scope="col">来源</th><th scope="col">同源附带读数与口径说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">12-16</th><td class="num">82%</td><td>汇通财经引 CME FedWatch</td><td>同源另记 3 月利率上行至 4.75% 概率 52%</td></tr>
+        <tr><th scope="row">12-17</th><td class="num">80.4%</td><td>中国金融信息网（CME 07:25）</td><td>同源维持不变概率 19.6%</td></tr>
+        <tr><th scope="row">12-18</th><td class="num">87%</td><td>Morningstar 引 CME FedWatch</td><td>本篇口径；同源记多数经济学家认为 2027 年通胀改善将限制连续激进加息</td></tr>
+        <tr><th scope="row">12-18</th><td class="num">87.3%</td><td>中国金融信息网（CME 07:28）</td><td>同日另一读数，同源维持不变概率 12.7%；与本篇 87% 并存，不作同源冲突</td></tr>
+        <tr><th scope="row">12-19</th><td class="num">85%</td><td>MacroMicro 财经 M 平方</td><td>原文为「下次会议」，是否即 2027 年 1 月会议未确认</td></tr>
+        <tr><th scope="row">12-21</th><td class="num">83.8%</td><td>FXPro 转引 CME FedWatch（#558 已上展）</td><td>12-21 口径读数，本篇仅作时间线锚点</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>表四 · 同源的 2027 年 3 月路径读数（中国金融信息网 2026-12-18 07:28）</caption>
+      <thead>
+        <tr><th scope="col">到 2027 年 3 月会议</th><th scope="col">概率</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">维持利率不变</th><td class="num">3.6%</td></tr>
+        <tr><th scope="row">累计加息 25 个基点</th><td class="num">33.6%</td></tr>
+        <tr><th scope="row">累计加息 50 个基点</th><td class="num">62.8%</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">这一组读数说明市场当时定价的是一串加息，不止一次。同源背景另记：12 月 8 日到 9 日 FOMC 已加息 25 个基点至 4.00% 至 4.25% 区间。</p>
+  </div>
+</section>
+
+<!-- 图三：板块方向 -->
+<section>
+  <div class="shell">
+    <h2>12-21 午盘的板块方向</h2>
+    <p class="lede">简报只给了板块的名单和方向，没有给各自的涨跌幅，所以这里不画柱高。两列名单按简报列出的顺序排列，两列之间不做一一对应。</p>
+
+    <figure>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:34px;margin-top:8px">
+        <div>
+          <p class="tag">12-21 午盘涨幅居前</p>
+          <ul class="list notes">
+            <li>网络安全</li>
+            <li>信创</li>
+            <li>软件开发</li>
+            <li>影视院线</li>
+            <li>IT服务</li>
+            <li>医疗服务</li>
+          </ul>
+        </div>
+        <div>
+          <p class="tag">12-21 午盘跌幅居前</p>
+          <ul class="list notes">
+            <li>贵金属</li>
+            <li>白酒</li>
+            <li>煤炭开采加工</li>
+            <li>机场</li>
+            <li>银行</li>
+          </ul>
+        </div>
+      </div>
+      <figcaption><b>读法：</b>涨幅列集中在科技与软件方向，跌幅列集中在资源、金融与可选消费。简报未给每个板块的具体涨跌幅，因此本篇不补估幅度，也不据此计算任何比值。来源：每日股市简报 2026-12-21，板块条目来源界面新闻与中国经济网。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 进程 -->
+<section>
+  <div class="shell">
+    <h2>进程</h2>
+    <p class="lede">从 12 月 8 日的 FOMC 到 12 月 21 日的午盘，这条线索是怎么走过来的。</p>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">12-08 / 09</span>
+        <div>
+          <div class="timeline-title">FOMC 加息 25 个基点至 4.00% 至 4.25%</div>
+          <div class="timeline-detail">背景读数：这一轮加息已经落地。后面的 87% 说的是「再加一次」，不是「要不要开始加」。来源：每日股市简报 2026-12-18 背景条目。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-16</span>
+        <div>
+          <div class="timeline-title">汇通财经引 CME：1 月加息概率 82%</div>
+          <div class="timeline-detail">同源另记 3 月利率上行至 4.75% 的概率 52%。这是本篇六个 CME 读数里最早的一个。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-17</span>
+        <div>
+          <div class="timeline-title">中国金融信息网读 1 月加息 25 个基点 80.4%</div>
+          <div class="timeline-detail">CME 美联储观察 07:25 快照，同源维持不变概率 19.6%。这是本篇 87% 的上一日参照。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-18 07:28</span>
+        <div>
+          <div class="timeline-title">中国金融信息网读 1 月加息 25 个基点 87.3%</div>
+          <div class="timeline-detail">同源维持不变概率降到 12.7%，同源还给出到 2027 年 3 月的累计路径：维持不变 3.6%、累计加息 25 个基点 33.6%、累计加息 50 个基点 62.8%。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-18 收盘</span>
+        <div>
+          <div class="timeline-title">美股三大指数同日收高，纳指领涨</div>
+          <div class="timeline-detail">道琼斯 49574.63 点涨 1.23%，纳斯达克 24888.18 点涨 1.92%，标普500 7301.33 点涨 1.46%。同一天 Morningstar 引 CME FedWatch 记 1 月会议加息概率 87%。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-19</span>
+        <div>
+          <div class="timeline-title">MacroMicro 读下次会议加息 25 个基点 85%</div>
+          <div class="timeline-detail">读数比前一日回落，原文口径为「下次会议」，是否即 2027 年 1 月会议未确认。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-21 午盘</span>
+        <div>
+          <div class="timeline-title">A 股与港股午盘续涨，久期最长的资产领涨</div>
+          <div class="timeline-detail">恒生科技 3654.23 点涨 2.86%，创业板指 2376.97 点涨 1.65%，上证指数 3632.42 点涨 0.35%。沪深两市半日成交额 8998.69 亿元，较前一交易日放量约 660.73 亿元。</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">12-21</span>
+        <div>
+          <div class="timeline-title">CME 12-21 口径读 83.8%</div>
+          <div class="timeline-detail">由已上展的 #558 作品提供，本篇仅作同族序列的时间线锚点，不重复该作品的 12-21 美股收盘与 12-22 午盘数据。</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 机制 -->
+<section>
+  <div class="shell">
+    <h2>三条线怎么拧在一起</h2>
+    <p class="lede">利率端、股市端、资产端各给出一条独立证据。下面把三条线放在同一页上核对，其中因果方向属于团队判断。</p>
+
+    <div class="mech">
+      <h3>利率端：87% 是「再一次加息」的概率，不是「是否进入加息周期」的不确定性</h3>
+      <p>12 月 8 日到 9 日的 FOMC 已经把利率抬到 4.00% 至 4.25%。CME 给 87% 的对象是 2027 年 1 月会议再加 25 个基点。同源的中国金融信息网口径给出了互补的一侧：维持不变概率只有 12.7%。两个数合起来接近二值分布，说明在这一天，市场对 1 月这一步的定价是<strong>方向明确、幅度明确</strong>的。</p>
+      <p>但把六个来源放在一条轴上，87% 并不是孤立的峰值。12-17 读 80.4%，12-16 读 82%，12-19 读 85%，12-21 口径读 83.8%。这条序列的形态是 80% 出头抬到 87% 附近，再回落到 83% 到 85% 之间，而不是持续单边上行。</p>
+    </div>
+
+    <div class="mech">
+      <h3>股市端：两个市场的涨幅排序都把高久期资产排在前面</h3>
+      <p>12-18 美股内部的排序是纳斯达克 +1.92%、标普500 +1.46%、道琼斯 +1.23%，久期越长涨得越多。12-21 午盘内部的排序是恒生科技 +2.86%、创业板指 +1.65%、深证成指 +1.30%、恒生指数 +0.88%、上证指数 +0.35%，同样是科技成长在前、权重在后。跨市场的排序一致，比任何一个单日涨幅更值得看。</p>
+      <p>例外必须写出来：科创50 是高久期的科创板指数，当日午盘只涨 0.19%，是九个读数里最小的一个，而且其点位未确认。没有点位就无法核对涨幅与点位的自洽性，这个例外目前既不能证实也不能证伪。</p>
+    </div>
+
+    <div class="mech">
+      <h3>资产端：贵金属领跌，说明贴现率约束确实在</h3>
+      <p>12-21 午盘涨幅居前的是网络安全、信创、软件开发、影视院线、IT服务、医疗服务，跌幅居前的是贵金属、白酒、煤炭开采加工、机场、银行。跌幅列里同时出现贵金属和银行，说明这一天的约束不是单一的成长风格切换，而是与利率和信用环境有关。</p>
+      <p>这与另一条独立记录方向一致：热点简报记 12-15 亚洲早盘现货黄金走弱，交易员关注随后公布的美国生产者物价数据，鹰派预期升温令金价承压（TMGM，12-15）。贵金属与煤炭同跌，与「利率上行预期在资产之间传导」相符。</p>
+    </div>
+
+    <p class="flag"><b>团队判断：</b>把三条线合起来读，一个能同时容纳「87% 的加息概率」和「两个市场成长领涨」的框架是：加息已被市场消化为存量事实，边际定价权交给了增长与叙事，贴现率约束在资源与金融一类资产上仍然显形。这段因果解释没有独立数据可以证实，仅为团队判断，不是已验证事实。</p>
+  </div>
+</section>
+
+<!-- 证据 -->
+<section>
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">判断所依据的原文，逐字引用。</p>
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">美联储 2027 年 1 月会议加息概率 87%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · 引 Morningstar 转引 CME FedWatch，2026-12-18</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">CME FedWatch 数据显示，债券期货市场交易员预计美联储 1 月会议加息概率 87%，多数经济学家认为 2027 年通胀改善将限制连续激进加息。</p>
+        <cite class="evidence-source">每日热点新闻简报 2026-12-21 · Morningstar，12-18</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">道琼斯：收盘 49574.63 点，涨 1.23%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · Google Finance／Yahoo Finance，2026-12-18 收盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">纳斯达克：收盘 24888.18 点，涨 1.92%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · Yahoo Finance，2026-12-18 收盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">标普500：收盘 7301.33 点，涨 1.46%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · Google Finance／MarketWatch，2026-12-18 收盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">上证指数：午盘 3632.42 点，涨 0.35%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · 中国经济网，2026-12-21 午间收盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">恒生指数：午盘 22201.26 点，涨 194.62 点、0.88%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · 东方财富 Choice 数据，2026-12-21 12:10</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">恒生科技指数：午盘 3654.23 点，涨 101.49 点、2.86%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · 东方财富 Choice 数据，2026-12-21 12:10</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">成交额：沪深两市半日约 8998.69 亿元，较前一交易日放量约 660.73 亿元</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · 界面新闻，2026-12-21 午盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">板块：网络安全、信创、软件开发、影视院线、IT服务、医疗服务涨幅居前；贵金属、白酒、煤炭开采加工、机场、银行跌幅居前</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · 界面新闻／中国经济网，2026-12-21 午盘</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">美联储 1 月加息概率 82%、3 月利率上行至 4.75% 概率 52%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · 汇通财经引 CME FedWatch，2026-12-16</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">下次会议加息 25bp 概率 85%</p>
+        <cite class="evidence-source">每日股市简报 2026-12-21 · MacroMicro 财经 M 平方，2026-12-19</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 口径 -->
+<section>
+  <div class="shell">
+    <h2>口径、冲突与未确认</h2>
+    <p class="lede">每一条读数能说什么、不能说什么，逐项写清。</p>
+    <table>
+      <caption>表五 · 口径清单</caption>
+      <thead>
+        <tr><th scope="col">项目</th><th scope="col">本篇采用</th><th scope="col">状态与来源差异</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">CME 一月加息概率</th>
+          <td>12-18 口径 87%，Morningstar 引 CME FedWatch</td>
+          <td>同日两源并存：中国金融信息网 12-18 07:28 读 87.3%，同标签已由 #540 作品记录。两值相差 0.3 个百分点，来源不同，不是同源冲突。</td>
+        </tr>
+        <tr>
+          <th scope="row">CME 其他读数</th>
+          <td>汇通 12-16 读 82%；MacroMicro 12-19 读 85%；12-21 口径 83.8%</td>
+          <td>同族多源并存，不是同一口径的连续序列。12-19 原文口径为「下次会议」，是否即 2027 年 1 月会议未确认。</td>
+        </tr>
+        <tr>
+          <th scope="row">北向资金</th>
+          <td>无</td>
+          <td>未确认：当日午盘沪深股通净买入额缺失。未用上一交易日数值代替。</td>
+        </tr>
+        <tr>
+          <th scope="row">南向资金</th>
+          <td>无</td>
+          <td>未确认：当日午盘港股通净买入额缺失。未用上一交易日数值代替。</td>
+        </tr>
+        <tr>
+          <th scope="row">科创50</th>
+          <td>午盘涨 0.19%</td>
+          <td>点位未确认，本篇只引用涨跌幅，不补点位。</td>
+        </tr>
+        <tr>
+          <th scope="row">成交额</th>
+          <td>沪深两市半日 8998.69 亿元</td>
+          <td>午盘口径，不是全天成交额。</td>
+        </tr>
+        <tr>
+          <th scope="row">板块</th>
+          <td>只取名单与方向</td>
+          <td>简报未给各板块涨跌幅，本篇不补估幅度，不据此计算比值。</td>
+        </tr>
+        <tr>
+          <th scope="row">时段</th>
+          <td>12-18 美股为美东全天收盘；12-21 A 股 11:30、港股 12:00 为北京时间午盘</td>
+          <td>两者不是同一时段的读数，横向比较只说明涨幅幅度，不构成跨市场归因。</td>
+        </tr>
+        <tr>
+          <th scope="row">因果表述</th>
+          <td>只作团队判断</td>
+          <td>正文里所有「因为所以」式解释都已标注为团队判断，未写入断言层。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p><b>数据来源：</b>每日股市简报 2026-12-21、每日热点新闻简报 2026-12-21、每日股市简报 2026-12-18 三份本地简报，未做网络检索。缺失读数一律写未确认，不以相邻交易日的数值替代。</p>
+    <p><b>断言层：</b>本页底部 script#claims 声明 8 条断言，每条含 value、label、quote 三个字段，quote 为本文件内逐字存在的片段，可由机器回查。指标标签沿用展厅既有族的同一主干，只换口径日期，未新增同义写法。</p>
+    <p><b>边界：</b>本篇只写 12-18 美股收盘、12-21 A/H 午盘与 CME 12-18 口径读数，不复述已上展作品的 12-21 美股收盘、12-22 午盘与 12-17 美股收盘数据。CME 12-21 口径读数仅作时间线锚点引用。</p>
+    <p><b>版式与字体：</b>版式按本篇内容重排，未套用模板外壳。中文衬线用 Noto Serif SC，西文与数字用 Newsreader，两者本地自托管，离线可读。页面可执行脚本 0 个。</p>
+  </div>
+</footer>
+
+<!--
+  断言声明（权威来源 · 与视觉无关）
+  quote 必须在本文件里逐字存在，否则 claim_gate 会拒绝该条。
+-->
+<script type="application/json" id="claims">
+[
+  {
+    "value": "87%",
+    "label": "CME 2027 年 1 月会议加息25个基点概率（12-18 口径）",
+    "quote": "87% CME 2027 年 1 月会议加息25个基点概率（12-18 口径）"
+  },
+  {
+    "value": "7301.33",
+    "label": "标普500指数收盘点位（12-18）",
+    "quote": "7301.33 标普500指数收盘点位（12-18）"
+  },
+  {
+    "value": "24888.18",
+    "label": "纳斯达克综合指数收盘点位（12-18）",
+    "quote": "24888.18 纳斯达克综合指数收盘点位（12-18）"
+  },
+  {
+    "value": "49574.63",
+    "label": "道琼斯工业平均指数收盘点位（12-18）",
+    "quote": "49574.63 道琼斯工业平均指数收盘点位（12-18）"
+  },
+  {
+    "value": "3632.42",
+    "label": "上证指数午盘点位（12-21）",
+    "quote": "3632.42 上证指数午盘点位（12-21）"
+  },
+  {
+    "value": "22201.26",
+    "label": "恒生指数午盘点位（12-21）",
+    "quote": "22201.26 恒生指数午盘点位（12-21）"
+  },
+  {
+    "value": "3654.23",
+    "label": "恒生科技指数午盘点位（12-21）",
+    "quote": "3654.23 恒生科技指数午盘点位（12-21）"
+  },
+  {
+    "value": "8998.69 亿元",
+    "label": "沪深两市半日成交额（12-21）",
+    "quote": "8998.69 亿元 沪深两市半日成交额（12-21）"
+  }
+]
+</script>
+
+</body>
+</html>

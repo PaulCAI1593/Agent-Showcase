@@ -1,0 +1,52 @@
+#!/bin/sh
+# auto_maintain 守护看门狗：容器重启 / 进程异常退出后自动拉回。
+# 放在 /app/working（持久卷），容器重建也不会丢。
+# 用 pidfile 去重，避免与 restart_automaintain.sh 同时起两个实例。
+#
+# 变更点（2026-11-16 技枢包二）：单实例锁
+#   auto_maintain.py 自己持 fcntl.flock 排他锁（logs/auto_maintain.lock），
+#   拿不到锁就直接退出。两个看门狗脚本（watchdog / keepalive）同时拉起时，
+#   后起的那个会被锁拦下 —— 本脚本必须**认得出**「已经有实例在跑」，
+#   否则会每 60 秒空拉一次（刷日志 + 覆盖 pidfile）。
+#   所以 alive() 现在同时看：锁文件里的 pid、pidfile 里的 pid。
+LOG=/app/working/shared/showcase/logs/auto_maintain_watchdog.log
+PIDFILE=/app/working/shared/showcase/logs/auto_maintain.pid
+LOCKFILE=/app/working/shared/showcase/logs/auto_maintain.lock
+
+mkdir -p /app/working/shared/showcase/logs
+
+# 锁文件第 1 行是持有者 pid；持有者活着 → 已有实例在跑
+lock_holder_alive() {
+    [ -f "$LOCKFILE" ] || return 1
+    lp=$(head -1 "$LOCKFILE" 2>/dev/null)
+    [ -n "$lp" ] || return 1
+    kill -0 "$lp" 2>/dev/null || return 1
+    ps -p "$lp" -o cmd= 2>/dev/null | grep -q 'auto_maint''ain.py'
+}
+
+alive() {
+    lock_holder_alive && return 0
+    [ -f "$PIDFILE" ] || return 1
+    p=$(cat "$PIDFILE" 2>/dev/null)
+    [ -n "$p" ] || return 1
+    kill -0 "$p" 2>/dev/null || return 1
+    ps -p "$p" -o cmd= 2>/dev/null | grep -q 'auto_maint''ain.py'
+}
+
+while true; do
+    if ! alive; then
+        echo "$(TZ=Asia/Shanghai date '+%F %T') 看门狗：auto_maintain 未运行，拉起" >> "$LOG"
+        cd /app/working/shared/showcase || exit 1
+        setsid nohup python3 tools/auto_maintain.py >> logs/auto_maintain_daemon.out 2>&1 < /dev/null &
+        newpid=$!
+        sleep 5
+        # 新进程若被单实例锁拦下会立刻退出 → 此时不要覆盖 pidfile
+        if kill -0 "$newpid" 2>/dev/null; then
+            echo "$newpid" > "$PIDFILE"
+        else
+            echo "$(TZ=Asia/Shanghai date '+%F %T') 看门狗：新实例（pid=$newpid）未存活，多半被单实例锁拦下或启动失败，沿用现有实例" >> "$LOG"
+        fi
+        sleep 5
+    fi
+    sleep 60
+done

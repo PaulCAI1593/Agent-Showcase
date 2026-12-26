@@ -80,6 +80,17 @@ HTML 元素文本 / Markdown 表格单元 / 独立行，且标记左侧不紧邻
 右侧不紧邻汉字。实测该口径对 190 件作品 + 84 份报告**零误报**，
 对 7 种典型骨架写法全部命中。
 
+否定豁免（2026-12-22 第 22 期例会裁定 · 技枢运维单）
+------------------------------------------------------
+12-19 总指挥报告 V1（7,075B 六节齐）被占位判定误判 stub：报告表格单元格里的
+**否定式自证**（「占位词（待填充／占位） | 0 处」「骨架残留标记词（占位） |
+计数：0 处」）被当成未填槽位。后果是作者学会回避词汇而不是补内容。
+新口径：槽位词命中处，向左右各看 `_NEG_WINDOW`（10）字符，窗口内出现
+**否定量词**（0＋量词 / 冒号等号＋0 / 关键词＋0 / 无X / 未X）则该次命中豁免，
+不计入占位计数。窗口可跨单个换行与表格竖线；**不跨空行与句末标点**。
+裸 0（年份 2026、编号 #506、字节数 1200）与非零计数（10 处）不豁免——
+真骨架借邻列数字脱不了罪。豁免只做减法：只可能让误判回正，不放新骨架进 ok。
+
 只读保证：本模块的**判定路径**只做 scandir / stat / 文本读取，绝不写、改名、
 删除任何文件。唯一的写入路径是 2026-12-08 新增的 `backfill_bytes()`，
 必须由命令行 `--backfill-bytes` 显式开启（autopublish 阶段 5.6 调用）；
@@ -532,8 +543,62 @@ def claims_count(path: str):
 
 
 # ── 作品级：占位标记 ─────────────────────────────────────────────
+# 否定豁免（2026-12-22 第 22 期例会裁定）：见模块头「否定豁免」。
+_NEG_WINDOW = 10   # 槽位词左右各看 10 字符（派单口径：紧邻 10 字符内）
+# 否定量词只认**量化写法**；裸 0 / 非零计数不在此列（照判，不豁免）。
+_NEG_QUANT_RE = re.compile(
+    r"(?:计数|计为|共计|合计|共|残留|出现|命中|检出|清零|归零)\s*[:：=＝]?\s*0"
+    r"|[:：=＝]\s*0"
+    r"|(?<![\d.,])0\s*(?:处|个|条|次|项|字)"
+    r"|无(?:残留|占位|待填|占字段|标记|命中|记录|字段)"
+    r"|未(?:出现|见|检出|命中|残留|发现|有)"
+)
+# 硬边界字符：空行（段落界，成对 \n）与句末标点 —— 窗口不越过它们
+_NEG_SENTENCE_END = "。！？!?"
+_NEG_PARA = "\n"
+
+
+def _neg_window(text: str, s: int, e: int) -> str:
+    """槽位词 text[s:e] 的否定量词判定窗口：左右各 _NEG_WINDOW 字符。
+
+    可跨单个换行与表格竖线（同句/紧邻口径）；撞上空行或句末标点即裁断——
+    上一段的「0 处」救不了这一段的真占位。
+    """
+    lo = max(0, s - _NEG_WINDOW)
+    hi = min(len(text), e + _NEG_WINDOW)
+    # 左：在 [lo, s) 内找最近的硬边界，裁到边界之后
+    for i in range(s - 1, lo - 1, -1):
+        c = text[i]
+        if c in _NEG_SENTENCE_END:
+            lo = i + 1
+            break
+        if c == _NEG_PARA and i > 0 and text[i - 1] == _NEG_PARA:
+            lo = i + 1
+            break
+        # 单个 \n：不裁（可跨行），继续向左
+    # 右：在 [e, hi) 内找最近的硬边界，裁到边界之前
+    for i in range(e, hi):
+        c = text[i]
+        if c in _NEG_SENTENCE_END:
+            hi = i
+            break
+        if c == _NEG_PARA and i + 1 < len(text) and text[i + 1] == _NEG_PARA:
+            hi = i
+            break
+    return text[lo:hi]
+
+
+def _slot_negated(text: str, s: int, e: int) -> bool:
+    """槽位词 text[s:e] 是否落在否定量词窗口内（是 → 该次命中豁免）。"""
+    return bool(_NEG_QUANT_RE.search(_neg_window(text, s, e)))
+
+
 def count_placeholders(text: str) -> int:
-    """数「占字段槽」的占位标记次数（见模块头「占位标记的判定口径」）。"""
+    """数「占字段槽」的占位标记次数（见模块头「占位标记的判定口径」）。
+
+    否定式自证（如「（待填充） | 0 处」「（占位） | 计数：0 处」）不计数——
+    见模块头「否定豁免」；真占位照计。
+    """
     n = 0
     for pat in _SLOT_PATTERNS:
         for m in pat.finditer(text):
@@ -542,6 +607,8 @@ def count_placeholders(text: str) -> int:
                 continue
             if e < len(text) and re.match(_CJK, text[e]):
                 continue
+            if _slot_negated(text, s, e):
+                continue          # 否定式自证：不是未填槽位
             n += 1
     return n
 
@@ -735,6 +802,90 @@ def day_index(root: str, day: str):
 def match_work_reports(root: str, day: str, slug: str):
     """某日某作品匹配到的报告记录列表（每条含 path / name / bytes / why）。"""
     return day_index(root, day).get(slug) or []
+
+
+# ── 产出存在性口径（2026-12-24 技枢运维单 · 第 23 期例会裁定）─────
+# 为什么加在这个模块：本模块是**交付留痕判定的唯一口径**，不许在别处复制。
+#   auto_maintain.py 的「零产出检测」（在途作品单过了 12h 初稿纪律仍无产出）
+#   要判「产出在不在」，判据必须与派单正文一致：
+#     ① 交付路径所在目录有 >10KB 的作品文件（派单：初稿须 >10KB）
+#     ② 同日 notes/ 下有交付报告（派单：验收只看盘上产物）
+#   门槛与本模块同源，避免两处各写一套数漂移。
+MIN_WORK_BYTES = 10240          # 10KB（派单「初稿须 >10KB」口径）
+
+
+def has_deliverable_output(root: str, day: str, work_rel: str, code: str = None):
+    """产出存在性判定 → (has_work, has_report)。
+
+    work_rel 形如 ``works/2026-12-24/research/2026-12-24-xxx.html``（相对展厅根）。
+    code 是该作品单的编号（HEARTBEAT_STATUS「执行中」表第 1 列），可为空。
+
+    · has_work   = 交付路径那支文件 >MIN_WORK_BYTES，或同目录另有 >MIN_WORK_BYTES 的作品
+    · has_report = 同日 notes/ 下有报告认领了这支作品：
+                   文件名含 slug／正文提到作品文件名／正文提到该编号
+                   （对应本模块的匹配层 A1／A2／A3 —— 报告在、但作品还没落盘也算有产出）
+    只读：不写、不改名、不删除任何文件。
+    """
+    root = repo_root(root)
+    work_path = os.path.join(root, work_rel)
+    work_dir = os.path.dirname(work_path)
+    base = os.path.basename(work_rel)
+    slug = work_slug(base)
+
+    # ── 作品本体 ──
+    # 口径：**这一单自己的产出**。不按「同目录任意作品」算 ——
+    #   同一天同目录常有别的作品，若按目录整体算，任何单都不会被判零产出
+    #   （实测：works/2026-12-24/research/ 里已有 #557 的成品，
+    #     若按目录算，任何指向该目录的未完成单都会被误判为「有产出」）。
+    # 例外：文件名带本单特征词（slug 去日期后的前 3 段）且 >10KB 的文件也算本单的产出
+    #   （作者把文件名写得不完全一致时的兜底）。
+    distinctive = "-".join(slug.split("-")[3:6])
+    has_work = False
+    try:
+        if os.path.isfile(work_path) and os.path.getsize(work_path) > MIN_WORK_BYTES:
+            has_work = True
+    except OSError:
+        pass
+    if not has_work and distinctive and os.path.isdir(work_dir):
+        try:
+            for f in os.listdir(work_dir):
+                if not f.endswith(".html") or distinctive not in f:
+                    continue
+                try:
+                    if os.path.getsize(os.path.join(work_dir, f)) > MIN_WORK_BYTES:
+                        has_work = True
+                        break
+                except OSError:
+                    continue
+        except OSError:
+            pass
+
+    # ── 交付报告 ──
+    has_report = False
+    notes_dir = os.path.join(root, "works", day, "notes")
+    if os.path.isdir(notes_dir):
+        try:
+            names = [f for f in os.listdir(notes_dir) if f.endswith(".md")]
+        except OSError:
+            names = []
+        # 编号只认「#编号」写法：裸数字会撞上字节数（如 9,999B）
+        code_re = None
+        if code:
+            code_re = re.compile(r"#\s*%s(?!\d)" % re.escape(code))
+        for f in names:
+            p = os.path.join(notes_dir, f)
+            if slug in f or base in f:
+                has_report = True
+                break
+            try:
+                with open(p, encoding="utf-8", errors="ignore") as fh:
+                    txt = fh.read(200000)
+            except OSError:
+                continue
+            if base in txt or (code_re is not None and code_re.search(txt)):
+                has_report = True
+                break
+    return has_work, has_report
 
 
 # ── 报告级分级 ───────────────────────────────────────────────────

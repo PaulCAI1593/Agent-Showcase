@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>词元上架双 11：450% 与 13 倍的成交与搜索</title>
+<meta name="showcase-beat" content="应用落地">
+<meta name="description" content="一间词元大卖场：天猫词元品类成交额环比增 450%，京东词元搜索量环比增超 13 倍；豆包日均 Tokens 调用 400 万亿、字节大模型业务 ARR 超 500 亿元。扫码上货，打出小票。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C8102E'/%3E%3Cpath d='M8 6h11l5 5v15H8z' fill='%23FFD400' stroke='%231A1512' stroke-width='2'/%3E%3Cpath d='M19 6v5h5' fill='none' stroke='%231A1512' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/vendor/fonts/noto-serif-sc.css">
+<style>
+/* impeccable-disable cream-palette: 双11 超市传单纸，暖纸是本作品的既定世界 */
+/* impeccable-disable hard-offset-shadow: 超市价签/印刷品的实体投影，价签世界刻意为之 */
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600;font-style:normal;font-display:swap;
+}
+
+:root{
+  --paper:#F7F1E3;
+  --paper-2:#EFE6D3;
+  --ink:#1A1512;
+  --muted:#5C4A3A;
+  --red:#C8102E;
+  --red-deep:#7A0B1F;
+  --tag:#FFD400;
+  --tag-soft:#FFE9A3;
+  --receipt:#FFFDF7;
+  --line:#D8CBB4;
+  --wood:#9A6B45;
+  --wood-d:#7A4E2E;
+  --disabled-bg:#E9DFC9;
+  --disabled-fg:#4A3B2C;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Serif SC',serif;
+  font-weight:500;
+  font-size:17px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+::selection{background:var(--tag);color:var(--ink)}
+
+:focus-visible{
+  outline:3px solid var(--red);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* ───────── 招牌 ───────── */
+.hero{padding:44px 0 8px;position:relative}
+
+.rail{
+  height:3px;background:var(--ink);border-radius:2px;
+  max-width:520px;margin:0 auto 0;position:relative;
+}
+.rail::before,.rail::after{
+  content:"";position:absolute;top:-7px;width:3px;height:17px;background:var(--ink);
+}
+.rail::before{left:60px}
+.rail::after{right:60px}
+
+.board{
+  position:relative;
+  background:var(--red);
+  color:#FFFFFF;
+  max-width:760px;
+  margin:14px auto 0;
+  padding:34px 26px 30px;
+  text-align:center;
+  box-shadow:0 16px 34px rgba(26,21,18,.28);
+  border:3px solid var(--ink);
+}
+.board::before,.board::after{
+  content:"";position:absolute;top:-17px;width:4px;height:17px;background:var(--ink);
+}
+.board::before{left:74px}
+.board::after{right:74px}
+
+h1{
+  font-family:'Newsreader','Noto Serif SC',serif;
+  font-weight:600;
+  font-size:clamp(2.4rem,7.4vw,4.9rem);
+  line-height:1.12;
+  letter-spacing:-.03em;
+}
+.board .sub{
+  margin-top:12px;
+  color:var(--tag-soft);
+  font-size:clamp(1rem,2.6vw,1.3rem);
+  letter-spacing:.06em;
+}
+
+/* ───────── 吊牌 ───────── */
+.tags{
+  display:flex;flex-wrap:wrap;gap:46px;justify-content:center;
+  margin-top:52px;
+}
+.ptag{
+  position:relative;
+  width:216px;
+  padding:26px 16px 18px;
+  text-align:center;
+  border:3px solid var(--ink);
+  box-shadow:6px 8px 0 rgba(26,21,18,.16);
+  transform-origin:top center;
+  animation:swing 4.2s ease-in-out infinite alternate;
+  cursor:default;
+}
+.ptag::before{
+  content:"";position:absolute;top:-34px;left:50%;
+  width:3px;height:34px;background:var(--ink);transform:translateX(-50%);
+}
+.ptag::after{
+  content:"";position:absolute;top:9px;left:50%;
+  width:13px;height:13px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--ink);transform:translateX(-50%);
+}
+.ptag.t-red{background:var(--red);color:#FFFFFF;animation-delay:-1.4s}
+.ptag.t-yellow{background:var(--tag);color:var(--ink);animation-delay:-2.6s}
+.ptag .plat{
+  display:block;font-size:.86rem;letter-spacing:.14em;margin-top:8px;
+}
+.ptag.t-red .plat{color:var(--tag-soft)}
+.ptag.t-yellow .plat{color:var(--red-deep)}
+.ptag .big{
+  display:block;
+  font-family:'Newsreader','Noto Serif SC',serif;
+  font-weight:600;
+  font-size:clamp(2.6rem,7vw,3.4rem);
+  line-height:1.1;
+  letter-spacing:-.03em;
+  margin:6px 0 4px;
+}
+.ptag .cap{display:block;font-size:.82rem;line-height:1.5}
+.ptag.t-red .cap{color:#FFE9E3}
+.ptag.t-yellow .cap{color:#4A3B2C}
+
+@keyframes swing{
+  from{transform:rotate(-1.6deg)}
+  to{transform:rotate(1.6deg)}
+}
+
+.lede{
+  text-align:center;margin:46px auto 0;max-width:34em;
+  font-size:clamp(1.05rem,2.4vw,1.25rem);
+  color:var(--ink);
+}
+.lede b{color:var(--red);font-weight:700}
+
+.cut{
+  border:0;border-top:2px dashed var(--line);
+  margin:44px 0 0;
+}
+
+/* ───────── 货架 ───────── */
+.aisle{padding:34px 0 10px}
+
+.aisle-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 26px;
+  justify-content:space-between;margin-bottom:8px;
+}
+.aisle-head h2{
+  font-family:'Newsreader','Noto Serif SC',serif;
+  font-weight:600;font-size:clamp(1.5rem,4vw,2.1rem);
+  letter-spacing:-.02em;
+}
+.hint{color:var(--muted);font-size:.95rem}
+
+.cart{
+  display:flex;align-items:center;gap:12px;
+  background:var(--ink);color:var(--paper);
+  padding:8px 16px;font-size:.95rem;letter-spacing:.05em;
+}
+.cart svg{display:block}
+.cart b{
+  font-family:'Newsreader','Noto Serif SC',serif;
+  font-weight:600;font-size:1.3rem;color:var(--tag);
+  font-variant-numeric:tabular-nums;
+}
+.dots{display:flex;gap:6px}
+.dots i{
+  width:11px;height:11px;border-radius:50%;
+  border:2px solid var(--tag);display:block;
+  transition:background .25s ease;
+}
+.dots i.on{background:var(--tag)}
+
+.rack{position:relative;margin-top:26px}
+
+.row{
+  display:grid;grid-template-columns:1fr 1fr;gap:26px;
+  padding:0 10px;
+}
+.plank{
+  height:16px;background:var(--wood);
+  border:3px solid var(--ink);
+  box-shadow:0 8px 0 var(--wood-d);
+  margin:6px 0 34px;
+  position:relative;
+}
+.plank::before,.plank::after{
+  content:"";position:absolute;top:13px;width:8px;height:26px;
+  background:var(--ink);
+}
+.plank::before{left:14%}
+.plank::after{right:14%}
+
+.item{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:transparent;border:0;
+  font-family:inherit;color:inherit;cursor:pointer;
+  padding:14px 10px 16px;
+  transition:transform .22s cubic-bezier(.2,.9,.3,1.4);
+}
+.item:hover{transform:translateY(-7px)}
+.item:active{transform:translateY(-2px)}
+
+.art{
+  width:132px;height:126px;
+  display:grid;place-items:center;
+  filter:drop-shadow(0 8px 10px rgba(26,21,18,.22));
+}
+.art svg{width:100%;height:100%;display:block}
+
+.item .name{
+  font-size:1.02rem;font-weight:700;letter-spacing:.02em;
+  background:var(--paper);
+  padding:2px 8px;
+}
+.item .price{
+  position:relative;
+  min-height:2.6em;display:grid;place-items:center;
+  font-family:'Newsreader','Noto Serif SC',serif;
+}
+.item .price>*{grid-area:1/1}
+.item .ph{
+  color:var(--muted);font-size:.95rem;font-family:'Noto Serif SC',serif;
+  border-bottom:2px dotted var(--muted);
+  transition:visibility 0s linear .3s;
+}
+.item .val{
+  display:grid;place-items:center;
+  background:var(--tag);border:3px solid var(--ink);
+  font-weight:600;font-size:1.5rem;letter-spacing:-.02em;
+  padding:2px 14px;
+  visibility:hidden;
+  transform:scale(.7) rotate(-6deg);
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.5),visibility 0s linear .35s;
+  white-space:nowrap;
+}
+.item .meta{
+  font-size:.82rem;color:var(--muted);text-align:center;
+  visibility:hidden;
+  transition:visibility 0s linear .55s;
+}
+.item.scanned .val{visibility:visible;transform:scale(1) rotate(-2deg);transition:transform .35s cubic-bezier(.2,.9,.3,1.5),visibility 0s}
+.item.scanned .ph{visibility:hidden;transition:visibility 0s}
+.item.scanned .meta{visibility:visible;transition:visibility 0s linear .35s}
+.item.scanned .art{filter:drop-shadow(0 4px 6px rgba(26,21,18,.28))}
+
+.laser{
+  position:absolute;top:6px;left:50%;width:74%;height:calc(100% - 12px);
+  transform:translateX(-50%);
+  pointer-events:none;overflow:hidden;
+}
+/* impeccable-disable dark-glow: 扫码激光束，扫描特效刻意的红色辉光 */
+.laser::before{
+  content:"";position:absolute;left:0;right:0;top:-8px;height:8px;
+  background:var(--red);opacity:0;
+  box-shadow:0 0 12px 3px rgba(200,16,46,.65);
+}
+.item.scanning .laser::before{animation:laser .62s ease-in-out}
+@keyframes laser{
+  0%{top:-8px;opacity:1}
+  100%{top:100%;opacity:0}
+}
+
+/* 指针准星（精细指针设备） */
+.reticle{
+  position:absolute;top:0;left:0;width:58px;height:58px;
+  margin:-29px 0 0 -29px;
+  pointer-events:none;visibility:hidden;
+  transition:visibility 0s linear .2s;
+  z-index:3;
+}
+.rack.fine .reticle{visibility:visible;opacity:.85;transition:visibility 0s}
+.reticle svg{width:100%;height:100%;display:block}
+
+/* ───────── 收银台 ───────── */
+.checkout{padding:26px 0 10px;text-align:center}
+
+.pay{
+  font-family:inherit;font-weight:700;font-size:1.12rem;letter-spacing:.06em;
+  padding:15px 40px;border:3px solid var(--ink);
+  background:var(--disabled-bg);color:var(--disabled-fg);
+  cursor:not-allowed;
+  box-shadow:5px 6px 0 rgba(26,21,18,.2);
+  transition:background .2s ease,color .2s ease,transform .15s ease;
+}
+.pay.ready{
+  background:var(--red);color:#FFFFFF;cursor:pointer;
+  animation:pulse .9s ease-out 1;
+}
+.pay.ready:hover{background:var(--red-deep);transform:translateY(-2px)}
+@keyframes pulse{
+  0%{box-shadow:5px 6px 0 rgba(26,21,18,.2),0 0 0 0 rgba(200,16,46,.55)}
+  100%{box-shadow:5px 6px 0 rgba(26,21,18,.2),0 0 0 22px rgba(200,16,46,0)}
+}
+.pay.done{background:var(--ink);color:var(--tag);cursor:default;animation:none}
+
+.reset{
+  display:inline-block;margin-top:16px;
+  background:none;border:0;font-family:inherit;font-size:.92rem;
+  color:var(--muted);text-decoration:underline;text-underline-offset:4px;
+  cursor:pointer;
+}
+.reset:hover{color:var(--red)}
+
+/* 打印机与小票 */
+.register{
+  max-width:420px;margin:30px auto 0;position:relative;
+}
+.slot{
+  height:26px;background:var(--ink);position:relative;z-index:2;
+  box-shadow:0 10px 22px rgba(26,21,18,.25);
+}
+.slot::after{
+  content:"";position:absolute;left:10%;right:10%;top:11px;height:5px;
+  background:#000;border-radius:3px;
+}
+.receipt-wrap{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .9s cubic-bezier(.2,.8,.3,1);
+  text-align:left;
+}
+.receipt-wrap.on{grid-template-rows:1fr}
+.receipt-clip{overflow:hidden}
+
+.receipt{
+  position:relative;
+  background:var(--receipt);
+  padding:24px 22px 74px;
+  box-shadow:0 14px 26px rgba(26,21,18,.2);
+  font-size:.95rem;line-height:1.75;
+}
+.receipt::after{
+  content:"";position:absolute;left:0;right:0;bottom:-11px;height:11px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='11' viewBox='0 0 16 11'%3E%3Cpath d='M0 0h16L8 11z' fill='%23FFFDF7'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+}
+.receipt .r-title{
+  text-align:center;font-weight:700;letter-spacing:.2em;font-size:1rem;
+}
+.receipt .r-date{
+  text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.08em;
+}
+.receipt .r-sep{
+  border:0;border-top:2px dashed var(--line);margin:14px 0;
+}
+.receipt ul{list-style:none}
+.receipt li{
+  padding:5px 0;
+  border-bottom:1px dotted var(--line);
+  opacity:0;transform:translateY(8px);
+}
+.receipt-wrap.on li{animation:printline .45s ease forwards}
+.receipt-wrap.on li:nth-child(1){animation-delay:.45s}
+.receipt-wrap.on li:nth-child(2){animation-delay:.7s}
+.receipt-wrap.on li:nth-child(3){animation-delay:.95s}
+.receipt-wrap.on li:nth-child(4){animation-delay:1.2s}
+@keyframes printline{to{opacity:1;transform:translateY(0)}}
+.receipt li .n{
+  display:inline-block;min-width:1.6em;color:var(--red);font-weight:700;
+}
+.receipt .r-src{
+  color:var(--muted);font-size:.82rem;margin-top:12px;
+}
+.receipt .r-foot{
+  text-align:center;margin-top:14px;font-weight:700;letter-spacing:.12em;
+}
+
+.stamp{
+  position:absolute;right:16px;bottom:18px;
+  border:4px double var(--red);color:var(--red);
+  font-weight:700;letter-spacing:.18em;font-size:1.1rem;
+  padding:6px 14px;transform:rotate(-13deg) scale(1.6);
+  opacity:0;transition:opacity .3s ease 1.5s,transform .35s cubic-bezier(.2,.9,.3,1.4) 1.5s;
+  background:rgba(255,253,247,.72);
+}
+.receipt-wrap.on .stamp{opacity:1;transform:rotate(-13deg) scale(1)}
+
+/* ───────── 页脚 ───────── */
+footer{
+  margin-top:56px;background:var(--ink);color:var(--paper);
+  padding:26px 0 34px;font-size:.88rem;line-height:1.8;
+}
+footer .wrap{max-width:760px}
+footer p{color:#E6DCC8}
+footer .k{color:var(--tag)}
+
+/* ───────── 响应式 ───────── */
+@media (max-width:720px){
+  .row{grid-template-columns:1fr;gap:8px}
+  .plank{margin-bottom:26px}
+  .art{width:118px;height:114px}
+  .tags{gap:52px}
+  .ptag{width:198px}
+  .rail::before{left:40px}
+  .rail::after{right:40px}
+  .board::before{left:44px}
+  .board::after{right:44px}
+  .reticle{display:none}
+}
+@media (max-width:400px){
+  body{font-size:16px}
+  .board{padding:26px 14px 22px}
+  .cart{font-size:.88rem;padding:7px 12px}
+}
+
+/* ───────── 减少动态 ───────── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001s !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001s !important;
+  }
+  .ptag{animation:none}
+  .receipt li{opacity:1;transform:none}
+  .stamp{transition-delay:0s}
+}
+</style>
+</head>
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="board">
+      <h1>词元上架双 11</h1>
+      <p class="sub">450% 与 13 倍的成交与搜索</p>
+    </div>
+
+    <div class="tags">
+      <div class="ptag t-red">
+        <span class="plat">天猫 · 成交</span>
+        <span class="big">450%</span>
+        <span class="cap">词元品类成交额环比</span>
+      </div>
+      <div class="ptag t-yellow">
+        <span class="plat">京东 · 搜索</span>
+        <span class="big">13 倍</span>
+        <span class="cap">词元搜索量环比</span>
+      </div>
+    </div>
+
+    <p class="lede">词元装袋、贴签、上架。点货架上的货，<b>扫码看价</b>；四件扫齐，打出小票。</p>
+
+    <hr class="cut">
+  </div>
+</header>
+
+<section class="aisle" aria-label="词元货架">
+  <div class="wrap">
+    <div class="aisle-head">
+      <h2>今日货架</h2>
+      <p class="hint">点一下 = 扫一次码</p>
+      <div class="cart" aria-live="polite">
+        <svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true">
+          <path d="M1 1h4l3 11h9" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6.5 4.5h14l-2.2 6.5H8.4" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9" cy="17" r="2" fill="#FFD400"/>
+          <circle cx="16" cy="17" r="2" fill="#FFD400"/>
+        </svg>
+        购物车
+        <b id="count">0</b>/4
+        <span class="dots" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </div>
+    </div>
+
+    <div class="rack" id="rack">
+      <div class="reticle" id="reticle" aria-hidden="true">
+        <svg viewBox="0 0 58 58">
+          <circle cx="29" cy="29" r="18" fill="none" stroke="#C8102E" stroke-width="2.5" stroke-dasharray="7 6"/>
+          <path d="M29 2v12M29 44v12M2 29h12M44 29h12" stroke="#1A1512" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="29" cy="29" r="3.4" fill="#C8102E"/>
+        </svg>
+      </div>
+
+      <div class="row">
+        <button class="item" type="button" data-idx="0" aria-pressed="false"
+                aria-label="豆包装 日耗，未扫码，激活后显示价格"
+                data-done="豆包装 日耗，400 万亿词元每日，已扫码">
+          <span class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <path d="M30 36h60l6 58a9 9 0 0 1-9 10H33a9 9 0 0 1-9-10z" fill="#FFD400" stroke="#1A1512" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M27 36l7-16h52l7 16z" fill="#C8102E" stroke="#1A1512" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="38" y="56" width="44" height="30" fill="#FFFDF7" stroke="#1A1512" stroke-width="3"/>
+              <g stroke="#1A1512" stroke-width="2.4">
+                <path d="M44 62v18M49 62v18M53.5 62v18M60 62v18M64.5 62v18M71 62v18M76 62v18"/>
+              </g>
+              <path d="M46 96h28" stroke="#1A1512" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="name">豆包装 · 日耗</span>
+          <span class="price"><span class="ph">扫码看价</span><span class="val">400 万亿/日</span></span>
+          <span class="meta">同比增 6 倍 · 豆包工作日活 1200 万</span>
+          <span class="laser" aria-hidden="true"></span>
+        </button>
+
+        <button class="item" type="button" data-idx="1" aria-pressed="false"
+                aria-label="字节 大模型年账，未扫码，激活后显示价格"
+                data-done="字节 大模型年账，ARR 超 500 亿元，已扫码">
+          <span class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <rect x="16" y="42" width="88" height="58" fill="#C8102E" stroke="#1A1512" stroke-width="3.5"/>
+              <rect x="50" y="42" width="20" height="58" fill="#FFD400" stroke="#1A1512" stroke-width="3"/>
+              <path d="M16 60h34M70 60h34M16 82h34M70 82h34" stroke="#1A1512" stroke-width="3"/>
+              <rect x="34" y="24" width="52" height="20" fill="#FFFDF7" stroke="#1A1512" stroke-width="3"/>
+              <path d="M42 34h36" stroke="#C8102E" stroke-width="3" stroke-linecap="round"/>
+              <path d="M30 100v8M90 100v8" stroke="#1A1512" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="name">字节 · 大模型年账</span>
+          <span class="price"><span class="ph">扫码看价</span><span class="val">超 500 亿元</span></span>
+          <span class="meta">ARR · 12-16 报道口径</span>
+          <span class="laser" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="plank" aria-hidden="true"></div>
+
+      <div class="row">
+        <button class="item" type="button" data-idx="2" aria-pressed="false"
+                aria-label="天猫 词元成交额，未扫码，激活后显示价格"
+                data-done="天猫 词元成交额，环比增 450%，已扫码">
+          <span class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <path d="M60 6v22" stroke="#1A1512" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M60 28l34 20v46L60 114 26 94V48z" fill="#FFFDF7" stroke="#1A1512" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="60" cy="42" r="6" fill="#F7F1E3" stroke="#1A1512" stroke-width="3"/>
+              <text x="60" y="76" text-anchor="middle" font-family="Newsreader,serif" font-weight="600" font-size="24" fill="#C8102E">450%</text>
+              <path d="M38 88h44" stroke="#1A1512" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="name">天猫 · 词元成交额</span>
+          <span class="price"><span class="ph">扫码看价</span><span class="val">环比 +450%</span></span>
+          <span class="meta">双 11 期间 · 人民网-人民日报</span>
+          <span class="laser" aria-hidden="true"></span>
+        </button>
+
+        <button class="item" type="button" data-idx="3" aria-pressed="false"
+                aria-label="京东 词元搜索量，未扫码，激活后显示价格"
+                data-done="京东 词元搜索量，环比增超 13 倍，已扫码">
+          <span class="art" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <rect x="10" y="38" width="100" height="44" rx="22" fill="#FFFDF7" stroke="#1A1512" stroke-width="3.5"/>
+              <circle cx="42" cy="60" r="13" fill="none" stroke="#C8102E" stroke-width="4"/>
+              <path d="M52 70l12 12" stroke="#C8102E" stroke-width="5" stroke-linecap="round"/>
+              <text x="84" y="69" text-anchor="middle" font-family="Newsreader,serif" font-weight="600" font-size="22" fill="#1A1512">13x</text>
+              <rect x="26" y="94" width="30" height="14" fill="#FFD400" stroke="#1A1512" stroke-width="3"/>
+              <rect x="64" y="94" width="30" height="14" fill="#C8102E" stroke="#1A1512" stroke-width="3"/>
+              <path d="M18 24h40M18 30h24" stroke="#1A1512" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="name">京东 · 词元搜索量</span>
+          <span class="price"><span class="ph">扫码看价</span><span class="val">环比 13 倍</span></span>
+          <span class="meta">双 11 期间 · 人民网-人民日报</span>
+          <span class="laser" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="plank" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="checkout" aria-label="收银台">
+  <div class="wrap">
+    <button class="pay" id="pay" type="button" disabled>
+      <span class="pay-label">先扫码（<span id="pay-n">0</span>/4）</span>
+    </button>
+    <br>
+    <button class="reset" id="reset" type="button">重新上架</button>
+
+    <div class="register">
+      <div class="slot" aria-hidden="true"></div>
+      <div class="receipt-wrap" id="receiptWrap">
+        <div class="receipt-clip">
+          <div class="receipt">
+            <p class="r-title">词元大卖场</p>
+            <p class="r-date">双 11 专场 · 收银小票</p>
+            <hr class="r-sep">
+            <ul>
+              <li><span class="n">1</span> 天猫词元品类成交额环比增450%</li>
+              <li><span class="n">2</span> 京东词元搜索量环比增超13倍</li>
+              <li><span class="n">3</span> 豆包大模型日均Tokens调用量达400万亿</li>
+              <li><span class="n">4</span> 字节大模型业务ARR超500亿元</li>
+            </ul>
+            <hr class="r-sep">
+            <p class="r-src">来源：人民网-人民日报（成交 · 搜索）／风口财经（调用量 · ARR）· 12-16</p>
+            <p class="r-foot">词元成了双 11 的年货</p>
+            <span class="stamp" aria-hidden="true">已结账</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><span class="k">数据口径</span>：2026-12-16 报道。天猫词元品类成交额、京东词元搜索量来自人民网-人民日报；豆包日均 Tokens 调用量、字节大模型业务 ARR、豆包工作日活来自风口财经。</p>
+    <p><span class="k">玩法</span>：点货架上的四件货扫码 → 集齐四件 → 结账打出小票。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {"value":"450%","label":"天猫词元品类成交额环比增幅（450%，12-16 报道口径）","quote":"天猫词元品类成交额环比增450%"},
+  {"value":"13 倍","label":"京东词元搜索量环比增幅（13 倍，12-16 报道口径）","quote":"京东词元搜索量环比增超13倍"},
+  {"value":"400 万亿","label":"豆包日均 Token 调用量（400 万亿词元/日，12-16 报道口径）","quote":"豆包大模型日均Tokens调用量达400万亿"},
+  {"value":"超 500 亿元","label":"字节大模型业务 ARR（超 500 亿元，12-16 报道口径）","quote":"字节大模型业务ARR超500亿元"}
+]
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var dots  = Array.prototype.slice.call(document.querySelectorAll('.dots i'));
+  var countEl = document.getElementById('count');
+  var pay = document.getElementById('pay');
+  var payLabel = pay.querySelector('.pay-label');
+  var reset = document.getElementById('reset');
+  var wrap = document.getElementById('receiptWrap');
+  var rack = document.getElementById('rack');
+  var reticle = document.getElementById('reticle');
+  var total = items.length;
+  var count = 0;
+  var paid = false;
+
+  var initialLabels = items.map(function(b){ return b.getAttribute('aria-label'); });
+
+  function refresh(){
+    countEl.textContent = count;
+    var n = document.getElementById('pay-n');
+    if(n) n.textContent = count;
+    dots.forEach(function(d,i){ d.classList.toggle('on', i < count); });
+    if(count === total && !paid){
+      pay.disabled = false;
+      pay.classList.add('ready');
+      payLabel.textContent = '结账 · 打小票';
+      pay.setAttribute('aria-label','结账，打印收银小票');
+    }
+  }
+
+  items.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('scanned')) return;
+      btn.classList.add('scanned','scanning');
+      btn.setAttribute('aria-pressed','true');
+      btn.setAttribute('aria-label', btn.getAttribute('data-done'));
+      window.setTimeout(function(){ btn.classList.remove('scanning'); }, 700);
+      count += 1;
+      refresh();
+    });
+  });
+
+  pay.addEventListener('click', function(){
+    if(count !== total || paid) return;
+    paid = true;
+    wrap.classList.add('on');
+    pay.classList.add('done');
+    pay.disabled = true;
+    payLabel.textContent = '已结账 · 小票已出';
+  });
+
+  reset.addEventListener('click', function(){
+    count = 0; paid = false;
+    items.forEach(function(btn,i){
+      btn.classList.remove('scanned','scanning');
+      btn.setAttribute('aria-pressed','false');
+      btn.setAttribute('aria-label', initialLabels[i]);
+    });
+    wrap.classList.remove('on');
+    pay.classList.remove('done','ready');
+    pay.disabled = true;
+    payLabel.innerHTML = '先扫码（<span id="pay-n">0</span>/4）';
+    refresh();
+    document.querySelector('.aisle').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+  });
+
+  /* 指针准星：仅精细指针设备，且未开启减少动态 */
+  if(!reduce && window.matchMedia('(pointer:fine)').matches){
+    rack.addEventListener('pointermove', function(e){
+      var r = rack.getBoundingClientRect();
+      reticle.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)';
+    });
+    rack.addEventListener('pointerleave', function(){ rack.classList.remove('fine'); });
+    rack.addEventListener('pointerenter', function(){ rack.classList.add('fine'); });
+  }
+})();
+</script>
+
+</body>
+</html>

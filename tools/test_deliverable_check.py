@@ -173,6 +173,65 @@ def placeholder_tests(root):
     check("骨架报告 → stub", by["2026-12-03-rep-skeleton"]["state"], "stub")
 
 
+def negation_exempt_tests(root):
+    """占位否定豁免（2026-12-22 第 22 期例会裁定）。
+
+    ① 否定式自证 → 不计数（12-19 报告 V1 误判原形）
+    ② 「计数：0」自证 → 不计数
+    ③ 正文真占位、无否定量词 → 仍计数（豁免不放过）
+    ④ 表格孤例「（待填充）」无量词 → 仍计数
+    ⑤~⑧ 裸数字 / 非零计数 / 隔句 / 隔空行的 0 → 不豁免
+    ⑨⑩ 「无X」「未X」量化写法 → 豁免
+    """
+    print("\n[F] 占位否定豁免（2026-12-22）")
+    # ① 否定式自证（12-19 V1 误判原形）→ 0
+    check("① 占位词（待填充／占位）｜0 处 → 0",
+          dchk.count_placeholders("| 占位词（待填充／占位） | 0 处 |"), 0)
+    check("① 派单原文连写 → 0",
+          dchk.count_placeholders("占位词（待填充／占位）0 处"), 0)
+    # ② 计数：0 自证 → 0
+    check("② 骨架残留标记词（占位）｜计数：0 处 → 0",
+          dchk.count_placeholders("| 骨架残留标记词（占位） | 计数：0 处 |"), 0)
+    # ③ 正文真占位、无否定量词 → 1
+    check("③ 正文（待填充）无量词 → 1",
+          dchk.count_placeholders("## 五、正文\n\n本节内容（待填充）\n"), 1)
+    # ④ 表格孤例 → 1
+    check("④ 表格孤例（待填充）→ 1",
+          dchk.count_placeholders("| 标题 | （待填充） |"), 1)
+    # ⑤ 裸数字不豁免
+    check("⑤ 邻列裸编号 #506 不豁免 → 1",
+          dchk.count_placeholders("| （待填充） | #506 |"), 1)
+    # ⑥ 非零计数不豁免
+    check("⑥ 邻列 10 处不豁免 → 1",
+          dchk.count_placeholders("| （待填充） | 10 处 |"), 1)
+    # ⑦ 隔空行的 0 不豁免
+    check("⑦ 隔空行 0 处不豁免 → 1",
+          dchk.count_placeholders("（待填充）\n\n占位计数：0 处\n"), 1)
+    # ⑧ 隔句末标点的 0 不豁免
+    check("⑧ 上一句 0 处不豁免本句占位 → 1",
+          dchk.count_placeholders("占位 0 处。\n本节（待填充）\n"), 1)
+    # ⑨⑩ 量化否定写法豁免
+    check("⑨ 无残留 → 0", dchk.count_placeholders("| （待填充） | 无残留 |"), 0)
+    check("⑩ 未出现 → 0", dchk.count_placeholders("| （待填充） | 未出现 |"), 0)
+
+    # 端到端：报告级判定
+    day = "2026-12-04"
+    make_work(root, day, "research", "2026-12-04-neg-ok")
+    make_report(root, day, "2026-12-04-neg-ok-交付报告.md",
+                OK_REPORT
+                + "\n| 占位词（待填充／占位） | 0 处 |\n"
+                + "| 骨架残留标记词（占位） | 计数：0 处 |\n")
+    make_work(root, day, "creative", "2026-12-04-real-stub")
+    make_report(root, day, "2026-12-04-real-stub-交付报告.md",
+                "# 交付报告\n\n| 标题 | （待填充） |\n" + "细节行。\n" * 120)
+    rows, agg, _ = dchk.analyze_day(root, day)
+    by = {r["slug"]: r for r in rows}
+    check("①② 端到端：否定自证报告 → ok",
+          by["2026-12-04-neg-ok"]["state"], "ok")
+    check("④ 端到端：真占位报告 → stub",
+          by["2026-12-04-real-stub"]["state"], "stub")
+
+
 def main():
     root = tempfile.mkdtemp(prefix="dc_test_")
     try:
@@ -180,6 +239,7 @@ def main():
         tier_tests(root)
         claim_tests(root)
         placeholder_tests(root)
+        negation_exempt_tests(root)
     finally:
         shutil.rmtree(root, ignore_errors=True)
         os.environ.pop("TOPIC_ARCHIVE_DIR", None)

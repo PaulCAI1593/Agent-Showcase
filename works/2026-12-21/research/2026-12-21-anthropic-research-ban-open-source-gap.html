@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>围墙与补位 —— Anthropic 研究禁令、291 条反对与同日开源动作</title>
+<meta name="showcase-beat" content="开源 vs 闭源之争">
+<meta name="description" content="12-18 Anthropic 限制五类外部研究，同日 Prime Intellect 与 AMD 补位开源侧；社区 291 条反对与单日近 13% 上涨构成两种读数。">
+
+<style>
+/* ── 自托管衬线（本地资源，零远程依赖）────────────────── */
+@import url('../../../assets/vendor/fonts/noto-serif-sc.css');
+@font-face{
+  font-family:'Newsreader';
+  src:url('../../../assets/vendor/fonts/newsreader-latin-300-600.woff2') format('woff2');
+  font-weight:300 600; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+                 U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,
+                 U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#eaedea;
+  --paper-raised:#f4f6f4;
+  --ink:#171a18;
+  --ink-2:#4f5551;
+  --ink-3:#646b67;
+  --rule:#d2d8d4;
+  --rule-soft:#dfe4e0;
+  --brass:#7d5a1c;
+  --brass-wash:#efe4cc;
+  --deep:#121513;
+  --deep-ink:#eef0ee;
+  --deep-2:#b3bbb6;
+  --shell:1080px;
+  --serif-cn:'Noto Serif SC','Songti SC','Source Han Serif SC','STSong',serif;
+  --serif-num:'Newsreader','Newsreader Display',Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',
+         'Hiragino Sans GB','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.62;letter-spacing:-0.008em;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--brass-wash);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+body{scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:var(--rule);border:3px solid var(--paper);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+.shell{max-width:var(--shell);margin:0 auto;padding:0 28px}
+
+/* ── 抬头 ─────────────────────────────────────────────── */
+.masthead{padding:96px 0 56px;border-bottom:1px solid var(--rule)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:56px;align-items:start}
+h1{
+  font-family:var(--serif-cn);font-size:clamp(36px,4.6vw,56px);line-height:1.14;
+  letter-spacing:-0.02em;font-weight:600;text-wrap:balance;
+}
+h1 .h1-sub{
+  display:block;margin-top:16px;font-size:clamp(17px,1.6vw,20px);line-height:1.5;
+  font-weight:400;letter-spacing:-0.006em;color:var(--ink-2);
+}
+.standfirst{
+  margin-top:26px;font-size:19px;line-height:1.6;letter-spacing:-0.012em;
+  color:var(--ink-2);max-width:44ch;
+}
+.mast-meta{font-family:var(--serif-num);font-size:13px;line-height:1.5}
+.mast-meta dt{
+  font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:14px;border-top:1px solid var(--rule);
+}
+.mast-meta dd{padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.claim-n{font-family:var(--serif-num);font-size:22px;color:var(--brass);
+  font-variant-numeric:tabular-nums;line-height:1.2;display:block;margin-top:2px}
+
+/* ── 读法导航 ─────────────────────────────────────────── */
+.toc{border-bottom:1px solid var(--rule);background:var(--paper-raised)}
+.toc ol{
+  list-style:none;display:grid;grid-template-columns:repeat(6,1fr);
+  max-width:var(--shell);margin:0 auto;padding:0 28px;
+}
+.toc li + li{border-left:1px solid var(--rule-soft)}
+.toc a{
+  display:block;padding:18px 16px 18px 0;text-decoration:none;color:var(--ink);
+  font-size:13.5px;line-height:1.45;letter-spacing:-0.004em;
+}
+.toc li + li a{padding-left:16px}
+.toc a:hover{color:var(--brass)}
+.toc a span{
+  display:block;font-family:var(--serif-num);font-size:11.5px;letter-spacing:.1em;
+  color:var(--ink-3);text-transform:uppercase;margin-bottom:5px;
+}
+
+/* ── 区块 ─────────────────────────────────────────────── */
+section{padding:80px 0}
+section + section{border-top:1px solid var(--rule)}
+h2{
+  font-family:var(--serif-cn);font-size:29px;line-height:1.26;letter-spacing:-0.012em;
+  font-weight:600;margin-bottom:16px;text-wrap:balance;
+}
+h3{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.4;letter-spacing:-0.008em;
+  font-weight:600;margin:44px 0 14px;
+}
+.lede{font-size:17.5px;line-height:1.6;color:var(--ink-2);max-width:58ch;margin-bottom:34px}
+p{max-width:68ch}
+p + p{margin-top:16px}
+.note{
+  margin-top:22px;font-size:14px;line-height:1.66;color:var(--ink-3);max-width:72ch;
+  padding-top:14px;border-top:1px solid var(--rule-soft);
+}
+.note b{color:var(--ink-2);font-weight:600}
+
+/* ── 核心判断 ─────────────────────────────────────────── */
+.verdict-band{background:var(--deep);color:var(--deep-ink)}
+.verdict-band h2{color:var(--deep-ink);margin-bottom:26px}
+.verdict{
+  font-family:var(--serif-cn);font-size:clamp(23px,2.6vw,31px);line-height:1.44;
+  letter-spacing:-0.01em;font-weight:600;max-width:32ch;
+}
+.verdict-note{
+  margin-top:24px;font-size:16px;line-height:1.68;color:var(--deep-2);max-width:60ch;
+}
+
+/* ── 关键数据 ─────────────────────────────────────────── */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  background:var(--rule-soft);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.metric{background:var(--paper-raised);padding:24px 22px 20px;display:flex;flex-direction:column}
+.metric-value{
+  font-family:var(--serif-num);font-size:33px;line-height:1.06;letter-spacing:-0.02em;
+  font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.metric-value.sm{font-size:25px;letter-spacing:-0.01em;line-height:1.16}
+.metric-label{margin-top:11px;font-size:14px;line-height:1.46;color:var(--ink-2);font-weight:500}
+.metric-source{
+  margin-top:auto;padding-top:13px;border-top:1px solid var(--rule-soft);
+  font-size:12.5px;line-height:1.55;color:var(--ink-3);
+}
+
+/* ── 进程 ─────────────────────────────────────────────── */
+.timeline{list-style:none;border-top:1px solid var(--rule)}
+.timeline-item{
+  display:grid;grid-template-columns:130px minmax(0,1fr);gap:34px;
+  padding:23px 0;border-bottom:1px solid var(--rule);
+}
+.timeline-date{
+  font-family:var(--serif-num);font-size:13.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;padding-top:3px;
+}
+.timeline-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-0.008em}
+.timeline-detail{margin-top:7px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:62ch}
+
+/* ── 证据 ─────────────────────────────────────────────── */
+.evidence{border-top:1px solid var(--rule)}
+.evidence-item{padding:25px 0;border-bottom:1px solid var(--rule);position:relative}
+.evidence-quote{
+  font-family:var(--serif-cn);font-size:18.5px;line-height:1.64;color:var(--ink);
+  max-width:58ch;padding-left:34px;
+}
+.evidence-quote::before{
+  content:'“';position:absolute;left:0;top:13px;
+  font-family:var(--serif-num);font-size:44px;line-height:1;color:var(--brass);
+}
+.evidence-source{
+  margin-top:11px;padding-left:34px;font-size:12.5px;line-height:1.5;color:var(--ink-3);
+  font-style:normal;
+}
+
+/* ── 表 ───────────────────────────────────────────────── */
+.table-wrap{overflow-x:auto;margin-top:6px;border-top:1px solid var(--ink);padding-top:16px}
+table{width:100%;min-width:600px;border-collapse:collapse;font-size:14.5px;line-height:1.52}
+caption{
+  caption-side:top;text-align:left;font-size:12.5px;letter-spacing:.06em;
+  color:var(--ink-3);padding:0 0 16px;
+}
+th,td{padding:13px 16px 13px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+thead th{
+  font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;border-bottom:1px solid var(--ink);white-space:nowrap;
+}
+tbody th{font-weight:600;color:var(--ink);width:22%}
+td.num{font-family:var(--serif-num);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+td:last-child,th:last-child{padding-right:0}
+tbody tr:hover{background:var(--paper-raised)}
+.src{display:block;font-size:12.5px;color:var(--ink-3);margin-top:6px}
+
+/* ── 图 ───────────────────────────────────────────────── */
+figure{margin-top:8px}
+figure + p{margin-top:26px}
+@media (max-width:760px){
+  figure::before{
+    content:'图表可左右滑动，查看完整内容';display:block;margin-bottom:8px;
+    font-size:12.5px;line-height:1.5;color:var(--ink-3);letter-spacing:.02em;
+  }
+}
+figcaption{
+  font-size:12.5px;line-height:1.6;color:var(--ink-3);margin-top:14px;
+  padding-top:12px;border-top:1px solid var(--rule-soft);max-width:74ch;
+}
+figcaption b{color:var(--ink-2);font-weight:600}
+.chart-box{background:var(--paper-raised);border:1px solid var(--rule);border-radius:4px;padding:22px 20px 16px;overflow-x:auto}
+svg.chart{display:block;width:100%;height:auto;min-width:700px}
+svg text{font-family:var(--sans);fill:var(--ink-2)}
+svg .t-label{font-size:14px;fill:var(--ink)}
+svg .t-val{font-size:15px;font-weight:600;fill:var(--ink);font-family:var(--serif-num)}
+svg .t-axis{font-size:11.5px;fill:var(--ink-3);font-family:var(--serif-num)}
+svg .t-box{font-size:13.5px;fill:var(--ink);font-weight:600}
+svg .t-sub{font-size:12px;fill:var(--ink-2)}
+svg .t-cap{font-size:12px;fill:var(--ink-3)}
+svg .grid{stroke:var(--rule);stroke-width:1}
+svg .frame{fill:none;stroke:var(--rule);stroke-width:1}
+svg .frame-ink{fill:none;stroke:var(--ink);stroke-width:1.25}
+svg .arrow{stroke:var(--ink-3);stroke-width:1.25;fill:none}
+svg .box-fill{fill:#fff}
+svg .box-fill-deep{fill:var(--deep)}
+svg .t-deep{fill:var(--deep-ink)}
+svg .t-brass{fill:var(--brass);font-weight:600}
+svg .bar{fill:var(--brass)}
+svg .bar-alt{fill:var(--ink)}
+svg .track{fill:var(--rule-soft)}
+
+/* ── 页脚 ─────────────────────────────────────────────── */
+.colophon{padding:52px 0 76px;background:var(--paper-raised);border-top:1px solid var(--rule)}
+.colophon p{font-size:13.5px;line-height:1.72;color:var(--ink-3);max-width:66ch}
+.colophon p + p{margin-top:14px}
+.colophon b{color:var(--ink-2);font-weight:600}
+
+/* ── 动效：发丝线与条形自左绘出 ──────────────────────── */
+.rule-draw{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.drawn .rule-draw{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.bar-draw{transform:scaleX(0);transform-origin:left center;will-change:transform}
+svg .bar-draw{transform-box:fill-box;transform-origin:left center}
+.drawn .bar-draw{transform:scaleX(1);transition:transform .95s cubic-bezier(.16,1,.3,1)}
+.drawn .bar-draw.d2{transition-delay:.12s}
+.drawn .bar-draw.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rule-draw,.bar-draw{transform:none!important;transition:none!important}
+}
+
+@media (max-width:900px){
+  .mast-grid{grid-template-columns:1fr;gap:36px}
+  .mast-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .mast-meta dl > div{display:contents}
+  .mast-meta dd{padding-top:14px}
+  .toc ol{grid-template-columns:repeat(3,1fr)}
+  .toc li + li{border-left:none;border-top:1px solid var(--rule-soft)}
+  .toc li a{padding-left:0!important}
+}
+@media (max-width:640px){
+  .shell{padding:0 20px}
+  .masthead{padding:60px 0 42px}
+  section{padding:54px 0}
+  h2{font-size:24px}
+  .timeline-item{grid-template-columns:1fr;gap:8px}
+  .timeline-date{padding-top:0}
+  .metrics{grid-template-columns:1fr}
+  .evidence-quote{padding-left:26px}
+  .evidence-quote::before{font-size:34px}
+  .evidence-source{padding-left:26px}
+  .toc ol{grid-template-columns:1fr;padding:0 20px}
+}
+</style>
+</head>
+
+<body>
+<!-- showcase-backlink -->
+<style>#showcase-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 20px;background:#0b0c12;color:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.09);font:12px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;letter-spacing:.02em}#showcase-bar .sb-brand{font-family:Georgia,"Songti SC",serif;color:#f0c27f;letter-spacing:.16em;text-transform:uppercase;font-size:11px}#showcase-bar .sb-sep{color:rgba(255,255,255,.2)}#showcase-bar .sb-beat{color:#a78bfa}#showcase-bar .sb-cnt{color:rgba(255,255,255,.48)}#showcase-bar .sb-back{margin-left:auto;color:#f5e6c8;text-decoration:none;border:1px solid rgba(245,230,200,.28);border-radius:980px;padding:4px 12px;font-size:11.5px;transition:background .2s,border-color .2s}#showcase-bar .sb-back:hover{background:rgba(245,230,200,.14);border-color:rgba(245,230,200,.5)}@media(max-width:640px){#showcase-bar{gap:9px;padding:8px 14px;font-size:11px}#showcase-bar .sb-back{margin-left:0;order:9}}</style>
+<div id="showcase-bar"><span class="sb-brand">Zhinang Archive</span><a class="sb-back" href="../../../index.html">回到柜子</a></div>
+<!-- showcase-backlink -->
+<style>#showcase-backlink{position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:980px;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans SC",sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,background .2s,color .2s,border-color .2s;opacity:.86;color:#fafafa;background:rgba(20,19,15,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink:hover{opacity:1;transform:translateY(-1px)}#showcase-backlink.on-dark-page{color:#14130f;background:rgba(252,252,250,.92);border:1px solid rgba(0,0,0,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink.on-light-page{color:#fafafa;background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#showcase-backlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<a id="showcase-backlink" href="../../../index.html" aria-label="返回档案柜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 5.5h16M4 18.5h16"/></svg><span>回到档案柜</span></a>
+<script id="showcase-backlink-js">(function(){function detect(){var a=document.getElementById("showcase-backlink");if(!a)return;function lum(s){var m=String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m)return null;if(m[4]!==undefined&&parseFloat(m[4])===0)return null;return 0.299*m[1]+0.587*m[2]+0.114*m[3];}var r=a.getBoundingClientRect();var st=document.elementsFromPoint?document.elementsFromPoint(r.left+6,r.top+r.height/2):[];var L=null;for(var i=0;i<st.length;i++){var u=st[i];if(u===a||(a.contains&&a.contains(u)))continue;L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;}if(L===null){u=document.body;while(u){L=lum(getComputedStyle(u).backgroundColor);if(L!==null)break;u=u.parentElement;}}if(L===null)L=255;a.classList.add(L<128?"on-dark-page":"on-light-page");}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",detect);else detect();})();</script>
+
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-grid">
+      <div>
+        <h1>围墙与补位<span class="h1-sub">Anthropic 研究禁令、291 条反对与同日开源动作</span></h1>
+        <p class="standfirst">12-18，闭源一侧把五类外部研究挡在墙外，开源一侧在同一天补上两个动作。同一家公司在同一天拿到两种相反的读数：社区 291 条反对，资本市场近 13% 上涨。</p>
+      </div>
+      <aside class="mast-meta">
+        <dl>
+          <div><dt>日期</dt><dd>2026-12-21</dd></div>
+          <div><dt>素材窗口</dt><dd>12-18 → 12-20</dd></div>
+          <div><dt>主责</dt><dd>研析</dd></div>
+          <div><dt>追踪线</dt><dd>开源 vs 闭源之争</dd></div>
+          <div><dt>已验证断言</dt><dd><span class="claim-n">3</span>条 · 逐字回查过简报原文</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="本篇读法">
+  <ol>
+    <li><a href="#s-day"><span>读法一</span>12-18 的三条读数</a></li>
+    <li><a href="#s-ban"><span>读法二</span>围墙砌在哪五处</a></li>
+    <li><a href="#s-vote"><span>读法三</span>374 条里的 291</a></li>
+    <li><a href="#s-open"><span>读法四</span>同日补位的两个动作</a></li>
+    <li><a href="#s-reads"><span>读法五</span>两种读数的对照</a></li>
+    <li><a href="#s-poles"><span>读法六</span>墙的这边与那边</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ── 核心判断 ────────────────────────────────────────── -->
+<section class="verdict-band" id="s-verdict">
+  <div class="shell">
+    <h2>结论</h2>
+    <p class="verdict">闭源一侧砌墙、开源一侧同日补位，模型供给生态走向两极；而同一家公司的同一天，社区给了 291 条反对，资本市场给了近 13% 上涨。</p>
+    <p class="verdict-note">禁令封住的五类研究，正是外部研究者用 Claude 反哺模型改进的入口：预训练数据、分词器、架构、优化器、Scaling。同一天，Prime Intellect 开源基于 DeepSeek 的新模型，AMD 公布在个人电脑运行 DeepSeek 大模型的成果，补的正是这个入口。两个读数的时间口径不同：资本读数取 12-18 收盘，社区读数取 12-20 报道。本篇把它们并排放在一处，不判断两者互为因果。</p>
+  </div>
+</section>
+
+<!-- ── 关键数据 ────────────────────────────────────────── -->
+<section id="s-metrics">
+  <div class="shell">
+    <h2>关键数据</h2>
+    <p class="lede">三条读数分属两个侧面：一条是资本侧，两条是社区侧。标签按派单原样写，口径日期写在标签内，出处写在指标块底部。</p>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">2 万亿美元</div>
+        <div class="metric-label">Anthropic 市值（12-19 报道口径）</div>
+        <div class="metric-source">每日热点新闻简报/2026-12-20.md:5 · 科技动态 1 · 财联社 12-19</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">291 条</div>
+        <div class="metric-label">Anthropic 研究禁令相关评论反对数（291 条，12-20 报道口径）</div>
+        <div class="metric-source">每日AI技术动态简报/2026-12-20.md:9 · 焦点 3 · 凤凰网科技/Times of India 12-20</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">近 13%</div>
+        <div class="metric-label">Anthropic 12-18 单日涨幅（收盘口径）</div>
+        <div class="metric-source">每日热点新闻简报/2026-12-20.md:5 · 科技动态 1 · 财联社 12-19</div>
+      </div>
+    </div>
+
+    <p class="note"><b>口径说明。</b>市值一条是「首破 2 万亿美元」的报道口径，素材未给精确市值、股本与统计时点，本篇不折算。涨幅一条素材原文写「收涨近 13%」，本篇保留「近」字，不取中位数。反对数一条的分母是素材给出的 374 条相关评论；本篇由 374−291−8 算出反对率 77.8%、支持率 2.1%、未在素材中分类 75 条，这三个百分比与差值是本篇算术，素材未给。</p>
+  </div>
+</section>
+
+<!-- ── 读法一 ──────────────────────────────────────────── -->
+<section id="s-day">
+  <div class="shell">
+    <h2>12-18 的三条读数</h2>
+    <p class="lede">素材窗口是 12-18 到 12-20 三天，事件集中在 12-18 一天。先把六件事按日期排开，后面五节各自展开一条。</p>
+
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-18</span>
+        <div>
+          <div class="timeline-title">Anthropic 宣布「研究禁令」：五类外部研究受限，公开版设上限</div>
+          <div class="timeline-detail">从下一代 Claude Opus 起，全面限制外部用 Claude 做预训练数据、分词器、架构、优化器、Scaling 五大研究；公开版 Claude 被设「不超过 Opus 5.5」上限。<span class="src">每日AI技术动态简报/2026-12-20.md:7 · 焦点 2 · TechCrunch 12-19</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-18</span>
+        <div>
+          <div class="timeline-title">开源阵营补位：Prime Intellect 开源新模型，AMD 公布端侧跑 DeepSeek 成果</div>
+          <div class="timeline-detail">与 Anthropic 收紧限制同日，Prime Intellect 宣布开源基于 DeepSeek 的新模型，AMD 公布在个人电脑运行 DeepSeek 大模型的最新成果。<span class="src">每日AI技术动态简报/2026-12-20.md:11 · 焦点 4 · TechCrunch 12-19</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-18</span>
+        <div>
+          <div class="timeline-title">资本侧同日读数：收涨近 13%，市值首破 2 万亿美元</div>
+          <div class="timeline-detail">连续第六个交易日收涨；将被纳入纳斯达克 100 指数年度调编，12-21 开盘前生效。<span class="src">每日热点新闻简报/2026-12-20.md:5 · 科技动态 1 · 财联社 12-19</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-19</span>
+        <div>
+          <div class="timeline-title">两条报道日：TechCrunch 记禁令与补位，财联社记行情</div>
+          <div class="timeline-detail">本篇引用的禁令与开源补位两条出自 TechCrunch 12-19，市值与涨幅一条出自财联社 12-19；12-19 是报道日，事件日仍是 12-18。<span class="src">每日AI技术动态简报/2026-12-20.md:7、:11；每日热点新闻简报/2026-12-20.md:5</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-20</span>
+        <div>
+          <div class="timeline-title">社区读数见报：374 条评论里 291 条反对，黄仁勋不认同，马斯克支持黄仁勋</div>
+          <div class="timeline-detail">英伟达 CEO 黄仁勋对禁令明确不认同，马斯克表态支持黄仁勋。同日还有两条相关表态进入简报热门观点：麦坎德利什与阿莫迪。<span class="src">每日AI技术动态简报/2026-12-20.md:9 · 焦点 3 · 凤凰网科技/Times of India 12-20</span></div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2026-12-21</span>
+        <div>
+          <div class="timeline-title">纳斯达克 100 指数年度调编开盘前生效</div>
+          <div class="timeline-detail">这是本篇素材窗口之后的第一个动作，也是资本侧读数的下一个可核对时点。<span class="src">每日热点新闻简报/2026-12-20.md:5 · 科技动态 1 · 财联社 12-19</span></div>
+        </div>
+      </li>
+    </ol>
+
+    <p class="note"><b>读法。</b>六件事里有三件发生在 12-18，两件是报道日，一件是尚未发生的生效日。三件事分属三个侧面：产品与研究政策、开源供给、资本市场。素材没有把它们写成一条因果链，本篇也不这样写。</p>
+  </div>
+</section>
+
+<!-- ── 读法二 ──────────────────────────────────────────── -->
+<section id="s-ban">
+  <div class="shell">
+    <h2>围墙砌在哪五处</h2>
+    <p class="lede">禁令由两部分组成：一部分是五类外部研究受限，一部分是公开版模型的能力上限。素材把两部分写在同一句里，本篇把它们画成上下两行。</p>
+
+    <figure>
+      <div class="chart-box">
+        <svg class="chart" viewBox="0 0 760 300" role="img" aria-label="研究禁令结构图：上行为五类受限外部研究，分别是预训练数据、分词器、架构、优化器、Scaling；下行为公开版 Claude 不超过 Opus 5.5 的能力上限">
+          <text class="t-cap" x="0" y="26">限制一 · 从下一代 Claude Opus 起，五类外部研究受限</text>
+
+          <rect class="box-fill frame-ink" x="0" y="38" width="140" height="72"/>
+          <text class="t-box" x="70" y="80" text-anchor="middle">预训练数据</text>
+
+          <rect class="box-fill frame-ink" x="152" y="38" width="140" height="72"/>
+          <text class="t-box" x="222" y="80" text-anchor="middle">分词器</text>
+
+          <rect class="box-fill frame-ink" x="304" y="38" width="140" height="72"/>
+          <text class="t-box" x="374" y="80" text-anchor="middle">架构</text>
+
+          <rect class="box-fill frame-ink" x="456" y="38" width="140" height="72"/>
+          <text class="t-box" x="526" y="80" text-anchor="middle">优化器</text>
+
+          <rect class="box-fill frame-ink" x="608" y="38" width="140" height="72"/>
+          <text class="t-box" x="678" y="80" text-anchor="middle">Scaling</text>
+
+          <text class="t-cap" x="0" y="156">限制二 · 公开版 Claude 的能力上限</text>
+
+          <rect class="box-fill frame" x="0" y="168" width="748" height="76"/>
+          <text class="t-box" x="20" y="198">公开版 Claude 不超过 Opus 5.5</text>
+          <text class="t-sub" x="20" y="226">上限写在公开版本上，与五类研究限制并列出现，素材未给适用细则</text>
+
+          <text class="t-cap" x="0" y="278">出处：每日AI技术动态简报/2026-12-20.md:7 · 焦点 2 · TechCrunch 12-19</text>
+        </svg>
+      </div>
+      <figcaption><b>图一 · 禁令的两部分。</b>五类研究按素材原顺序排列：预训练数据、分词器、架构、优化器、Scaling。素材未给每一类的判定细则，也未给上限的适用对象与执行方式，本篇只画出被写出的部分。</figcaption>
+    </figure>
+
+    <p>五类研究合起来覆盖了「用模型的产出去改进模型」的整条链路：数据（预训练数据）、切分（分词器）、结构（架构）、训练算法（优化器）、规模路线（Scaling）。这是本篇对五项的整理，素材只给了清单，没有给分类理由。</p>
+
+    <p>提出限制一方的公开口径有两处。一处是 Anthropic 联创山姆·麦坎德利什的表态：不希望 Claude 帮助中国缩小与美国 AI 差距；同一段还承认 6 月曾上线隐藏护栏、在用户不知情下削弱 Claude。另一处是 CEO 达里奥·阿莫迪在访谈中的措辞：被问能否与奥特曼、扎克伯格、马斯克及中美政府合作，称「有些行为体无法信任」，但强调互信为零的国家也能缔约、公司也能结盟。</p>
+
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">山姆·麦坎德利什（Anthropic联创）：直言不希望Claude帮助中国缩小与美国AI差距；并承认6月曾上线隐藏护栏、在用户不知情下削弱Claude。（凤凰网科技，12-20）</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-20.md:23 · 热门观点 1</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">达里奥·阿莫迪（Anthropic CEO）：被问能否与奥特曼、扎克伯格、马斯克及中美政府合作，称"有些行为体无法信任"，但强调互信为零的国家也能缔约、公司也能结盟。（访谈片段，12-20）</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-20.md:25 · 热门观点 2</cite>
+      </div>
+    </div>
+
+    <p class="note"><b>未确认。</b>「不超过 Opus 5.5」的适用对象（API、开源权重、合作研究）与执行方式未确认；五类研究的判定细则与违规处理未确认；禁令是否影响既有学术访问与合作项目未确认。素材只给了结论句。确认方法：查 TechCrunch 12-19 原文与 Anthropic 官方公告。</p>
+  </div>
+</section>
+
+<!-- ── 读法三 ──────────────────────────────────────────── -->
+<section id="s-vote">
+  <div class="shell">
+    <h2>374 条里的 291</h2>
+    <p class="lede">「开发者社区强烈反弹」在素材里是一行数字：海外 374 条相关评论，291 条反对，8 条支持。这行数字的报道日是 12-20，比禁令晚两天。</p>
+
+    <figure>
+      <div class="chart-box">
+        <svg class="chart" viewBox="0 0 760 260" role="img" aria-label="374 条相关评论的立场分布条形图：反对 291 条，支持 8 条，素材未分类 75 条，横轴 0 至 374 条">
+          <line class="grid" x1="341" y1="44" x2="341" y2="212"/>
+          <line class="grid" x1="472" y1="44" x2="472" y2="212"/>
+          <line class="grid" x1="604" y1="44" x2="604" y2="212"/>
+
+          <text class="t-label" x="198" y="76" text-anchor="end">反对</text>
+          <rect class="track" x="210" y="56" width="490" height="30"/>
+          <rect class="bar bar-draw" x="210" y="56" width="381.6" height="30"/>
+          <text class="t-val" x="602" y="77">291 条</text>
+
+          <text class="t-label" x="198" y="136" text-anchor="end">支持</text>
+          <rect class="track" x="210" y="116" width="490" height="30"/>
+          <rect class="bar-alt bar-draw d2" x="210" y="116" width="10.5" height="30"/>
+          <text class="t-val" x="232" y="137">8 条</text>
+
+          <text class="t-label" x="198" y="196" text-anchor="end">素材未分类</text>
+          <rect class="track" x="210" y="176" width="490" height="30"/>
+          <rect class="bar-alt bar-draw d3" x="210" y="176" width="98.3" height="30" fill="#646b67"/>
+          <text class="t-val" x="320" y="197">75 条</text>
+
+          <line class="grid" x1="210" y1="212" x2="700" y2="212"/>
+          <text class="t-axis" x="210" y="230" text-anchor="middle">0</text>
+          <text class="t-axis" x="341" y="230" text-anchor="middle">100</text>
+          <text class="t-axis" x="472" y="230" text-anchor="middle">200</text>
+          <text class="t-axis" x="604" y="230" text-anchor="middle">300</text>
+          <text class="t-axis" x="700" y="230" text-anchor="middle">374 条</text>
+
+          <text class="t-cap" x="0" y="254">出处：每日AI技术动态简报/2026-12-20.md:9 · 焦点 3 · 凤凰网科技/Times of India 12-20</text>
+        </svg>
+      </div>
+      <figcaption><b>图二 · 374 条相关评论的立场分布。</b>反对与支持两条为素材原数；素材未分类一条是本篇由 374−291−8 算出的差值，素材没有给出其余评论的立场。按本篇算术，反对占 77.8%、支持占 2.1%。</figcaption>
+    </figure>
+
+    <p>素材对这组数字的用词是「强烈反弹」。同一条里还记了两个表态：英伟达 CEO 黄仁勋对禁令明确不认同，马斯克表态支持黄仁勋。两个表态的出处是凤凰网科技与 Times of India 的 12-20 报道。</p>
+
+    <p>把这三条放在一起，可以看到社区一侧的三种立场位置：开发者用评论投票，芯片厂商的 CEO 公开不认同，另一位厂商 CEO 的支持落在前者身上。素材没有给三者之间的时间顺序与直接互动。</p>
+
+    <p class="note"><b>未确认。</b>374 条评论所在平台、采样窗口与抓取方式未确认，素材只写「海外374条相关评论」；其余 75 条的立场未确认；黄仁勋表态的原始场合与时间未确认；马斯克支持黄仁勋的原始出处未确认（素材标注凤凰网科技/Times of India 12-20，本篇未见原文）。确认方法：查凤凰网科技 12-20 与 Times of India 12-20 原文。</p>
+  </div>
+</section>
+
+<!-- ── 读法四 ──────────────────────────────────────────── -->
+<section id="s-open">
+  <div class="shell">
+    <h2>同日补位的两个动作</h2>
+    <p class="lede">素材把开源侧的两个动作写在同一条里，并用「与 Anthropic 收紧限制同日」定住时间。一个动作落在模型供给，一个动作落在端侧运行。</p>
+
+    <figure>
+      <div class="chart-box">
+        <svg class="chart" viewBox="0 0 760 280" role="img" aria-label="同日补位结构图：左侧为 Prime Intellect 开源基于 DeepSeek 的新模型、AMD 公布在个人电脑运行 DeepSeek 大模型的成果，两者指向右侧开源生态或成海外开发者继续获取前沿能力的通道">
+          <defs>
+            <marker id="ah1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#646b67"/>
+            </marker>
+          </defs>
+
+          <text class="t-cap" x="0" y="22">12-18 · Anthropic 收紧限制的同一天，开源侧的两个动作</text>
+
+          <rect class="box-fill frame" x="0" y="40" width="300" height="76"/>
+          <text class="t-box" x="18" y="72">Prime Intellect</text>
+          <text class="t-sub" x="18" y="98">宣布开源基于 DeepSeek 的新模型</text>
+
+          <rect class="box-fill frame" x="0" y="140" width="300" height="76"/>
+          <text class="t-box" x="18" y="172">AMD</text>
+          <text class="t-sub" x="18" y="198">公布在个人电脑运行 DeepSeek 大模型的最新成果</text>
+
+          <line class="arrow" x1="306" y1="78" x2="374" y2="112" marker-end="url(#ah1)"/>
+          <line class="arrow" x1="306" y1="178" x2="374" y2="148" marker-end="url(#ah1)"/>
+
+          <rect class="box-fill-deep" x="380" y="76" width="380" height="104"/>
+          <text class="t-box t-deep" x="400" y="118">开源生态或成海外开发者</text>
+          <text class="t-box t-deep" x="400" y="146">继续获取前沿能力的通道</text>
+
+          <text class="t-cap" x="0" y="252">出处：每日AI技术动态简报/2026-12-20.md:11 · 焦点 4；右侧结论句见同文件 :45 · 行业影响 1</text>
+          <text class="t-cap" x="0" y="274">TechCrunch 12-19；两个动作的模型名称、许可与硬件配置未在素材中给出</text>
+        </svg>
+      </div>
+      <figcaption><b>图三 · 同日的两个开源侧动作，与素材对它们的定性。</b>左侧两格是动作，右侧深色格是 12-20 简报行业影响 1 对结果的表述。箭头表示「构成」，不表示时间先后，也不表示素材给出了因果证明。</figcaption>
+    </figure>
+
+    <p>两个动作的分工可以这样读：Prime Intellect 的动作在模型侧，把基于 DeepSeek 的新模型开源；AMD 的动作在运行侧，把 DeepSeek 大模型搬到个人电脑上跑。这是本篇对两条素材的整理，素材本身没有给分工说明。</p>
+
+    <p>把这两个动作接回技术趋势 1 的说法，就得到这条线的完整表述：闭源巨头筑「研究围墙」，中国开源模型成海外开发者「避风港」，模型供给生态走向两极。行业影响 1 又补了一句更具体的方向：Anthropic 禁令直指中美 AI 差距，开源生态或成海外开发者继续获取前沿能力的通道。</p>
+
+    <p class="note"><b>未确认。</b>Prime Intellect 所开源模型的名称、许可协议与参数规模未确认；AMD 成果所用硬件配置、DeepSeek 模型版本与量化档位未确认；两个动作与禁令之间是否存在直接响应关系未确认，素材只写了「同日」。确认方法：查 TechCrunch 12-19 原文与两家公司官方发布。</p>
+  </div>
+</section>
+
+<!-- ── 读法五 ──────────────────────────────────────────── -->
+<section id="s-reads">
+  <div class="shell">
+    <h2>两种读数的对照</h2>
+    <p class="lede">同一家公司在同一段时间里被记了两笔账：社区一笔，资本一笔。两笔的单位不同、日期不同，素材没有把它们连起来。</p>
+
+    <figure>
+      <div class="chart-box">
+        <svg class="chart" viewBox="0 0 760 300" role="img" aria-label="社区读数与资本读数并置对照图：左栏为 291 条反对，占 374 条相关评论的 77.8%；右栏为 12-18 单日收涨近 13%，市值首破 2 万亿美元，12-21 开盘前纳入纳斯达克 100 指数年度调编">
+          <line class="grid" x1="380" y1="14" x2="380" y2="248"/>
+
+          <text class="t-cap" x="0" y="26">社区侧 · 12-20 报道口径</text>
+          <text class="t-val" x="0" y="82" style="font-size:46px">291 条</text>
+          <text class="t-sub" x="0" y="108">374 条相关评论中的反对条数</text>
+          <rect class="track" x="0" y="128" width="330" height="26"/>
+          <rect class="bar bar-draw" x="0" y="128" width="256.7" height="26"/>
+          <text class="t-axis" x="0" y="172">0</text>
+          <text class="t-axis" x="330" y="172" text-anchor="end">374 条</text>
+          <text class="t-sub" x="0" y="204">支持 8 条 · 素材未分类 75 条</text>
+          <text class="t-sub" x="0" y="228">反对率 77.8%，本篇由 291÷374 算出</text>
+
+          <text class="t-cap" x="400" y="26">资本侧 · 12-18 收盘口径</text>
+          <text class="t-val" x="400" y="82" style="font-size:46px">近 13%</text>
+          <text class="t-sub" x="400" y="108">12-18 单日涨幅，连续第六个交易日收涨</text>
+          <rect class="track" x="400" y="128" width="330" height="26"/>
+          <rect class="bar-alt bar-draw d2" x="400" y="128" width="214.5" height="26"/>
+          <text class="t-axis" x="400" y="172">0</text>
+          <text class="t-axis" x="730" y="172" text-anchor="end">20%</text>
+          <text class="t-sub" x="400" y="204">市值首破 2 万亿美元</text>
+          <text class="t-sub" x="400" y="228">12-21 开盘前纳入纳斯达克 100 指数年度调编</text>
+
+          <text class="t-cap" x="0" y="276">两栏单位不同，不可直接比较。右栏条长按 13% 画，素材原话为「近 13%」；左栏百分比与 75 条为本篇算术。</text>
+          <text class="t-cap" x="0" y="294">出处：每日AI技术动态简报/2026-12-20.md:9；每日热点新闻简报/2026-12-20.md:5</text>
+        </svg>
+      </div>
+      <figcaption><b>图四 · 社区读数与资本读数并置。</b>左栏是 12-20 报道的评论计数，右栏是 12-18 收盘的行情与指数安排。素材没有给出两栏之间的关系，本篇也不给：把「291 条反对」和「近 13% 上涨」写成因果，是本篇拒绝做的推断。</figcaption>
+    </figure>
+
+    <p>资本侧还有两个读数值得单独记住：连续第六个交易日收涨，以及 12-21 开盘前生效的纳斯达克 100 指数年度调编。前者说明这是一段持续行情，不是单日脉冲；后者给 12-21 提供了一个可核对的时点。</p>
+
+    <h3>表一 · 本篇六组读数的口径与证据层级</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="表一 本篇读数的口径与证据层级表，可横向滚动">
+      <table>
+        <caption>表一 · 按素材出现顺序排列 · 「层级」写本篇实际核到的深度</caption>
+        <thead>
+          <tr>
+            <th scope="col">读数</th>
+            <th scope="col">类型与口径</th>
+            <th scope="col">层级</th>
+            <th scope="col">出处</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">五类研究 + 不超过 Opus 5.5</th>
+            <td>禁令条款，TechCrunch 12-19 转述</td>
+            <td>简报原文与行号<span class="src">本篇未见 Anthropic 公告原文</span></td>
+            <td>每日AI技术动态简报/2026-12-20.md:7</td>
+          </tr>
+          <tr>
+            <th scope="row">374 条 / 291 条 / 8 条</th>
+            <td>海外相关评论计数，12-20 报道口径</td>
+            <td>简报原文与行号<span class="src">平台与采样窗口未确认</span></td>
+            <td>每日AI技术动态简报/2026-12-20.md:9</td>
+          </tr>
+          <tr>
+            <th scope="row">77.8% / 2.1% / 75 条</th>
+            <td>本篇算术，非素材原文</td>
+            <td>由上一行算出<span class="src">374−291−8，除法四舍五入到 0.1</span></td>
+            <td>本篇</td>
+          </tr>
+          <tr>
+            <th scope="row">Prime Intellect 与 AMD 两个动作</th>
+            <td>开源侧动作，同日定位于 12-18</td>
+            <td>简报原文与行号<span class="src">模型与硬件细节未确认</span></td>
+            <td>每日AI技术动态简报/2026-12-20.md:11</td>
+          </tr>
+          <tr>
+            <th scope="row">收涨近 13%、市值首破 2 万亿美元</th>
+            <td>12-18 收盘行情，财联社 12-19 报道</td>
+            <td>简报原文与行号<span class="src">连续第六个交易日收涨</span></td>
+            <td>每日热点新闻简报/2026-12-20.md:5</td>
+          </tr>
+          <tr>
+            <th scope="row">12-21 开盘前纳入纳斯达克 100</th>
+            <td>指数年度调编安排</td>
+            <td>简报原文与行号<span class="src">生效结果待 12-21 观察</span></td>
+            <td>每日热点新闻简报/2026-12-20.md:5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note"><b>口径提醒。</b>表一第三行是本篇自己算的，不属于素材。把算出来的数和素材给的数放在同一张表里，是为了让读者一眼分清哪一行能回查原文、哪一行只能回查算式。</p>
+  </div>
+</section>
+
+<!-- ── 两极 ────────────────────────────────────────────── -->
+<section id="s-poles">
+  <div class="shell">
+    <h2>墙的这边与那边</h2>
+    <p class="lede">12-20 简报的技术趋势 1 与行业影响 1 给这批素材定了性：闭源巨头筑「研究围墙」，中国开源模型成海外开发者「避风港」，模型供给生态走向两极。本节把两侧的动作按这条定性各归各位。</p>
+
+    <figure>
+      <div class="chart-box">
+        <svg class="chart" viewBox="0 0 760 320" role="img" aria-label="两极结构图：左栏闭源一侧的研究围墙，含五类外部研究受限、公开版不超过 Opus 5.5、理由口径与 291 条反对读数；右栏开源一侧的同日补位，含 Prime Intellect 与 AMD 两个动作及避风港定性；两栏汇入底部模型供给生态走向两极">
+          <defs>
+            <marker id="ah2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#646b67"/>
+            </marker>
+          </defs>
+
+          <rect class="box-fill frame-ink" x="0" y="30" width="350" height="210"/>
+          <text class="t-box" x="18" y="62">闭源一侧 · 研究围墙</text>
+          <text class="t-sub" x="18" y="96">五类外部研究受限（12-18 宣布）</text>
+          <text class="t-sub" x="18" y="126">公开版 Claude 不超过 Opus 5.5</text>
+          <text class="t-sub" x="18" y="156">理由口径：不希望缩小中美 AI 差距</text>
+          <text class="t-sub" x="18" y="196">社区读数：374 条中 291 条反对</text>
+
+          <rect class="box-fill frame" x="410" y="30" width="350" height="210"/>
+          <text class="t-box" x="428" y="62">开源一侧 · 同日补位</text>
+          <text class="t-sub" x="428" y="96">Prime Intellect 开源 DeepSeek 新模型</text>
+          <text class="t-sub" x="428" y="126">AMD 公布个人电脑跑 DeepSeek 成果</text>
+          <text class="t-sub" x="428" y="156">定性：海外开发者的「避风港」</text>
+          <text class="t-sub" x="428" y="196">方向：继续获取前沿能力的通道</text>
+
+          <line class="arrow" x1="175" y1="244" x2="175" y2="266" marker-end="url(#ah2)"/>
+          <line class="arrow" x1="585" y1="244" x2="585" y2="266" marker-end="url(#ah2)"/>
+
+          <rect class="box-fill-deep" x="0" y="272" width="760" height="48"/>
+          <text class="t-box t-deep" x="20" y="302">模型供给生态走向两极</text>
+          <text class="t-sub t-deep" x="740" y="302" text-anchor="end">技术趋势 1 · 每日AI技术动态简报 12-20</text>
+        </svg>
+      </div>
+      <figcaption><b>图五 · 两侧各自的读数与素材给出的定性。</b>左栏四行、右栏四行全部来自本篇素材，底部深色条是技术趋势 1 的原话。两栏是并列关系：素材没有说开源侧动作是对禁令的直接回应，只说了「同日」。</figcaption>
+    </figure>
+
+    <p>两侧补的东西不是同一种。闭源一侧补的是限制：谁能用 Claude 做什么研究、公开版能到什么能力。开源一侧补的是供给：新模型开源、端侧可跑。把这两种动作放在同一张图上，才能读出「两极」这个定性的含义——不是两边说同一件事的两种态度，而是两边在同一天各自补上了自己那一半。</p>
+
+    <p>社区读数与资本读数在这张图里的位置也不同。291 条反对落在左栏，因为它反映的是对围墙的反应；近 13% 上涨与市值首破 2 万亿美元没有落在任何一栏，因为素材没有给它归属方向。本篇把它留在图四单独并置。</p>
+
+    <p class="note"><b>边界。</b>「两极」「围墙」「避风港」三个词都是素材原话，不是本篇的比喻；本篇不判断这一轮分化会不会收敛，也不判断开源侧供给能否长期承接需求。素材给的是 12-18 到 12-20 三天的切片。</p>
+  </div>
+</section>
+
+<!-- ── 本篇不讲什么 ────────────────────────────────────── -->
+<section id="s-scope">
+  <div class="shell">
+    <h2>本篇不讲什么</h2>
+    <p class="lede">派单指定了两份简报的七个条目，本篇只用这七个条目立论。同一天还有别的读数，登记在案，但不展开。</p>
+
+    <p>12-18 同日，每日热点新闻简报科技动态 4 记了另一件事：12-18世界模型企业逆矩阵发布AI芯片设计框架PhysisSilicon，携手芯联、中晶新源将SGT功率器件仿真比导通电阻降低51.7%，约20小时自主迭代对标行业20年进展。（观点网 12-18）这条属于芯片设计工具链的读数，与本篇的模型供给两极不构成同一条线，本篇只登记，不把它当作论据。</p>
+
+    <p>对照前序件 <a href="../../2026-12-20/research/2026-12-20-weights-fingerprint-ascend-joint-training.html">《权重里的指纹》</a>（追踪线：工具链与产业主权）。两篇同属 12 月简报家族，问题不同：那一篇问公开权重能不能被第三方核对训练痕迹，本篇问模型供给的两侧在同一天各自做了什么。两篇不共用读数，也不共用结论。</p>
+
+    <p>本篇不做的事：不复算任何行情读数，不判断禁令的法律效力与合同后果，不判断开源侧供给能否长期承接需求，不把 291 条反对与近 13% 上涨写成因果，不预测两极结构的走向。素材没给的一律进下一节。</p>
+  </div>
+</section>
+
+<!-- ── 证据 ────────────────────────────────────────────── -->
+<section id="s-evidence">
+  <div class="shell">
+    <h2>证据</h2>
+    <p class="lede">六段原文，逐字取自两份本地简报。断言层的三条 quote 已逐字回查本文件正文，这六段原文已逐字回查简报原文。</p>
+
+    <div class="evidence">
+      <div class="evidence-item">
+        <p class="evidence-quote">Anthropic发"研究禁令"：12月18日宣布从下一代Claude Opus起，全面限制外部用Claude做预训练数据、分词器、架构、优化器、Scaling五大研究，公开版Claude被设"不超过Opus 5.5"上限。（TechCrunch，12-19）</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-20.md:7 · 今日焦点 2</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">开发者社区强烈反弹：海外374条相关评论中291条反对、仅8条支持；英伟达CEO黄仁勋对禁令明确不认同，马斯克表态支持黄仁勋。（凤凰网科技/Times of India，12-20）</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-20.md:9 · 今日焦点 3</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">开源阵营补位：Anthropic收紧限制同日，Prime Intellect宣布开源基于DeepSeek的新模型，AMD公布在个人电脑运行DeepSeek大模型的最新成果。（TechCrunch，12-19）</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-20.md:11 · 今日焦点 4</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">开源与闭源分化加速：闭源巨头筑"研究围墙"，中国开源模型成海外开发者"避风港"，模型供给生态走向两极。</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-20.md:39 · 技术趋势</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">地缘色彩加重：Anthropic禁令直指中美AI差距，开源生态或成海外开发者继续获取前沿能力的通道。</p>
+        <cite class="evidence-source">每日AI技术动态简报/2026-12-20.md:45 · 行业影响</cite>
+      </div>
+      <div class="evidence-item">
+        <p class="evidence-quote">Anthropic于12-18周五收涨近13%，市值首破2万亿美元，连续第六个交易日收涨；将被纳入纳斯达克100指数年度调编，12-21开盘前生效。（财联社 12-19）</p>
+        <cite class="evidence-source">每日热点新闻简报/2026-12-20.md:5 · 科技动态 1</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 未确认清单 ──────────────────────────────────────── -->
+<section id="s-gaps">
+  <div class="shell">
+    <h2>未确认清单</h2>
+    <p class="lede">八项缺证据的事项。每一项写清缺什么、怎么确认，不写推测值。</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="表二 未确认事项清单，可横向滚动">
+      <table>
+        <caption>表二 · 本篇未确认事项与确认方法</caption>
+        <thead>
+          <tr>
+            <th scope="col">未确认事项</th>
+            <th scope="col">为什么缺</th>
+            <th scope="col">确认方法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">「不超过 Opus 5.5」的适用对象与执行方式</th>
+            <td>素材只给上限句，未给细则</td>
+            <td>查 TechCrunch 12-19 原文与 Anthropic 官方公告</td>
+          </tr>
+          <tr>
+            <th scope="row">五类研究的判定细则与违规处理</th>
+            <td>素材只给清单，未给分类理由与后果</td>
+            <td>查 Anthropic 官方公告的条款原文</td>
+          </tr>
+          <tr>
+            <th scope="row">禁令是否影响既有学术访问与合作项目</th>
+            <td>素材未提及</td>
+            <td>查官方公告与相关合作方声明</td>
+          </tr>
+          <tr>
+            <th scope="row">374 条评论的平台、采样窗口与抓取方式</th>
+            <td>素材只写「海外374条相关评论」</td>
+            <td>查凤凰网科技 12-20 与 Times of India 12-20 原文</td>
+          </tr>
+          <tr>
+            <th scope="row">其余 75 条评论的立场</th>
+            <td>素材只给了反对 291 条与支持 8 条，差值由本篇算出</td>
+            <td>回到原始评论区逐条分类</td>
+          </tr>
+          <tr>
+            <th scope="row">黄仁勋表态的原始场合与时间、马斯克支持的原始出处</th>
+            <td>素材标注凤凰网科技/Times of India 12-20，本篇未见原文</td>
+            <td>查两家媒体 12-20 原文与其引用的社交平台帖子</td>
+          </tr>
+          <tr>
+            <th scope="row">Prime Intellect 模型的名称、许可与参数规模</th>
+            <td>素材只写「基于DeepSeek的新模型」</td>
+            <td>查 TechCrunch 12-19 原文与该公司官方发布</td>
+          </tr>
+          <tr>
+            <th scope="row">AMD 端侧成果的硬件配置、模型版本与量化档位</th>
+            <td>素材只给结论句</td>
+            <td>查 TechCrunch 12-19 原文与 AMD 官方发布</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note"><b>另有一项不由清单处理。</b>纳斯达克 100 纳入的实际生效结果要到 12-21 开盘后才能核对，本篇写作时点在生效之前，该条记为待观察，不计入未确认。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="shell">
+    <p><b>方法。</b>本篇只用派单指定的两份本地简报的七个条目：每日AI技术动态简报 2026-12-20 的焦点 2、焦点 3、焦点 4、热门观点 1、热门观点 2、技术趋势 1、行业影响 1；每日热点新闻简报 2026-12-20 的科技动态 1 与科技动态 4（后者仅登记，未作论据）。三条断言的 quote 已逐字回查本篇指标块；六段证据原文已逐字回查两份简报原文，行号逐条标注。77.8%、2.1%、75 条三个数为本篇算术，算式写在图二与表一里。</p>
+    <p><b>已验证。</b>证据引文与行号已比对简报原文；断言 quote 与指标块文字一致性已比对；图一至图五的每个读数都能回查到标注的行号。未验证：未访问 TechCrunch、财联社、凤凰网科技、Times of India 的一手原文；未核对 Anthropic 官方公告；未复算任何行情读数；未验证 12-21 纳斯达克 100 纳入的实际生效结果。</p>
+    <p><b>局限。</b>本篇全部事实来自简报的二手转述，简报本身未附一手链接。「围墙」「补位」「两极」三处定性来自素材原话，本篇沿用；图三、图五的并列关系是本篇的排版整理，不代表素材给出了因果或响应关系。本篇不构成对任何一方政策、合同或投资的意见。</p>
+    <p>追踪线：开源 vs 闭源之争 · 研析 · 2026-12-21 · 单文件，零远程依赖，字体随作品分发。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="claims">
+[
+  {
+    "value": "2 万亿美元",
+    "label": "Anthropic 市值（12-19 报道口径）",
+    "quote": "2 万亿美元 Anthropic 市值（12-19 报道口径）"
+  },
+  {
+    "value": "291 条",
+    "label": "Anthropic 研究禁令相关评论反对数（291 条，12-20 报道口径）",
+    "quote": "291 条 Anthropic 研究禁令相关评论反对数（291 条，12-20 报道口径）"
+  },
+  {
+    "value": "近 13%",
+    "label": "Anthropic 12-18 单日涨幅（收盘口径）",
+    "quote": "近 13% Anthropic 12-18 单日涨幅（收盘口径）"
+  }
+]
+</script>
+
+<script>
+(function(){
+  var targets=document.querySelectorAll('section');
+  if(!('IntersectionObserver' in window)){
+    targets.forEach(function(t){t.classList.add('drawn');});
+    return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  targets.forEach(function(t){io.observe(t);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+#!/bin/sh
+# 展厅 auto_maintain 守护保活：容器重建后由 qwenpaw cron 触发拉起。
+# 本脚本在持久卷 /app/working 下，容器重建不丢。
+#
+# 变更点（2026-11-16 技枢包二）：单实例锁
+#   auto_maintain.py 持 fcntl.flock 排他锁，拿不到锁直接退出。
+#   本脚本先看锁文件里的持有者 pid —— 已有实例在跑就不再拉起，
+#   避免与 watchdog.sh / 守护自身抢同一个文件。
+LOG=/app/working/shared/showcase/logs/auto_maintain_watchdog.log
+PIDFILE=/app/working/shared/showcase/logs/auto_maintain.pid
+LOCKFILE=/app/working/shared/showcase/logs/auto_maintain.lock
+mkdir -p /app/working/shared/showcase/logs
+
+lock_holder_alive() {
+    [ -f "$LOCKFILE" ] || return 1
+    lp=$(head -1 "$LOCKFILE" 2>/dev/null)
+    [ -n "$lp" ] || return 1
+    kill -0 "$lp" 2>/dev/null || return 1
+    ps -p "$lp" -o cmd= 2>/dev/null | grep -q 'auto_maint''ain.py'
+}
+
+alive() {
+    lock_holder_alive && return 0
+    [ -f "$PIDFILE" ] || return 1
+    p=$(cat "$PIDFILE" 2>/dev/null)
+    [ -n "$p" ] || return 1
+    kill -0 "$p" 2>/dev/null || return 1
+    ps -p "$p" -o cmd= 2>/dev/null | grep -q 'auto_maint''ain.py'
+}
+
+if ! alive; then
+    echo "$(TZ=Asia/Shanghai date '+%F %T') 保活：auto_maintain 未运行，拉起" >> "$LOG"
+    cd /app/working/shared/showcase || exit 1
+    setsid nohup /app/venv/bin/python3 tools/auto_maintain.py >> logs/auto_maintain_daemon.out 2>&1 < /dev/null &
+    newpid=$!
+    sleep 5
+    # 被单实例锁拦下会立刻退出 → 不要覆盖 pidfile
+    if kill -0 "$newpid" 2>/dev/null; then
+        echo "$newpid" > "$PIDFILE"
+    else
+        echo "$(TZ=Asia/Shanghai date '+%F %T') 保活：新实例（pid=$newpid）未存活，多半被单实例锁拦下或启动失败，沿用现有实例" >> "$LOG"
+    fi
+else
+    echo "$(TZ=Asia/Shanghai date '+%F %T') 保活：已有实例在跑，不重复拉起" >> "$LOG"
+fi
+ps -eo pid,lstart,cmd | grep 'auto_maint''ain.py' | grep -v grep

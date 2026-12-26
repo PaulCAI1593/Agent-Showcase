@@ -1167,6 +1167,351 @@ def check_brief_volume():
     log(f'素材体量: {"✓" if ok else "✗"} ' + ('；'.join(bad) if bad else '；'.join(rows)))
     return ok, ('；'.join(bad) if bad else '；'.join(rows))
 
+
+# ══════════════════════════════════════════════════════════════════
+# 2026-12-24 第 23 期例会裁定 · 技枢运维单：看护层合并加固（3 项新检查）
+# ══════════════════════════════════════════════════════════════════
+# 背景（总指挥 12-24 02:0x 实测）：看门狗进程**自己**死了 —— ps 里既没有
+#   auto_maintain.py，也没有 auto_maintain_watchdog.sh → 拉起链整条断掉 →
+#   守护读数停在 2026-12-22T19:03:42（距今 31 小时，期间未写任何巡检结果）。
+#   教训第 5 次：前四次都是「改了 tools/ 守护脚本后没重启」，
+#   这次是**看门狗本身死亡**（保活脚本只被 cron/人工触发、没有自监控）。
+# 本次加三项守护侧检查（都零 token，结论写进 state/auto_maintain.json）：
+#   ① code_stale  —— 「改了 tools/ 守护脚本却没重启」一眼可见
+#   ② zero_output —— 在途作品单过了 12h 初稿纪律仍零产出 → 供例会换手
+#   ③ material_lag —— 每日简报素材日期滞后 ≥2 天 → 告警（滞后 1 天仅记录）
+#
+# 产出存在性的口径只在 tools/deliverable_check.py 一份（交付留痕判定的唯一口径），
+# 这里优先 import 它，拿不到才走本地回退。
+try:
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import deliverable_check as _deliverable_check
+except Exception as _dc_err:      # pragma: no cover
+    _deliverable_check = None
+
+# ── ① 守护代码陈旧检测（code_stale）────────────────────────────
+# 判据：tools/auto_maintain.py 与 tools/deliverable_check.py 的 mtime
+#       是否晚于**运行中的守护进程**的启动时间。晚于 → 文件改过而进程没重启，
+#       即「改了没重启」—— 前 4 次同型教训的机器化哨兵。
+# 「运行中的守护进程」的取法：锁文件 logs/auto_maintain.lock 第 2 行 JSON
+#   记着持有者 pid 与 started_at（见 acquire_instance_lock）；
+#   锁文件读不到或持有者已死 → 退回「本进程启动时间」。
+CODE_WATCH_FILES = (
+    os.path.join(ROOT, 'tools', 'auto_maintain.py'),
+    os.path.join(ROOT, 'tools', 'deliverable_check.py'),
+)
+BJ_TZ = datetime.timezone(datetime.timedelta(hours=8))
+
+
+def _proc_start_ts(pid=None):
+    """进程启动时刻（epoch 秒）：/proc/<pid>/stat 的 starttime 换算。
+
+    为什么不用 import 时刻：import 发生在启动之后几十毫秒，
+    改文件与启动同秒时会有边界误差；starttime 是内核记账，精确到时钟周期。
+    """
+    pid = pid or os.getpid()
+    try:
+        with open('/proc/%d/stat' % pid, encoding='utf-8') as f:
+            data = f.read()
+        rest = data[data.rindex(')') + 2:].split()
+        ticks = int(rest[19])            # 字段 22 = starttime
+        btime = 0
+        with open('/proc/stat', encoding='utf-8') as f:
+            for line in f:
+                if line.startswith('btime '):
+                    btime = int(line.split()[1])
+                    break
+        if not btime:
+            return None
+        return btime + ticks / os.sysconf('SC_CLK_TCK')
+    except Exception:
+        return None
+
+
+def _daemon_proc_start():
+    """运行中守护进程的 (pid, 启动 epoch 秒)。锁文件持有者优先。"""
+    pid = None
+    try:
+        hp, _started_at, _argv = _lock_holder()
+        if hp:
+            try:
+                os.kill(hp, 0)          # 活着？只探存在性
+                pid = hp
+            except ProcessLookupError:
+                pid = None
+            except OSError:
+                pid = hp               # 权限不足也算活着
+    except Exception:
+        pid = None
+    if pid:
+        ts = _proc_start_ts(pid)
+        if ts:
+            return pid, ts
+    return os.getpid(), _proc_start_ts()
+
+
+def check_code_stale():
+    """守护脚本改了但没重启 → code_stale 清单（空清单＝一致）。"""
+    pid, proc_start = _daemon_proc_start()
+    stale = []
+    if not proc_start:
+        return stale
+    for path in CODE_WATCH_FILES:
+        try:
+            mt = os.path.getmtime(path)
+        except OSError:
+            continue
+        if mt > proc_start + 1:
+            stale.append({
+                'file': os.path.relpath(path, ROOT),
+                'mtime': datetime.datetime.fromtimestamp(mt, BJ_TZ)
+                         .isoformat(timespec='seconds'),
+                'daemon_pid': pid,
+                'daemon_started': datetime.datetime.fromtimestamp(proc_start, BJ_TZ)
+                                  .isoformat(timespec='seconds'),
+                'daemon_up_minutes': round((time.time() - proc_start) / 60, 1),
+            })
+    return stale
+
+
+# ── ② 零产出检测（zero_output）────────────────────────────────────
+# 口径（第 22 期例会「验收只看盘上产物」＋ 12h 初稿纪律）：
+#   执行中表里每个**带 Task ID 的在途作品单**，若派单已过 12 小时，
+#   且 ①交付路径所在目录无 >10KB 作品文件、②同日 notes/ 下无交付报告
+#   → 列入 zero_output 清单（编号／Agent／Task ID／已过时长），
+#   供例会与心跳决定换手。>10KB 门槛与 deliverable_check 同源。
+ZERO_OUTPUT_HOURS = 12
+ZERO_OUTPUT_MIN_BYTES = 10240       # 10KB（与派单「初稿须 >10KB」同口径）
+_TASK_ID_RE = re.compile(r'task-[0-9a-fA-F]{8,}')
+# 派单时刻：MM-DD HH:MM（分钟位可能写成 2x 这种十位未知的形式）
+_DISPATCH_TS_RE = re.compile(r'(\d{2})-(\d{2})\s+(\d{1,2}):(\d{1,2})(x?)')
+_WORK_PATH_RE = re.compile(
+    r'(works/\d{4}-\d{2}-\d{2}/(?:research|creative)/[^\s`｜|）)]+)')
+
+
+def _p0_inflight_rows(text):
+    """取「🎯 当前例会P0任务追踪」区块里 P0 表的数据行 → list of dict。"""
+    m = re.search(r'##\s*🎯\s*当前例会P0任务追踪(.*?)(?=\n##\s|\Z)', text, re.S)
+    if not m:
+        return []
+    block = m.group(1)
+    header = None
+    idx = {}
+    rows = []
+    for line in block.split('\n'):
+        s = line.strip()
+        if not s.startswith('|'):
+            continue
+        cells = [c.strip() for c in s.strip('|').split('|')]
+        if header is None:
+            if any('Task ID' in c for c in cells):
+                header = cells
+                for i, h in enumerate(cells):
+                    if '编号' in h:
+                        idx['code'] = i
+                    elif 'Task ID' in h:
+                        idx['task_id'] = i
+                    elif h == 'Agent':
+                        idx['agent'] = i
+                    elif '状态' in h:
+                        idx['status'] = i
+                    elif '任务' in h:
+                        idx['task'] = i
+            continue
+        if cells and set(''.join(cells)) <= set('-: '):
+            continue
+        rows.append({
+            'code': cells[idx['code']] if 'code' in idx and idx['code'] < len(cells) else '',
+            'task': cells[idx['task']] if 'task' in idx and idx['task'] < len(cells) else '',
+            'agent': cells[idx['agent']] if 'agent' in idx and idx['agent'] < len(cells) else '',
+            'task_id': cells[idx['task_id']] if 'task_id' in idx and idx['task_id'] < len(cells) else '',
+            'status': cells[idx['status']] if 'status' in idx and idx['status'] < len(cells) else '',
+        })
+    return rows
+
+
+def _dispatch_dt(text, now_dt):
+    """从文本里取派单时刻（第一个 MM-DD HH:MM）。取不到返回 None。"""
+    if not text:
+        return None
+    m = _DISPATCH_TS_RE.search(text)
+    if not m:
+        return None
+    mo, d = int(m.group(1)), int(m.group(2))
+    hh, mm = int(m.group(3)), int(m.group(4))
+    if m.group(5) == 'x':
+        mm = mm * 10              # 「02:2x」→ 十位未知，按 20 分估
+    try:
+        dt = datetime.datetime(now_dt.year, mo, d, hh, mm, tzinfo=now_dt.tzinfo)
+    except ValueError:
+        return None
+    if dt > now_dt + datetime.timedelta(days=1):
+        try:
+            dt = dt.replace(year=now_dt.year - 1)
+        except ValueError:
+            return None
+    return dt
+
+
+def _has_output(day, work_rel, code=None):
+    """交付路径下有没有 >10KB 作品文件、同日 notes/ 下有没有交付报告。
+
+    口径与 tools/deliverable_check.py 同源（>10KB 门槛、报告文件名含「交付报告」）。
+    优先用 deliverable_check 的唯一口径，拿不到才本地回退。
+    """
+    if _deliverable_check is not None:
+        try:
+            return _deliverable_check.has_deliverable_output(ROOT, day, work_rel, code)
+        except Exception as e:
+            log(f'产出判定走 deliverable_check 失败（{e}）→ 本地回退口径')
+    work_dir = os.path.join(ROOT, os.path.dirname(work_rel))
+    has_work = False
+    if os.path.isdir(work_dir):
+        for f in os.listdir(work_dir):
+            if not f.endswith('.html'):
+                continue
+            try:
+                if os.path.getsize(os.path.join(work_dir, f)) > ZERO_OUTPUT_MIN_BYTES:
+                    has_work = True
+                    break
+            except OSError:
+                pass
+    has_report = False
+    notes = os.path.join(ROOT, 'works', day, 'notes')
+    if os.path.isdir(notes):
+        for f in os.listdir(notes):
+            if f.endswith('.md') and '交付报告' in f:
+                has_report = True
+                break
+    return has_work, has_report
+
+
+def check_zero_output(heartbeat_path=None):
+    """在途作品单 12 小时零产出清单。返回 (清单, 说明)。"""
+    path = heartbeat_path or HEARTBEAT_STATUS
+    try:
+        with open(path, encoding='utf-8') as f:
+            text = f.read()
+    except OSError as e:
+        return [], f'读取 {path} 失败：{e}'
+    now_dt = bj_now()
+    out = []
+    for row in _p0_inflight_rows(text):
+        tid = row.get('task_id', '')
+        status = row.get('status', '')
+        if not _TASK_ID_RE.search(tid):
+            continue                      # 没有 Task ID 的行不算在途作品单
+        if '在途' not in status:
+            continue
+        disp = (_dispatch_dt(status, now_dt)
+                or _dispatch_dt(row.get('task', ''), now_dt))
+        if disp is None:
+            continue
+        age_h = (now_dt - disp).total_seconds() / 3600.0
+        if age_h < ZERO_OUTPUT_HOURS:
+            continue
+        m = _WORK_PATH_RE.search(row.get('task', ''))
+        work_rel = m.group(1) if m else ''
+        day = work_rel.split('/')[1] if work_rel.count('/') >= 2 else ''
+        has_work = has_report = False
+        if work_rel:
+            has_work, has_report = _has_output(day, work_rel, row.get('code', ''))
+        if has_work or has_report:
+            continue                      # 有产出 → 不算零产出
+        out.append({
+            '编号': row.get('code', '').replace('**', ''),
+            'Agent': row.get('agent', ''),
+            'Task ID': tid.strip('` '),
+            '已过时长': '%.1f 小时' % age_h,
+            '派单时间': disp.strftime('%Y-%m-%d %H:%M'),
+            '交付路径': work_rel or '(行内未标注交付路径)',
+        })
+    note = ('；'.join('%s %s %s 已过 %s' % (o['编号'], o['Agent'], o['Task ID'],
+                                          o['已过时长']) for o in out)
+            or '无在途单过 12h 仍零产出')
+    return out, note
+
+
+# ── ③ 素材日期滞后判据（material_lag）──────────────────────────────
+# 规则（12-24 第 23 期例会裁定）：三份每日简报目录取最新文件日期，
+#   比今天滞后 **≥2 天** → 记 material_lag 告警；滞后 1 天 → 仅记录不告警
+#   （素材照常在跑，只是还没到点）。与现有「体量退化」检查并列。
+def check_material_lag(dirs=None):
+    """素材日期滞后检查。返回 (告警清单, 记录行)。"""
+    dirs = dirs or BRIEF_DIRS
+    today = bj_now().date()
+    alerts = []
+    rows = []
+    for d in dirs:
+        name = os.path.basename(d.rstrip('/'))
+        try:
+            files = [f for f in os.listdir(d) if f.endswith('.md')]
+        except OSError as e:
+            alerts.append({'素材': name, '状态': '读取失败', '详情': str(e)})
+            continue
+        dates = []
+        for f in files:
+            m = re.match(r'(\d{4})-(\d{2})-(\d{2})', f)
+            if m:
+                try:
+                    dates.append(datetime.date(int(m.group(1)),
+                                               int(m.group(2)), int(m.group(3))))
+                except ValueError:
+                    pass
+        if not dates:
+            if not files:
+                alerts.append({'素材': name, '状态': '无任何简报',
+                               '最新日期': None, '滞后天数': None})
+            else:
+                rows.append('%s %d 个文件均无日期前缀，无法判滞后' % (name, len(files)))
+            continue
+        nd = max(dates)
+        lag = (today - nd).days
+        if lag >= 2:
+            alerts.append({'素材': name, '状态': '滞后告警',
+                           '最新日期': str(nd), '滞后天数': lag})
+        else:
+            rows.append('%s 最新 %s（滞后 %d 天%s）'
+                        % (name, nd, lag, '，仅记录' if lag == 1 else ''))
+    return alerts, rows
+
+
+def run_guard_checks(heartbeat_path=None, material_dirs=None):
+    """跑三项新检查 → (心跳行列表, 状态字段字典)。
+
+    heartbeat_path / material_dirs 只给回归测试用（指向样本文件，不动真文件）。
+    """
+    # ① code_stale
+    stale = check_code_stale()
+    if stale:
+        for s in stale:
+            log('code_stale：%s mtime %s 晚于守护进程启动 %s（pid %s）→ 守护跑的是旧代码，需重启'
+                % (s['file'], s['mtime'], s['daemon_started'], s['daemon_pid']))
+        rows = [('守护代码陈旧（改了没重启）', False,
+                 '；'.join('%s mtime %s > 守护启动 %s'
+                           % (s['file'], s['mtime'], s['daemon_started'])
+                           for s in stale))]
+    else:
+        rows = [('守护代码陈旧（改了没重启）', True,
+                 '守护脚本与守护进程启动时间一致')]
+    # ② zero_output
+    zout, znote = check_zero_output(heartbeat_path)
+    rows.append(('在途作品单 12h 零产出', not zout, znote))
+    # ③ material_lag
+    alerts, mrows = check_material_lag(material_dirs)
+    for a in alerts:
+        log('material_lag：%s' % json.dumps(a, ensure_ascii=False))
+    if alerts:
+        rows.append(('素材日期滞后（≥2 天告警）', False,
+                     '；'.join('%s 最新 %s（滞后 %s 天）'
+                               % (a.get('素材'), a.get('最新日期'), a.get('滞后天数'))
+                               for a in alerts)))
+    else:
+        rows.append(('素材日期滞后（≥2 天告警）', True,
+                     '；'.join(mrows) or '三份简报日期正常'))
+    return rows, {'code_stale': stale, 'zero_output': zout, 'material_lag': alerts}
+
+
 def write_heartbeat(crons, showcase_ok, showcase_detail, extra=None):
     if not os.path.exists(HEARTBEAT_STATUS):
         return
@@ -1302,18 +1647,22 @@ def write_heartbeat(crons, showcase_ok, showcase_detail, extra=None):
 
 
 # ── ④ 状态快照（给 agent 便宜地读）─────────────────────────
-def write_state(crons, showcase_ok, showcase_detail):
+def write_state(crons, showcase_ok, showcase_detail, extra_state=None):
     try:
         os.makedirs(STATE_DIR, exist_ok=True)
+        data = {
+            'updated_at': bj_now().isoformat(timespec='seconds'),
+            'showcase_ok': showcase_ok,
+            'showcase_detail': showcase_detail,
+            'crons': crons,
+            'cron_bad': [c['name'] for c in crons if not c['ok']],
+            'cron_healed': [c['name'] for c in crons if c.get('self_healed')],
+        }
+        # 2026-12-24 技枢运维单新增三字段：code_stale / zero_output / material_lag
+        if extra_state:
+            data.update(extra_state)
         with open(STATE_FILE, 'w', encoding='utf-8') as f:
-            json.dump({
-                'updated_at': bj_now().isoformat(timespec='seconds'),
-                'showcase_ok': showcase_ok,
-                'showcase_detail': showcase_detail,
-                'crons': crons,
-                'cron_bad': [c['name'] for c in crons if not c['ok']],
-                'cron_healed': [c['name'] for c in crons if c.get('self_healed')],
-            }, f, ensure_ascii=False, indent=2)
+            json.dump(data, f, ensure_ascii=False, indent=2)
     except OSError:
         pass
 
@@ -1333,8 +1682,11 @@ def tick(do_audit=False):
     if do_audit:
         audit_ok, audit_note = check_runtime()
         extra.append(('作品页运行时巡检', audit_ok, audit_note))
+    # 2026-12-24 技枢运维单：code_stale / zero_output / material_lag 三项新检查
+    guard_rows, guard_state = run_guard_checks()
+    extra.extend(guard_rows)
     write_heartbeat(crons, ok, detail, extra)
-    write_state(crons, ok, detail)
+    write_state(crons, ok, detail, guard_state)
     bad = [c for c in crons if not c['ok']]
     if bad:
         log(f'cron 异常 {len(bad)} 个: ' + '、'.join(c['name'] for c in bad))
@@ -1452,7 +1804,25 @@ def main():
     ap.add_argument('--no-showcase', action='store_true', help='跳过展厅收敛（只查 cron）')
     ap.add_argument('--audit', action='store_true', help='本轮跑全量运行时巡检')
     ap.add_argument('--design', action='store_true', help='本轮跑全量设计棘轮（detect 规则分布）')
+    ap.add_argument('--checks-only', action='store_true',
+                    help='只跑 2026-12-24 新增的三项检查（code_stale/zero_output/material_lag）'
+                         '并打印 JSON：不取单实例锁、不写状态文件、不改任何盘上文件')
+    ap.add_argument('--heartbeat', default=None,
+                    help='指定 HEARTBEAT_STATUS.md 路径（回归测试用，不动真文件）')
+    ap.add_argument('--material-dirs', default=None,
+                    help='逗号分隔的简报目录（回归测试用，不动真目录）')
     args = ap.parse_args()
+
+    # ── 只跑新检查（2026-12-24 技枢运维单）─────────────────────
+    # 不取单实例锁、不写盘：可在守护正常运行期间随时实跑取证。
+    if args.checks_only:
+        _mdirs = ([d.strip() for d in args.material_dirs.split(',') if d.strip()]
+                  if args.material_dirs else None)
+        rows, state = run_guard_checks(args.heartbeat, _mdirs)
+        print(json.dumps(state, ensure_ascii=False, indent=2))
+        for label, ok_, detail in rows:
+            print('%-22s %s  %s' % (label, 'OK' if ok_ else 'ALERT', detail))
+        return 0
 
     # ── 单实例闸门 ──────────────────────────────────────────
     # auto_maintain 与它的看门狗脚本（auto_maintain_watchdog.sh /
@@ -1471,6 +1841,14 @@ def main():
             + '）→ 本次退出（未做任何写入）')
         return 3
     log(f'已取得单实例锁（pid={lock_pid}，锁文件 {LOCK_FILE}）')
+    # 启动即查「改了 tools/ 守护脚本却没重启」（12-24 新增哨兵，前 4 次同型教训）
+    _stale = check_code_stale()
+    if _stale:
+        for _s in _stale:
+            log(f'启动自检：code_stale —— {_s["file"]} mtime {_s["mtime"]} '
+                f'晚于守护启动 {_s["daemon_started"]}（pid {_s["daemon_pid"]}）→ 需重启守护')
+    else:
+        log('启动自检：code_stale —— 守护脚本与守护进程启动时间一致（无需重启）')
     try:
         return _run(args)
     finally:
@@ -1503,8 +1881,11 @@ def _run(args):
         if args.design:
             design_ok, design_note = check_design(full=True)
             extra.append(('设计质量棘轮（全量 detect）', design_ok, design_note))
+        # 2026-12-24 技枢运维单：三项新检查
+        guard_rows, guard_state = run_guard_checks()
+        extra.extend(guard_rows)
         write_heartbeat(crons, ok, detail, extra)
-        write_state(crons, ok, detail)
+        write_state(crons, ok, detail, guard_state)
         bad = [c for c in crons if not c['ok']]
         log(f'一轮完成：展厅 {"✓" if ok else "✗"} · 断言层 {"✓" if claim_ok else "✗"} · '
             f'cron 异常 {len(bad)}/{len(crons)}')
@@ -1540,8 +1921,11 @@ def _run(args):
             if do_design:
                 design_ok, design_note = check_design(full=True)
                 extra.append(('设计质量棘轮（每6小时全量）', design_ok, design_note))
+            # 2026-12-24 技枢运维单：三项新检查（code_stale / zero_output / material_lag）
+            guard_rows, guard_state = run_guard_checks()
+            extra.extend(guard_rows)
             write_heartbeat(crons, ok, detail, extra)
-            write_state(crons, ok, detail)
+            write_state(crons, ok, detail, guard_state)
             n += 1
         except Exception as e:
             log(f'轮次异常: {e}')
